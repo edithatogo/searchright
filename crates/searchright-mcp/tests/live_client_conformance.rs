@@ -369,6 +369,7 @@ async fn official_rmcp_current_client_consumes_structured_results_and_governed_e
     assert_eq!(peer.protocol_version, ProtocolVersion::V_2026_07_28);
     let tools = client.list_tools(None).await?.tools;
     assert_complete_advertised_catalogue(&tools, 35);
+    assert_eq!(tools.iter().filter(|tool| tool.output_schema.as_ref().and_then(|schema| schema.get("type")).and_then(serde_json::Value::as_str) == Some("array")).count(), 5);
 
     let successes = assert_every_success_path(&client, &[]).await?;
     assert_eq!(successes, 40);
@@ -401,6 +402,13 @@ async fn official_rmcp_previous_era_client_consumes_structured_results_and_gover
     assert_eq!(peer.protocol_version, ProtocolVersion::V_2025_11_25);
     let tools = client.list_tools(None).await?.tools;
     assert_complete_advertised_catalogue(&tools, 31);
+    assert!(tools.iter().all(|tool| tool.output_schema.as_ref().and_then(|schema| schema.get("type")).and_then(serde_json::Value::as_str) == Some("object")));
+    for name in ["living_diff", "rank_records", "inspect_untrusted_content", "discovery_candidates", "list_providers"] {
+        let tool = tools.iter().find(|tool| tool.name.as_ref() == name).ok_or_else(|| anyhow::anyhow!("missing legacy array tool {name}"))?;
+        let schema = tool.output_schema.as_ref().ok_or_else(|| anyhow::anyhow!("missing legacy schema {name}"))?;
+        assert_eq!(schema.get("required"), Some(&serde_json::json!(["items"])));
+        assert_eq!(schema.get("properties").and_then(|properties| properties.get("items")).and_then(|items| items.get("type")).and_then(serde_json::Value::as_str), Some("array"));
+    }
 
     let successes = assert_every_success_path(
         &client,
