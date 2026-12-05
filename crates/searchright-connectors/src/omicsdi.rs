@@ -1,4 +1,4 @@
-//! OmicsDI project metadata normalization. Source data are not proof of rights.
+//! `OmicsDI` project metadata normalization. Source data are not proof of rights.
 use std::collections::BTreeMap;
 
 use evidence_search_contracts::{BibliographicRecord, ProviderPage, RecordIdentifiers, RecordKind};
@@ -8,7 +8,7 @@ use serde_json::{Value, json};
 use super::{identity, malformed, stable_record_id, validate_rows};
 
 const PROVIDER: &str = "omicsdi";
-/// Fixed documented OmicsDI HTTPS search endpoint.
+/// Fixed documented `OmicsDI` HTTPS search endpoint.
 pub const OMICSDI_ENDPOINT: &str = "https://www.omicsdi.org/ws/dataset/search";
 
 /// Exact native query, with zero-based offset and source-limited page size.
