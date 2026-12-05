@@ -102,6 +102,21 @@ class SourceCatalogueTests(unittest.TestCase):
         pubmed["existing_contract_path"] = None
         self.check_rejected(data, "requires exact path")
 
+    def test_nonexistent_contract_path_is_rejected(self):
+        data = copy.deepcopy(self.data)
+        platform = next(p for s in data["sources"] for p in s["platforms"]
+                        if p["execution_evidence"] == "manual_method_documented")
+        platform["existing_contract_path"] = "contracts/fixtures/nonexistent-source-methods.json"
+        self.check_rejected(data, "contract path does not resolve to a repository file")
+
+    def test_directory_and_traversal_are_not_contract_files(self):
+        for path in ("contracts", "../outside.json"):
+            data = copy.deepcopy(self.data)
+            platform = next(p for s in data["sources"] for p in s["platforms"]
+                            if p["execution_evidence"] == "manual_method_documented")
+            platform["existing_contract_path"] = path
+            self.assertTrue(self.checker.validate_catalogue(data))
+
     def test_repeated_evaluation_is_deterministic(self):
         first = self.checker.validate_catalogue(self.data)
         second = self.checker.validate_catalogue(copy.deepcopy(self.data))
