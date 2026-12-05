@@ -19,6 +19,12 @@ criteria = "safe-to-deploy"
 version = "0.1.13"
 notes = "Source review of the exact published library and original manifest; all source hashes match the reviewed csv 1.4.0 release tree. No unsafe code, allocation, build script, network or process execution. Reviewed state-machine progress and caller-buffer bounds. Current use is through csv ReaderBuilder, which constructs the DFA, and a writer buffer sized to avoid repeated suffix scans; direct core Reader::default/clone behaviour is outside the deployed path. See docs/csv-dependency-decision.md for identity evidence and limits. Agent review, not an upstream audit or formal proof."
 
+[[audits.form_urlencoded]]
+who = "OpenAI ChatGPT coding agent"
+criteria = "safe-to-deploy"
+delta = "1.2.2 -> 1.2.3"
+notes = "AI-assisted review of complete exact registry archive delta; existing pinned Mozilla full and delta audit chain through 1.2.2. The only Rust source change clamps a suffix offset above string length instead of panicking. No added build script, proc macro, unsafe operation, ambient I/O, or licence change in the delta. Manifest raises percent-encoding floor to 2.3.2, already identically locked before and after. Actual archive checksums and diff receipt in docs/security/cargo-vet-december-triage-2026-12-05.md. Delta review, not independent human attestation or whole-graph certification; locked receiving Cargo Vet check remains required."
+
 [[audits.noyalib]]
 who = "OpenAI Codex <noreply@openai.com>"
 criteria = "safe-to-deploy"

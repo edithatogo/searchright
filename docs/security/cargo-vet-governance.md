@@ -187,3 +187,8 @@ existing governance regressions/checker and `cargo vet --locked --frozen
 checks. Report remaining review gaps separately from obsolete exemptions removed.
 Do not use publisher trust, automatic renewal or regenerated exemptions to turn
 an unresolved review into a passing claim.
+
+
+## December 2026 correction and review
+
+See [measured December triage and exact source review](cargo-vet-december-triage-2026-12-05.md). Three expired audit-chain roots were reclassified accurately without restoring their removed exemptions. The original deadline remains expired; current security admission still requires qualifying exact evidence or a separate accountable decision under the unchanged policy.
