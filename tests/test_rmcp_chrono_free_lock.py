@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Regression for the pinned chrono-free upstream rmcp dependency experiment.
+"""Regression for the released chrono-optional rmcp dependency.
 
 Structural evidence only: not an upstream release or security trust certification.
 """
@@ -11,8 +11,9 @@ import tomllib
 import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
-UPSTREAM = "9043cdfa8694d83bf506c2f3eb0313ec173edd7e"
-SOURCE = "https://github.com/modelcontextprotocol/rust-sdk.git"
+REGISTRY = "registry+https://github.com/rust-lang/crates.io-index"
+RMCP_VERSION = "3.12.0"
+MACROS_VERSION = "3.12.1"
 
 
 class ChronoFreeRmcpLockTests(unittest.TestCase):
@@ -28,21 +29,21 @@ class ChronoFreeRmcpLockTests(unittest.TestCase):
             "RUSTSEC-2026-0543 must not be present in committed Cargo.lock",
         )
 
-    def test_rmcp_and_macros_pin_exact_same_upstream_commit(self):
+    def test_rmcp_and_macros_use_cargo_resolved_registry_releases(self):
         packages = self.locked["package"]
-        for crate in ("rmcp", "rmcp-macros"):
+        for crate, version in (("rmcp", RMCP_VERSION), ("rmcp-macros", MACROS_VERSION)):
             matching = [package for package in packages if package["name"] == crate]
             self.assertEqual(len(matching), 1, f"one resolved {crate} expected")
-            self.assertEqual(matching[0]["version"], "3.11.0")
-            self.assertEqual(
-                matching[0]["source"], f"git+{SOURCE}?rev={UPSTREAM}#{UPSTREAM}"
-            )
+            self.assertEqual(matching[0]["version"], version)
+            self.assertEqual(matching[0]["source"], REGISTRY)
+            self.assertEqual(len(matching[0]["checksum"]), 64)
 
     def test_feature_configuration_disables_default_chrono(self):
         rmcp = self.manifest["workspace"]["dependencies"]["rmcp"]
         self.assertIs(rmcp["default-features"], False)
-        self.assertEqual(rmcp["git"], SOURCE)
-        self.assertEqual(rmcp["rev"], UPSTREAM)
+        self.assertEqual(rmcp["version"], "=" + RMCP_VERSION)
+        self.assertNotIn("git", rmcp)
+        self.assertNotIn("rev", rmcp)
         self.assertNotIn("chrono", rmcp["features"])
         self.assertEqual(
             set(rmcp["features"]),
