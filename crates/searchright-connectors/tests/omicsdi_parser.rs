@@ -101,3 +101,19 @@ fn pagination_advances_by_observed_rows_and_ends_exactly() -> TestResult {
     assert_eq!(empty.next_cursor, None);
     Ok(())
 }
+
+#[test]
+fn literature_mirror_is_not_an_independent_dataset() -> TestResult {
+    let page = parse_omicsdi_page(
+        &json!({"count": 1, "datasets": [
+            {"source": "biostudies-literature", "id": "S-EPMC12345", "title": "Synthetic mirror"}
+        ]}),
+        0,
+        2,
+    )?;
+    page.validate()?;
+    let record = page.records.first().ok_or("missing literature mirror")?;
+    assert_eq!(record.kind, RecordKind::Other("omicsdi_literature_mirror".to_owned()));
+    assert_eq!(record.provider_metadata.get("rights_status"), Some(&json!("unverified")));
+    Ok(())
+}
