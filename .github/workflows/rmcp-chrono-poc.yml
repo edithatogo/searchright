@@ -1,0 +1,105 @@
+name: Exact rmcp-macros delta source review (read-only POC)
+
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/rmcp-chrono-poc.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  source-delta:
+    if: github.repository == 'edithatogo/searchright' && github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: c0d300933e5bd8fba16e06e7d085b9cc76454800
+          persist-credentials: false
+      - name: Verify exact registry archives and emit bounded source diff
+        run: |
+          set -euo pipefail
+          umask 077
+          test "$(git rev-parse HEAD)" = c0d300933e5bd8fba16e06e7d085b9cc76454800
+          mkdir -p "$RUNNER_TEMP/delta-receipt"
+          python3 - "$RUNNER_TEMP/delta-receipt" <<'PY'
+          import difflib
+          import hashlib
+          import json
+          import subprocess
+          import sys
+          import tarfile
+          import tempfile
+          import tomllib
+          from pathlib import Path
+
+          out = Path(sys.argv[1])
+          expected = {
+              "3.9.0": "b3140f24a766f80f9ec1607bde85680959a69b83d46fa9ce87dadab7e67ab029",
+              "3.12.1": "770b1a7541a18229dcd4a79c60ef01b0ac44b6559cc93bb1b379df1eaf6cffa4",
+          }
+          lock = tomllib.loads(Path("Cargo.lock").read_text())
+          selected = [p for p in lock["package"] if p["name"] == "rmcp-macros"]
+          if len(selected) != 1 or selected[0]["version"] != "3.12.1" or selected[0]["checksum"] != expected["3.12.1"]:
+              raise ValueError("candidate lock identity differs")
+          local = tomllib.loads(Path("supply-chain/audits.toml").read_text())
+          chain = local["audits"]["rmcp-macros"]
+          if not any(row.get("version") == "3.9.0" and row["criteria"] == "safe-to-deploy" for row in chain):
+              raise ValueError("existing local audit root differs")
+          versions = {}
+          inventory = []
+          with tempfile.TemporaryDirectory() as work:
+              for version, checksum in expected.items():
+                  archive = Path(work) / (version + ".crate")
+                  url = "https://static.crates.io/crates/rmcp-macros/rmcp-macros-" + version + ".crate"
+                  subprocess.run(["curl", "--silent", "--fail", "--proto", "=https", "--noproxy", "*", "--connect-timeout", "12", "--max-time", "60", "--max-filesize", "2097152", "--output", str(archive), url], check=True)
+                  data = archive.read_bytes()
+                  if len(data) > 2097152 or hashlib.sha256(data).hexdigest() != checksum:
+                      raise ValueError("archive identity mismatch")
+                  values = {}
+                  with tarfile.open(archive, "r:gz") as package:
+                      for member in package:
+                          if member.isdir():
+                              continue
+                          prefix = "rmcp-macros-" + version + "/"
+                          if not member.isfile() or not member.name.startswith(prefix) or member.size > 2097152:
+                              raise ValueError("unsupported archive member")
+                          name = member.name.removeprefix(prefix)
+                          if ".." in Path(name).parts or name in values:
+                              raise ValueError("invalid archive member")
+                          handle = package.extractfile(member)
+                          if handle is None:
+                              raise ValueError("missing archive bytes")
+                          values[name] = handle.read()
+                  versions[version] = values
+                  inventory.append({"version": version, "url": url, "archive_sha256": checksum,
+                      "files": [{"path": name, "bytes": len(value), "sha256": hashlib.sha256(value).hexdigest()} for name, value in sorted(values.items())]})
+          before, after = versions["3.9.0"], versions["3.12.1"]
+          changed = sorted(name for name in before.keys() | after.keys() if before.get(name) != after.get(name))
+          diff = []
+          for name in changed:
+              left = before.get(name, b"").decode("utf-8").splitlines(keepends=True)
+              right = after.get(name, b"").decode("utf-8").splitlines(keepends=True)
+              diff.extend(difflib.unified_diff(left, right, fromfile="3.9.0/" + name, tofile="3.12.1/" + name))
+          payload = "".join(diff)
+          if len(payload.encode()) > 131072:
+              raise ValueError("delta exceeds bounded review scope")
+          (out / "source-delta.txt").write_text(payload)
+          (out / "receipt.json").write_text(json.dumps({"candidate_revision": "c0d300933e5bd8fba16e06e7d085b9cc76454800",
+              "local_review_root_present": True, "archives": inventory, "changed_files": changed,
+              "diff_sha256": hashlib.sha256(payload.encode()).hexdigest(),
+              "audit_certification_granted": False, "new_exemptions": 0}, indent=2) + "\n")
+          print("BEGIN_EXACT_SOURCE_DELTA")
+          print(payload, end="")
+          print("END_EXACT_SOURCE_DELTA")
+          PY
+      - name: Retain exact source comparison receipt only
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: rmcp-macros-source-delta-${{ github.sha }}
+          path: ${{ runner.temp }}/delta-receipt
+          if-no-files-found: error
+          retention-days: 14
