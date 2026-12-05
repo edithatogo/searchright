@@ -1,4 +1,4 @@
-//! Synthetic OmicsDI response tests; no live requests or patient metadata.
+//! Synthetic `OmicsDI` response tests; no live requests or patient metadata.
 use evidence_search_contracts::{RecordKind, Validate};
 use searchright_connectors::{OmicsDiRequest, parse_omicsdi_page};
 use serde_json::json;
@@ -66,7 +66,7 @@ fn preserves_source_qualified_dataset_identity_and_only_allowlisted_metadata() -
 }
 
 #[test]
-fn rejects_duplicate_identity_incomplete_pages_and_bad_counts() {
+fn rejects_duplicate_identity_incomplete_pages_and_bad_counts() -> TestResult {
     let row = json!({"source": "geo", "id": "SYNTH1", "title": "Synthetic"});
     for fixture in [
         json!({"count": 2, "datasets": [row.clone(), row.clone()]}),
@@ -80,16 +80,18 @@ fn rejects_duplicate_identity_incomplete_pages_and_bad_counts() {
     }
     assert!(parse_omicsdi_page(&json!({"count": 0, "datasets": []}), 1, 2).is_err());
     assert!(parse_omicsdi_page(&json!({"count": 0, "datasets": []}), 0, 0).is_err());
+    Ok(())
 }
 
 #[test]
 fn pagination_advances_by_observed_rows_and_ends_exactly() -> TestResult {
     let a = json!({"source": "geo", "id": "SYNTH1", "title": "Synthetic A"});
     let b = json!({"source": "geo", "id": "SYNTH2", "title": "Synthetic B"});
-    let first = parse_omicsdi_page(&json!({"count": 3, "datasets": [a.clone(), b]}), 0, 2)?;
+    let c = json!({"source": "geo", "id": "SYNTH3", "title": "Synthetic C"});
+    let first = parse_omicsdi_page(&json!({"count": 3, "datasets": [a, b]}), 0, 2)?;
     assert_eq!(first.next_cursor.as_deref(), Some("2"));
     assert_eq!(first.total_available, Some(3));
-    let last = parse_omicsdi_page(&json!({"count": 3, "datasets": [a]}), 2, 2)?;
+    let last = parse_omicsdi_page(&json!({"count": 3, "datasets": [c]}), 2, 2)?;
     assert_eq!(last.next_cursor, None);
     let empty = parse_omicsdi_page(&json!({"count": 0, "datasets": []}), 0, 2)?;
     assert_eq!(empty.total_available, Some(0));
