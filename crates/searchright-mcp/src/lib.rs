@@ -1601,6 +1601,25 @@ impl ServerHandler for SearchrightServer {
         let mut tools = self.advertised_tools();
         if context.protocol_version() == Some(ProtocolVersion::V_2025_11_25) {
             tools.retain(|tool| !requires_current_effect_protocol(&tool.name));
+            for tool in &mut tools {
+                if let Some(schema) = &tool.output_schema
+                    && schema.get("type").and_then(serde_json::Value::as_str) == Some("array")
+                {
+                    // The 2025-11-25 era requires object-root structured content.
+                    // The current-era schema remains the original canonical array.
+                    let properties =
+                        serde_json::json!({"items": serde_json::Value::Object((**schema).clone())});
+                    let required = serde_json::json!(["items"]);
+                    let envelope = object_schema(Some(&properties), Some(&required), None);
+                    let serde_json::Value::Object(envelope) = envelope else {
+                        return Err(McpError::internal_error(
+                            "legacy schema projection failed",
+                            None,
+                        ));
+                    };
+                    tool.output_schema = Some(Arc::new(envelope));
+                }
+            }
         }
         Ok(ListToolsResult::with_all_items(tools)
             .with_ttl_ms(60_000)
@@ -1768,8 +1787,37 @@ impl ServerHandler for SearchrightServer {
             );
             return Ok(CallToolResponse::Task(CreateTaskResult::new(task)));
         }
+        let legacy_array = context.protocol_version() == Some(ProtocolVersion::V_2025_11_25)
+            && output_schema_registry()
+                .schemas
+                .get(request.name.as_ref())
+                .and_then(|schema| schema.get("type"))
+                .and_then(serde_json::Value::as_str)
+                == Some("array");
         let call = rmcp::handler::server::tool::ToolCallContext::new(self, request, context);
-        self.tool_router.call(call).await
+        let mut response = self.tool_router.call(call).await?;
+        if legacy_array
+            && let CallToolResponse::Complete(result) = &mut response
+            && !result.is_error.unwrap_or(false)
+        {
+            let value = result.structured_content.take().ok_or_else(|| {
+                McpError::internal_error("legacy array result omitted structured content", None)
+            })?;
+            if !value.is_array() {
+                return Err(McpError::internal_error(
+                    "legacy array result is not an array",
+                    None,
+                ));
+            }
+            // The canonical result was validated before projection by json_success.
+            let wrapped = serde_json::json!({"items": value});
+            let text = serde_json::to_string(&wrapped).map_err(|_| {
+                McpError::internal_error("legacy result serialization failed", None)
+            })?;
+            result.structured_content = Some(wrapped);
+            result.content = vec![ContentBlock::text(text)];
+        }
+        Ok(response)
     }
 
     async fn get_task(
