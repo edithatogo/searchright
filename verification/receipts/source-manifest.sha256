@@ -1289,7 +1289,7 @@ c68fcd2c6cdec1093c64597b0b5078f651784045d88b4fd78462bacdffb00a29  ./crates/searc
 5b67c8535a7ef64eed6349880d80501bd7ca0982e37abf770ee6c04e6518f93c  ./crates/searchright-connectors/tests/fixtures/pubmed-efetch-page.json
 d02f5cd062196d7544f6b09d88dbc1eb7234b4893be507f5456ab55c0220bdd3  ./crates/searchright-connectors/tests/fixtures/pubmed-efetch.xml
 81b1e0e0883fbad8dc67a2eb9d973995261ecb19e5fbd57a7ab712d79aeff563  ./crates/searchright-connectors/tests/fixtures/pubmed-summary-page.json
-084a566398c2a059ef819fe850a2f9d9d1d7b337fe78b6729a1590af937d580b  ./crates/searchright-connectors/tests/omicsdi_parser.rs
+976f22b0f461d3b60780ad97be06760492fadae1193506b7c3586f17b528eb06  ./crates/searchright-connectors/tests/omicsdi_parser.rs
 9036de025b0d3b61bd888270fc33780a8fc276d3267ea1a982ac83394eba2bba  ./crates/searchright-connectors/tests/parser_integrity.rs
 f05b2c77d8e826fca2ccb6081dfe313a3fc48ab906ab03e88fd34cf83ee7a5ce  ./crates/searchright-connectors/tests/runtime_receipts.rs
 89c0decabd36a7c1eb31b8d0c30b91978a9d56b7117655d81f536d0d25dd7e26  ./crates/searchright-contracts/Cargo.toml
