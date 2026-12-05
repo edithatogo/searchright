@@ -11,25 +11,43 @@ fn exact_query_and_offset_are_encoded_on_fixed_https_host() -> TestResult {
         query: "Fabry AND methylation & other".to_owned(),
         offset: 20,
         page_size: 10,
-    }.endpoint()?;
+    }
+    .endpoint()?;
     assert_eq!(endpoint.scheme(), "https");
     assert_eq!(endpoint.host_str(), Some("www.omicsdi.org"));
     assert_eq!(endpoint.path(), "/ws/dataset/search");
-    let pairs = endpoint.query_pairs().collect::<std::collections::BTreeMap<_, _>>();
-    assert_eq!(pairs.get("query").map(std::borrow::Cow::as_ref), Some("Fabry AND methylation & other"));
+    let pairs = endpoint
+        .query_pairs()
+        .collect::<std::collections::BTreeMap<_, _>>();
+    assert_eq!(
+        pairs.get("query").map(std::borrow::Cow::as_ref),
+        Some("Fabry AND methylation & other")
+    );
     assert_eq!(pairs.get("start").map(std::borrow::Cow::as_ref), Some("20"));
     assert_eq!(pairs.get("size").map(std::borrow::Cow::as_ref), Some("10"));
-    assert!(OmicsDiRequest { query: "x".to_owned(), offset: 0, page_size: 101 }.endpoint().is_err());
+    assert!(
+        OmicsDiRequest {
+            query: "x".to_owned(),
+            offset: 0,
+            page_size: 101
+        }
+        .endpoint()
+        .is_err()
+    );
     Ok(())
 }
 
 #[test]
 fn preserves_source_qualified_dataset_identity_and_only_allowlisted_metadata() -> TestResult {
-    let page = parse_omicsdi_page(&json!({"count": 2, "datasets": [
-        {"source": "geo", "id": "SYNTH1", "title": "Synthetic A", "organisms": [{"acc": "9606", "name": "Homo sapiens"}],
-         "description": "private-shaped field", "keywords": ["not retained"], "url": "https://invalid.example/secret"},
-        {"source": "pride", "id": "SYNTH1", "title": "Synthetic B"}
-    ]}), 0, 2)?;
+    let page = parse_omicsdi_page(
+        &json!({"count": 2, "datasets": [
+            {"source": "geo", "id": "SYNTH1", "title": "Synthetic A", "organisms": [{"acc": "9606", "name": "Homo sapiens"}],
+             "description": "private-shaped field", "keywords": ["not retained"], "url": "https://invalid.example/secret"},
+            {"source": "pride", "id": "SYNTH1", "title": "Synthetic B"}
+        ]}),
+        0,
+        2,
+    )?;
     page.validate()?;
     let mut records = page.records.iter();
     let a = records.next().ok_or("missing A")?;
