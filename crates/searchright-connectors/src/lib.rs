@@ -1725,7 +1725,7 @@ mod live {
         }
     }
 
-    /// Explicitly selected OmicsDI metadata discovery candidate.
+    /// Explicitly selected `OmicsDI` metadata discovery candidate.
     ///
     /// Not registered by the default MVP path. Support remains planned pending
     /// fixture, live policy and exact-revision consumer evidence.
@@ -1736,7 +1736,7 @@ mod live {
     impl SearchProvider for OmicsDiProvider {
         fn manifest(&self) -> ProviderManifest {
             let mut manifest = open_manifest("omicsdi", "OmicsDI", &["www.omicsdi.org"], 1_000);
-            manifest.version = concat!(env!("CARGO_PKG_VERSION"), ".omicsdi.parser.1").to_owned();
+            concat!(env!("CARGO_PKG_VERSION"), ".omicsdi.parser.1").clone_into(&mut manifest.version);
             manifest.support_level = ProviderSupportLevel::Planned;
             manifest.policy_notes.push(
                 "project metadata candidate only; rights and file availability unverified"
@@ -1779,7 +1779,7 @@ mod live {
         }
     }
 
-    /// Explicitly register the OmicsDI candidate, without a live call.
+    /// Explicitly register the `OmicsDI` candidate, without a live call.
     pub fn register_omicsdi_candidate(
         registry: &mut ProviderRegistry,
     ) -> Result<(), ProviderError> {
