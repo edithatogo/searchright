@@ -71,7 +71,7 @@ db6e5881a3fca95b3d239f6a455de4223a75542acc716acec8c54432eb6548ef  ./benchmarks/s
 daada8d2ffd7cf4154a04e29db29ce457410d01750bbd24528df73fdec82d7eb  ./compose.yaml
 1cf888df82b42dc75a048d2bcec654c9226c038b2f82ea9d0d9e9d14de426897  ./conductor/code_styleguides/rust.md
 cfd257985d77b8ef86d4e1c5890a92d22c376b8e6f1fa6f75bdae6b111250c4f  ./conductor/design.md
-c66aa317b8091e0d28603e879f84a71c4995f3f41c9c7c30c7491e471338e648  ./conductor/frontier-plan.md
+66710d707fc416ffab4ad4957f366044322b8d1044a7c77ed1a37d31b9fa6a3f  ./conductor/frontier-plan.md
 0735e60ae7509844102d89832e43f76241aca28c80f308887f64246ad5ae4633  ./conductor/github/README.md
 08f587724fa83014249a6d41f646323e9c9a486ed3eef14646bf5c953952ced1  ./conductor/github/issue-hierarchy.json
 898ed0c04d7f30eac9ec4140ed11f987bf422ee59c8c22553ad4f4f3f8cf5d2a  ./conductor/github/issues/roadmap-epic.md
@@ -1476,6 +1476,7 @@ e0377ea1763643cf2935686f431f35851b92ff3fd71a39ee2a1da32b0ae9e105  ./docs/reporti
 bdcbca4d57f09b35a9824ea831373e0f8262e3d03a574cfd1cb0feac6ddaa28f  ./docs/repository-standards-alignment.md
 b7795ede3d1bd7bd434def717f6d789c6bf0e82834517fb01bc23809457004c1  ./docs/research/evidence-packages.md
 862615d3510d15dcc6c2598b3665dd75085296e1d84ccf51caf522c29950a8ba  ./docs/research/local-model-comparison-20261108.md
+54f7a7ddcb2fde5fc1945f221c9f040059ee007efe3a6034f6838d2d0dcba570  ./docs/research/omics-dataset-discovery-20261205.md
 92c9f4b0149df752fc61331cef5ab1f7ffa504d1ecbd5b9767f87a76b847a26c  ./docs/research/portfolio-reuse.md
 e64676609d6dbc723cf387a5c2c78688c9cd3b24588768bb5df008963219d69e  ./docs/research/programme.md
 fceab224971908268698c5d18ba123074496573202ae29d9d5c75701165283e5  ./docs/safety/abuse-cases.md
