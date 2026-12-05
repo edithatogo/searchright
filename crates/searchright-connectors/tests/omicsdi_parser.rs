@@ -56,7 +56,10 @@ fn preserves_source_qualified_dataset_identity_and_only_allowlisted_metadata() -
     assert_eq!(a.kind, RecordKind::Dataset);
     assert_eq!(a.native_id, "SYNTH1");
     assert_eq!(a.provider_metadata.get("source"), Some(&json!("geo")));
-    assert_eq!(a.provider_metadata.get("taxonomy_ids"), Some(&json!(["9606"])));
+    assert_eq!(
+        a.provider_metadata.get("taxonomy_ids"),
+        Some(&json!(["9606"]))
+    );
     assert_eq!(b.provider_metadata.get("taxonomy_ids"), Some(&json!([])));
     assert!(a.abstract_text.is_none() && a.urls.is_empty() && a.authors.is_empty());
     assert!(!a.provider_metadata.to_string().contains("private-shaped"));
