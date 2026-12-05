@@ -25,6 +25,7 @@ Supporting plans:
 - [Versioned evidence packages and repository outputs](../docs/research/evidence-packages.md).
 - [Existing GitHub and Hugging Face reuse](../docs/research/portfolio-reuse.md).
 - [Optional local-model comparisons](../docs/research/local-model-comparison-20261108.md) — small, task-scoped tests within existing owners; no extra track hierarchy.
+- [Systematic omics dataset discovery (Rare Venomics first consumer)](../docs/research/omics-dataset-discovery-20261205.md) — Track 20 follow-up using shared 03/04 runtime, 06 linkage and 17 evaluation; pending fixture/live/consumer receipts. Do not displace the initial two-source live work.
 
 ## Four milestones
 
