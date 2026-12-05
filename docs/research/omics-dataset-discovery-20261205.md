@@ -6,6 +6,12 @@ Dated 2026-12-05. Proposed bounded follow-up under existing Track 20 (supplement
 
 Searchright owns search protocol, native query and translation loss, source identity, bounded retrieval, immutable provenance, explicit study/report/dataset relations, deduplication, screening and living updates. Reuse evidence-search-contracts and evidence-search-core, existing supplementary discovery and policy, CLI/MCP facade; no parallel HTTP runtime. Rare Venomics owns primary accession resolution, file manifests, source rights, privacy/institutional decisions, biological independence, cohort admission and methods. Its existing Rust catalogue resolves GEO and PRIDE records; do not duplicate that ingest or infer rights from aggregator records. Sourceright remains the citation authority and CiteWeft supplies document evidence where needed. Cross-repo transfer is a versioned metadata-only export with exact producer revision, checksums, explicit compatibility and consumer canary, not a submodule or automatic dependency promotion.
 
+## Reuse existing source-selection work
+
+The open [PR #844](https://github.com/edithatogo/searchright/pull/844) already proposes an advisory source-selection catalogue, directory manifest and coverage checks (Track 11 with Track 20 among affected owners). Do not add a second general directory/catalogue or modify its in-flight files independently. Receive its exact merged revision, then add/qualify omic entries using the same representation; advisory catalogue entries must not imply executable adapters. This follow-up owns the first concrete omic provider/metadata handoff and the Rare Venomics consumer, not a replacement of that source-selection work. Coordinate the shared frontier-plan link on receipt.
+
+The working container used for this follow-up cannot resolve github.com and has no cargo/rustc; existing GitHub-hosted gates are the execution route. No local RED/GREEN or native receipt claimed. Avoid unqualified Rust logic changes; first confirm the source's actual payload, reuse the existing RecordKind dataset contract if suitable, and stage focused tests before implementation.
+
 ## Proposed source sequence (documentation inspected, live support not asserted)
 
 | Priority | Provider and access surface | Coverage / role |
