@@ -132,7 +132,11 @@ pub fn parse_omicsdi_page(
             record_id: stable_record_id(PROVIDER, &[source, id]),
             source_receipt_id: "pending-receipt".to_owned(),
             native_id: id.to_owned(),
-            kind: RecordKind::Dataset,
+            kind: if source == "biostudies-literature" {
+                RecordKind::Other("omicsdi_literature_mirror".to_owned())
+            } else {
+                RecordKind::Dataset
+            },
             identifiers,
             title: title.to_owned(),
             abstract_text: None,

@@ -3,6 +3,7 @@ on:
   pull_request:
     paths:
       - crates/searchright-connectors/tests/omicsdi_parser.rs
+      - crates/searchright-connectors/tests/omicsdi_live.rs
       - crates/searchright-connectors/src/omicsdi.rs
       - crates/searchright-connectors/src/lib.rs
       - .github/workflows/omicsdi-focused.yml
@@ -19,3 +20,37 @@ jobs:
       - run: rustup toolchain install 1.97.1 --profile minimal
       # One all-feature connector suite includes the focused parser regressions.
       - run: cargo +1.97.1 test --locked -p searchright-connectors --all-features
+  live-qualification:
+    if: github.repository == 'edithatogo/searchright' && github.event.pull_request.head.repo.id == 1331063740
+    needs: regression
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      SEARCHRIGHT_OMICS_LIVE: "1"
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - run: rustup toolchain install 1.97.1 --profile minimal
+      - name: Execute the guarded shared registry adapter explicitly
+        run: |
+          set -euo pipefail
+          cargo +1.97.1 test --locked -p searchright-connectors --all-features --test omicsdi_live -- --ignored --nocapture | tee "$RUNNER_TEMP/omicsdi-live.log"
+          python3 - "$RUNNER_TEMP/omicsdi-live.log" "$RUNNER_TEMP/omicsdi-live-receipt.json" <<'PY'
+          import json
+          import sys
+          from pathlib import Path
+          lines = [line.removeprefix("OMICSDI_LIVE_RECEIPT ") for line in Path(sys.argv[1]).read_text().splitlines() if line.startswith("OMICSDI_LIVE_RECEIPT ")]
+          if len(lines) != 1:
+              raise ValueError("missing or ambiguous live receipt")
+          value = json.loads(lines[0])
+          value["source_revision"] = __import__("subprocess").check_output(["git", "rev-parse", "HEAD"], text=True).strip()
+          Path(sys.argv[2]).write_text(json.dumps(value, indent=2) + "\n")
+          PY
+      - name: Preserve only projected live receipt
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: omicsdi-live-receipt-${{ github.sha }}
+          path: ${{ runner.temp }}/omicsdi-live-receipt.json
+          if-no-files-found: error
+          retention-days: 14

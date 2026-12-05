@@ -113,7 +113,13 @@ fn literature_mirror_is_not_an_independent_dataset() -> TestResult {
     )?;
     page.validate()?;
     let record = page.records.first().ok_or("missing literature mirror")?;
-    assert_eq!(record.kind, RecordKind::Other("omicsdi_literature_mirror".to_owned()));
-    assert_eq!(record.provider_metadata.get("rights_status"), Some(&json!("unverified")));
+    assert_eq!(
+        record.kind,
+        RecordKind::Other("omicsdi_literature_mirror".to_owned())
+    );
+    assert_eq!(
+        record.provider_metadata.get("rights_status"),
+        Some(&json!("unverified"))
+    );
     Ok(())
 }
