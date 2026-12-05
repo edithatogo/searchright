@@ -2676,7 +2676,7 @@
       "crate": "rustls",
       "version": "0.23.43",
       "criteria": "safe-to-deploy",
-      "status": "retired",
+      "status": "expired",
       "owner": "edithatogo",
       "rationale": "locked baseline dependency required by current workspace; no qualifying imported audit yet; temporary backlog exception, not an audit or safety certification",
       "risk_summary": "The exact dependency version lacks qualifying safe-to-run or safe-to-deploy audit evidence.",
@@ -2689,8 +2689,10 @@
       ],
       "expires_at": "2026-11-10",
       "retired_on": "2026-12-05",
-      "retirement_reason": "Exact crate version absent from the locked security candidate; exemption removed as obsolete, not audited or renewed.",
-      "retirement_evidence": "verification/receipts/track-16-obsolete-exemption-retirement-2026-12-05.json"
+      "retirement_reason": "Expired exemption removed from effective configuration; exact version absent from lock, but is a known audit-chain root for rustls 0.23.46. No qualifying replacement root/path established; hold successor audit.",
+      "retirement_evidence": "verification/receipts/track-16-obsolete-exemption-retirement-2026-12-05.json",
+      "prior_retirement_reason": "Exact crate version absent from the locked security candidate; exemption removed as obsolete, not audited or renewed.",
+      "retirement_classification_correction": "docs/security/cargo-vet-december-triage-2026-12-05.md"
     },
     {
       "id": "CVX-0146",
@@ -2769,7 +2771,7 @@
       "crate": "rustls-webpki",
       "version": "0.103.13",
       "criteria": "safe-to-deploy",
-      "status": "retired",
+      "status": "expired",
       "owner": "edithatogo",
       "rationale": "locked baseline dependency required by current workspace; no qualifying imported audit yet; temporary backlog exception, not an audit or safety certification",
       "risk_summary": "The exact dependency version lacks qualifying safe-to-run or safe-to-deploy audit evidence.",
@@ -2782,8 +2784,10 @@
       ],
       "expires_at": "2026-11-10",
       "retired_on": "2026-12-05",
-      "retirement_reason": "Exact crate version absent from the locked security candidate; exemption removed as obsolete, not audited or renewed.",
-      "retirement_evidence": "verification/receipts/track-16-obsolete-exemption-retirement-2026-12-05.json"
+      "retirement_reason": "Expired exemption removed from effective configuration; exact version absent from lock, but is a known audit-chain root for rustls-webpki 0.103.16. No qualifying replacement root/path established; hold successor audit.",
+      "retirement_evidence": "verification/receipts/track-16-obsolete-exemption-retirement-2026-12-05.json",
+      "prior_retirement_reason": "Exact crate version absent from the locked security candidate; exemption removed as obsolete, not audited or renewed.",
+      "retirement_classification_correction": "docs/security/cargo-vet-december-triage-2026-12-05.md"
     },
     {
       "id": "CVX-0151",
@@ -3609,7 +3613,7 @@
       "crate": "tokio",
       "version": "1.53.1",
       "criteria": "safe-to-deploy",
-      "status": "retired",
+      "status": "expired",
       "owner": "edithatogo",
       "rationale": "locked baseline dependency required by current workspace; no qualifying imported audit yet; temporary backlog exception, not an audit or safety certification",
       "risk_summary": "The exact dependency version lacks qualifying safe-to-run or safe-to-deploy audit evidence.",
@@ -3622,8 +3626,10 @@
       ],
       "expires_at": "2026-11-10",
       "retired_on": "2026-12-05",
-      "retirement_reason": "Exact crate version absent from the locked security candidate; exemption removed as obsolete, not audited or renewed.",
-      "retirement_evidence": "verification/receipts/track-16-obsolete-exemption-retirement-2026-12-05.json"
+      "retirement_reason": "Expired exemption removed from effective configuration; exact version absent from lock, but is a known audit-chain root for tokio 1.54.1. No qualifying replacement root/path established; hold successor audit.",
+      "retirement_evidence": "verification/receipts/track-16-obsolete-exemption-retirement-2026-12-05.json",
+      "prior_retirement_reason": "Exact crate version absent from the locked security candidate; exemption removed as obsolete, not audited or renewed.",
+      "retirement_classification_correction": "docs/security/cargo-vet-december-triage-2026-12-05.md"
     },
     {
       "id": "CVX-0196",

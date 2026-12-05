@@ -133,7 +133,7 @@ class CargoVetGovernanceTests(unittest.TestCase):
 
     def test_retired_entries_preserve_history_without_effective_approval(self):
         retired = [p for p in self.ledger["proposals"] if p["status"] == "retired"]
-        self.assertEqual(len(retired), 40)
+        self.assertEqual(len(retired), 37)
         exempted_versions = {
             (crate, entry.get("version"))
             for crate, entries in self.config["exemptions"].items()
@@ -147,7 +147,7 @@ class CargoVetGovernanceTests(unittest.TestCase):
         result, receipt = self.run_check()
         self.assertEqual(result, 0, receipt)
 
-    def test_obsolete_exemption_retirement_preserves_exact_history(self):
+    def test_removed_exemption_history_preserves_expired_audit_roots(self):
         receipt = self.real_load_json(checker.ROOT / "verification/receipts/track-16-obsolete-exemption-retirement-2026-12-05.json")
         retired = [p for p in self.ledger["proposals"] if p.get("retirement_evidence") == "verification/receipts/track-16-obsolete-exemption-retirement-2026-12-05.json"]
         expected = {(p["id"], p["crate"], p["version"], p["criteria"]) for p in receipt["retired"]}
@@ -158,7 +158,10 @@ class CargoVetGovernanceTests(unittest.TestCase):
         self.assertFalse(receipt["audit_certification_granted"])
         locked = {(p["name"], p["version"]) for p in self.lock["package"]}
         for proposal in retired:
-            self.assertEqual(proposal["status"], "retired")
+            roots = {"CVX-0145", "CVX-0150", "CVX-0195"}
+            self.assertEqual(proposal["status"], "expired" if proposal["id"] in roots else "retired")
+            if proposal["id"] in roots:
+                self.assertEqual(proposal["retirement_classification_correction"], "docs/security/cargo-vet-december-triage-2026-12-05.md")
             self.assertEqual(proposal["expires_at"], "2026-11-10")
             self.assertNotIn((proposal["crate"], proposal["version"]), locked)
 
