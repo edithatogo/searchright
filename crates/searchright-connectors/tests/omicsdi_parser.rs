@@ -55,9 +55,9 @@ fn preserves_source_qualified_dataset_identity_and_only_allowlisted_metadata() -
     assert_ne!(a.record_id, b.record_id);
     assert_eq!(a.kind, RecordKind::Dataset);
     assert_eq!(a.native_id, "SYNTH1");
-    assert_eq!(a.provider_metadata["source"], "geo");
-    assert_eq!(a.provider_metadata["taxonomy_ids"], json!(["9606"]));
-    assert_eq!(b.provider_metadata["taxonomy_ids"], json!([]));
+    assert_eq!(a.provider_metadata.get("source"), Some(&json!("geo")));
+    assert_eq!(a.provider_metadata.get("taxonomy_ids"), Some(&json!(["9606"])));
+    assert_eq!(b.provider_metadata.get("taxonomy_ids"), Some(&json!([])));
     assert!(a.abstract_text.is_none() && a.urls.is_empty() && a.authors.is_empty());
     assert!(!a.provider_metadata.to_string().contains("private-shaped"));
     assert!(!a.provider_metadata.to_string().contains("invalid.example"));
@@ -69,9 +69,9 @@ fn preserves_source_qualified_dataset_identity_and_only_allowlisted_metadata() -
 fn rejects_duplicate_identity_incomplete_pages_and_bad_counts() -> TestResult {
     let row = json!({"source": "geo", "id": "SYNTH1", "title": "Synthetic"});
     for fixture in [
-        json!({"count": 2, "datasets": [row.clone(), row.clone()]}),
-        json!({"count": 3, "datasets": [row.clone()]}),
-        json!({"count": "1", "datasets": [row.clone()]}),
+        json!({"count": 2, "datasets": [row, row]}),
+        json!({"count": 3, "datasets": [row]}),
+        json!({"count": "1", "datasets": [row]}),
         json!({"count": 1, "datasets": [{"source": "", "id": "SYNTH1", "title": "Synthetic"}]}),
         json!({"count": 1, "datasets": [{"source": "geo", "id": "", "title": "Synthetic"}]}),
         json!({"count": 1, "datasets": [{"source": "geo", "id": "SYNTH1"}]}),
