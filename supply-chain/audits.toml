@@ -84,3 +84,9 @@ who = "OpenAI Codex <noreply@openai.com>"
 criteria = "safe-to-deploy"
 delta = "1.53.1 -> 1.54.1"
 notes = "Track 16 security advisory patch review: runtime maintenance and advisory remediation update from 1.53.1 to 1.54.1."
+
+[[audits.rmcp-macros]]
+who = "OpenAI ChatGPT coding agent"
+criteria = "safe-to-deploy"
+delta = "3.9.0 -> 3.12.1"
+notes = "AI-assisted review of complete exact registry archive delta; all eight 3.9.0 archived Rust sources and Cargo.toml.orig matched the previously reviewed upstream commit by SHA256. The only executable source change preserves accumulated documentation on unrelated, non-value and unsupported doc attributes. Other Rust changes are documentation or regressions. No new source member, build script, dependency requirement, unsafe operation or ambient I/O in delta; packaged dependency locks differ from workspace lock. Actual source and root identity evidence in docs/security/cargo-vet-december-triage-2026-12-05.md. Exact receiving Cargo Vet and integration gates remain mandatory; not independent human certification."
