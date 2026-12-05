@@ -8,8 +8,8 @@
 mod efetch;
 mod omicsdi;
 pub mod regulatory;
-pub use omicsdi::{OMICSDI_ENDPOINT, OmicsDiRequest, parse_omicsdi_page};
 pub use efetch::{PubMedFetchRequest, parse_pubmed_fetch_page};
+pub use omicsdi::{OMICSDI_ENDPOINT, OmicsDiRequest, parse_omicsdi_page};
 
 use std::{
     collections::{BTreeMap, BTreeSet},
@@ -1738,7 +1738,10 @@ mod live {
             let mut manifest = open_manifest("omicsdi", "OmicsDI", &["www.omicsdi.org"], 1_000);
             manifest.version = concat!(env!("CARGO_PKG_VERSION"), ".omicsdi.parser.1").to_owned();
             manifest.support_level = ProviderSupportLevel::Planned;
-            manifest.policy_notes.push("project metadata candidate only; rights and file availability unverified".to_owned());
+            manifest.policy_notes.push(
+                "project metadata candidate only; rights and file availability unverified"
+                    .to_owned(),
+            );
             manifest
         }
 
@@ -1757,20 +1760,29 @@ mod live {
             if !request.policy.live_enabled {
                 return Err(ProviderError::LiveDisabled("omicsdi".to_owned()));
             }
-            let offset = request.cursor.as_deref().map_or(Ok(0_u64), str::parse::<u64>)
+            let offset = request
+                .cursor
+                .as_deref()
+                .map_or(Ok(0_u64), str::parse::<u64>)
                 .map_err(|_| ProviderError::InvalidRequest("invalid OmicsDI offset".to_owned()))?;
             let endpoint = super::OmicsDiRequest {
-                query: request.strategy.query.clone(), offset, page_size: request.page_size,
-            }.endpoint()?;
+                query: request.strategy.query.clone(),
+                offset,
+                page_size: request.page_size,
+            }
+            .endpoint()?;
             let (payload, digest) = fetch_json("omicsdi", endpoint, request).await?;
             let mut page = super::parse_omicsdi_page(&payload, offset, request.page_size)?;
-            page.diagnostics.insert("raw_response_digest".to_owned(), Value::String(digest));
+            page.diagnostics
+                .insert("raw_response_digest".to_owned(), Value::String(digest));
             Ok(page)
         }
     }
 
     /// Explicitly register the OmicsDI candidate, without a live call.
-    pub fn register_omicsdi_candidate(registry: &mut ProviderRegistry) -> Result<(), ProviderError> {
+    pub fn register_omicsdi_candidate(
+        registry: &mut ProviderRegistry,
+    ) -> Result<(), ProviderError> {
         registry.register(Arc::new(OmicsDiProvider))
     }
 
@@ -1913,8 +1925,8 @@ mod live {
 #[cfg(feature = "live")]
 pub use live::{
     CrossrefProvider, EuropePmcProvider, LiveProviderConfig, OmicsDiProvider, OpenAlexProvider,
-    PubMedEfetchProvider, PubMedProvider, register_mvp_live_providers,
-    register_omicsdi_candidate, register_pubmed_efetch_provider,
+    PubMedEfetchProvider, PubMedProvider, register_mvp_live_providers, register_omicsdi_candidate,
+    register_pubmed_efetch_provider,
 };
 
 #[cfg(test)]
