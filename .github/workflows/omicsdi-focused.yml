@@ -1,0 +1,21 @@
+name: OmicsDI focused regression
+on:
+  pull_request:
+    paths:
+      - crates/searchright-connectors/tests/omicsdi_parser.rs
+      - crates/searchright-connectors/src/omicsdi.rs
+      - crates/searchright-connectors/src/lib.rs
+      - .github/workflows/omicsdi-focused.yml
+permissions:
+  contents: read
+jobs:
+  regression:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - run: rustup toolchain install 1.97.1 --profile minimal
+      - run: cargo +1.97.1 test --locked -p searchright-connectors --test omicsdi_parser
+      - run: cargo +1.97.1 test --locked -p searchright-connectors --all-features
