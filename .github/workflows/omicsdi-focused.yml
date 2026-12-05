@@ -17,5 +17,5 @@ jobs:
         with:
           persist-credentials: false
       - run: rustup toolchain install 1.97.1 --profile minimal
-      - run: cargo +1.97.1 test --locked -p searchright-connectors --test omicsdi_parser
+      # One all-feature connector suite includes the focused parser regressions.
       - run: cargo +1.97.1 test --locked -p searchright-connectors --all-features
