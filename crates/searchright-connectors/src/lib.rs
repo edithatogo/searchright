@@ -6,8 +6,10 @@
 #![forbid(unsafe_code)]
 
 mod efetch;
+mod omicsdi;
 pub mod regulatory;
 pub use efetch::{PubMedFetchRequest, parse_pubmed_fetch_page};
+pub use omicsdi::{OMICSDI_ENDPOINT, OmicsDiRequest, parse_omicsdi_page};
 
 use std::{
     collections::{BTreeMap, BTreeSet},
@@ -1723,6 +1725,68 @@ mod live {
         }
     }
 
+    /// Explicitly selected `OmicsDI` metadata discovery candidate.
+    ///
+    /// Not registered by the default MVP path. Support remains planned pending
+    /// fixture, live policy and exact-revision consumer evidence.
+    #[derive(Debug, Clone)]
+    pub struct OmicsDiProvider;
+
+    #[async_trait]
+    impl SearchProvider for OmicsDiProvider {
+        fn manifest(&self) -> ProviderManifest {
+            let mut manifest = open_manifest("omicsdi", "OmicsDI", &["www.omicsdi.org"], 1_000);
+            concat!(env!("CARGO_PKG_VERSION"), ".omicsdi.parser.2")
+                .clone_into(&mut manifest.version);
+            manifest.support_level = ProviderSupportLevel::Planned;
+            manifest.policy_notes.push(
+                "project metadata candidate only; rights and file availability unverified"
+                    .to_owned(),
+            );
+            manifest
+        }
+
+        fn mode(&self) -> ProviderMode {
+            ProviderMode::Live
+        }
+
+        fn endpoint_label(&self) -> Option<String> {
+            Some(super::OMICSDI_ENDPOINT.to_owned())
+        }
+
+        async fn execute_page(
+            &self,
+            request: &SearchRequest,
+        ) -> Result<ProviderPage, ProviderError> {
+            if !request.policy.live_enabled {
+                return Err(ProviderError::LiveDisabled("omicsdi".to_owned()));
+            }
+            let offset = request
+                .cursor
+                .as_deref()
+                .map_or(Ok(0_u64), str::parse::<u64>)
+                .map_err(|_| ProviderError::InvalidRequest("invalid OmicsDI offset".to_owned()))?;
+            let endpoint = super::OmicsDiRequest {
+                query: request.strategy.query.clone(),
+                offset,
+                page_size: request.page_size,
+            }
+            .endpoint()?;
+            let (payload, digest) = fetch_json("omicsdi", endpoint, request).await?;
+            let mut page = super::parse_omicsdi_page(&payload, offset, request.page_size)?;
+            page.diagnostics
+                .insert("raw_response_digest".to_owned(), Value::String(digest));
+            Ok(page)
+        }
+    }
+
+    /// Explicitly register the `OmicsDI` candidate, without a live call.
+    pub fn register_omicsdi_candidate(
+        registry: &mut ProviderRegistry,
+    ) -> Result<(), ProviderError> {
+        registry.register(Arc::new(OmicsDiProvider))
+    }
+
     /// Register the four open MVP live providers. Live execution still requires
     /// the Cargo feature and each request's explicit `live_enabled` policy.
     pub fn register_mvp_live_providers(
@@ -1861,8 +1925,8 @@ mod live {
 
 #[cfg(feature = "live")]
 pub use live::{
-    CrossrefProvider, EuropePmcProvider, LiveProviderConfig, OpenAlexProvider,
-    PubMedEfetchProvider, PubMedProvider, register_mvp_live_providers,
+    CrossrefProvider, EuropePmcProvider, LiveProviderConfig, OmicsDiProvider, OpenAlexProvider,
+    PubMedEfetchProvider, PubMedProvider, register_mvp_live_providers, register_omicsdi_candidate,
     register_pubmed_efetch_provider,
 };
 
