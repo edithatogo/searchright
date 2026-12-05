@@ -1607,11 +1607,15 @@ impl ServerHandler for SearchrightServer {
                 {
                     // The 2025-11-25 era requires object-root structured content.
                     // The current-era schema remains the original canonical array.
-                    let properties = serde_json::json!({"items": serde_json::Value::Object((**schema).clone())});
+                    let properties =
+                        serde_json::json!({"items": serde_json::Value::Object((**schema).clone())});
                     let required = serde_json::json!(["items"]);
                     let envelope = object_schema(Some(&properties), Some(&required), None);
                     let serde_json::Value::Object(envelope) = envelope else {
-                        return Err(McpError::internal_error("legacy schema projection failed", None));
+                        return Err(McpError::internal_error(
+                            "legacy schema projection failed",
+                            None,
+                        ));
                     };
                     tool.output_schema = Some(Arc::new(envelope));
                 }
@@ -1784,9 +1788,12 @@ impl ServerHandler for SearchrightServer {
             return Ok(CallToolResponse::Task(CreateTaskResult::new(task)));
         }
         let legacy_array = context.protocol_version() == Some(ProtocolVersion::V_2025_11_25)
-            && output_schema_registry().schemas.get(request.name.as_ref())
+            && output_schema_registry()
+                .schemas
+                .get(request.name.as_ref())
                 .and_then(|schema| schema.get("type"))
-                .and_then(serde_json::Value::as_str) == Some("array");
+                .and_then(serde_json::Value::as_str)
+                == Some("array");
         let call = rmcp::handler::server::tool::ToolCallContext::new(self, request, context);
         let mut response = self.tool_router.call(call).await?;
         if legacy_array
@@ -1797,7 +1804,10 @@ impl ServerHandler for SearchrightServer {
                 McpError::internal_error("legacy array result omitted structured content", None)
             })?;
             if !value.is_array() {
-                return Err(McpError::internal_error("legacy array result is not an array", None));
+                return Err(McpError::internal_error(
+                    "legacy array result is not an array",
+                    None,
+                ));
             }
             // The canonical result was validated before projection by json_success.
             let wrapped = serde_json::json!({"items": value});
