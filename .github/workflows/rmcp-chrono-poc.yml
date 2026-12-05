@@ -1,4 +1,4 @@
-name: rmcp chrono-free upstream qualification (read-only POC)
+name: rmcp 3.12.0 released dependency resolution (read-only POC)
 
 on:
   pull_request:
@@ -10,7 +10,7 @@ permissions:
 
 jobs:
   dependency-graph-poc:
-    name: Assess upstream rmcp chrono-free dependency and MCP build
+    name: Resolve released rmcp and patched URL, check all-feature graph and MCP
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
@@ -22,7 +22,7 @@ jobs:
         run: |
           rustup toolchain install 1.97.1 --profile minimal
           rustup default 1.97.1
-      - name: Use exact upstream pull request source only in disposable workspace
+      - name: Resolve registry release in disposable workspace
         shell: bash
         run: |
           set -euo pipefail
@@ -31,11 +31,12 @@ jobs:
           path = Path('Cargo.toml')
           text = path.read_text(encoding='utf-8')
           old = 'rmcp = { version = "=3.9.0", features = ["server", "client", "elicitation", "macros", "transport-io", "schemars"] }'
-          new = 'rmcp = { git = "https://github.com/modelcontextprotocol/rust-sdk.git", rev = "9043cdfa8694d83bf506c2f3eb0313ec173edd7e", default-features = false, features = ["base64", "server", "client", "elicitation", "macros", "transport-io", "schemars"] }'
+          new = 'rmcp = { version = "=3.12.0", default-features = false, features = ["base64", "server", "client", "elicitation", "macros", "transport-io", "schemars"] }'
           assert text.count(old) == 1, 'unexpected workspace rmcp dependency'
           path.write_text(text.replace(old, new), encoding='utf-8')
           PY
-          cargo +1.97.1 metadata --format-version 1 --all-features > "$RUNNER_TEMP/metadata.json"
+          cargo +1.97.1 update -p url --precise 2.5.9
+          cargo +1.97.1 metadata --locked --format-version 1 --all-features > "$RUNNER_TEMP/metadata.json"
           python3 - "$RUNNER_TEMP/metadata.json" <<'PY'
           import json
           import sys
@@ -47,9 +48,18 @@ jobs:
           for p in match:
               print(p['name'], p['version'], p['source'])
           chrono = [p for p in packages if p['name'] == 'chrono']
+          if not any(p['name'] == 'rmcp' and p['version'] == '3.12.0' and p['source'] == 'registry+https://github.com/rust-lang/crates.io-index' for p in packages):
+              raise SystemExit('EXPECTED_RELEASED_REGISTRY_RMCP')
+          if not any(p['name'] == 'url' and p['version'] == '2.5.9' for p in packages):
+              raise SystemExit('EXPECTED_PATCHED_URL')
           if chrono:
               raise SystemExit('UNRESOLVED_CHRONO_IN_ALL_FEATURE_WORKSPACE_GRAPH')
           print('CHRONO_ABSENT_IN_ALL_FEATURE_WORKSPACE_GRAPH')
           PY
-          cargo +1.97.1 check -p searchright-mcp --all-targets --all-features
+          echo 'BEGIN_CARGO_RESOLVED_LOCK_DIFF'
+          git diff -- Cargo.lock
+          echo 'END_CARGO_RESOLVED_LOCK_DIFF'
+          sha256sum Cargo.toml Cargo.lock
+          cargo +1.97.1 check --locked -p searchright-mcp --all-targets --all-features
+          cargo +1.97.1 test --locked -p searchright-mcp --all-features
           echo MCP_BUILD_SUCCEEDED_ON_EXACT_CANDIDATE
