@@ -1,4 +1,4 @@
-name: Cargo Vet expiry triage (read-only POC)
+name: Exact form_urlencoded delta source review (read-only POC)
 
 on:
   pull_request:
@@ -9,107 +9,98 @@ permissions:
   contents: read
 
 jobs:
-  expiry-triage:
-    name: Measure actual audit gaps and removable exemptions
+  source-delta:
     if: github.repository == 'edithatogo/searchright' && github.event.pull_request.head.repo.full_name == github.repository
     runs-on: ubuntu-latest
-    timeout-minutes: 35
-    env:
-      RUSTUP_TOOLCHAIN: 1.97.1
+    timeout-minutes: 10
     steps:
-      - name: Checkout exact security candidate
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
-          ref: dfb132e5f29269f4d37f71bd9fe65f610f6025ad
+          ref: 50126c33b11ab083db2cfd05f245937a8bb7277f
           persist-credentials: false
-      - name: Install exact pinned audit tool
+      - name: Verify exact registry archives and emit bounded source diff
         run: |
           set -euo pipefail
-          rustup toolchain install 1.97.1 --profile minimal
-          cargo install cargo-vet --version 0.10.2 --locked
-          cargo vet --version
-          cargo fetch --locked
-      - name: Audit-only expiry and peer-evidence assessment
-        shell: bash
-        run: |
-          set -euo pipefail
-          test "$(git rev-parse HEAD)" = dfb132e5f29269f4d37f71bd9fe65f610f6025ad
-          test -z "$(git status --porcelain)"
-          export VET_RECEIPTS="$RUNNER_TEMP/vet-receipts"
-          mkdir -p "$VET_RECEIPTS"
-          cp supply-chain/config.toml "$VET_RECEIPTS/config-before.toml"
-          cp supply-chain/imports.lock "$VET_RECEIPTS/imports-before.lock"
-          # The existing governance gate remains untouched. This disposable
-          # audit run measures evidence, not approval, using only existing imports.
-          python3 - <<'PY'
+          umask 077
+          test "$(git rev-parse HEAD)" = 50126c33b11ab083db2cfd05f245937a8bb7277f
+          mkdir -p "$RUNNER_TEMP/delta-receipt"
+          python3 - "$RUNNER_TEMP/delta-receipt" <<'PY'
+          import difflib
+          import hashlib
           import json
-          import os
-          import re
           import subprocess
+          import sys
+          import tarfile
+          import tempfile
           import tomllib
           from pathlib import Path
 
-          out = Path(os.environ["VET_RECEIPTS"])
-          root = Path("supply-chain")
-          ledger = json.loads((root / "exemption-proposals.json").read_text())
-          lock = tomllib.loads(Path("Cargo.lock").read_text())
-          keys = {(p["name"], p["version"]) for p in lock["package"]}
-          before = tomllib.loads((root / "config.toml").read_text())
-          def effective(config):
-              return {(name, entry["version"], criterion)
-                      for name, entries in config.get("exemptions", {}).items()
-                      for entry in entries
-                      for criterion in ([entry["criteria"]] if isinstance(entry["criteria"], str) else entry["criteria"])}
-          approved = [p for p in ledger["proposals"] if p["status"] == "approved"]
-          stale = [p["id"] for p in approved if (p["crate"], p["version"]) not in keys]
-          def run(label, arguments):
-              completed = subprocess.run(["cargo", "vet", *arguments], capture_output=True, text=True, timeout=900, check=False)
-              (out / (label + ".stdout.txt")).write_text(completed.stdout, encoding="utf-8")
-              (out / (label + ".stderr.txt")).write_text(completed.stderr, encoding="utf-8")
-              print(label, completed.returncode)
-              return completed.returncode
-          baseline = run("baseline", ["--locked", "--no-minimize-exemptions", "--no-registry-suggestions"])
-          # Native prune in the previous probe added exemptions. Do not
-          # receive that output or invoke pruning in this assessment.
-          # Instead examine the exact committed trust store without exemptions,
-          # in this disposable checkout only. Preserve every historical decision.
-          text = (out / "config-before.toml").read_text()
-          stripped = re.sub(r"(?ms)^\[\[exemptions\.[^\n]+\]\]\n.*?(?=^\[|\Z)", "", text)
-          no_exemptions = tomllib.loads(stripped)
-          if effective(no_exemptions) or no_exemptions.get("imports") != before.get("imports") or no_exemptions.get("policy") != before.get("policy") or no_exemptions.get("trusted"):
-              raise SystemExit("disposable exemption removal changed trust authority")
-          (root / "config.toml").write_text(stripped, encoding="utf-8")
-          # First assess the already-committed imported evidence; then let the
-          # ordinary checker consult only its approved peer imports.
-          locked_without = run("audit-backlog-original-imports", ["--locked", "--no-minimize-exemptions", "--no-registry-suggestions"])
-          refreshed_without = run("audit-backlog-refreshed-imports", ["--no-registry-suggestions", "--no-minimize-exemptions"])
-          after = tomllib.loads((root / "config.toml").read_text())
-          if effective(after) or after.get("imports") != before.get("imports") or after.get("policy") != before.get("policy") or after.get("trusted"):
-              raise SystemExit("ordinary audit changed exemption/trust authority")
-          (out / "imports-after-backlog.lock").write_bytes((root / "imports.lock").read_bytes())
-          (out / "config-without-exemptions.toml").write_text(stripped, encoding="utf-8")
-          report = {
-              "source_revision": "dfb132e5f29269f4d37f71bd9fe65f610f6025ad",
-              "approved_expired_entries": len(approved),
-              "removed_versions_from_lock": stale,
-              "before_effective": len(effective(before)),
-              "disposable_effective": len(effective(after)),
-              "baseline_exit": baseline,
-              "exemption_free_original_imports_exit": locked_without,
-              "exemption_free_refreshed_imports_exit": refreshed_without,
-              "new_exemptions": 0,
-              "governance_approval_granted": False,
-              "security_admission": False
+          out = Path(sys.argv[1])
+          expected = {
+              "1.2.2": "cb4cb245038516f5f85277875cdaa4f7d2c9a0fa0468de06ed190163b1581fcf",
+              "1.2.3": "afa489199eaffb1211795df1c6236ce1ad0d41a6fa45250add73e3b02420f06e",
           }
-          (out / "report.json").write_text(json.dumps(report, indent=2) + "\n")
-          print(json.dumps(report, sort_keys=True))
+          lock = tomllib.loads(Path("Cargo.lock").read_text())
+          selected = [p for p in lock["package"] if p["name"] == "form_urlencoded"]
+          if len(selected) != 1 or selected[0]["version"] != "1.2.3" or selected[0]["checksum"] != expected["1.2.3"]:
+              raise ValueError("candidate lock identity differs")
+          peer = tomllib.loads(Path("supply-chain/imports.lock").read_text())
+          chain = peer["audits"]["mozilla"]["audits"]["form_urlencoded"]
+          if not all(any(row.get(key) == value and row["criteria"] == "safe-to-deploy" for row in chain)
+                     for key, value in [("version", "1.2.0"), ("delta", "1.2.0 -> 1.2.1"), ("delta", "1.2.1 -> 1.2.2")]):
+              raise ValueError("existing peer audit chain differs")
+          versions = {}
+          inventory = []
+          with tempfile.TemporaryDirectory() as work:
+              for version, checksum in expected.items():
+                  archive = Path(work) / (version + ".crate")
+                  url = "https://static.crates.io/crates/form_urlencoded/form_urlencoded-" + version + ".crate"
+                  subprocess.run(["curl", "--silent", "--fail", "--proto", "=https", "--noproxy", "*", "--connect-timeout", "12", "--max-time", "60", "--max-filesize", "2097152", "--output", str(archive), url], check=True)
+                  data = archive.read_bytes()
+                  if len(data) > 2097152 or hashlib.sha256(data).hexdigest() != checksum:
+                      raise ValueError("archive identity mismatch")
+                  values = {}
+                  with tarfile.open(archive, "r:gz") as package:
+                      for member in package:
+                          if member.isdir():
+                              continue
+                          prefix = "form_urlencoded-" + version + "/"
+                          if not member.isfile() or not member.name.startswith(prefix) or member.size > 2097152:
+                              raise ValueError("unsupported archive member")
+                          name = member.name.removeprefix(prefix)
+                          if ".." in Path(name).parts or name in values:
+                              raise ValueError("invalid archive member")
+                          handle = package.extractfile(member)
+                          if handle is None:
+                              raise ValueError("missing archive bytes")
+                          values[name] = handle.read()
+                  versions[version] = values
+                  inventory.append({"version": version, "url": url, "archive_sha256": checksum,
+                      "files": [{"path": name, "bytes": len(value), "sha256": hashlib.sha256(value).hexdigest()} for name, value in sorted(values.items())]})
+          before, after = versions["1.2.2"], versions["1.2.3"]
+          changed = sorted(name for name in before.keys() | after.keys() if before.get(name) != after.get(name))
+          diff = []
+          for name in changed:
+              left = before.get(name, b"").decode("utf-8").splitlines(keepends=True)
+              right = after.get(name, b"").decode("utf-8").splitlines(keepends=True)
+              diff.extend(difflib.unified_diff(left, right, fromfile="1.2.2/" + name, tofile="1.2.3/" + name))
+          payload = "".join(diff)
+          if len(payload.encode()) > 131072:
+              raise ValueError("delta exceeds bounded review scope")
+          (out / "source-delta.txt").write_text(payload)
+          (out / "receipt.json").write_text(json.dumps({"candidate_revision": "50126c33b11ab083db2cfd05f245937a8bb7277f",
+              "peer_chain_present": True, "archives": inventory, "changed_files": changed,
+              "diff_sha256": hashlib.sha256(payload.encode()).hexdigest(),
+              "audit_certification_granted": False, "new_exemptions": 0}, indent=2) + "\n")
+          print("BEGIN_EXACT_SOURCE_DELTA")
+          print(payload, end="")
+          print("END_EXACT_SOURCE_DELTA")
           PY
-          git diff --stat -- supply-chain
-      - name: Retain read-only audit triage receipts
+      - name: Retain exact source comparison receipt only
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
-          name: cargo-vet-expiry-triage-${{ github.sha }}
-          path: ${{ runner.temp }}/vet-receipts
+          name: form-urlencoded-source-delta-${{ github.sha }}
+          path: ${{ runner.temp }}/delta-receipt
           if-no-files-found: error
           retention-days: 14
