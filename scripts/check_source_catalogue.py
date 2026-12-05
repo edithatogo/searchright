@@ -146,6 +146,14 @@ def validate_catalogue(data: object) -> list[str]:
                 or ".." in Path(path).parts
             ):
                 errors.append(f"{source_id}: invalid existing_contract_path")
+            if isinstance(path, str) and path.strip() and not path.startswith("/") and ".." not in Path(path).parts:
+                candidate = ROOT / path
+                try:
+                    contained = candidate.resolve().is_relative_to(ROOT.resolve())
+                except (OSError, RuntimeError):
+                    contained = False
+                if not contained or not candidate.is_file():
+                    errors.append(f"{source_id}: contract path does not resolve to a repository file")
             if evidence in {"existing_contract_unverified", "manual_method_documented"} and not path:
                 errors.append(f"{source_id}: existing contract status requires exact path")
             if evidence == "not_claimed" and path is not None:
