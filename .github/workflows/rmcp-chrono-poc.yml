@@ -69,43 +69,34 @@ jobs:
               print(label, completed.returncode)
               return completed.returncode
           baseline = run("baseline", ["--locked", "--no-minimize-exemptions", "--no-registry-suggestions"])
-          # Native prune may remove obsolete exemptions or replace them with
-          # evidence from already-approved imports. Never regenerate exemptions.
-          prune = run("prune", ["prune", "--no-audits"])
-          after = tomllib.loads((root / "config.toml").read_text())
-          if before.get("imports") != after.get("imports") or before.get("policy") != after.get("policy") or after.get("trusted"):
-              raise SystemExit("trust authority unexpectedly changed")
-          removed = effective(before) - effective(after)
-          added = effective(after) - effective(before)
-          if added:
-              raise SystemExit("prune unexpectedly added exemptions")
-          (out / "config-pruned.toml").write_bytes((root / "config.toml").read_bytes())
-          (out / "imports-pruned.lock").write_bytes((root / "imports.lock").read_bytes())
-          pruned_locked = run("pruned-locked", ["--locked", "--no-minimize-exemptions", "--no-registry-suggestions"])
-          # In this disposable checkout only, remove all exemption blocks.
-          # Do not add new audits, trust rules, or exemptions. Run the ordinary
-          # check with existing peer URLs, then locked, to measure the backlog.
-          text = (root / "config.toml").read_text()
-          stripped = re.sub(r"(?ms)^\\[\\[exemptions\\.[^\\n]+\\]\\]\\n.*?(?=^\\[|\\Z)", "", text)
+          # Native prune in the previous probe added exemptions. Do not
+          # receive that output or invoke pruning in this assessment.
+          # Instead examine the exact committed trust store without exemptions,
+          # in this disposable checkout only. Preserve every historical decision.
+          text = (out / "config-before.toml").read_text()
+          stripped = re.sub(r"(?ms)^\[\[exemptions\.[^\n]+\]\]\n.*?(?=^\[|\Z)", "", text)
           no_exemptions = tomllib.loads(stripped)
-          if effective(no_exemptions) or no_exemptions.get("imports") != before.get("imports") or no_exemptions.get("policy") != before.get("policy"):
+          if effective(no_exemptions) or no_exemptions.get("imports") != before.get("imports") or no_exemptions.get("policy") != before.get("policy") or no_exemptions.get("trusted"):
               raise SystemExit("disposable exemption removal changed trust authority")
           (root / "config.toml").write_text(stripped, encoding="utf-8")
-          suggest = run("audit-backlog", ["--no-registry-suggestions", "--no-minimize-exemptions"])
-          without_exemptions_locked = run("audit-backlog-locked", ["--locked", "--no-minimize-exemptions", "--no-registry-suggestions"])
+          # First assess the already-committed imported evidence; then let the
+          # ordinary checker consult only its approved peer imports.
+          locked_without = run("audit-backlog-original-imports", ["--locked", "--no-minimize-exemptions", "--no-registry-suggestions"])
+          refreshed_without = run("audit-backlog-refreshed-imports", ["--no-registry-suggestions", "--no-minimize-exemptions"])
+          after = tomllib.loads((root / "config.toml").read_text())
+          if effective(after) or after.get("imports") != before.get("imports") or after.get("policy") != before.get("policy") or after.get("trusted"):
+              raise SystemExit("ordinary audit changed exemption/trust authority")
           (out / "imports-after-backlog.lock").write_bytes((root / "imports.lock").read_bytes())
+          (out / "config-without-exemptions.toml").write_text(stripped, encoding="utf-8")
           report = {
               "source_revision": "dfb132e5f29269f4d37f71bd9fe65f610f6025ad",
               "approved_expired_entries": len(approved),
               "removed_versions_from_lock": stale,
               "before_effective": len(effective(before)),
-              "after_effective": len(effective(after)),
-              "removed_by_native_prune": sorted(removed),
+              "disposable_effective": len(effective(after)),
               "baseline_exit": baseline,
-              "prune_exit": prune,
-              "pruned_locked_exit": pruned_locked,
-              "exemption_free_check_exit": suggest,
-              "exemption_free_locked_exit": without_exemptions_locked,
+              "exemption_free_original_imports_exit": locked_without,
+              "exemption_free_refreshed_imports_exit": refreshed_without,
               "new_exemptions": 0,
               "governance_approval_granted": False,
               "security_admission": False
