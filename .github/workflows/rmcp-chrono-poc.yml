@@ -1,4 +1,4 @@
-name: Exact form_urlencoded delta source review (read-only POC)
+name: Exact rmcp-macros delta source review (read-only POC)
 
 on:
   pull_request:
@@ -16,13 +16,13 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
-          ref: 50126c33b11ab083db2cfd05f245937a8bb7277f
+          ref: c0d300933e5bd8fba16e06e7d085b9cc76454800
           persist-credentials: false
       - name: Verify exact registry archives and emit bounded source diff
         run: |
           set -euo pipefail
           umask 077
-          test "$(git rev-parse HEAD)" = 50126c33b11ab083db2cfd05f245937a8bb7277f
+          test "$(git rev-parse HEAD)" = c0d300933e5bd8fba16e06e7d085b9cc76454800
           mkdir -p "$RUNNER_TEMP/delta-receipt"
           python3 - "$RUNNER_TEMP/delta-receipt" <<'PY'
           import difflib
@@ -37,24 +37,23 @@ jobs:
 
           out = Path(sys.argv[1])
           expected = {
-              "1.2.2": "cb4cb245038516f5f85277875cdaa4f7d2c9a0fa0468de06ed190163b1581fcf",
-              "1.2.3": "afa489199eaffb1211795df1c6236ce1ad0d41a6fa45250add73e3b02420f06e",
+              "3.9.0": "b3140f24a766f80f9ec1607bde85680959a69b83d46fa9ce87dadab7e67ab029",
+              "3.12.1": "770b1a7541a18229dcd4a79c60ef01b0ac44b6559cc93bb1b379df1eaf6cffa4",
           }
           lock = tomllib.loads(Path("Cargo.lock").read_text())
-          selected = [p for p in lock["package"] if p["name"] == "form_urlencoded"]
-          if len(selected) != 1 or selected[0]["version"] != "1.2.3" or selected[0]["checksum"] != expected["1.2.3"]:
+          selected = [p for p in lock["package"] if p["name"] == "rmcp-macros"]
+          if len(selected) != 1 or selected[0]["version"] != "3.12.1" or selected[0]["checksum"] != expected["3.12.1"]:
               raise ValueError("candidate lock identity differs")
-          peer = tomllib.loads(Path("supply-chain/imports.lock").read_text())
-          chain = peer["audits"]["mozilla"]["audits"]["form_urlencoded"]
-          if not all(any(row.get(key) == value and row["criteria"] == "safe-to-deploy" for row in chain)
-                     for key, value in [("version", "1.2.0"), ("delta", "1.2.0 -> 1.2.1"), ("delta", "1.2.1 -> 1.2.2")]):
-              raise ValueError("existing peer audit chain differs")
+          local = tomllib.loads(Path("supply-chain/audits.toml").read_text())
+          chain = local["audits"]["rmcp-macros"]
+          if not any(row.get("version") == "3.9.0" and row["criteria"] == "safe-to-deploy" for row in chain):
+              raise ValueError("existing local audit root differs")
           versions = {}
           inventory = []
           with tempfile.TemporaryDirectory() as work:
               for version, checksum in expected.items():
                   archive = Path(work) / (version + ".crate")
-                  url = "https://static.crates.io/crates/form_urlencoded/form_urlencoded-" + version + ".crate"
+                  url = "https://static.crates.io/crates/rmcp-macros/rmcp-macros-" + version + ".crate"
                   subprocess.run(["curl", "--silent", "--fail", "--proto", "=https", "--noproxy", "*", "--connect-timeout", "12", "--max-time", "60", "--max-filesize", "2097152", "--output", str(archive), url], check=True)
                   data = archive.read_bytes()
                   if len(data) > 2097152 or hashlib.sha256(data).hexdigest() != checksum:
@@ -64,7 +63,7 @@ jobs:
                       for member in package:
                           if member.isdir():
                               continue
-                          prefix = "form_urlencoded-" + version + "/"
+                          prefix = "rmcp-macros-" + version + "/"
                           if not member.isfile() or not member.name.startswith(prefix) or member.size > 2097152:
                               raise ValueError("unsupported archive member")
                           name = member.name.removeprefix(prefix)
@@ -77,19 +76,19 @@ jobs:
                   versions[version] = values
                   inventory.append({"version": version, "url": url, "archive_sha256": checksum,
                       "files": [{"path": name, "bytes": len(value), "sha256": hashlib.sha256(value).hexdigest()} for name, value in sorted(values.items())]})
-          before, after = versions["1.2.2"], versions["1.2.3"]
+          before, after = versions["3.9.0"], versions["3.12.1"]
           changed = sorted(name for name in before.keys() | after.keys() if before.get(name) != after.get(name))
           diff = []
           for name in changed:
               left = before.get(name, b"").decode("utf-8").splitlines(keepends=True)
               right = after.get(name, b"").decode("utf-8").splitlines(keepends=True)
-              diff.extend(difflib.unified_diff(left, right, fromfile="1.2.2/" + name, tofile="1.2.3/" + name))
+              diff.extend(difflib.unified_diff(left, right, fromfile="3.9.0/" + name, tofile="3.12.1/" + name))
           payload = "".join(diff)
           if len(payload.encode()) > 131072:
               raise ValueError("delta exceeds bounded review scope")
           (out / "source-delta.txt").write_text(payload)
-          (out / "receipt.json").write_text(json.dumps({"candidate_revision": "50126c33b11ab083db2cfd05f245937a8bb7277f",
-              "peer_chain_present": True, "archives": inventory, "changed_files": changed,
+          (out / "receipt.json").write_text(json.dumps({"candidate_revision": "c0d300933e5bd8fba16e06e7d085b9cc76454800",
+              "local_review_root_present": True, "archives": inventory, "changed_files": changed,
               "diff_sha256": hashlib.sha256(payload.encode()).hexdigest(),
               "audit_certification_granted": False, "new_exemptions": 0}, indent=2) + "\n")
           print("BEGIN_EXACT_SOURCE_DELTA")
@@ -100,7 +99,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
-          name: form-urlencoded-source-delta-${{ github.sha }}
+          name: rmcp-macros-source-delta-${{ github.sha }}
           path: ${{ runner.temp }}/delta-receipt
           if-no-files-found: error
           retention-days: 14
