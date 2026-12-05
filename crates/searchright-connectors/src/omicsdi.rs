@@ -1,9 +1,7 @@
 //! OmicsDI project metadata normalization. Source data are not proof of rights.
 use std::collections::BTreeMap;
 
-use evidence_search_contracts::{
-    BibliographicRecord, ProviderPage, RecordIdentifiers, RecordKind,
-};
+use evidence_search_contracts::{BibliographicRecord, ProviderPage, RecordIdentifiers, RecordKind};
 use evidence_search_core::ProviderError;
 use serde_json::{Value, json};
 
@@ -27,7 +25,8 @@ pub struct OmicsDiRequest {
 impl OmicsDiRequest {
     /// Construct an encoded endpoint without making a network request.
     pub fn endpoint(&self) -> Result<url::Url, ProviderError> {
-        if self.query.trim().is_empty() || self.query.len() > 16_384
+        if self.query.trim().is_empty()
+            || self.query.len() > 16_384
             || self.query.chars().any(char::is_control)
             || !(1..=100).contains(&self.page_size)
         {
@@ -38,7 +37,8 @@ impl OmicsDiRequest {
         let mut endpoint = url::Url::parse(OMICSDI_ENDPOINT).map_err(|_| {
             ProviderError::InvalidRequest("invalid fixed OmicsDI endpoint".to_owned())
         })?;
-        endpoint.query_pairs_mut()
+        endpoint
+            .query_pairs_mut()
             .append_pair("query", &self.query)
             .append_pair("start", &self.offset.to_string())
             .append_pair("size", &self.page_size.to_string());
@@ -47,17 +47,19 @@ impl OmicsDiRequest {
 }
 
 fn public_identifier(value: &str) -> bool {
-    !value.is_empty() && value.len() <= 128
-        && value.bytes().all(|byte| {
-            byte.is_ascii_alphanumeric() || matches!(byte, b'-' | b'_' | b'.' | b':')
-        })
+    !value.is_empty()
+        && value.len() <= 128
+        && value
+            .bytes()
+            .all(|byte| byte.is_ascii_alphanumeric() || matches!(byte, b'-' | b'_' | b'.' | b':'))
 }
 
 fn taxonomy_ids(value: &Value) -> Result<Vec<String>, ProviderError> {
     let Some(organisms) = value.get("organisms").filter(|field| !field.is_null()) else {
         return Ok(Vec::new());
     };
-    let organisms = organisms.as_array()
+    let organisms = organisms
+        .as_array()
         .ok_or_else(|| malformed(PROVIDER, "organisms must be an array"))?;
     let mut ids = Vec::new();
     for organism in organisms {
@@ -82,18 +84,27 @@ pub fn parse_omicsdi_page(
     page_size: u32,
 ) -> Result<ProviderPage, ProviderError> {
     if !(1..=100).contains(&page_size) {
-        return Err(ProviderError::InvalidRequest("OmicsDI page size outside 1..100".to_owned()));
+        return Err(ProviderError::InvalidRequest(
+            "OmicsDI page size outside 1..100".to_owned(),
+        ));
     }
     if payload.get("error").is_some() {
         return Err(malformed(PROVIDER, "OmicsDI reports an error"));
     }
-    let count = payload.get("count").and_then(Value::as_u64)
+    let count = payload
+        .get("count")
+        .and_then(Value::as_u64)
         .ok_or_else(|| malformed(PROVIDER, "missing or malformed OmicsDI count"))?;
-    let rows = payload.get("datasets").and_then(Value::as_array)
+    let rows = payload
+        .get("datasets")
+        .and_then(Value::as_array)
         .ok_or_else(|| malformed(PROVIDER, "missing or malformed OmicsDI datasets"))?;
     let returned = u64::try_from(rows.len()).unwrap_or(u64::MAX);
     if offset > count || returned != (count - offset).min(u64::from(page_size)) {
-        return Err(malformed(PROVIDER, "OmicsDI count and requested page are inconsistent"));
+        return Err(malformed(
+            PROVIDER,
+            "OmicsDI count and requested page are inconsistent",
+        ));
     }
     validate_rows(rows, PROVIDER, &["source", "id"])?;
     let mut records = Vec::with_capacity(rows.len());
@@ -101,7 +112,10 @@ pub fn parse_omicsdi_page(
         let source = identity(row, "source", PROVIDER)?;
         let id = identity(row, "id", PROVIDER)?;
         if !public_identifier(source) || !public_identifier(id) {
-            return Err(malformed(PROVIDER, "invalid source-qualified dataset identity"));
+            return Err(malformed(
+                PROVIDER,
+                "invalid source-qualified dataset identity",
+            ));
         }
         let title = identity(row, "title", PROVIDER)?;
         if title.len() > 16_384 {
@@ -109,9 +123,12 @@ pub fn parse_omicsdi_page(
         }
         let taxa = taxonomy_ids(row)?;
         let mut identifiers = RecordIdentifiers::default();
-        identifiers.other.insert(format!("omicsdi:{source}"), id.to_owned());
+        identifiers
+            .other
+            .insert(format!("omicsdi:{source}"), id.to_owned());
         records.push(BibliographicRecord {
-            schema_version: evidence_search_contracts::BIBLIOGRAPHIC_RECORD_SCHEMA_VERSION.to_owned(),
+            schema_version: evidence_search_contracts::BIBLIOGRAPHIC_RECORD_SCHEMA_VERSION
+                .to_owned(),
             record_id: stable_record_id(PROVIDER, &[source, id]),
             source_receipt_id: "pending-receipt".to_owned(),
             native_id: id.to_owned(),
