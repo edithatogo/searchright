@@ -1274,7 +1274,7 @@ ce23fcb1de921c16a75e7c7dae232d41435e847a81a416cf317b3358f1ab86cb  ./crates/searc
 d4fce610b9b698c766ab0060c778b208f03759a2d466cf321360e03a05e18825  ./crates/searchright-cli/tests/snapshots/usage-error.json
 7aa3bb62274ac7a124db022e8b2dd4e1a572680c2f0359a8f2e4e2b2f4ea4736  ./crates/searchright-connectors/Cargo.toml
 4ea5396c6c7270456b312a20e71f5218b15239aad401d2a2868b3fa4e6c4e948  ./crates/searchright-connectors/src/efetch.rs
-7ede73b8135afde7e858c61e12861688f88c895ab26fc7acd2dc773799dcbf35  ./crates/searchright-connectors/src/lib.rs
+781209281164d2514931cdf8db086008dc8c028675105f857fec7ce81fc2bad8  ./crates/searchright-connectors/src/lib.rs
 5436851d268d4d69b48442d4afd07e3e8ea2f3ce1124b3b7ced7e9a56b29a246  ./crates/searchright-connectors/src/omicsdi.rs
 8e948953f42474daa4ad4802ae7fcf37e6a2f1994a5906f599c28b948acb52af  ./crates/searchright-connectors/src/pubmed_orchestration_tests.rs
 99e2d16bbed40c933990fd056d33e8755bf50b39499899660254f84b923bba9b  ./crates/searchright-connectors/src/regulatory.rs
