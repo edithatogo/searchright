@@ -39,6 +39,20 @@ Phase order is conditional on demonstrable incremental recall; first qualify Omi
 - Search runs retain exact native queries, provider/version, timestamp, pagination/cursor, page counts, response byte hashes and policy/redaction version, failures, retries, budgets, incomplete coverage and export digest. Avoid raw response retention by default; existing redaction/egress/SSRF and cache policy applies. Source data are untrusted, not instructions.
 - Reuse versioned metadata JSON/JSONL or existing evidence package interchange after inspecting contracts; do not freeze a new wire schema until consumer fixture establishes actual gaps. Rare Venomics imports candidates into its existing catalogue after rights/admission decisions; do not fetch data automatically.
 
+## First bounded native-query preflight (5 December 2026)
+
+The official [OmicsDI documentation](https://www.omicsdi.org/help/api) and [API paper](https://doi.org/10.1093/nar/gkaa326) establish the search endpoint, count/datasets/facets envelope, zero-based start, size 1–100, documented AND filtering and TAXONOMY field. Do not assume a dedicated methylation omics type or unrestricted Boolean equivalence. The initial probe attempted these exact endpoints through the available web interface:
+
+| Provider | Native query | Page | Outcome |
+|---|---|---|---|
+| OmicsDI /ws/dataset/search | Fabry | start=0, size=5 | Retrieval unavailable through interface; no response body or count |
+| OmicsDI /ws/dataset/search | Fabry AND methylation | start=0, size=5 | Retrieval unavailable through interface; no response body or count |
+| NCBI ESearch db=gds | Fabry AND methylation | retmode=json, retmax=10 | Retrieval unavailable through interface; no response body or count |
+
+These are interface failures, not confirmed upstream outages or zero results. No live source or byte-replay receipt. The actual first hosted run should use the same queries plus broad sensitivity variants `Fabry AND TAXONOMY:"9606"`, `Fabry AND methylation AND TAXONOMY:"9606"`, `lysosomal storage disease`, `lysosomal storage disease AND methylation`, and individual disease names, gene/enzyme synonyms and modality terms; freeze the exact query manifest before execution. Compare filtered/unfiltered retrieval rather than suppressing records with missing species. Use official source terms and bounded retries; do not substitute scraper access or add a parallel network stack. A preliminary browser literature search identified [Di Risi et al.](https://doi.org/10.3390/ijms232012110) and [Shen et al.](https://doi.org/10.1016/j.ymgmr.2022.100919); both have author-request-only methylome data and cannot be counted as open dataset hits.
+
+The consumer now has an explicit [22-accession GEO/PRIDE metadata-only seed input](https://github.com/edithatogo/rare-venomics/blob/track/t01-lysosomal-discovery-20261205/research/registries/lysosomal-discovery-seeds-2026-12-05.json) accepted structurally against the existing catalogue's GSE/PXD input convention, plus separately enumerated unsupported providers and negative controls. This is a development seed inventory, not the frozen independent benchmark. Its actual catalogue run remains pending. Resolve to the exact merged consumer revision when available; this link is to a staging branch, not an integration pin.
+
 ## Acceptance sequence (pending)
 
 1. Compare existing supplementary discovery and source-method catalogue against above; choose minimal provider-specific implementation. Add policy and native query capability/translation-loss tests. Do not modify historical Track 20 evidence statuses.
