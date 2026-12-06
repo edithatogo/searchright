@@ -13,6 +13,14 @@ def build()->dict:
  rmcp=re.search(r'^rmcp = \{ version = "([^"]+)"',cargo,re.M).group(1)
  index=json.loads((ROOT/'integration/passports/index.json').read_text())
  passports={x['repository']:x for x in index['passports']}
+ methodology=json.loads((ROOT/'benchmarks/methodology/manifest.json').read_text())
+ synergy=next(x for x in methodology['external_upstreams'] if x['name']=='SYNERGY')
+ canonical=synergy['canonical_repository']
+ reference=passports[canonical]
+ if canonical!='asreview/synergy-dataset' or reference.get('integration_id')!='synergy-screening-benchmark' or synergy['local_fork']!='edithatogo/synergy-dataset' or synergy['local_fork_role']!='mirror_or_patch_carrier_only' or synergy.get('labels_may_enter_prompts') is not False:
+  raise ValueError('invalid SYNERGY source or historical mirror boundary')
+ if any(not isinstance(revision,str) or not re.fullmatch(r'[a-f0-9]{40}',revision) for revision in (reference['revision'],synergy['local_revision'])):
+  raise ValueError('SYNERGY references require exact Git revisions')
  components=[
   {'id':'searchright','kind':'product','repository':'edithatogo/searchright','version':version,'revision':'record_in_release_receipt','source_contracts_sha256':sha(ROOT/'contracts/schema-catalog.json'),'public_package_policy_sha256':sha(ROOT/'release/public-packages.json'),'rust_toolchain':rust},
   {'id':'citeweft','kind':'product','repository':'edithatogo/citeweft','version':'0.1.0','revision':passports['edithatogo/citeweft']['revision'],'passport':passports['edithatogo/citeweft']['path']},
@@ -20,7 +28,7 @@ def build()->dict:
   {'id':'mcp-rust-sdk','kind':'protocol_sdk','package':'rmcp','version':rmcp,'protocol_policy':'MCP protocol negotiation and transcript evidence required'},
   {'id':'reporting-standard-packs','kind':'content_pack','repository':'edithatogo/standards_check','revision':passports['edithatogo/standards_check']['revision'],'passport':passports['edithatogo/standards_check']['path'],'licence_gate':'review_required'},
   {'id':'repository-policy','kind':'policy_pack','repository':'edithatogo/repository-standards','revision':passports['edithatogo/repository-standards']['revision'],'passport':passports['edithatogo/repository-standards']['path']},
-  {'id':'screening-benchmark','kind':'benchmark','canonical_repository':'asreview/synergy-dataset','local_fork':'edithatogo/synergy-dataset','local_revision':passports['edithatogo/synergy-dataset']['revision'],'run_pin':'required_per_benchmark_receipt'}
+  {'id':'screening-benchmark','kind':'benchmark','canonical_repository':canonical,'local_fork':synergy['local_fork'],'local_revision':synergy['local_revision'],'reference_repository':canonical,'reference_revision':reference['revision'],'run_pin':'required_per_benchmark_receipt'}
  ]
  return {'schema_version':'org.searchright.ecosystem-lock.v1','source_epoch':'2026-08-09','release_train':'searchright-evidence-infrastructure','automatic_updates':False,'components':components,'promotion_order':['contracts','citeweft','searchright','sourceright','standard-packs-and-benchmarks'],'required_receipts':['compiler','consumer-fixture','downstream-canary','licence','SBOM','reproducibility','attestation'],'claim_boundary':'The lock fixes observed component identities and local contract digests; the Searchright release commit and external corpus release must be added to the executed release receipt.'}
 def main()->int:

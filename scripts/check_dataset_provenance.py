@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import re
 from pathlib import Path
 from typing import Any
 
@@ -26,18 +27,17 @@ def check_dataset_provenance() -> dict[str, Any]:
             errors.append("unexpected passport schema version")
         if passport.get("integration_id") != "synergy-screening-benchmark":
             errors.append("unexpected integration_id in SYNERGY passport")
-        if passport.get("repository") != "edithatogo/synergy-dataset":
-            errors.append("passport repository must identify the personal mirror")
-
-        upstream = passport.get("canonical_upstream", {})
-        if not isinstance(upstream, dict) or upstream.get("repository") != "asreview/synergy-dataset":
-            errors.append("canonical upstream repository must be asreview/synergy-dataset")
-        if upstream.get("default_branch") != "master":
+        if passport.get("repository") != "asreview/synergy-dataset":
+            errors.append("passport repository must identify the canonical upstream")
+        if "canonical_upstream" not in passport or passport["canonical_upstream"] is not None:
+            errors.append("original upstream must explicitly declare no canonical parent")
+        if passport.get("default_branch") != "master":
             errors.append("canonical upstream default branch must be master")
-
-        role = passport.get("local_fork_role")
-        if role not in {"mirror", "mirror_or_patch_carrier_only"}:
-            errors.append(f"local fork role must be mirror or patch carrier, got {role!r}")
+        if passport.get("local_fork_role") != "original":
+            errors.append("active source must be the original upstream")
+        revision = passport.get("revision")
+        if not isinstance(revision, str) or not re.fullmatch(r"[a-f0-9]{40}", revision):
+            errors.append("canonical source requires an exact Git revision")
 
         for lic_field in ("code_license", "content_license"):
             if passport.get(lic_field) != "CC0-1.0":
@@ -68,6 +68,11 @@ def check_dataset_provenance() -> dict[str, Any]:
             upstreams_checked += 1
             if synergy.get("canonical_repository") != "asreview/synergy-dataset":
                 errors.append("manifest SYNERGY canonical repository must be asreview/synergy-dataset")
+            if synergy.get("local_fork") != "edithatogo/synergy-dataset":
+                errors.append("manifest must retain the historical mirror identity")
+            historical_revision = synergy.get("local_revision")
+            if not isinstance(historical_revision, str) or not re.fullmatch(r"[a-f0-9]{40}", historical_revision):
+                errors.append("manifest must retain the historical mirror revision")
             if synergy.get("local_fork_role") != "mirror_or_patch_carrier_only":
                 errors.append("manifest SYNERGY local fork role must be mirror_or_patch_carrier_only")
             if synergy.get("labels_may_enter_prompts") is not False:
@@ -80,7 +85,7 @@ def check_dataset_provenance() -> dict[str, Any]:
         "upstreams_checked": upstreams_checked,
         "errors": errors,
         "claim_boundary": (
-            "Dataset provenance checks verify canonical upstream boundaries and mirror roles; "
+            "Dataset provenance checks verify the canonical source and historical mirror boundary; "
             "no benchmark data were executed."
         ),
     }
