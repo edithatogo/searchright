@@ -28,7 +28,7 @@
       "passport": "integration/passports/api-standards-conformance.json"
     },
     {
-      "repository": "edithatogo/PRISMA.jl",
+      "repository": "cecoeco/PRISMA.jl",
       "revision": "95d5aa46c6cda6fb2d014391209d666349b577dc",
       "default_branch": "main",
       "passport": "integration/passports/prisma-jl-flow-interop.json"
