@@ -225,11 +225,11 @@
     {
       "id": "synergy-to-searchright-calibration",
       "integration_id": "synergy-screening-benchmark",
-      "producer": "edithatogo/synergy-dataset",
+      "producer": "asreview/synergy-dataset",
       "consumer": "edithatogo/searchright",
       "contract_version": "org.searchright.benchmark-report.v1",
       "producer_contracts": [
-        "external://edithatogo/synergy-dataset/README.md@dc2dadfdbb98eb1b4259604789abd640aa3b693e"
+        "external://asreview/synergy-dataset/README.md@dc2dadfdbb98eb1b4259604789abd640aa3b693e"
       ],
       "consumer_contracts": [
         "contracts/json-schema/benchmark-report.v1.schema.json",

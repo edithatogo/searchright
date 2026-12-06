@@ -46,7 +46,7 @@
     },
     {
       "integration_id": "synergy-screening-benchmark",
-      "repository": "edithatogo/synergy-dataset",
+      "repository": "asreview/synergy-dataset",
       "revision": "dc2dadfdbb98eb1b4259604789abd640aa3b693e",
       "path": "integration/passports/synergy-screening-benchmark.json"
     }
