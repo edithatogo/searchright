@@ -118,8 +118,8 @@
     },
     {
       "path": "integration/consumer-contract-suite.json",
-      "sha256": "e95f53cfd73cc95356c5ad5369b3d0710358810479524b5e2f152a14dc41baeb",
-      "size": 10926
+      "sha256": "b97218cd59c369cb05c07d8747c45cd29c60bf37c50ca7e3c1499da8ebe1e4ea",
+      "size": 10920
     },
     {
       "path": "integration/ecosystem-lock.json",
@@ -133,8 +133,8 @@
     },
     {
       "path": "integration/passports/index.json",
-      "sha256": "5bd4f937a2805ba188f82bfdb93c85a5baccc4ca8e843235fb4e9b0d5f34014b",
-      "size": 4049
+      "sha256": "924da3d81b1ee32a017d0136dbf86535b22f1b69c775878b240a6d2139ec77da",
+      "size": 4046
     },
     {
       "path": "integration/provider-contract-baselines.json",

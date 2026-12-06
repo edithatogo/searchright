@@ -114,11 +114,11 @@
     {
       "id": "prisma-jl-to-searchright-flow-interop",
       "integration_id": "prisma-jl-flow-interop",
-      "producer": "edithatogo/PRISMA.jl",
+      "producer": "cecoeco/PRISMA.jl",
       "consumer": "edithatogo/searchright",
       "contract_version": "org.searchright.prisma-flow.v1",
       "producer_contracts": [
-        "external://edithatogo/PRISMA.jl/README.md@95d5aa46c6cda6fb2d014391209d666349b577dc"
+        "external://cecoeco/PRISMA.jl/README.md@95d5aa46c6cda6fb2d014391209d666349b577dc"
       ],
       "consumer_contracts": [
         "contracts/json-schema/prisma-flow.v1.schema.json",

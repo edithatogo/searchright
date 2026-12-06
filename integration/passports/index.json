@@ -28,7 +28,7 @@
     },
     {
       "integration_id": "prisma-jl-flow-interop",
-      "repository": "edithatogo/PRISMA.jl",
+      "repository": "cecoeco/PRISMA.jl",
       "revision": "95d5aa46c6cda6fb2d014391209d666349b577dc",
       "path": "integration/passports/prisma-jl-flow-interop.json"
     },
