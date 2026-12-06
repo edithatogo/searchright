@@ -89,11 +89,11 @@
     {
       "id": "api-standards-to-searchright-openapi",
       "integration_id": "api-standards-conformance",
-      "producer": "edithatogo/api-standards",
+      "producer": "tewhatuora/api-standards",
       "consumer": "edithatogo/searchright",
       "contract_version": "openapi-3.1-searchright-v1",
       "producer_contracts": [
-        "external://edithatogo/api-standards/@5a706a7600c8c54ec63b4ab2716fcf7d8bababcf"
+        "external://tewhatuora/api-standards/@5a706a7600c8c54ec63b4ab2716fcf7d8bababcf"
       ],
       "consumer_contracts": [
         "contracts/openapi/searchright-http.openapi.yaml"
