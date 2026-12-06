@@ -22,7 +22,7 @@
       "passport": "integration/passports/repository-standards-inheritance.json"
     },
     {
-      "repository": "edithatogo/api-standards",
+      "repository": "tewhatuora/api-standards",
       "revision": "5a706a7600c8c54ec63b4ab2716fcf7d8bababcf",
       "default_branch": "main",
       "passport": "integration/passports/api-standards-conformance.json"
