@@ -1127,6 +1127,78 @@ mod tests {
     }
 
     #[tokio::test]
+    async fn interrupted_europe_pmc_fixture_replays_from_disk()
+    -> Result<(), Box<dyn std::error::Error>> {
+        use searchright_connectors::{FixtureProvider, parse_europe_pmc_page};
+        use serde_json::json;
+
+        let directory = TemporaryDirectory::new("interrupted-page-recovery")?;
+        let store = FileReviewStore::open(&directory.0)?;
+        let mut request = fixture_request()?;
+        request.policy.max_pages = 2;
+        request.policy.cache_write_enabled = true;
+        let first = parse_europe_pmc_page(&json!({
+            "hitCount": 2,
+            "nextCursorMark": "next",
+            "resultList": {"result": [
+                {"source": "MED", "id": "1", "title": "Synthetic first"}
+            ]}
+        }))?;
+        let second = parse_europe_pmc_page(&json!({
+            "hitCount": 2,
+            "resultList": {"result": [
+                {"source": "MED", "id": "2", "title": "Synthetic second"}
+            ]}
+        }))?;
+        let mut registry = ProviderRegistry::new().with_cache(
+            Arc::new(FilePageCache::new(&store)),
+            "synthetic-recovery",
+        )?;
+        registry.register(Arc::new(FixtureProvider::new(
+            "europe-pmc",
+            "Europe PMC synthetic fixture",
+            BTreeMap::from([(None, first)]),
+        )))?;
+        assert!(
+            registry
+                .execute("europe-pmc", request.clone(), "fixture")
+                .await
+                .is_err()
+        );
+        drop(registry);
+        let reopened = FileReviewStore::open(&directory.0)?;
+        let mut registry = ProviderRegistry::new().with_cache(
+            Arc::new(FilePageCache::new(&reopened)),
+            "synthetic-recovery",
+        )?;
+        registry.register(Arc::new(FixtureProvider::new(
+            "europe-pmc",
+            "Europe PMC synthetic fixture",
+            BTreeMap::from([(Some("next".to_owned()), second)]),
+        )))?;
+        let recovered = registry
+            .execute("europe-pmc", request.clone(), "fixture")
+            .await?;
+        assert_eq!(recovered.receipt.cache_hits, 1);
+        assert_eq!(recovered.receipt.cache_writes, 1);
+        assert_eq!(recovered.receipt.pages_retrieved, 2);
+        assert_eq!(recovered.receipt.records_retrieved, 2);
+        assert_eq!(
+            recovered
+                .records
+                .iter()
+                .map(|record| record.native_id.as_str())
+                .collect::<Vec<_>>(),
+            ["1", "2"]
+        );
+        assert_eq!(
+            recovered.receipt.result_digest,
+            evidence_search_core::canonical_record_digest(&recovered.records)?
+        );
+        Ok(())
+    }
+
+    #[tokio::test]
     async fn fixture_cache_is_opt_in_and_bound_to_execution()
     -> Result<(), Box<dyn std::error::Error>> {
         let directory = TemporaryDirectory::new("fixture-cache")?;
@@ -1161,7 +1233,10 @@ mod tests {
         let receipt = run.receipts.first().ok_or("missing fixture receipt")?;
         assert_eq!(receipt.cache_writes, 1);
         assert_eq!(receipt.cache_hits, 0);
-        assert_eq!(std::fs::read_dir(store.root().join("provider-page-cache"))?.count(), 1);
+        assert_eq!(
+            std::fs::read_dir(store.root().join("provider-page-cache"))?.count(),
+            1
+        );
         let reopened = FileReviewStore::open(&directory.0)?;
         let retry = SearchrightEngine::execute_search(
             "pubmed-fixture",

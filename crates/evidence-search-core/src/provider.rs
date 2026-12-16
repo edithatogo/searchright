@@ -835,10 +835,7 @@ impl ProviderRegistry {
                             )?,
                             cache.put(
                                 cache_key,
-                                &CachedProviderPage::from_page(
-                                    cache_key.to_owned(),
-                                    page.clone(),
-                                )?,
+                                &CachedProviderPage::from_page(cache_key.to_owned(), page.clone())?,
                             ),
                         )
                         .await

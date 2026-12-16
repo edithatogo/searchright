@@ -35,7 +35,9 @@ impl FilePageCache {
 
     fn path(&self, key: &str) -> Result<PathBuf, ProviderError> {
         if key.len() != 64
-            || !key.bytes().all(|byte| byte.is_ascii_hexdigit() && !byte.is_ascii_uppercase())
+            || !key
+                .bytes()
+                .all(|byte| byte.is_ascii_hexdigit() && !byte.is_ascii_uppercase())
         {
             return Err(cache_error("invalid provider page cache key"));
         }
@@ -86,7 +88,9 @@ fn publish_entry(directory: &Path, target: &Path, bytes: &[u8]) -> Result<(), Pr
         Ok(()) => {}
         Err(error) if error.kind() == std::io::ErrorKind::AlreadyExists => {
             if read_bytes(target)?.as_deref() != Some(bytes) {
-                return Err(cache_error("conflicting immutable provider page cache entry"));
+                return Err(cache_error(
+                    "conflicting immutable provider page cache entry",
+                ));
             }
         }
         Err(_) => return Err(cache_error("cannot publish provider page cache entry")),
