@@ -1150,10 +1150,8 @@ mod tests {
                 {"source": "MED", "id": "2", "title": "Synthetic second"}
             ]}
         }))?;
-        let mut registry = ProviderRegistry::new().with_cache(
-            Arc::new(FilePageCache::new(&store)),
-            "synthetic-recovery",
-        )?;
+        let mut registry = ProviderRegistry::new()
+            .with_cache(Arc::new(FilePageCache::new(&store)), "synthetic-recovery")?;
         registry.register(Arc::new(FixtureProvider::new(
             "europe-pmc",
             "Europe PMC synthetic fixture",
