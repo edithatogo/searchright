@@ -1636,11 +1636,14 @@ mod tests {
     }
 
     #[tokio::test]
-    async fn receipt_inputs_bind_original_request_and_ordered_records() -> Result<(), ProviderError> {
+    async fn receipt_inputs_bind_original_request_and_ordered_records() -> Result<(), ProviderError>
+    {
         let mut registry = ProviderRegistry::new();
         registry.register(Arc::new(RecordFixture))?;
         let original = request();
-        let result = registry.execute("empty", original.clone(), "fixture").await?;
+        let result = registry
+            .execute("empty", original.clone(), "fixture")
+            .await?;
         verify_source_receipt_inputs(&result.receipt, &original, "empty", "1", &result.records)?;
         let mut changed = original.clone();
         changed.strategy.query.push_str(" changed");
