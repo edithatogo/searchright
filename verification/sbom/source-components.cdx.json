@@ -100,20 +100,6 @@
       "version": "0.1.0"
     },
     {
-      "bom-ref": "cargo-requirement:clap_mangen@0.2",
-      "name": "clap_mangen",
-      "properties": [
-        {
-          "name": "searchright:resolution",
-          "value": "version-requirement-not-resolved"
-        }
-      ],
-      "purl": "pkg:cargo/clap_mangen@0.2",
-      "scope": "required",
-      "type": "library",
-      "version": "0.2"
-    },
-    {
       "bom-ref": "cargo-requirement:clap@4.5",
       "name": "clap",
       "properties": [
@@ -126,6 +112,20 @@
       "scope": "required",
       "type": "library",
       "version": "4.5"
+    },
+    {
+      "bom-ref": "cargo-requirement:clap_mangen@0.2",
+      "name": "clap_mangen",
+      "properties": [
+        {
+          "name": "searchright:resolution",
+          "value": "version-requirement-not-resolved"
+        }
+      ],
+      "purl": "pkg:cargo/clap_mangen@0.2",
+      "scope": "required",
+      "type": "library",
+      "version": "0.2"
     },
     {
       "bom-ref": "cargo-requirement:csv@=1.4.0",
@@ -296,20 +296,6 @@
       "version": "1.2.3"
     },
     {
-      "bom-ref": "cargo-requirement:serde_json@1.0",
-      "name": "serde_json",
-      "properties": [
-        {
-          "name": "searchright:resolution",
-          "value": "version-requirement-not-resolved"
-        }
-      ],
-      "purl": "pkg:cargo/serde_json@1.0",
-      "scope": "required",
-      "type": "library",
-      "version": "1.0"
-    },
-    {
       "bom-ref": "cargo-requirement:serde@1.0",
       "name": "serde",
       "properties": [
@@ -319,6 +305,20 @@
         }
       ],
       "purl": "pkg:cargo/serde@1.0",
+      "scope": "required",
+      "type": "library",
+      "version": "1.0"
+    },
+    {
+      "bom-ref": "cargo-requirement:serde_json@1.0",
+      "name": "serde_json",
+      "properties": [
+        {
+          "name": "searchright:resolution",
+          "value": "version-requirement-not-resolved"
+        }
+      ],
+      "purl": "pkg:cargo/serde_json@1.0",
       "scope": "required",
       "type": "library",
       "version": "1.0"
