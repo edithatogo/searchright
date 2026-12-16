@@ -83,9 +83,3 @@ GitHub issue key: `track-04`. Each numbered phase maps to the same-numbered nati
   - Review fix `362c4bf`: Reconcile Track 04 traceability, deliver bounded opt-in EFetch orchestration with subrequest admission and shared NCBI rate grouping, map connector redaction source tests, and record conductor review receipt.
   - Review fix `HEAD`: Implement governance tests in tests/test_open_connectors_governance.py, record panel evaluation and Conductor review receipts, resolve open gates, and close out Track 04.
 - [x] Close the track only when all applicable live, downstream, human and external gates are evidenced.
-
-## CI repair — 17 December 2026
-
-The OmicsDI candidate remains in [PR #853](https://github.com/edithatogo/searchright/pull/853), whose exact-revision hosted runs are the candidate verification record. The receipt now uses an explicitly selected fresh file, with success-only validation and artifact upload. Synthetic regressions cover metadata boundaries, incomplete pages, numeric-only diagnostics and pre-network adapter guards. The query, complete-page contract, two-page/four-record live acceptance, support level and scientific authority remain unchanged.
-
-Live qualification, exact-revision coverage and required Security admission must pass before acceptance. The earlier live count mismatch is not classified as fixed by the receipt change; the numeric diagnostic is intended to identify it without disclosing response text.

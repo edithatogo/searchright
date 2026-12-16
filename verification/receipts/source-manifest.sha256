@@ -810,9 +810,10 @@ f704be405ac300af421b95fcb3095f2998fb7cce09f425c09d933850a2702069  ./conductor/tr
 7ed410af6f11ca46215cc6608bd3869def8b303d52546948a562f7fd20dca857  ./conductor/tracks/03-shared-provider-runtime/plan.md
 b25c64a6307e876dc797aa6150e7d49ef6872ba17f1d1f2f772f9d4b4134b3bf  ./conductor/tracks/03-shared-provider-runtime/spec.md
 c1a4347f75bb1ec0fd3b85befab36a4ab4078d53ff5d71c5795bbbdf97495c43  ./conductor/tracks/03-shared-provider-runtime/traceability.json
+ee72975c0bf94017bfb99f3eecc7b481cc593e3206f59f4b878487295bdfa2c7  ./conductor/tracks/04-open-connectors-mvp/ci-repair-20261217.md
 aa4d070114d9bf671fe7d02376cc708bb7b1314425b00a131051b4def474747a  ./conductor/tracks/04-open-connectors-mvp/evidence.json
 2d1597b089f84a3cc19b93802aae49b2b82e15107218756eeae22124d6e802e6  ./conductor/tracks/04-open-connectors-mvp/metadata.json
-07da24bfc3a3b35365d1da09c498474c2ae79a2c75fc721d15a297284e95a415  ./conductor/tracks/04-open-connectors-mvp/plan.md
+6f9a692d525a282d45f365ae6ad9c0644d0b500c01dd2bcf17573c47e88005aa  ./conductor/tracks/04-open-connectors-mvp/plan.md
 555b86401ba13f92eac8e820ae3f411d10f0c53bc3933e4c13cc9e7f7d7d4202  ./conductor/tracks/04-open-connectors-mvp/spec.md
 332c4ae065e6721c28371e71a2eebe0c36af56c2682db1194bde5c60dceb6652  ./conductor/tracks/04-open-connectors-mvp/traceability.json
 a714f3404920e5a404c5b5a41a4fd6cb5896f033c2987c729146a2cad91d45e8  ./conductor/tracks/05-execution-audit-store/evidence.json
