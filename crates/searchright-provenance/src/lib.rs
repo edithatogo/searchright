@@ -11,9 +11,10 @@ use serde::{Deserialize, Serialize};
 use serde_json::{Value, json};
 use std::collections::{BTreeMap, BTreeSet};
 
-/// Verify the retained, already-redacted request and response bytes against
-/// candidate commitments in order. This is byte integrity, not `zkTLS` proof
-/// verification; no certificate or notary authenticity is inferred.
+/// Verify retained request and response bytes against commitments in order.
+///
+/// This is byte integrity, not `zkTLS` proof verification. No certificate or
+/// notary authenticity is inferred.
 pub fn verify_retained_transcript_chain(
     commitments: &[TlsTranscriptCommitment],
     retained: &[(&[u8], &[u8])],
