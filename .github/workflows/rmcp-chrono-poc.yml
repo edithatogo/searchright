@@ -1,4 +1,4 @@
-name: Exact rmcp-macros delta source review (read-only POC)
+name: Track 16 serde_json lock qualification (read-only POC)
 
 on:
   pull_request:
@@ -9,97 +9,101 @@ permissions:
   contents: read
 
 jobs:
-  source-delta:
+  lock-candidate:
     if: github.repository == 'edithatogo/searchright' && github.event.pull_request.head.repo.full_name == github.repository
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 35
+    env:
+      RUSTUP_TOOLCHAIN: 1.97.1
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
-          ref: c0d300933e5bd8fba16e06e7d085b9cc76454800
+          ref: d018f588ddca40eac21e38658c8ab5a027989dfc
           persist-credentials: false
-      - name: Verify exact registry archives and emit bounded source diff
+      - name: Install pinned Rust
+        run: rustup toolchain install 1.97.1 --profile minimal
+      - name: Resolve patched dependency and run lock regression
         run: |
           set -euo pipefail
           umask 077
-          test "$(git rev-parse HEAD)" = c0d300933e5bd8fba16e06e7d085b9cc76454800
-          mkdir -p "$RUNNER_TEMP/delta-receipt"
-          python3 - "$RUNNER_TEMP/delta-receipt" <<'PY'
-          import difflib
-          import hashlib
-          import json
-          import subprocess
-          import sys
-          import tarfile
-          import tempfile
+          test "$(git rev-parse HEAD)" = d018f588ddca40eac21e38658c8ab5a027989dfc
+          git diff --exit-code
+          mkdir -p "$RUNNER_TEMP/serde-lock-receipt"
+          cat > tests/test_serde_json_security_lock.py <<'PY'
+          """Lockfile regression for RustSec serde_json security advisories."""
+          from pathlib import Path
+          import re
+          import tomllib
+          import unittest
+
+          ROOT = Path(__file__).resolve().parents[1]
+
+          class SerdeJsonSecurityLockTests(unittest.TestCase):
+              def test_all_locked_serde_json_versions_are_patched(self):
+                  packages = tomllib.loads((ROOT / "Cargo.lock").read_text(encoding="utf-8"))["package"]
+                  selected = [p for p in packages if p["name"] == "serde_json"]
+                  self.assertTrue(selected)
+                  for package in selected:
+                      with self.subTest(version=package["version"]):
+                          self.assertRegex(package["version"], r"^\d+\.\d+\.\d+$")
+                          version = tuple(map(int, package["version"].split(".")))
+                          self.assertGreaterEqual(version, (1, 0, 157))
+                          self.assertEqual(package["source"], "registry+https://github.com/rust-lang/crates.io-index")
+                          self.assertRegex(package["checksum"], r"^[0-9a-f]{64}$")
+
+          if __name__ == "__main__":
+              unittest.main()
+          PY
+          python3 - <<'PY'
           import tomllib
           from pathlib import Path
-
-          out = Path(sys.argv[1])
-          expected = {
-              "3.9.0": "b3140f24a766f80f9ec1607bde85680959a69b83d46fa9ce87dadab7e67ab029",
-              "3.12.1": "770b1a7541a18229dcd4a79c60ef01b0ac44b6559cc93bb1b379df1eaf6cffa4",
-          }
-          lock = tomllib.loads(Path("Cargo.lock").read_text())
-          selected = [p for p in lock["package"] if p["name"] == "rmcp-macros"]
-          if len(selected) != 1 or selected[0]["version"] != "3.12.1" or selected[0]["checksum"] != expected["3.12.1"]:
-              raise ValueError("candidate lock identity differs")
-          local = tomllib.loads(Path("supply-chain/audits.toml").read_text())
-          chain = local["audits"]["rmcp-macros"]
-          if not any(row.get("version") == "3.9.0" and row["criteria"] == "safe-to-deploy" for row in chain):
-              raise ValueError("existing local audit root differs")
-          versions = {}
-          inventory = []
-          with tempfile.TemporaryDirectory() as work:
-              for version, checksum in expected.items():
-                  archive = Path(work) / (version + ".crate")
-                  url = "https://static.crates.io/crates/rmcp-macros/rmcp-macros-" + version + ".crate"
-                  subprocess.run(["curl", "--silent", "--fail", "--proto", "=https", "--noproxy", "*", "--connect-timeout", "12", "--max-time", "60", "--max-filesize", "2097152", "--output", str(archive), url], check=True)
-                  data = archive.read_bytes()
-                  if len(data) > 2097152 or hashlib.sha256(data).hexdigest() != checksum:
-                      raise ValueError("archive identity mismatch")
-                  values = {}
-                  with tarfile.open(archive, "r:gz") as package:
-                      for member in package:
-                          if member.isdir():
-                              continue
-                          prefix = "rmcp-macros-" + version + "/"
-                          if not member.isfile() or not member.name.startswith(prefix) or member.size > 2097152:
-                              raise ValueError("unsupported archive member")
-                          name = member.name.removeprefix(prefix)
-                          if ".." in Path(name).parts or name in values:
-                              raise ValueError("invalid archive member")
-                          handle = package.extractfile(member)
-                          if handle is None:
-                              raise ValueError("missing archive bytes")
-                          values[name] = handle.read()
-                  versions[version] = values
-                  inventory.append({"version": version, "url": url, "archive_sha256": checksum,
-                      "files": [{"path": name, "bytes": len(value), "sha256": hashlib.sha256(value).hexdigest()} for name, value in sorted(values.items())]})
-          before, after = versions["3.9.0"], versions["3.12.1"]
-          changed = sorted(name for name in before.keys() | after.keys() if before.get(name) != after.get(name))
-          diff = []
-          for name in changed:
-              left = before.get(name, b"").decode("utf-8").splitlines(keepends=True)
-              right = after.get(name, b"").decode("utf-8").splitlines(keepends=True)
-              diff.extend(difflib.unified_diff(left, right, fromfile="3.9.0/" + name, tofile="3.12.1/" + name))
-          payload = "".join(diff)
-          if len(payload.encode()) > 131072:
-              raise ValueError("delta exceeds bounded review scope")
-          (out / "source-delta.txt").write_text(payload)
-          (out / "receipt.json").write_text(json.dumps({"candidate_revision": "c0d300933e5bd8fba16e06e7d085b9cc76454800",
-              "local_review_root_present": True, "archives": inventory, "changed_files": changed,
-              "diff_sha256": hashlib.sha256(payload.encode()).hexdigest(),
-              "audit_certification_granted": False, "new_exemptions": 0}, indent=2) + "\n")
-          print("BEGIN_EXACT_SOURCE_DELTA")
-          print(payload, end="")
-          print("END_EXACT_SOURCE_DELTA")
+          versions = [p["version"] for p in tomllib.loads(Path("Cargo.lock").read_text())["package"] if p["name"] == "serde_json"]
+          assert versions == ["1.0.151"], versions
           PY
-      - name: Retain exact source comparison receipt only
-        if: always()
+          if python3 -B tests/test_serde_json_security_lock.py; then
+            echo "Regression unexpectedly passed on the vulnerable baseline"
+            exit 1
+          fi
+          cargo update -p serde_json --precise 1.0.157
+          python3 -B tests/test_serde_json_security_lock.py
+          python3 -B tests/test_rmcp_chrono_free_lock.py
+          python3 -B tests/test_url_security_lock.py
+          cargo metadata --locked --all-features --format-version 1 > "$RUNNER_TEMP/serde-metadata.json"
+          python3 - "$RUNNER_TEMP/serde-metadata.json" <<'PY'
+          import json
+          import sys
+          from pathlib import Path
+          packages = json.loads(Path(sys.argv[1]).read_text())["packages"]
+          assert not any(p["name"] == "chrono" for p in packages)
+          versions = [p["version"] for p in packages if p["name"] == "serde_json"]
+          assert versions == ["1.0.157"], versions
+          print("All-feature graph: patched serde_json; no chrono")
+          PY
+          python3 scripts/sync_ecosystem_lock.py --check
+          python3 scripts/sync_context_lock.py --check
+          python3 scripts/generate_source_sbom.py --check
+          git add -N tests/test_serde_json_security_lock.py
+          python3 scripts/generate_source_hash_manifest.py
+          python3 scripts/generate_source_hash_manifest.py --check
+          git diff --check HEAD
+          python3 - <<'PY'
+          import subprocess
+          expected = {"Cargo.lock", "tests/test_serde_json_security_lock.py", "verification/receipts/source-manifest.sha256"}
+          observed = set(subprocess.check_output(["git", "diff", "--name-only", "HEAD"], text=True).splitlines())
+          assert observed == expected, (observed, expected)
+          PY
+          git diff --stat HEAD
+          git diff HEAD -- Cargo.lock tests/test_serde_json_security_lock.py verification/receipts/source-manifest.sha256 > "$RUNNER_TEMP/serde-lock-receipt/candidate.patch"
+          git hash-object Cargo.lock tests/test_serde_json_security_lock.py verification/receipts/source-manifest.sha256 > "$RUNNER_TEMP/serde-lock-receipt/blob-shas.txt"
+          cat "$RUNNER_TEMP/serde-lock-receipt/blob-shas.txt"
+          sha256sum "$RUNNER_TEMP/serde-lock-receipt/candidate.patch"
+          printf '%s\n' d018f588ddca40eac21e38658c8ab5a027989dfc > "$RUNNER_TEMP/serde-lock-receipt/base-commit.txt"
+      - name: Retain candidate-only resolver evidence
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
-          name: rmcp-macros-source-delta-${{ github.sha }}
-          path: ${{ runner.temp }}/delta-receipt
+          name: serde-json-lock-candidate-${{ github.sha }}
+          path: ${{ runner.temp }}/serde-lock-receipt
           if-no-files-found: error
           retention-days: 14
+      - name: Test both official MCP client protocol eras on the candidate
+        run: cargo test --locked -p searchright-mcp --all-features --test live_client_conformance
