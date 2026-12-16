@@ -44,7 +44,8 @@ verifier does not replay external pacing, retries or cache effects.
 
 This bounded candidate profile accepts at most 64 successful pages and 16 MiB
 of aggregate retained request/response bytes. Each response must also fit the
-original response-byte policy. The CLI accepts at most 64 MiB of input JSON.
+original response-byte limit when that optional policy is configured. The CLI
+accepts at most 64 MiB of input JSON.
 Missing, extra, reordered, inconsistent or ambiguous pages fail verification.
 
 Success reports `verification_scope: local_request_response_record_binding`
@@ -52,6 +53,16 @@ and `transport_authenticated: false`. A local hash by itself is insufficient:
 the verifier also checks the request target, cursor sequence, parser output
 and receipt bindings. An altered record or response is rejected even when
 its separate local digest has been recomputed.
+
+## Verify through MCP
+
+The read-only `verify_source_evidence` tool accepts the same evidence JSON as
+the string-valued `document` argument. It checks the 64 MiB input limit before
+parsing and calls the same facade verifier as the CLI. Its closed output
+schema requires the local verification scope and `transport_authenticated:
+false`, together with the receipt identifier and verified page/record counts.
+Invalid input produces a governed error rather than a successful structured
+verification result. The tool requires no network or storage authority.
 
 ## Verify evidence retained inside a review bundle
 
@@ -90,12 +101,15 @@ The focused regressions are:
 ```bash
 cargo test --locked -p searchright --test retained_source_evidence
 cargo test --locked -p searchright-cli --test source_evidence_e2e
+cargo test --locked -p searchright-mcp --all-features --test live_client_conformance
 ```
 
 They cover multiple pages, the original record cap, independently recomputed
 mismatched inputs, parser-version/run bindings, the executable CLI and a
 complete synthetic `.srpack` round trip. The bundle test also rejects a
-different review identity.
+different review identity. The official MCP client tests exercise the tool in
+both supported protocol eras, including rejection of an altered record whose
+local receipt digest was recomputed.
 
 These tests are network-free fixture evidence. Their passing does not establish
 live response capture, PubMed's multi-request mapping, retry/timing authenticity,

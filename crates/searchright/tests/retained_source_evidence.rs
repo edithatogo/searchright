@@ -10,8 +10,7 @@ use searchright::{
     },
     contracts::{
         SearchDialect, SearchRequest, SearchStrategy, SourceReceipt,
-        TLS_TRANSCRIPT_COMMITMENT_VERSION, TlsTranscriptCommitment,
-        compute_response_merkle_root,
+        TLS_TRANSCRIPT_COMMITMENT_VERSION, TlsTranscriptCommitment, compute_response_merkle_root,
     },
     core::{ProviderRegistry, canonical_record_digest},
 };
@@ -20,13 +19,20 @@ use sha2::{Digest, Sha256};
 
 type TestResult<T = ()> = Result<T, Box<dyn std::error::Error>>;
 
+fn sha256_hex(bytes: &[u8]) -> String {
+    Sha256::digest(bytes)
+        .iter()
+        .map(|byte| format!("{byte:02x}"))
+        .collect()
+}
+
 fn exchange(request: String, response: String) -> RetainedSourceExchange {
     let commitment = TlsTranscriptCommitment {
         protocol_version: TLS_TRANSCRIPT_COMMITMENT_VERSION.to_owned(),
         server_name: "www.ebi.ac.uk".to_owned(),
         cipher_suite: "TLS_AES_128_GCM_SHA256".to_owned(),
         cert_chain_sha256: vec!["a".repeat(64)],
-        request_commitment_sha256: format!("{:x}", Sha256::digest(request.as_bytes())),
+        request_commitment_sha256: sha256_hex(request.as_bytes()),
         response_merkle_root_sha256: compute_response_merkle_root(response.as_bytes()),
         timestamp_utc: "2026-12-16T00:00:00Z".to_owned(),
         notary_signature_hex: None,
@@ -77,7 +83,10 @@ async fn fixture(max_records: u64) -> TestResult<RetainedSourceEvidence> {
     let mut pages = BTreeMap::new();
     let mut exchanges = Vec::new();
     let mut cursor = None;
-    for payload in responses.into_iter().take(if max_records == 1 { 1 } else { 2 }) {
+    for payload in responses
+        .into_iter()
+        .take(if max_records == 1 { 1 } else { 2 })
+    {
         let page = parse_europe_pmc_page(&payload)?;
         let request = EuropePmcRequest {
             query: original.strategy.query.clone(),
@@ -130,8 +139,7 @@ async fn rejects_another_query_even_with_a_fresh_local_request_hash() -> TestRes
         cursor_mark: None,
     }
     .canonical_retained_request()?;
-    retained.commitment.request_commitment_sha256 =
-        format!("{:x}", Sha256::digest(retained.request.as_bytes()));
+    retained.commitment.request_commitment_sha256 = sha256_hex(retained.request.as_bytes());
     assert!(
         SearchrightEngine::verify_retained_europe_pmc_source(&evidence)
             .await
@@ -143,8 +151,8 @@ async fn rejects_another_query_even_with_a_fresh_local_request_hash() -> TestRes
 #[tokio::test]
 async fn rejects_changed_records_even_with_a_fresh_result_digest() -> TestResult {
     let mut evidence = fixture(2).await?;
-    evidence.records.first_mut().ok_or("missing record")?.title =
-        "A different claim".to_owned();
+    "A different claim"
+        .clone_into(&mut evidence.records.first_mut().ok_or("missing record")?.title);
     evidence.receipt.result_digest = canonical_record_digest(&evidence.records)?;
     assert!(
         SearchrightEngine::verify_retained_europe_pmc_source(&evidence)
@@ -213,7 +221,7 @@ async fn rejects_missing_reordered_and_unused_pages() -> TestResult {
 async fn rejects_unqualified_parser_versions_and_cross_run_inputs() -> TestResult {
     let original = fixture(2).await?;
     let mut version = original.clone();
-    version.receipt.provider_version = "unknown-parser".to_owned();
+    "unknown-parser".clone_into(&mut version.receipt.provider_version);
     version.receipt.query_hash = searchright::core::source_request_digest(
         "europe-pmc",
         "unknown-parser",
@@ -225,11 +233,32 @@ async fn rejects_unqualified_parser_versions_and_cross_run_inputs() -> TestResul
             .is_err()
     );
     let mut cross_run = original;
-    cross_run.original.run_id = "another-run".to_owned();
+    "another-run".clone_into(&mut cross_run.original.run_id);
     assert!(
         SearchrightEngine::verify_retained_europe_pmc_source(&cross_run)
             .await
             .is_err()
     );
+    Ok(())
+}
+
+#[tokio::test]
+async fn enforces_configured_response_limit_and_accepts_its_absence() -> TestResult {
+    let mut evidence = fixture(2).await?;
+    for (limit, accepted) in [(None, true), (Some(1), false)] {
+        evidence.original.policy.max_response_bytes = limit;
+        evidence.receipt.policy.max_response_bytes = limit;
+        evidence.receipt.query_hash = searchright::core::source_request_digest(
+            "europe-pmc",
+            PROVIDER_PARSER_VERSION,
+            &evidence.original,
+        )?;
+        assert_eq!(
+            SearchrightEngine::verify_retained_europe_pmc_source(&evidence)
+                .await
+                .is_ok(),
+            accepted
+        );
+    }
     Ok(())
 }

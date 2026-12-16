@@ -2,7 +2,7 @@
 
 Validates that:
 1. The searchright-mcp server initializes cleanly over stdio.
-2. The 31 advertised standard MCP tools strictly separate read-only analysis from consequential writes.
+2. The 32 advertised standard MCP tools strictly separate read-only analysis from consequential writes.
 3. Every attempt by an agent or unverified caller to record screening exclusions fails closed.
 4. Randomly generated invalid payloads never cause server panics or unhandled exceptions.
 """
@@ -137,7 +137,7 @@ if HAVE_HYPOTHESIS:
             tools_resp = self.client.rpc("tools/list", {})
             assert "result" in tools_resp
             self.tools = {tool["name"] for tool in tools_resp["result"]["tools"]}
-            assert len(self.tools) == 31, f"Expected 31 tools in standard router, found {len(self.tools)}"
+            assert len(self.tools) == 32, f"Expected 32 tools in standard router, found {len(self.tools)}"
 
         @rule(
             review_id=st.text(min_size=3, max_size=16, alphabet=st.characters(whitelist_categories=("Ll", "Nd"))),

@@ -50,6 +50,7 @@ use searchright::contracts::{
 use searchright::dedup::DedupConfig;
 use searchright::{
     HumanConfirmation, LocalReviewOperation, PrismaArtifact, PrismaOutput,
+    RETAINED_SOURCE_EVIDENCE_VERSION, RetainedSourceEvidence, RetainedSourceExchange,
     SearchExecutionOperation, SearchrightEngine, verify_effect_authority,
 };
 use serde::Deserialize;
@@ -396,6 +397,14 @@ pub fn live_client_success_cases() -> Result<Vec<McpToolSuccessCase>, String> {
             ],
         ),
         fixture(
+            "verify_source_evidence",
+            [(
+                "document",
+                retained_source_example()
+                    .map_err(|error| format!("retained source fixture must serialize: {error}"))?,
+            )],
+        ),
+        fixture(
             "rank_records",
             [
                 ("records_json", "[]".to_owned()),
@@ -517,6 +526,92 @@ pub fn live_client_success_cases() -> Result<Vec<McpToolSuccessCase>, String> {
     Ok(cases)
 }
 
+fn retained_source_example() -> anyhow::Result<String> {
+    use searchright::connectors::{
+        EuropePmcRequest, PROVIDER_PARSER_VERSION, parse_europe_pmc_page,
+    };
+    use searchright::contracts::{TLS_TRANSCRIPT_COMMITMENT_VERSION, TlsTranscriptCommitment};
+
+    let mut receipt: SourceReceipt = searchright::parse_yaml(include_str!(
+        "../../../contracts/examples/source-receipt.yaml"
+    ))?;
+    let mut strategy: CompiledStrategy = searchright::parse_yaml(include_str!(
+        "../../../contracts/examples/compiled-strategy.yaml"
+    ))?;
+    strategy.dialect = SearchDialect::EuropePmc;
+    "synthetic".clone_into(&mut strategy.query);
+    let mut original = SearchRequest {
+        review_id: receipt.review_id.clone(),
+        run_id: receipt.run_id.clone(),
+        strategy,
+        cursor: None,
+        page_size: 1,
+        policy: receipt.policy.clone(),
+    };
+    original.policy.max_records = 1;
+    original.policy.max_pages = 1;
+    original.policy.min_interval_ms = 0;
+    let payload = serde_json::json!({
+        "hitCount": 1,
+        "resultList": {"result": [{
+            "source": "MED", "id": "101", "title": "Synthetic source record"
+        }]}
+    });
+    let response = serde_json::to_string(&payload)?;
+    let request = EuropePmcRequest {
+        query: original.strategy.query.clone(),
+        page_size: original.page_size,
+        cursor_mark: None,
+    }
+    .canonical_retained_request()?;
+    let mut records = parse_europe_pmc_page(&payload)?.records;
+    for record in &mut records {
+        record.source_receipt_id.clone_from(&receipt.receipt_id);
+    }
+    "europe-pmc".clone_into(&mut receipt.provider_id);
+    PROVIDER_PARSER_VERSION.clone_into(&mut receipt.provider_version);
+    "Synthetic Europe PMC".clone_into(&mut receipt.source_label);
+    receipt.endpoint = None;
+    receipt
+        .strategy_id
+        .clone_from(&original.strategy.strategy_id);
+    receipt
+        .compiler_version
+        .clone_from(&original.strategy.compiler_version);
+    receipt.records_retrieved = u64::try_from(records.len())?;
+    receipt.pages_retrieved = 1;
+    receipt.policy.clone_from(&original.policy);
+    receipt.query_hash =
+        searchright::core::source_request_digest("europe-pmc", PROVIDER_PARSER_VERSION, &original)?;
+    receipt.result_digest = searchright::core::canonical_record_digest(&records)?;
+    let commitment = TlsTranscriptCommitment {
+        protocol_version: TLS_TRANSCRIPT_COMMITMENT_VERSION.to_owned(),
+        server_name: "www.ebi.ac.uk".to_owned(),
+        cipher_suite: "TLS_AES_128_GCM_SHA256".to_owned(),
+        cert_chain_sha256: vec!["a".repeat(64)],
+        // Independent known answer for the canonical synthetic request.
+        request_commitment_sha256:
+            "544f89c916316a3cf2a69c3cdf88e46fa01fe2ad7256138a1c150cabfd8372d8".to_owned(),
+        response_merkle_root_sha256: searchright::contracts::compute_response_merkle_root(
+            response.as_bytes(),
+        ),
+        timestamp_utc: "2026-12-16T00:00:00Z".to_owned(),
+        notary_signature_hex: None,
+        redacted_byte_ranges: Vec::new(),
+    };
+    Ok(serde_json::to_string(&RetainedSourceEvidence {
+        schema_version: RETAINED_SOURCE_EVIDENCE_VERSION.to_owned(),
+        original,
+        receipt,
+        records,
+        exchanges: vec![RetainedSourceExchange {
+            request,
+            response,
+            commitment,
+        }],
+    })?)
+}
+
 fn json_example(document: &str) -> Result<String, String> {
     let value = searchright::parse_yaml::<serde_json::Value>(document)
         .map_err(|error| format!("MCP conformance fixture must parse: {error}"))?;
@@ -572,6 +667,12 @@ struct DocumentInput {
     document: String,
     /// `json` or `yaml`; defaults to JSON.
     format: Option<String>,
+}
+
+#[derive(Debug, Deserialize, schemars::JsonSchema)]
+struct SourceEvidenceInput {
+    /// Retained Europe PMC evidence JSON, limited to 64 `MiB` before parsing.
+    document: String,
 }
 
 #[derive(Debug, Deserialize, schemars::JsonSchema)]
@@ -1255,6 +1356,36 @@ impl SearchrightServer {
             "build_provenance",
             SearchrightEngine::provenance(&plan, &receipts, &events),
         )
+    }
+
+    #[tool(
+        description = "Read-only: verify bounded retained Europe PMC request, response and record bindings; no TLS or notary authentication"
+    )]
+    async fn verify_source_evidence(
+        &self,
+        Parameters(input): Parameters<SourceEvidenceInput>,
+    ) -> Result<CallToolResult, McpError> {
+        if input.document.len() > 64 * 1024 * 1024 {
+            return Err(McpError::invalid_params(
+                "retained source evidence exceeds the input byte limit",
+                None,
+            ));
+        }
+        let evidence: RetainedSourceEvidence =
+            serde_json::from_str(&input.document).map_err(json_invalid_params)?;
+        let result = SearchrightEngine::verify_retained_europe_pmc_source(&evidence)
+            .await
+            .map(|()| {
+                serde_json::json!({
+                    "valid": true,
+                    "verification_scope": "local_request_response_record_binding",
+                    "transport_authenticated": false,
+                    "receipt_id": evidence.receipt.receipt_id,
+                    "pages_verified": evidence.exchanges.len(),
+                    "records_verified": evidence.records.len(),
+                })
+            });
+        operation_result("verify_source_evidence", result)
     }
 
     #[tool(
@@ -3331,7 +3462,7 @@ mod tests {
         let server = SearchrightServer::default();
         let tools = server.tool_router.list_all();
 
-        assert_eq!(tools.len(), 35);
+        assert_eq!(tools.len(), 36);
         assert_eq!(output_schema_registry().schemas.len(), tools.len());
         for tool in tools {
             let Some(schema) = tool.output_schema else {

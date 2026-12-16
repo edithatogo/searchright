@@ -64,8 +64,7 @@ pub(crate) async fn verify(evidence: &RetainedSourceEvidence) -> Result<(), Engi
         || evidence.original.strategy.dialect != SearchDialect::EuropePmc
         || evidence.exchanges.is_empty()
         || evidence.exchanges.len() > MAX_RETAINED_PAGES
-        || usize::try_from(evidence.receipt.pages_retrieved).ok()
-            != Some(evidence.exchanges.len())
+        || usize::try_from(evidence.receipt.pages_retrieved).ok() != Some(evidence.exchanges.len())
     {
         return Err(invalid_evidence());
     }
@@ -76,8 +75,13 @@ pub(crate) async fn verify(evidence: &RetainedSourceEvidence) -> Result<(), Engi
             .and_then(|size| size.checked_add(exchange.response.len()))
             .ok_or_else(invalid_evidence)?;
         if retained_bytes > MAX_RETAINED_BYTES
-            || u64::try_from(exchange.response.len()).unwrap_or(u64::MAX)
-                > evidence.original.policy.max_response_bytes
+            || evidence
+                .original
+                .policy
+                .max_response_bytes
+                .is_some_and(|limit| {
+                    u64::try_from(exchange.response.len()).unwrap_or(u64::MAX) > limit
+                })
         {
             return Err(invalid_evidence());
         }
@@ -150,7 +154,9 @@ pub(crate) async fn verify(evidence: &RetainedSourceEvidence) -> Result<(), Engi
     // The reconstruction creates a fresh local receipt. Normalize only that
     // generated linkage before comparing every field of the retained records.
     for record in &mut reconstructed.records {
-        record.source_receipt_id.clone_from(&evidence.receipt.receipt_id);
+        record
+            .source_receipt_id
+            .clone_from(&evidence.receipt.receipt_id);
     }
     if reconstructed.receipt.pages_retrieved != evidence.receipt.pages_retrieved
         || reconstructed.records != evidence.records
