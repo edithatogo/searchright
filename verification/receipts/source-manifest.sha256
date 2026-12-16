@@ -40,7 +40,7 @@ f899d720ed6467bafb457cff0eb078383dbc7d3ef74b054ad4c11e0b19ccc4fc  ./CODEX_HANDOF
 351060d7767cbc42843c916eb98d1e72a2cc5917a11141012d5fd6305fb850cb  ./CODE_OF_CONDUCT.md
 a4c85be1e44f9b9ce9e3c9d0dec7fb8b80910779adddcd63df504d576f183867  ./CONTEXT.md
 9b5b27869e89bb695a1d0d236df8f7f006ee31840a690e643ab08a6536e868f9  ./CONTRIBUTING.md
-bd73d49b8b47d81042053f48c4af73d56c425177c70328fa930a71cc1ac624ba  ./Cargo.lock
+8bbb29a9386fc2bbd13a96197271e85552bb814b3e8f9da89ead7a6448387e85  ./Cargo.lock
 19a34d73dfdac034eed5d3eeda51beaf0667e15fdb3e1223738aa581d65d39db  ./Cargo.toml
 94699f8b682f547d0e7cdfb024227d98391ef383b1f11fc3cd7417e7afdc2313  ./Dockerfile
 578a4b18c4f2cb587a64af04b36d81ca8fdb30eb63de45233728adf4cd2c7bdf  ./GEMINI.md
@@ -1483,7 +1483,7 @@ e5e932c2aa0d6465e16cd4b6155b9eceef923731ca9895d8352f186b4bfd31d1  ./docs/safety/
 acceca4ad9d544627ae0200c0e522ee1611a67973fb5a55e6ffc2e2ee273498e  ./docs/screening-model.md
 3bfb8cbd626bdf9159a8653b9f7194824a0fec854356c8b331aeced407fd1796  ./docs/sdk-and-adoption.md
 7afc7161ebec67ec4c8b1dc8c92cd61d3bb5cb32a3e96c523b41c7fdfec190a3  ./docs/security/authenticated-remote-mcp.md
-f8c0690b8dac870c913232da0b8745b7f596a4177c984eec9c338ddd5645c059  ./docs/security/cargo-vet-december-triage-2026-12-05.md
+07405161d28019142617280fcc7b93eb91c85ae32080902f71b7e841c14cc08f  ./docs/security/cargo-vet-december-triage-2026-12-05.md
 18e45efd3a13b868302fd011b4e7ed2ef09babb70b9bb3eedfd161dec75fc197  ./docs/security/cargo-vet-governance.md
 a1e8fd4d94e76048d8dbbdd90396512562c8ecca67812e2ee23ae2246d68d8ac  ./docs/security/egress-policy.md
 c59bc292d8b8d896738a7a75517d281b85c91fdad33ace0a29f422f24fc03e48  ./docs/security/redaction-and-data-minimisation.md
@@ -1706,7 +1706,7 @@ fce023a851c56dc92750237fcf5631d112a4a92bc87aa151ff6e128804761ee9  ./skills/syste
 05dfa9b9e0364eeee96f3ca32d1f93540ddcb8796c981699e4105e758b5d0480  ./skills/systematic-search/references/tool-map.md
 ffa3116397f555294b1773519c24be879318001a0e50ddd5f0f16813fc7864fb  ./skills/systematic-search/workflows/systematic-review.yaml
 b7c5338dd5e4e7b610c66f1d1172a0890e5f75de24e8ae199edb12b4802d636d  ./supply-chain/README.md
-8976213a1197de4c85efc0bf0c09cc330e9a3d03004e1f5bfe620dcbc87bc784  ./supply-chain/audits.toml
+9ed26fb00bbab3ea4e1156772ff4a57a57a5402103e5779866e77bfcb0a92b88  ./supply-chain/audits.toml
 3815cc72b2fa8b1d96d8b659e659e24abc64f58cbd8a05dc38064ddad654df65  ./supply-chain/config.toml
 98fbcc844c8d456c8d48fff348a6a4e60d2263888321ba1c49d171a076c9ccdb  ./supply-chain/exemption-proposal.schema.json
 083218d4b3f776198fe17ad15bf3e132c7902f707a2593d7c8e8eaaefb2f78a0  ./supply-chain/exemption-proposals.json

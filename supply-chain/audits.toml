@@ -49,6 +49,12 @@ criteria = "safe-to-deploy"
 version = "3.9.0"
 notes = "AI source review of eight tagged proc-macro Rust source files (tag 5596a8a0bba2a1ec5519cc855cdadf23e4dcecdc). No unsafe, ambient filesystem/network/process execution or build.rs in the proc-macro package. syn/quote/darling parsing and generated router/handler code inspected; unwrap sites operate on internal generated token constructors. Searchright all-features compile and MCP conformance CI passed previously. Exact release is locked; this is not an independent upstream attestation or proof against arbitrary macro input. See docs/security/rmcp-3.9.0-source-review.md."
 
+[[audits.rmcp-macros]]
+who = "OpenAI ChatGPT coding agent"
+criteria = "safe-to-deploy"
+delta = "3.9.0 -> 3.12.1"
+notes = "AI-assisted review of complete exact registry archive delta; all eight 3.9.0 archived Rust sources and Cargo.toml.orig matched the previously reviewed upstream commit by SHA256. The only executable source change preserves accumulated documentation on unrelated, non-value and unsupported doc attributes. Other Rust changes are documentation or regressions. No new source member, build script, dependency requirement, unsafe operation or ambient I/O in delta; packaged dependency locks differ from workspace lock. Actual source and root identity evidence in docs/security/cargo-vet-december-triage-2026-12-05.md. Exact receiving Cargo Vet and integration gates remain mandatory; not independent human certification."
+
 [[audits.roff]]
 who = "OpenAI Codex <noreply@openai.com>"
 criteria = "safe-to-deploy"
@@ -84,9 +90,3 @@ who = "OpenAI Codex <noreply@openai.com>"
 criteria = "safe-to-deploy"
 delta = "1.53.1 -> 1.54.1"
 notes = "Track 16 security advisory patch review: runtime maintenance and advisory remediation update from 1.53.1 to 1.54.1."
-
-[[audits.rmcp-macros]]
-who = "OpenAI ChatGPT coding agent"
-criteria = "safe-to-deploy"
-delta = "3.9.0 -> 3.12.1"
-notes = "AI-assisted review of complete exact registry archive delta; all eight 3.9.0 archived Rust sources and Cargo.toml.orig matched the previously reviewed upstream commit by SHA256. The only executable source change preserves accumulated documentation on unrelated, non-value and unsupported doc attributes. Other Rust changes are documentation or regressions. No new source member, build script, dependency requirement, unsafe operation or ambient I/O in delta; packaged dependency locks differ from workspace lock. Actual source and root identity evidence in docs/security/cargo-vet-december-triage-2026-12-05.md. Exact receiving Cargo Vet and integration gates remain mandatory; not independent human certification."
