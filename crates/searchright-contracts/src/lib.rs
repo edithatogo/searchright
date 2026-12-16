@@ -42,6 +42,9 @@ pub use evidence_search_contracts::{
     SearchDialect, SearchField, SearchLimit, SearchRequest, SearchRun, SearchStrategy, SearchTerm,
     SourceReceipt, StrategyWarning, TranslationFidelity, Validate,
 };
+pub use evidence_search_contracts::{
+    TLS_TRANSCRIPT_COMMITMENT_VERSION, TlsTranscriptCommitment, compute_response_merkle_root,
+};
 pub(crate) use evidence_search_contracts::{require_schema_version, require_text};
 
 pub use access::{AccessDecision, AccessRequest, AccessScope, PrincipalKind, TenantPolicy};

@@ -8,6 +8,7 @@
 mod efetch;
 pub mod regulatory;
 pub use efetch::{PubMedFetchRequest, parse_pubmed_fetch_page};
+pub use evidence_search_contracts::compute_response_merkle_root;
 
 use std::{
     collections::{BTreeMap, BTreeSet},

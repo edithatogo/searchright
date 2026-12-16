@@ -8,6 +8,24 @@ use serde::{Deserialize, Serialize};
 use serde_json::{Value, json};
 use std::collections::{BTreeMap, BTreeSet};
 
+/// Verify the retained, already-redacted request and response bytes against
+/// candidate commitments in order. This is byte integrity, not zkTLS proof
+/// verification; no certificate or notary authenticity is inferred.
+pub fn verify_retained_transcript_chain(
+    commitments: &[searchright_contracts::TlsTranscriptCommitment],
+    retained: &[(&[u8], &[u8])],
+) -> Result<(), searchright_contracts::ContractError> {
+    if commitments.is_empty() || commitments.len() != retained.len() {
+        return Err(searchright_contracts::ContractError::Invariant(
+            "retained transcript count must match nonempty commitments".to_owned(),
+        ));
+    }
+    for (commitment, (request, response)) in commitments.iter().zip(retained) {
+        commitment.verify_retained_bytes(request, response)?;
+    }
+    Ok(())
+}
+
 /// One serialisable provenance bundle.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize, JsonSchema)]
 pub struct ProvenanceBundle {
