@@ -32,15 +32,18 @@ Follow these step-by-step instructions to implement proof-carrying sub-document 
 1. **Target Files**:
    - `crates/searchright-contracts/src/document.rs`
    - `crates/searchright-contracts/src/study.rs`
-2. **Data Structures to Add**:
+2. **Contract Extensions**:
+   - Reuse `DocumentSpan`, `DocumentEvidence` and extraction provenance for existing coordinates and source identity. Add only missing bindings below, with explicit schema compatibility.
    - In `crates/searchright-contracts/src/document.rs`:
      - `PdfBoundingBox`:
        - `page_number: u32` (1-indexed)
        - `x0_pt: f32`, `y0_pt: f32`, `x1_pt: f32`, `y1_pt: f32`
      - `ProofCarryingSpan`:
-       - `doc_sha256: String`
-       - `byte_start: usize`
-       - `byte_end: usize`
+       - `doc_sha256: String` (digest of the original source artifact, such as a PDF)
+       - `text_sha256: String` (digest of the exact retained UTF-8 text artifact)
+       - Reference to extraction evidence binding both digests to the extraction backend/version and configuration
+       - `byte_start: usize` (offset into the text artifact)
+       - `byte_end: usize` (exclusive offset into the text artifact)
        - `verbatim_quote: String`
        - `quote_sha256: String`
        - `bbox: Option<PdfBoundingBox>`
@@ -78,19 +81,20 @@ Follow these step-by-step instructions to implement proof-carrying sub-document 
 
 1. **Target Files**:
    - `crates/searchright-citeweft/src/lib.rs`
-2. **Functions to Implement**:
-   - `pub fn verify_proof_carrying_span(document_bytes: &[u8], span: &ProofCarryingSpan) -> Result<(), CiteweftError>`:
-     - Compute SHA-256 of `document_bytes` and assert exact match with `span.doc_sha256`.
-     - Check `span.byte_start < span.byte_end && span.byte_end <= document_bytes.len()`.
-     - Extract `&document_bytes[span.byte_start..span.byte_end]`, validate UTF-8, and assert exact byte equality with `span.verbatim_quote.as_bytes()`.
-     - Compute SHA-256 of `span.verbatim_quote.as_bytes()` and assert exact match with `span.quote_sha256`.
-     - If `span.bbox` is `Some(b)`, assert `b.page_number >= 1 && b.x0_pt < b.x1_pt && b.y0_pt < b.y1_pt`.
-   - `pub fn verify_claim_entailment(claim: &GroundedClaim, min_score_bps: u16) -> Result<EntailmentVerdict, CiteweftError>`:
-     - Verify that key numeric tokens or controlled clinical terms in `claim.extracted_value` appear in `claim.supporting_span.verbatim_quote` without negation markers (`"not"`, `"no"`, `"excluded"`, `"failed to"`) immediately preceding the value when `claim.extracted_value` asserts a positive presence.
-     - Reject any claim where `claim.entailment_verdict == EntailmentVerdict::Contradicted` or `claim.entailment_score_bps < min_score_bps`.
+2. **Verification Boundaries to Implement**:
+   - `verify_proof_carrying_span` must receive or resolve the original source bytes, retained text bytes and verified extraction evidence binding them:
+     - Match the source digest to `doc_sha256` and the retained text digest to `text_sha256`; verify their extraction-evidence relationship. Two independently supplied hashes do not establish that relationship.
+     - Apply offsets to the exact retained UTF-8 text, not to compressed PDF bytes. Do not normalize, reflow or otherwise change text after computing its digest.
+     - Check `byte_start < byte_end <= text_bytes.len()`, UTF-8 boundaries and exact byte equality with `verbatim_quote`; verify its `quote_sha256`.
+     - Validate finite bounding-box coordinates, page bounds and the coordinate convention against extraction evidence. A geometrically valid box alone does not prove that a quote came from that page.
+   - Keep literal consistency checks distinct from `verify_claim_entailment`:
+     - Numeric/term mismatches and negation checks may reject or flag a claim. Their success cannot alone establish `Entailed`; matching tokens can refer to different subjects, outcomes or relations.
+     - Bind an entailment result to the exact claim and verified span, verifier method/model/configuration and evaluated threshold. Support `Entailed`, `Neutral`, `Contradicted` and `Unverified`; unavailable or unqualified verification must remain `Unverified` or fail admission.
+     - A score/verdict supplied inside `GroundedClaim` is not self-authenticating. The full evaluated entailment gate remains required; byte matching and literal consistency are only prerequisites and do not grant final research authority.
 3. **Unit Tests to Add**:
-   - Test off-by-one byte offset or single-character hallucination in `verbatim_quote` fails closed with `CiteweftError::SpanByteMismatch`.
-   - Test numeric mismatch (e.g. `extracted_value = "n=450"` when span text says `"enrolled 405 patients"`) fails entailment check.
+   - Test off-by-one/out-of-range offsets, split UTF-8 characters, altered quotes and altered retained text fail closed, including changed extraction text with unchanged original PDF bytes.
+   - Test numeric mismatch (e.g. `n=450` against `enrolled 405 patients`) fails the consistency check. Shared numbers/terms with different subjects, relationships or negation must not become entailment solely through token matching.
+   - Test unavailable or mismatched verifier evidence cannot admit an `Entailed` claim; exercise all verdicts on labelled cases with declared thresholds. Report byte-integrity results separately from semantic-verification performance.
 4. **Verification Command**:
    - `cargo test --locked -p searchright-citeweft`
 
