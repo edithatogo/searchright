@@ -15,7 +15,7 @@ pub const TLS_TRANSCRIPT_COMMITMENT_VERSION: &str = "org.searchright.tls-transcr
 
 /// Candidate commitment metadata and redacted transcript byte bindings.
 ///
-/// This is not a validated TLSNotary proof. The certificate digests,
+/// This is not a validated `TLSNotary` proof. The certificate digests,
 /// timestamp and optional signature are untrusted metadata until a separate
 /// verifier establishes a trusted identity, transcript and proof binding.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize, JsonSchema)]
@@ -60,7 +60,7 @@ fn hex_digest(bytes: &[u8; 32]) -> String {
     bytes.iter().map(|byte| format!("{byte:02x}")).collect()
 }
 
-/// Compute a deterministic, length-bound Merkle commitment for 4 KiB chunks.
+/// Compute a deterministic, length-bound Merkle commitment for 4 `KiB` chunks.
 ///
 /// Leaves hash tag 0 followed by chunk bytes. Parents hash tag 1 followed by
 /// left and right child digests; an unpaired node is promoted. Empty input
