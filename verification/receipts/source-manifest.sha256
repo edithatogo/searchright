@@ -985,10 +985,11 @@ aa44616c5195bf4906cd93c3e6de7c3f8dd2c29eab2f8972e70aa644db1c076f  ./conductor/tr
 1997db998c3254a93f0bf098ceaab580a93b1df39a3b2ace4f20bfef0418c414  ./conductor/tracks/38-zktls-verifiable-live-execution/plan.md
 6d03e928797b98cfa1ba6886853a82a30d75394a4891b69adfe5c07dd08b92ed  ./conductor/tracks/38-zktls-verifiable-live-execution/spec.md
 9b5b5af8191c72ec39a58ef6f5d128418b3d45b4ee05c6f0ade13d8cff8b365b  ./conductor/tracks/38-zktls-verifiable-live-execution/traceability.json
-93d4f4a53d3aa0062546659409daf95b1379b80a7c5f540d2d8766a72bddff93  ./conductor/tracks/39-smt-query-equivalence-calculus/bounded-model-candidate.md
-a1f592f4c0b5aed14e221c6cc677578666a1cc85f6cf2fb55f8c6e12dc8fd861  ./conductor/tracks/39-smt-query-equivalence-calculus/evidence.json
+7b3dea5d058188771ea54f899aa43098602532550042f3dcf7e507bfb7cb2ad7  ./conductor/tracks/39-smt-query-equivalence-calculus/bounded-model-candidate.json
+eda206b6e3800a4fb972657f5cd3414f790053d44d4447522e8aa16f9637faa1  ./conductor/tracks/39-smt-query-equivalence-calculus/bounded-model-candidate.md
+e3cac20b1417e2e67712e5751fd3eee3546b41ad863fca9d8a9954325df65e24  ./conductor/tracks/39-smt-query-equivalence-calculus/evidence.json
 1ea480a7d915687ba7118ee391435200089dd3315496857b58e6721ca84fc2a0  ./conductor/tracks/39-smt-query-equivalence-calculus/metadata.json
-91276a1763f9292e44b1af85549f4f68ad96d933c70ecd4974bfa9a88ab1c819  ./conductor/tracks/39-smt-query-equivalence-calculus/plan.md
+43c3d74e11468dbe055d31779ea05dff45d4efa86ae64e1a7c2d1fdf6ea48e6f  ./conductor/tracks/39-smt-query-equivalence-calculus/plan.md
 9f5c1d69690e845a6538822ef20aa3b0ff6ead1c687407f4c3218d7bc39d4f07  ./conductor/tracks/39-smt-query-equivalence-calculus/spec.md
 a71485e5897bb021358047c10c34dfcc95fb7050fa24802a77d74428a4b19efc  ./conductor/tracks/39-smt-query-equivalence-calculus/traceability.json
 5615f52a5c5f8b88ed171423679a4e45e89ca79865adbaa763a51276c54df39e  ./conductor/tracks/40-martingale-conformal-stopping/evidence.json

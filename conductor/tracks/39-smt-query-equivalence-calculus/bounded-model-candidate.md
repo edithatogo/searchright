@@ -4,6 +4,11 @@ Status: bounded model candidate; native checks and source review passed;
 required hosted admission gates remain pending. Prepared 2026-12-16
 against dependency candidate 3709e7b03f5485bc0d49b5fccd908b6a85c46f3d.
 
+Candidate admission metadata is preserved in
+[bounded-model-candidate.json](bounded-model-candidate.json). This record describes
+this increment only. Generated `plan.md` and `evidence.json` continue to mirror
+the canonical roadmap without hand-edited candidate fields.
+
 This increment advances SR-095 within the original Track 39. It does not replace
 the original specification, close an acceptance assertion, adopt #810's narrowed
 scope, or authorize a cross-provider translation. The track retains its full
@@ -173,4 +178,4 @@ is source review of the declared model; it supplies no human expert acceptance,
 provider theory, document-realizability evidence, or completed Track 39 assertion.
 
 The proposed diff against this integrated base contains only Track 39 source,
-tests, its candidate record/plan/evidence link, and the generated source manifest.
+tests, its candidate narrative and metadata, and the generated source manifest.

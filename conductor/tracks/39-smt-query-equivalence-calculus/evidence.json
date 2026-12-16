@@ -56,14 +56,5 @@
   },
   "remote_github_evidence": [],
   "runtime_evidence": [],
-  "external_evidence": [],
-  "implementation_candidates": [
-    {
-      "candidate": "bounded_literal_field_membership_v1",
-      "record": "conductor/tracks/39-smt-query-equivalence-calculus/bounded-model-candidate.md",
-      "status": "pending_admission",
-      "original_assertions_closed": [],
-      "claim_boundary": "Candidate relation is confined to an explicit Boolean membership model. Provider semantics, document witnesses, unsupported theories, receipt attachment and expert acceptance remain unproven."
-    }
-  ]
+  "external_evidence": []
 }
