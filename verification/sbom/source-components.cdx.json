@@ -1384,6 +1384,18 @@
       ],
       "type": "application",
       "version": "2d1146689b8cda280b9bc96326124645441f03bc"
+    },
+    {
+      "bom-ref": "github-action:step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab",
+      "name": "step-security/harden-runner",
+      "properties": [
+        {
+          "name": "searchright:component-kind",
+          "value": "github-action"
+        }
+      ],
+      "type": "application",
+      "version": "a0aec960f8e7f7f2a0335a089fb53d28a4bedeab"
     }
   ],
   "dependencies": [
@@ -1780,7 +1792,7 @@
       }
     ]
   },
-  "serialNumber": "urn:uuid:51b094b1-0678-55f8-99bf-05dba795a6ac",
+  "serialNumber": "urn:uuid:04653830-c0ca-525c-b540-abc923adee77",
   "specVersion": "1.6",
   "version": 1
 }
