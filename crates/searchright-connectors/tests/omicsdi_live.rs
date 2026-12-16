@@ -2,6 +2,7 @@
 #![cfg(feature = "live")]
 
 use std::collections::BTreeSet;
+use std::io::Write;
 
 use evidence_search_contracts::{
     CompiledStrategy, ExecutionPolicy, RecordKind, SearchDialect, SearchRequest,
@@ -19,6 +20,15 @@ async fn bounded_registry_fabry_search() -> TestResult {
     if std::env::var("SEARCHRIGHT_OMICS_LIVE").as_deref() != Ok("1") {
         return Err("explicit live authorisation required".into());
     }
+    let receipt_path = std::env::var_os("SEARCHRIGHT_OMICS_RECEIPT_PATH")
+        .filter(|value| !value.is_empty())
+        .ok_or("explicit live receipt path required")?;
+    // Reserve a fresh destination before making any live request. Never
+    // overwrite a prior receipt or send the evidence through test stdout.
+    let mut receipt_file = std::fs::OpenOptions::new()
+        .write(true)
+        .create_new(true)
+        .open(receipt_path)?;
     let query = r#""Fabry" AND methylation"#;
     let mut registry = ProviderRegistry::new();
     register_omicsdi_candidate(&mut registry)?;
@@ -93,14 +103,15 @@ async fn bounded_registry_fabry_search() -> TestResult {
             "source": source, "accession": record.native_id, "kind": record.kind
         }));
     }
-    println!(
-        "OMICSDI_LIVE_RECEIPT {}",
-        serde_json::to_string(&json!({
+    serde_json::to_writer_pretty(
+        &mut receipt_file,
+        &json!({
             "native_query": query,
             "receipt": result.receipt,
             "source_identities": identities,
             "scientific_admission": false
-        }))?
-    );
+        }),
+    )?;
+    receipt_file.write_all(b"\n")?;
     Ok(())
 }

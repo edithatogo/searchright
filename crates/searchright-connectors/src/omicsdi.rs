@@ -101,10 +101,15 @@ pub fn parse_omicsdi_page(
         .ok_or_else(|| malformed(PROVIDER, "missing or malformed OmicsDI datasets"))?;
     let returned = u64::try_from(rows.len()).unwrap_or(u64::MAX);
     if offset > count || returned != (count - offset).min(u64::from(page_size)) {
-        return Err(malformed(
-            PROVIDER,
-            "OmicsDI count and requested page are inconsistent",
-        ));
+        // Allow only numeric counters in this diagnostic, never response text.
+        return Err(ProviderError::MalformedResponse {
+            provider: PROVIDER.to_owned(),
+            format: "JSON",
+            message: format!(
+                "OmicsDI count and requested page are inconsistent \
+                 (count={count}, offset={offset}, requested={page_size}, returned={returned})"
+            ),
+        });
     }
     validate_rows(rows, PROVIDER, &["source", "id"])?;
     let mut records = Vec::with_capacity(rows.len());
