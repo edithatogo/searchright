@@ -40,7 +40,7 @@ f899d720ed6467bafb457cff0eb078383dbc7d3ef74b054ad4c11e0b19ccc4fc  ./CODEX_HANDOF
 351060d7767cbc42843c916eb98d1e72a2cc5917a11141012d5fd6305fb850cb  ./CODE_OF_CONDUCT.md
 a4c85be1e44f9b9ce9e3c9d0dec7fb8b80910779adddcd63df504d576f183867  ./CONTEXT.md
 9b5b27869e89bb695a1d0d236df8f7f006ee31840a690e643ab08a6536e868f9  ./CONTRIBUTING.md
-313fad8656040f00afa6e66dec46490e5c4a6a378e0e2c6776ba31fcd26d419c  ./Cargo.lock
+76fb67ff1d928e322b3a7a1f8d16455da5f4eaf06f80fca6eacc312a97eb74e3  ./Cargo.lock
 19a34d73dfdac034eed5d3eeda51beaf0667e15fdb3e1223738aa581d65d39db  ./Cargo.toml
 94699f8b682f547d0e7cdfb024227d98391ef383b1f11fc3cd7417e7afdc2313  ./Dockerfile
 578a4b18c4f2cb587a64af04b36d81ca8fdb30eb63de45233728adf4cd2c7bdf  ./GEMINI.md
@@ -997,6 +997,7 @@ b42fb41ffd13f4598f03a661335da52fe31d2d4a50514a4f282f1d740bb685d3  ./conductor/tr
 b3d2af720d539db503977837ae6bae6607b714061eaeca6afb3b9116612b951d  ./conductor/tracks/40-martingale-conformal-stopping/spec.md
 bbc4b7520a1cbe1b33527f0eb88ff91367c90c880c6e82207c190a0217892556  ./conductor/tracks/40-martingale-conformal-stopping/traceability.json
 538b98598b641f53e35e0583f5b5e606c1316578e5d889ba1c6bee339da1f4ea  ./conductor/tracks/41-salsa-incremental-living-reviews/evidence.json
+1ceb460ece206922064bf663b3ae8ab6dc96ebcd0ef460b5c3f8a26be4fa1c65  ./conductor/tracks/41-salsa-incremental-living-reviews/incremental-candidate.md
 6bec4482b13c40a7c2725f2de3e137fec65488f52f6e52407ee28c79265f0c51  ./conductor/tracks/41-salsa-incremental-living-reviews/metadata.json
 4292305173529c32f94b14704f6a1a8e1b1e33e6d0bb36132dd1e37a4975bcce  ./conductor/tracks/41-salsa-incremental-living-reviews/plan.md
 59f5f24fe2a3351d438df3496316b313deebd63f06cdd2c7d6b9092b8133abeb  ./conductor/tracks/41-salsa-incremental-living-reviews/spec.md
@@ -1307,9 +1308,10 @@ fd53b639903d9ef2b433029d0c454fcd41c0962ff5efafa00751704fa3a4cfaa  ./crates/searc
 5541445845923a64d5184c8589d1590aa069c7eba623f60962a9ee25a9423b2d  ./crates/searchright-contracts/src/discovery.rs
 db0fe96e385dd4d299ea551c5e4954c59ffcd63cce0bd646dc17138bdb20a322  ./crates/searchright-contracts/src/document.rs
 9489e9e55af241f95b82761cce80e0f5d35dfe419af7dfe9c78a10ed1e96e0ed  ./crates/searchright-contracts/src/governance.rs
+aaf0d667b0a17bff0d101461fd323c82d8947ed8f49ecc6c27730645c60e9c92  ./crates/searchright-contracts/src/incremental.rs
 756aad71d10ba2b78f9f5e23b8a2b384d0bfd5b6649f3cddeb6cf28f3b32e85a  ./crates/searchright-contracts/src/integration.rs
 dae275de6e751e1ef67a0c40e49b8162a3b50b4a9e7b36d7805788486e6226cb  ./crates/searchright-contracts/src/interchange.rs
-7aaea3f2fc5728459e6a0fe89d8dfba0a7defc6a393f1853f225290e24dce6f4  ./crates/searchright-contracts/src/lib.rs
+f1cf105b59e9c16c7ad13ea2bd295440f81907e0e9dff3d307942b66390c0439  ./crates/searchright-contracts/src/lib.rs
 1338523d9605c688ea430b014e499be1fd292e7bad488f26b2436828d0be19d5  ./crates/searchright-contracts/src/licensed.rs
 8e9058e0355f2c3d8981f543cab40a772a5787b96e338b9bea8548662eb12f90  ./crates/searchright-contracts/src/living.rs
 f105e936ce571ed4edba596944d95d203d054c0f1d364cd5929fc12b618e4280  ./crates/searchright-contracts/src/migration.rs
@@ -1346,8 +1348,10 @@ b4617a1dc7282039f312e395ad5619ebf9332e59de9c17feb697e7b12d6942a1  ./crates/searc
 8afcdeca85e100838c56290285642691947fc74b299f8b7bd798f1365e0e8b32  ./crates/searchright-licensed/Cargo.toml
 515300d7796c83b95aa10d46f649f273cc70f4ea628bf9fbb26381be8859d45f  ./crates/searchright-licensed/src/lib.rs
 d6f7d6ff9f5c0a533875aea45de50d0b974faf8044d0e7c0253a507a3194bd6c  ./crates/searchright-licensed/tests/redaction_and_blockers.rs
-1d1629cb5c2467807539ead9ad08b05be6190a755b33f3f3f99759aab0ff0730  ./crates/searchright-living/Cargo.toml
-1178b2c5b1b96254df1f825e898770e6e1e54bbe614c9b160552c544066868a8  ./crates/searchright-living/src/lib.rs
+2359b48354858b77605dcffe13b3a1ee6721d1c24ad6cf3b4a3f8c255787a2a2  ./crates/searchright-living/Cargo.toml
+59d6978f99f0b80d1e9e7381134e158e0e1bd02c2ad3fd91dcb4d5cbff5a2dab  ./crates/searchright-living/src/dag.rs
+35931c05887b8a8995fb54a42de27df263679b2de1bb2775efff19c5b79dacd8  ./crates/searchright-living/src/lib.rs
+df6d3aa4374c0d9dec5df7837a3752405c54022cd4d7ab6f56aca3a6d4bb6221  ./crates/searchright-living/tests/bisimulation_replay.rs
 9c0d7da4b523344b853f3e8264a5135c7ea307fc4c4fd63991fbf43b2bd089e2  ./crates/searchright-living/tests/diff_and_digest_edges.rs
 82649b832acf975a6508db64442348d7a9e1d761549c549eb20e78782499beaf  ./crates/searchright-living/tests/multi_cycle_scenarios.rs
 f492b560eb4132d643d8eefa32c694bf4ca0500932cd6cf25a5ed8507353b5e6  ./crates/searchright-mcp/Cargo.toml
@@ -1374,7 +1378,8 @@ cfc2fea43009dc696d0a195624b568a74766859086efba8fb24b85736fc8ae0e  ./crates/searc
 ca295872b2a23a17d4d2bd16b70015c2587d57954f275b09572603317ee0e76f  ./crates/searchright-prisma/examples/compare_imported_table.py
 5dc064b27e7d81df13a486a3c8254212feca033cef36ac0090b922f1edbb75bc  ./crates/searchright-prisma/examples/render_reporting_fixture.rs
 29dc7182ee6a5c37f8ac126d49cd1df64c40d8f53dbf1b343ef935568440c0de  ./crates/searchright-prisma/examples/render_typst_fixture.rs
-331e6ad85788bc1e63abc4138e8c61ae024b793bc4b543ef6f616fae29d606f3  ./crates/searchright-prisma/src/lib.rs
+088cb80f95d4414dd314a0cd48ed10df3e2517bf52fc316d0b7b9442eef096cf  ./crates/searchright-prisma/src/incremental.rs
+3f5198fc0902ecbf47399311b9bc2ece726f376176e74547fafa1d39f7e99084  ./crates/searchright-prisma/src/lib.rs
 50125883abf3e4da50cbac83aeb06c412ecff009945ff227ba248e52dc8c10fb  ./crates/searchright-prisma/src/render.rs
 46d6e0057ba1c9d00c3a7e5b85bc0fe9a41cd1dab9519897b63656e7ff701647  ./crates/searchright-prisma/tests/ledger_evidence.rs
 ad2034a19aa79c14c055118f40b15481679281e0c7e4e3b25b4f5ecc4cf0cf6d  ./crates/searchright-prisma/tests/render_formats.rs
@@ -1394,7 +1399,8 @@ d1afe69eb3567521e945c1d00c70edfc23c6ba4d28724274471880f624437c9f  ./crates/searc
 b3c5802dbf8684b0cc12a4686e43c896895341ea2f9b233d146a57803af7ef84  ./crates/searchright-ranking/tests/ranking_adversary_scenarios.rs
 593c66f6be56a7f607646c12751cdeaf0eb8cb368ee7e55fea0229a967b8a67f  ./crates/searchright-ranking/tests/tokenisation_and_calibration.rs
 eb5058fd68c8e4f05fd9e31e74a75706d8aee2b5fe706d18c99c46a1de35e181  ./crates/searchright-screening/Cargo.toml
-d107a624f2414b481e116389460df2cdc250c7c48c782f43ac6fdda30fe7565f  ./crates/searchright-screening/src/lib.rs
+1c02bf8de70407e80881c6eefca53c512ccd717040aac018ebb10616136fe5fd  ./crates/searchright-screening/src/incremental.rs
+126cf27f2b16293573bfe4a4609c1bf364ea9484222f33eb7731c3920dc6d539  ./crates/searchright-screening/src/lib.rs
 131b60e7126785e37373c380350abf0c83ac0b35e5062d757648476f96e5d7f1  ./crates/searchright-screening/tests/board_edges.rs
 30d5bb37f3d05a485355c625a47bb9b3b8b6bdc8b7c154ec0bc1c4649b51a3c1  ./crates/searchright-sourceright-compat/Cargo.toml
 4bea511915569717891bca8197948a57b8ec9ebfa9c394b2aaaf4623dfbf4637  ./crates/searchright-sourceright-compat/examples/parity_matrix_synthetic.rs
@@ -1406,7 +1412,8 @@ d421f370b23da7228bc0a5a74e5aae4a344e6f9f4e98e97ad7c6eef40abd5fdd  ./crates/searc
 e763e084c3955ada4a5a6e55bf8b8b79e8e15dc9d7c9f17f150544aff63cbbba  ./crates/searchright-store/src/lifecycle.rs
 dca7fcf9edda20cd9bfb6de87d4c2adcd0480e3eee43d5162f4ec5a09068b247  ./crates/searchright-store/src/page_cache.rs
 ff2c9432063b31071b15586d854086c6fa327441f241be12fb3323a7a5d5a817  ./crates/searchright-study/Cargo.toml
-2ae129e1f6e2bd11806e1506ce5822856218f7f76be6f1646b397d8d5552173c  ./crates/searchright-study/src/lib.rs
+adee714bbe26f0f6c8dbd745a4ec1690e4c6df46b275eea2106db809cab79030  ./crates/searchright-study/src/incremental.rs
+d9dd0c3cbe1b0a923bc822d39c26f304faacbd3099f5e047392bc31149419f44  ./crates/searchright-study/src/lib.rs
 aa934eed28084a829bdcd12d17158c0d31cd4ef3963821cd42bfbf140cf577ed  ./crates/searchright-study/tests/graph_operations.rs
 f4c63af09f8ff76eafe9d3f8f0ca635dfd90a30f73758b9a27fee2675dd9fb57  ./crates/searchright-validation/Cargo.toml
 ef486c84fbb779cfe250d25ce7c0b70d83c9fdf13cddbd3032fbeae4e3ace101  ./crates/searchright-validation/src/lib.rs
@@ -2735,7 +2742,7 @@ b24e136202659c3a75512e621400f7f3ba2b1968166839c3f419fe7abd21db48  ./verification
 7602b331629a6d0f7e3352005c30b449b27358b76c42efa0281ef7bbc746ff06  ./verification/reviews/track-16-rustls-native-certs-0.8.4/security_safety.md
 0acf33c9f2412b8842e1568f0b01c4ab9aa3d7df5f55e1e7244e5cd3ba27db22  ./verification/reviews/track-16-rustls-native-certs-0.8.4/source-manifest.json
 3c80d96641b9cb0c62ab8911e670058ccae332cf22a3231c180dd7bc26c45a9a  ./verification/reviews/track-16-rustls-native-certs-0.8.4/testing.md
-04882ac203b2e54b1fcc7958a8956197fbca62a71d5a0fab4eeccecf1523a971  ./verification/sbom/source-components.cdx.json
+a366aec3f60503e3a03b53e0d87750cd5cab3e70e008cce5292ad58561aaf98c  ./verification/sbom/source-components.cdx.json
 d3fbe3c21aac0c0d1e8baa26989ba9167b54faa8d7ef96f469f24d2821518a01  ./verification/vertical-slice/README.md
 70d7370a20bb7ff9a0f3972ebd318d3f465ac74b3cdc75b8402fee236d685ec2  ./verification/vertical-slice/decisions.json
 c511ace5eda3be3c253e80549755a5e30c9b6a6af0ab2a9189a27fd6a92be697  ./verification/vertical-slice/expected.json

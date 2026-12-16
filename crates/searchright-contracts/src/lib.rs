@@ -12,6 +12,7 @@ mod diagnostic;
 mod discovery;
 mod document;
 mod governance;
+mod incremental;
 mod integration;
 mod interchange;
 mod licensed;
@@ -73,6 +74,12 @@ pub use governance::{
     DataClassification, DataHandlingDecision, DataHandlingRequest, DataLifecycleAction,
     DataLifecycleDecision, DataLifecycleRequest, DataOperationKind, DeploymentMode,
     InstitutionalPolicy, LifecycleApproval, LifecycleExecutionMode,
+};
+pub use incremental::{
+    ClusterScreeningState, CriterionOutcome, CriterionScreeningState, DagNodeKey,
+    IncrementalUpdateReceipt, LivingScreeningCounts, NodeMemoEntry, RecordedCriterionDecision,
+    ReportScreeningFrontier, ReviewCluster, ReviewDagSnapshot, ReviewDemand, ReviewRevision,
+    ScreeningDisposition, StudyScreeningFrontier,
 };
 pub use integration::{
     ConsumerContractInteraction, ConsumerContractStatus, ConsumerContractSuite,

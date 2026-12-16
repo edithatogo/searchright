@@ -2085,7 +2085,13 @@ version = "0.1.0-alpha.1"
 dependencies = [
  "blake3",
  "searchright-contracts",
+ "searchright-dedup",
+ "searchright-prisma",
+ "searchright-screening",
+ "searchright-study",
+ "serde",
  "serde_json",
+ "sha2 0.11.0",
  "thiserror",
 ]
 
