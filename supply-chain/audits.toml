@@ -90,3 +90,9 @@ who = "OpenAI Codex <noreply@openai.com>"
 criteria = "safe-to-deploy"
 delta = "1.53.1 -> 1.54.1"
 notes = "Track 16 security advisory patch review: runtime maintenance and advisory remediation update from 1.53.1 to 1.54.1."
+
+[[audits.unicode-general-category]]
+who = "OpenAI ChatGPT coding agent"
+criteria = "safe-to-deploy"
+version = "1.1.0"
+notes = "AI-assisted full review of exact published archive SHA256 0b993bddc193ae5bd0d623b49ec06ac3e9312875fdae725a975c51db1cc1677f. All four Rust files and original manifest match upstream cb2d8a62f035c33d6971b99322aae65f3cea7c88. Reviewed build output, generated-code construction, complete category data and runtime bounds; all Unicode 16.0 code points agree with the official reference. No features, dependencies, unsafe operations, network or process execution; runtime has no allocation or I/O. Build script writes only category.rs beneath Cargo-provided OUT_DIR. Index proof covers Searchright targets with at least 32-bit usize. Exact source inventory, reproducible data/model checks and limits are in docs/security/unicode-general-category-1.1.0-source-review.md and its evidence receipt. Receiving native Cargo Vet qualification remains required; this is not independent human attestation or whole-graph certification."
