@@ -468,7 +468,7 @@ mod tests {
             records: Vec::new(),
             next_cursor: Some("next".to_owned()),
             total_available: Some(1),
-            diagnostics: std::collections::BTreeMap::new(),
+            diagnostics: BTreeMap::new(),
         };
         let envelope = CachedProviderPage::from_page(key.clone(), page.clone())?;
         assert!(cache.get(&key).await?.is_none());

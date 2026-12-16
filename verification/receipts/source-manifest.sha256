@@ -1396,7 +1396,7 @@ a24e4aaa6579c3f217983a2631d7d11cdc381a086c5f6ebd61a7a831bcddebe4  ./crates/searc
 b808371aa9aa803a18b6e26387cf9dc1941f4b28b8d5483f125cfb5c1da4f2c4  ./crates/searchright-store/Cargo.toml
 d421f370b23da7228bc0a5a74e5aae4a344e6f9f4e98e97ad7c6eef40abd5fdd  ./crates/searchright-store/src/lib.rs
 e763e084c3955ada4a5a6e55bf8b8b79e8e15dc9d7c9f17f150544aff63cbbba  ./crates/searchright-store/src/lifecycle.rs
-c0f75eaf4b9520af3b6cb059d37ac2df9cc4a40a74ce6de1484d75641867d023  ./crates/searchright-store/src/page_cache.rs
+dca7fcf9edda20cd9bfb6de87d4c2adcd0480e3eee43d5162f4ec5a09068b247  ./crates/searchright-store/src/page_cache.rs
 ff2c9432063b31071b15586d854086c6fa327441f241be12fb3323a7a5d5a817  ./crates/searchright-study/Cargo.toml
 2ae129e1f6e2bd11806e1506ce5822856218f7f76be6f1646b397d8d5552173c  ./crates/searchright-study/src/lib.rs
 aa934eed28084a829bdcd12d17158c0d31cd4ef3963821cd42bfbf140cf577ed  ./crates/searchright-study/tests/graph_operations.rs
