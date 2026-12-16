@@ -1226,7 +1226,7 @@ a5b6ad3f824369a3923518463151118a905323b9af2274db932c9dba0fad9b15  ./crates/evide
 a224ba2104052a335cc194269682b6497da9314fc831350d176e62afbcbea346  ./crates/evidence-search-contracts/src/query.rs
 7717cf7bb5ff31b42c880ded8e6906a19a906e6d2c1af3c52a76146c8dbae7bc  ./crates/evidence-search-contracts/src/record.rs
 bcc6cecd379b01f78f209ab92408a0c489e0389178302aed640c25537398cf95  ./crates/evidence-search-contracts/src/schema.rs
-4c0ec2434c35ac169e5d2c9e67cb76b0dca4039686b98c5e69a7818fcd814d9a  ./crates/evidence-search-contracts/src/transcript.rs
+2f2596693161d72ecebb2b627246df0dce6a409f6471739367b93e9bbeb65c27  ./crates/evidence-search-contracts/src/transcript.rs
 dad8eaf177bebbc54250815fa93f03b7cffdabad3a78f421bf364d5835fa149e  ./crates/evidence-search-contracts/tests/named_filters.rs
 ded475c3b9738d717f4f16939b4e2a4dca46e46f7ae0dca0ae95991e9ee0b874  ./crates/evidence-search-contracts/tests/schema_parity.rs
 c54949fa90a22a5470e17401546b2beb92b98acb8446852d61008722aef3e273  ./crates/evidence-search-contracts/tests/validation_edge_cases.rs

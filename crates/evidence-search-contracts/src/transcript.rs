@@ -108,13 +108,20 @@ impl Validate for TlsTranscriptCommitment {
                     || label.len() > 63
                     || label.starts_with('-')
                     || label.ends_with('-')
-                    || !label.bytes().all(|byte| byte.is_ascii_alphanumeric() || byte == b'-')
+                    || !label
+                        .bytes()
+                        .all(|byte| byte.is_ascii_alphanumeric() || byte == b'-')
             })
         {
-            return Err(ContractError::Invariant("invalid transcript server name".to_owned()));
+            return Err(ContractError::Invariant(
+                "invalid transcript server name".to_owned(),
+            ));
         }
         if self.cert_chain_sha256.is_empty()
-            || self.cert_chain_sha256.iter().any(|digest| !lower_hex(digest, 64))
+            || self
+                .cert_chain_sha256
+                .iter()
+                .any(|digest| !lower_hex(digest, 64))
             || !lower_hex(&self.request_commitment_sha256, 64)
             || !lower_hex(&self.response_merkle_root_sha256, 64)
         {
@@ -122,7 +129,11 @@ impl Validate for TlsTranscriptCommitment {
                 "transcript SHA-256 digests must be lowercase hex".to_owned(),
             ));
         }
-        if self.notary_signature_hex.as_ref().is_some_and(|sig| !lower_hex(sig, 128)) {
+        if self
+            .notary_signature_hex
+            .as_ref()
+            .is_some_and(|sig| !lower_hex(sig, 128))
+        {
             return Err(ContractError::Invariant(
                 "invalid compact signature encoding; authenticity remains unverified".to_owned(),
             ));
@@ -159,9 +170,10 @@ impl TlsTranscriptCommitment {
     ) -> Result<(), ContractError> {
         self.validate()?;
         for &(start, end) in &self.redacted_byte_ranges {
-            if !redacted_request.get(start..end).is_some_and(|range| {
-                range.iter().all(|byte| *byte == b'*')
-            }) {
+            if !redacted_request
+                .get(start..end)
+                .is_some_and(|range| range.iter().all(|byte| *byte == b'*'))
+            {
                 return Err(ContractError::Invariant(
                     "retained transcript redaction range is invalid".to_owned(),
                 ));
@@ -215,14 +227,17 @@ mod tests {
     #[test]
     fn retained_commitment_rejects_changed_bytes_and_invalid_ranges() -> Result<(), ContractError> {
         let request = b"GET /search?term=example HTTP/1.1\r\nAuthorization: Bearer ***\r\n\r\n";
-        let mask = request.windows(3).position(|part| part == b"***")
+        let mask = request
+            .windows(3)
+            .position(|part| part == b"***")
             .ok_or_else(|| ContractError::Invariant("synthetic mask missing".to_owned()))?;
         let mut commitment = TlsTranscriptCommitment {
             protocol_version: TLS_TRANSCRIPT_COMMITMENT_VERSION.to_owned(),
             server_name: "example.test".to_owned(),
             cipher_suite: "TLS_AES_128_GCM_SHA256".to_owned(),
             cert_chain_sha256: vec!["a".repeat(64)],
-            request_commitment_sha256: "c92bc0416b3cca7cbc2b0ec82b27c70c757282d42841b2b490d739b4eaefb048".to_owned(),
+            request_commitment_sha256:
+                "c92bc0416b3cca7cbc2b0ec82b27c70c757282d42841b2b490d739b4eaefb048".to_owned(),
             response_merkle_root_sha256: compute_response_merkle_root(b"abc"),
             timestamp_utc: "2026-12-16T00:00:00Z".to_owned(),
             notary_signature_hex: None,
@@ -230,7 +245,11 @@ mod tests {
         };
         commitment.verify_retained_bytes(request, b"abc")?;
         assert!(commitment.verify_retained_bytes(request, b"abd").is_err());
-        assert!(commitment.verify_retained_bytes(b"different", b"abc").is_err());
+        assert!(
+            commitment
+                .verify_retained_bytes(b"different", b"abc")
+                .is_err()
+        );
         commitment.redacted_byte_ranges.push((mask, mask + 1));
         assert!(commitment.validate_commitment().is_err());
         commitment.redacted_byte_ranges = vec![(request.len(), request.len() + 1)];
