@@ -12,7 +12,7 @@ use serde_json::{Value, json};
 use std::collections::{BTreeMap, BTreeSet};
 
 /// Verify the retained, already-redacted request and response bytes against
-/// candidate commitments in order. This is byte integrity, not zkTLS proof
+/// candidate commitments in order. This is byte integrity, not `zkTLS` proof
 /// verification; no certificate or notary authenticity is inferred.
 pub fn verify_retained_transcript_chain(
     commitments: &[TlsTranscriptCommitment],
@@ -31,7 +31,7 @@ pub fn verify_retained_transcript_chain(
 
 /// Verify retained local source inputs and their transcript byte commitments.
 ///
-/// This is not a TLSNotary verifier. It checks the original request and
+/// This is not a `TLSNotary` verifier. It checks the original request and
 /// normalized records against the source receipt, checks the independently
 /// selected provider's allowed server name, and verifies retained bytes.
 /// It does not establish that the response produced those normalized records

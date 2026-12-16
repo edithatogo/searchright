@@ -1379,7 +1379,7 @@ a864481017602fc2ae31892c8dc96efab9f525413918f86b59055b38c9671cee  ./crates/searc
 7695b0e44e3fbed9b82aa9c7ad2f502d18b6425e3ec3cc76949afdaa66c3f86a  ./crates/searchright-prisma/tests/snapshots/prisma-flow.svg
 096df7ff0cc8eea74777c7e557cb3a0d0c990d2ff23cbf5ff5fd1393732dc8ec  ./crates/searchright-prisma/tests/snapshots/prisma-flow.typ
 3368173b75530ade75b435c929b1e8f49a01ce0c6b214a45fdebcb9c47874551  ./crates/searchright-provenance/Cargo.toml
-e2ca40551d7300049f063636163517831299df093df07167e3e38772df664891  ./crates/searchright-provenance/src/lib.rs
+d46a4d1126e52ac277034bf848a441d0cf95b4ea5766dacc7e022094136c331f  ./crates/searchright-provenance/src/lib.rs
 a6b88b4626a6a0d262ff18b2aa7b028eeb0920f1a1f80d07a096d865756539ff  ./crates/searchright-provenance/tests/export_edges.rs
 9c1cafbdfa0532ddf1bb31758c5e738e1e60190d5291086f558252a03e46d0c6  ./crates/searchright-provenance/tests/provenance_interop_scenarios.rs
 3a1a27422c019b0719c3d0dccad52e68ec85896ae8a9cbda2f8474e8cb9ae095  ./crates/searchright-provenance/tests/retained_source_evidence.rs
