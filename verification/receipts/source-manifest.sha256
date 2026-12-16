@@ -40,7 +40,7 @@ f899d720ed6467bafb457cff0eb078383dbc7d3ef74b054ad4c11e0b19ccc4fc  ./CODEX_HANDOF
 351060d7767cbc42843c916eb98d1e72a2cc5917a11141012d5fd6305fb850cb  ./CODE_OF_CONDUCT.md
 a4c85be1e44f9b9ce9e3c9d0dec7fb8b80910779adddcd63df504d576f183867  ./CONTEXT.md
 9b5b27869e89bb695a1d0d236df8f7f006ee31840a690e643ab08a6536e868f9  ./CONTRIBUTING.md
-8a2feb8de048e0e4e2f55258fa3638c7b046274c3d607fb2b2bd3a0c6c6a17a5  ./Cargo.lock
+12f85091daea3b3bd5f7ee9adc50dbee9a2bb3da273c80ceeb4d33b995d43870  ./Cargo.lock
 3797c2e9153b95e2d90a32427b0a0b82f812e31423a11f99d62d74f1ff07622b  ./Cargo.toml
 94699f8b682f547d0e7cdfb024227d98391ef383b1f11fc3cd7417e7afdc2313  ./Dockerfile
 578a4b18c4f2cb587a64af04b36d81ca8fdb30eb63de45233728adf4cd2c7bdf  ./GEMINI.md
@@ -1234,7 +1234,7 @@ c54949fa90a22a5470e17401546b2beb92b98acb8446852d61008722aef3e273  ./crates/evide
 0b67ffbeddcc2f1976f4025ed0978c2a9c58d357878009bbf9e8768059d2a849  ./crates/evidence-search-core/src/compiler.rs
 b74b7fcc14d7060e7738b7a149f79010eeb68f10db04245aa0b6efa0a89fd975  ./crates/evidence-search-core/src/lib.rs
 738dd673a419f5a68643cd1e43a41a1d111939f20a73b93690ff97b16f87dead  ./crates/evidence-search-core/src/native.rs
-984b9a41d3e84ce944c167070ddcaa276690665e3546d7e434b35e2787da1704  ./crates/evidence-search-core/src/provider.rs
+6b590ce0b8d4089e1cb992b7b9ccaae98a831174970df678411142f8678aab8a  ./crates/evidence-search-core/src/provider.rs
 698689e88b2ab5a8f245b768b3c31d7a02b0e7593a1a39448a4f37b21585b405  ./crates/evidence-search-core/tests/native_adversarial_tests.rs
 3512e076971ff9b61a000d2768ec5730a75a93161e00eb389d976cedd8210579  ./crates/evidence-search-core/tests/property_tests.proptest-regressions
 dcebb6b29b2f2143e2cace33cc3c5e2ca7be85614b67eec0aea8ffd6596cc679  ./crates/evidence-search-core/tests/property_tests.rs
@@ -1393,9 +1393,10 @@ d107a624f2414b481e116389460df2cdc250c7c48c782f43ac6fdda30fe7565f  ./crates/searc
 df6c6debdb340b21dca32cd460d9e186b453e00462af69617af9bb05a330da25  ./crates/searchright-sourceright-compat/src/lib.rs
 beba77a276789986b2904f1cf1a1ca81a5d2d0c3710de44e288697a3aeb7358f  ./crates/searchright-sourceright-compat/src/parity_matrix.rs
 a24e4aaa6579c3f217983a2631d7d11cdc381a086c5f6ebd61a7a831bcddebe4  ./crates/searchright-sourceright-compat/tests/parity_matrix.rs
-f7bec7b242621f444575ecd04c646bb3db1ba19dce607140060d2f480762c8ae  ./crates/searchright-store/Cargo.toml
-4ca9d1c463714f8c542c29cc925be3696c822d4cf95f49c7cbe48712d3e81fb8  ./crates/searchright-store/src/lib.rs
+b808371aa9aa803a18b6e26387cf9dc1941f4b28b8d5483f125cfb5c1da4f2c4  ./crates/searchright-store/Cargo.toml
+d421f370b23da7228bc0a5a74e5aae4a344e6f9f4e98e97ad7c6eef40abd5fdd  ./crates/searchright-store/src/lib.rs
 e763e084c3955ada4a5a6e55bf8b8b79e8e15dc9d7c9f17f150544aff63cbbba  ./crates/searchright-store/src/lifecycle.rs
+0fdb925f9a5d3a56c2fd8b78900816951fb56d368615a6685562383dd4f61441  ./crates/searchright-store/src/page_cache.rs
 ff2c9432063b31071b15586d854086c6fa327441f241be12fb3323a7a5d5a817  ./crates/searchright-study/Cargo.toml
 2ae129e1f6e2bd11806e1506ce5822856218f7f76be6f1646b397d8d5552173c  ./crates/searchright-study/src/lib.rs
 aa934eed28084a829bdcd12d17158c0d31cd4ef3963821cd42bfbf140cf577ed  ./crates/searchright-study/tests/graph_operations.rs
@@ -1404,7 +1405,7 @@ ef486c84fbb779cfe250d25ce7c0b70d83c9fdf13cddbd3032fbeae4e3ace101  ./crates/searc
 3ceda4ebe0180c192ca550bca9346a55af7fb75af1673d950b6204b8f25dc1a6  ./crates/searchright-validation/tests/assessment_gates.rs
 0835d72d1e2edf1b0673b504a3cd00907e07f8356be18a31663aadd0a5e3c8df  ./crates/searchright/Cargo.toml
 d594d6f38cfe7dca9b4fb86768f18ea5a909e89437149ec6f2e9b654e6928b33  ./crates/searchright/src/authority.rs
-819899e7e8302b578b75deb0d70a92b47b8181ed836be989080bd351e1584458  ./crates/searchright/src/engine.rs
+1adc34ebcf459fefa8751dfa1d38253ca2749e93f11e15cc6ccc271cc3f559d5  ./crates/searchright/src/engine.rs
 a4b655ad1496fe74e2fd92280d3dbd1988610a0d8e67f394e5313e29c96faf47  ./crates/searchright/src/lib.rs
 4082922de8b7e23a26e424592dfc0ad10c39155149a4ff3b0f8230f6bee91923  ./crates/searchright/tests/facade_edges.rs
 c1f5691e92af337dead2cc76e02dc63d2a630b113dce0d83652958c1566ce9db  ./deny.toml

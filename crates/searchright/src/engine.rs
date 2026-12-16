@@ -1,6 +1,6 @@
 //! Product-level application service shared by the CLI, MCP server and Rust consumers.
 
-use std::collections::BTreeMap;
+use std::{collections::BTreeMap, sync::Arc};
 
 use evidence_search_core::{AuditLedger, AuditVerification, ProviderRegistry, QueryCompiler};
 use schemars::JsonSchema;
@@ -18,7 +18,7 @@ use searchright_contracts::{
 use searchright_dedup::{DedupConfig, DedupResult, Deduplicator};
 use searchright_interchange::ImportResult;
 use searchright_provenance::ProvenanceBundle;
-use searchright_store::{ExecutionCommit, FileReviewStore};
+use searchright_store::{ExecutionCommit, FilePageCache, FileReviewStore};
 use searchright_validation::SearchValidationSummary;
 use serde::de::DeserializeOwned;
 use serde::{Deserialize, Serialize};
@@ -342,6 +342,14 @@ impl SearchrightEngine {
             return search_run_from_commit(&existing);
         }
         let mut registry = ProviderRegistry::new();
+        if request.policy.replay_enabled {
+            registry = registry
+                .with_cache(
+                    Arc::new(FilePageCache::new(store)),
+                    format!("{binding_digest}:{commit_id}"),
+                )
+                .map_err(|error| EngineError::Provider(error.to_string()))?;
+        }
         searchright_connectors::register_mvp_fixtures(&mut registry)
             .map_err(|error| EngineError::Provider(error.to_string()))?;
         let result = registry
@@ -1116,6 +1124,60 @@ mod tests {
             dry_run,
             approved_by: (!dry_run).then(|| "review-lead".to_owned()),
         }
+    }
+
+    #[tokio::test]
+    async fn fixture_cache_is_opt_in_and_bound_to_execution()
+    -> Result<(), Box<dyn std::error::Error>> {
+        let directory = TemporaryDirectory::new("fixture-cache")?;
+        let store = FileReviewStore::open(&directory.0)?;
+        let execution_authority = authority("execute_search", "fixture-review", "review-lead");
+        let mut request = fixture_request()?;
+        request.policy.cache_write_enabled = true;
+        let operation = SearchExecutionOperation::Apply {
+            store: &store,
+            commit_id: "fixture-cache-commit",
+            confirmed_by: "review-lead",
+            authority: &execution_authority,
+        };
+        let preview = SearchrightEngine::execute_search(
+            "pubmed-fixture",
+            "fixture",
+            request.clone(),
+            &fixture_envelope(true),
+            SearchExecutionOperation::Preview,
+        )
+        .await?;
+        assert!(preview.receipts.is_empty());
+        assert!(!store.root().join("provider-page-cache").exists());
+        let run = SearchrightEngine::execute_search(
+            "pubmed-fixture",
+            "fixture",
+            request.clone(),
+            &fixture_envelope(false),
+            operation,
+        )
+        .await?;
+        let receipt = run.receipts.first().ok_or("missing fixture receipt")?;
+        assert_eq!(receipt.cache_writes, 1);
+        assert_eq!(receipt.cache_hits, 0);
+        assert_eq!(std::fs::read_dir(store.root().join("provider-page-cache"))?.count(), 1);
+        let reopened = FileReviewStore::open(&directory.0)?;
+        let retry = SearchrightEngine::execute_search(
+            "pubmed-fixture",
+            "fixture",
+            request,
+            &fixture_envelope(false),
+            SearchExecutionOperation::Apply {
+                store: &reopened,
+                commit_id: "fixture-cache-commit",
+                confirmed_by: "review-lead",
+                authority: &execution_authority,
+            },
+        )
+        .await?;
+        assert_eq!(run, retry);
+        Ok(())
     }
 
     #[tokio::test]

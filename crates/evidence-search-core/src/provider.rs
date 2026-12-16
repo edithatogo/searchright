@@ -89,7 +89,7 @@ pub trait PageCache: Send + Sync {
 ///
 /// The digest and request key detect accidental backend mix-ups or corruption. They are not an
 /// authentication mechanism for an untrusted cache backend.
-#[derive(Debug, Clone)]
+#[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
 pub struct CachedProviderPage {
     /// Exact cache key this envelope was created for.
     pub request_key: String,
@@ -97,6 +97,38 @@ pub struct CachedProviderPage {
     pub page: ProviderPage,
     /// BLAKE3 digest of the canonical page representation.
     pub response_digest: String,
+}
+
+impl CachedProviderPage {
+    /// Construct an envelope with the same canonical digest used during replay.
+    pub fn from_page(request_key: String, page: ProviderPage) -> Result<Self, ProviderError> {
+        let response_digest = provider_page_digest(&page)?;
+        let envelope = Self {
+            request_key,
+            page,
+            response_digest,
+        };
+        envelope.validate_for_key(&envelope.request_key)?;
+        Ok(envelope)
+    }
+
+    /// Reject a page with a mismatched request key, invalid contract or changed bytes.
+    pub fn validate_for_key(&self, key: &str) -> Result<(), ProviderError> {
+        if self.request_key != key {
+            return Err(ProviderError::Cache(
+                "cached provider page is bound to a different request key".to_owned(),
+            ));
+        }
+        self.page.validate().map_err(|error| {
+            ProviderError::Cache(format!("cached provider page is invalid: {error}"))
+        })?;
+        if provider_page_digest(&self.page)? != self.response_digest {
+            return Err(ProviderError::Cache(
+                "cached provider page failed its response digest check".to_owned(),
+            ));
+        }
+        Ok(())
+    }
 }
 
 /// In-memory cache for deterministic tests and single-process replay.
@@ -733,20 +765,7 @@ impl ProviderRegistry {
                 timeout_seconds: request.policy.timeout_seconds,
             })??
         {
-            if cached.request_key != cache_key {
-                return Err(ProviderError::Cache(
-                    "cached provider page is bound to a different request key".to_owned(),
-                ));
-            }
-            cached.page.validate().map_err(|error| {
-                ProviderError::Cache(format!("cached provider page is invalid: {error}"))
-            })?;
-            let actual_digest = provider_page_digest(&cached.page)?;
-            if actual_digest != cached.response_digest {
-                return Err(ProviderError::Cache(
-                    "cached provider page failed its response digest check".to_owned(),
-                ));
-            }
+            cached.validate_for_key(cache_key)?;
             warnings.push(format!("provider page replayed from cache `{cache_key}`"));
             return Ok((cached.page, true, false));
         }
@@ -816,11 +835,10 @@ impl ProviderRegistry {
                             )?,
                             cache.put(
                                 cache_key,
-                                &CachedProviderPage {
-                                    request_key: cache_key.to_owned(),
-                                    response_digest: provider_page_digest(&page)?,
-                                    page: page.clone(),
-                                },
+                                &CachedProviderPage::from_page(
+                                    cache_key.to_owned(),
+                                    page.clone(),
+                                )?,
                             ),
                         )
                         .await
