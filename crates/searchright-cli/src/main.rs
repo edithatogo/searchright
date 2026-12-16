@@ -13,7 +13,7 @@
 
 use std::{
     fs::{self, OpenOptions},
-    io::{self, Write},
+    io::{self, Read, Write},
     path::{Path, PathBuf},
     process::ExitCode,
 };
@@ -206,6 +206,9 @@ enum Command {
     ValidateLivingLineage { input: PathBuf },
     /// Build RO-Crate and W3C PROV-compatible exports.
     Provenance { input: PathBuf },
+    /// Verify retained Europe PMC request, response and record bindings locally.
+    #[command(hide = true)]
+    VerifySourceEvidence { input: PathBuf },
     /// Rank records transparently for prioritisation only.
     Rank {
         input: PathBuf,
@@ -451,6 +454,8 @@ enum ReportCommand {
     },
     /// Build RO-Crate and W3C PROV-compatible exports.
     Provenance { input: PathBuf },
+    /// Verify retained Europe PMC request, response and record bindings locally.
+    VerifySourceEvidence { input: PathBuf },
     /// Render stable accessible diagnostics without ANSI-dependent output.
     RenderDiagnostics {
         input: PathBuf,
@@ -639,6 +644,7 @@ const fn command_stage(command: &Command) -> &'static str {
         Command::LivingDiff { .. } => "living-diff",
         Command::ValidateLivingLineage { .. } => "validate-living-lineage",
         Command::Provenance { .. } => "provenance",
+        Command::VerifySourceEvidence { .. } => "verify-source-evidence",
         Command::Rank { .. } => "rank",
         Command::InspectContent { .. } => "inspect-content",
         Command::RenderDiagnostics { .. } => "render-diagnostics",
@@ -842,6 +848,9 @@ fn canonical_command(command: Command) -> Command {
         Command::Report { command } => match command {
             ReportCommand::Prisma { input, format } => Command::Prisma { input, format },
             ReportCommand::Provenance { input } => Command::Provenance { input },
+            ReportCommand::VerifySourceEvidence { input } => {
+                Command::VerifySourceEvidence { input }
+            }
             ReportCommand::RenderDiagnostics { input, format } => {
                 Command::RenderDiagnostics { input, format }
             }
@@ -1065,6 +1074,23 @@ fn execute(command: Command) -> Result<()> {
                 &provenance.events,
             )?)?;
         }
+        Command::VerifySourceEvidence { input } => {
+            let evidence = read_source_evidence(&input)?;
+            let runtime = tokio::runtime::Builder::new_current_thread()
+                .enable_time()
+                .build()?;
+            runtime.block_on(SearchrightEngine::verify_retained_europe_pmc_source(
+                &evidence,
+            ))?;
+            print_json(&serde_json::json!({
+                "valid": true,
+                "verification_scope": "local_request_response_record_binding",
+                "transport_authenticated": false,
+                "receipt_id": evidence.receipt.receipt_id,
+                "pages_verified": evidence.exchanges.len(),
+                "records_verified": evidence.records.len(),
+            }))?;
+        }
         Command::Rank { input, query_term } => {
             let records: Vec<BibliographicRecord> = read_document(&input)?;
             print_json(&SearchrightEngine::rank_records(&records, &query_term)?)?;
@@ -1280,6 +1306,18 @@ fn emit_operation_error(stage: &str, error: &anyhow::Error) -> ExitCode {
     });
     eprintln!("{envelope}");
     ExitCode::from(3)
+}
+
+fn read_source_evidence(path: &Path) -> Result<searchright::RetainedSourceEvidence> {
+    const MAX_INPUT_BYTES: u64 = 64 * 1024 * 1024;
+    let mut content = Vec::new();
+    fs::File::open(path)?
+        .take(MAX_INPUT_BYTES + 1)
+        .read_to_end(&mut content)?;
+    if u64::try_from(content.len()).unwrap_or(u64::MAX) > MAX_INPUT_BYTES {
+        bail!("retained source evidence exceeds the input byte limit");
+    }
+    serde_json::from_slice(&content).context("invalid retained source evidence JSON")
 }
 
 fn read_document<T: serde::de::DeserializeOwned>(path: &Path) -> Result<T> {

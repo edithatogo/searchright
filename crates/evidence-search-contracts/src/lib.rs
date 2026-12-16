@@ -11,6 +11,7 @@ mod provider;
 mod query;
 mod record;
 mod schema;
+mod transcript;
 
 pub use audit::{Actor, AuditEvent, AuditEventDraft};
 pub use provider::{
@@ -28,6 +29,10 @@ pub use query::{
 pub use record::{BibliographicRecord, RecordIdentifiers, RecordKind};
 pub use schema::{
     RustOwnedSchema, RustSchemaParityScope, rust_owned_schemas, rust_schema_parity_scope,
+};
+
+pub use transcript::{
+    TLS_TRANSCRIPT_COMMITMENT_VERSION, TlsTranscriptCommitment, compute_response_merkle_root,
 };
 
 /// Compatibility contract family retained for the 0.1 wire generation.

@@ -13,5 +13,6 @@ pub use native::{NATIVE_PARSER_VERSION, parse_native_semantic_strategy, parse_na
 pub use provider::{
     CachedProviderPage, ExecutionResult, MemoryPageCache, PageCache, PageExecutionContext,
     ProviderError, ProviderMode, ProviderRegistry, RecoveryReservation, SearchProvider,
-    canonical_record_digest, validate_resolved_endpoint_addresses,
+    canonical_record_digest, source_request_digest, validate_resolved_endpoint_addresses,
+    verify_source_receipt_inputs,
 };
