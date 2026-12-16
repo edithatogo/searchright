@@ -175,3 +175,27 @@ bounded supporting checks. A subsequent receiving
 `cargo vet --locked --frozen --no-minimize-exemptions` and governance check
 remain required. A successful build alone would not satisfy the review, and
 this single audit cannot clear the repository's remaining admission debt.
+
+## Receiving resolver diagnostic — 16 December 2026
+
+After source review and an independent checker rerun, the exact full audit was
+recorded with explicit AI attribution. A SHA256-verified official Cargo Vet
+**0.10.5** binary compared isolated copies of the unchanged all-features locked
+workspace store before and after this one addition. Both checks used
+`--locked --frozen --no-minimize-exemptions --no-registry-suggestions`; no peer
+imports or exemptions changed.
+
+The diagnostic failure set decreased from **20 to 19 exact versions**. The only
+resolved entry was `unicode-general-category 1.1.0` for `safe-to-deploy`; no new
+failures appeared. The resolver's `explain-audit` command also selected this
+exact full audit. Both complete checks still failed. This comparison retains
+the existing exemptions for diagnosis and does not validate the **218 expired
+approvals**. It is not the exemption-free review backlog count.
+
+The repository CI pins Cargo Vet **0.10.2**, whose receiving execution for this
+batch remains pending. The diagnostic tool version is recorded and is not
+substituted for that CI gate. The complete before/after results, input/tool
+hashes, flags and limitations are in
+[the resolver receipt](../../verification/receipts/track-16-unicode-source-audit-2026-12-16.json).
+No exemption retirement, expiry renewal, full-graph qualification or track
+closure follows from this one resolved source-audit gap.
