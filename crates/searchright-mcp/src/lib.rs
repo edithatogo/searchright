@@ -1732,6 +1732,25 @@ impl ServerHandler for SearchrightServer {
         let mut tools = self.advertised_tools();
         if context.protocol_version() == Some(ProtocolVersion::V_2025_11_25) {
             tools.retain(|tool| !requires_current_effect_protocol(&tool.name));
+            for tool in &mut tools {
+                if let Some(schema) = &tool.output_schema
+                    && schema.get("type").and_then(serde_json::Value::as_str) == Some("array")
+                {
+                    // The 2025-11-25 era requires object-root structured content.
+                    // The current-era schema remains the original canonical array.
+                    let properties =
+                        serde_json::json!({"items": serde_json::Value::Object((**schema).clone())});
+                    let required = serde_json::json!(["items"]);
+                    let envelope = object_schema(Some(&properties), Some(&required), None);
+                    let serde_json::Value::Object(envelope) = envelope else {
+                        return Err(McpError::internal_error(
+                            "legacy schema projection failed",
+                            None,
+                        ));
+                    };
+                    tool.output_schema = Some(Arc::new(envelope));
+                }
+            }
         }
         Ok(ListToolsResult::with_all_items(tools)
             .with_ttl_ms(60_000)
@@ -1899,8 +1918,37 @@ impl ServerHandler for SearchrightServer {
             );
             return Ok(CallToolResponse::Task(CreateTaskResult::new(task)));
         }
+        let legacy_array = context.protocol_version() == Some(ProtocolVersion::V_2025_11_25)
+            && output_schema_registry()
+                .schemas
+                .get(request.name.as_ref())
+                .and_then(|schema| schema.get("type"))
+                .and_then(serde_json::Value::as_str)
+                == Some("array");
         let call = rmcp::handler::server::tool::ToolCallContext::new(self, request, context);
-        self.tool_router.call(call).await
+        let mut response = self.tool_router.call(call).await?;
+        if legacy_array
+            && let CallToolResponse::Complete(result) = &mut response
+            && !result.is_error.unwrap_or(false)
+        {
+            let value = result.structured_content.take().ok_or_else(|| {
+                McpError::internal_error("legacy array result omitted structured content", None)
+            })?;
+            if !value.is_array() {
+                return Err(McpError::internal_error(
+                    "legacy array result is not an array",
+                    None,
+                ));
+            }
+            // The canonical result was validated before projection by json_success.
+            let wrapped = serde_json::json!({"items": value});
+            let text = serde_json::to_string(&wrapped).map_err(|_| {
+                McpError::internal_error("legacy result serialization failed", None)
+            })?;
+            result.structured_content = Some(wrapped);
+            result.content = vec![ContentBlock::text(text)];
+        }
+        Ok(response)
     }
 
     async fn get_task(
@@ -3310,6 +3358,121 @@ fn invalid_params(message: String) -> McpError {
 #[cfg(test)]
 mod tests {
     use super::*;
+    use rmcp::model::{
+        CallToolRequestParams, ClientCapabilities, ClientConfig, ErrorCode, Implementation,
+    };
+
+    async fn call_legacy_array_fixture(
+        result: CallToolResult,
+    ) -> anyhow::Result<Result<CallToolResponse, rmcp::service::ServiceError>> {
+        let mut handler = SearchrightServer::default();
+        let route = handler
+            .tool_router
+            .map
+            .get_mut("list_providers")
+            .ok_or_else(|| anyhow::anyhow!("missing list_providers route"))?;
+        // A test-only producer lets the real legacy adapter reject malformed
+        // successes independently of the canonical json_success validator.
+        route.call = Arc::new(move |_| {
+            let result = result.clone();
+            Box::pin(async move { Ok(CallToolResponse::Complete(result)) })
+        });
+        let (server_transport, client_transport) = tokio::io::duplex(64 * 1024);
+        let server = tokio::spawn(async move {
+            let service = handler.serve(server_transport).await?;
+            service.waiting().await?;
+            anyhow::Ok(())
+        });
+        let client = ClientConfig::new(
+            ClientCapabilities::default(),
+            Implementation::new("track16-legacy-array-test", "1.0.0"),
+        )
+        .with_protocol_version(ProtocolVersion::V_2025_11_25)
+        .serve(client_transport)
+        .await?;
+        let response = tokio::time::timeout(
+            Duration::from_secs(5),
+            client
+                .peer()
+                .call_tool_once(CallToolRequestParams::new("list_providers")),
+        )
+        .await;
+        client.cancel().await?;
+        server.await??;
+        Ok(response?)
+    }
+
+    #[tokio::test]
+    async fn legacy_array_projection_rejects_missing_structured_content() -> anyhow::Result<()> {
+        let mut result = CallToolResult::structured(serde_json::json!([]));
+        result.structured_content = None;
+
+        let Err(rmcp::service::ServiceError::McpError(error)) =
+            call_legacy_array_fixture(result).await?
+        else {
+            anyhow::bail!("legacy adapter accepted a success without structuredContent")
+        };
+        assert_eq!(error.code, ErrorCode::INTERNAL_ERROR);
+        assert_eq!(
+            error.message,
+            "legacy array result omitted structured content"
+        );
+        assert!(error.data.is_none());
+        Ok(())
+    }
+
+    #[tokio::test]
+    async fn legacy_array_projection_rejects_non_array_structured_content() -> anyhow::Result<()> {
+        let result = CallToolResult::structured(serde_json::json!({"unexpected": "object"}));
+
+        let Err(rmcp::service::ServiceError::McpError(error)) =
+            call_legacy_array_fixture(result).await?
+        else {
+            anyhow::bail!("legacy adapter accepted an object for an array tool")
+        };
+        assert_eq!(error.code, ErrorCode::INTERNAL_ERROR);
+        assert_eq!(error.message, "legacy array result is not an array");
+        assert!(error.data.is_none());
+        Ok(())
+    }
+
+    #[tokio::test]
+    async fn legacy_array_projection_preserves_governed_tool_errors() -> anyhow::Result<()> {
+        let expected = tool_error("test-only provider rejection".to_owned());
+        let CallToolResponse::Complete(result) =
+            call_legacy_array_fixture(expected.clone()).await??
+        else {
+            anyhow::bail!("legacy adapter returned an incomplete tool response")
+        };
+        assert_eq!(result.content, expected.content);
+        assert_eq!(result.meta, expected.meta);
+        assert_eq!(result.is_error, Some(true));
+        assert!(result.structured_content.is_none());
+        assert!(result.result_type.is_none(), "legacy wire omits resultType");
+        Ok(())
+    }
+
+    #[tokio::test]
+    async fn legacy_array_projection_emits_matching_text_and_structured_envelopes()
+    -> anyhow::Result<()> {
+        let original = SearchrightServer::default().list_providers()?;
+        let items = original
+            .structured_content
+            .clone()
+            .ok_or_else(|| anyhow::anyhow!("provider fixture omitted structuredContent"))?;
+        assert!(items.is_array());
+        let expected = serde_json::json!({"items": items});
+        let CallToolResponse::Complete(result) = call_legacy_array_fixture(original).await?? else {
+            anyhow::bail!("legacy adapter returned an incomplete tool response")
+        };
+        assert_eq!(result.is_error, Some(false));
+        assert_eq!(result.structured_content, Some(expected.clone()));
+        assert_eq!(
+            result.content,
+            vec![ContentBlock::text(serde_json::to_string(&expected)?)],
+        );
+        Ok(())
+    }
 
     fn temporary_test_directory(label: &str) -> PathBuf {
         static NEXT_DIRECTORY: AtomicUsize = AtomicUsize::new(0);

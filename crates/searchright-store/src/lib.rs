@@ -19,7 +19,9 @@ use searchright_screening::{ScreeningBoard, is_exclusion_decision};
 use serde::{Deserialize, Serialize};
 
 mod lifecycle;
+mod page_cache;
 pub use lifecycle::{LifecycleStoreReceipt, ManagedObjectReceipt};
+pub use page_cache::FilePageCache;
 
 /// Filesystem-backed review store.
 #[derive(Debug, Clone)]
