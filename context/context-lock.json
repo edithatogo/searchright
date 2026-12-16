@@ -188,8 +188,8 @@
     },
     {
       "path": "verification/gate-catalog.json",
-      "sha256": "e9ca77440118666efed74028a6857981044c112566e08b74a670f6f5bb2be341",
-      "size": 56657
+      "sha256": "0bf01469c9aa3691c261410bd2c0832dddfe610caca276ae5311ef1661b81f45",
+      "size": 55297
     },
     {
       "path": "verification/harness-matrix.json",

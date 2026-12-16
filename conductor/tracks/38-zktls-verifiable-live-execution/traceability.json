@@ -22,7 +22,6 @@
       ],
       "implementation_symbols": [],
       "deterministic_tests": [
-        null,
         "python scripts/check_traceability.py"
       ],
       "evidence_receipts": [
@@ -48,7 +47,6 @@
       ],
       "implementation_symbols": [],
       "deterministic_tests": [
-        null,
         "python scripts/check_traceability.py"
       ],
       "evidence_receipts": [
@@ -74,7 +72,6 @@
       ],
       "implementation_symbols": [],
       "deterministic_tests": [
-        null,
         "python scripts/check_traceability.py"
       ],
       "evidence_receipts": [
@@ -100,7 +97,6 @@
       ],
       "implementation_symbols": [],
       "deterministic_tests": [
-        null,
         "python scripts/check_traceability.py"
       ],
       "evidence_receipts": [
@@ -126,7 +122,6 @@
       ],
       "implementation_symbols": [],
       "deterministic_tests": [
-        null,
         "python scripts/check_traceability.py"
       ],
       "evidence_receipts": [
@@ -152,7 +147,6 @@
       ],
       "implementation_symbols": [],
       "deterministic_tests": [
-        null,
         "python scripts/check_traceability.py"
       ],
       "evidence_receipts": [
