@@ -32,6 +32,13 @@ GitHub issue key: `track-39`. Each numbered phase maps to the same-numbered nati
   - [x] `python scripts/check_traceability.py`
 - [x] Record machine-readable evidence without promoting compiler, live or external claims.
 
+## Bounded model candidate (2026-12-16)
+
+The [bounded literal-field model candidate](bounded-model-candidate.md) records a
+concrete source increment, its independent tests, resource bounds and remaining
+original acceptance gates. It does not close an assertion, authorize provider
+equivalence, or narrow SR-095.
+
 ## Phase 3: Higher-evidence gates
 
 <!-- github-subissue-key: track-39-phase-3 -->
