@@ -561,6 +561,7 @@ impl ProviderRegistry {
 
         let mut records = Vec::new();
         let mut visited_cursors = BTreeSet::new();
+        let started_from_first_page = request.cursor.is_none();
         let mut pages = 0_u32;
         let mut cache_hits = 0_u32;
         let mut cache_writes = 0_u32;
@@ -607,6 +608,20 @@ impl ProviderRegistry {
             pages += 1;
             cache_hits = cache_hits.saturating_add(u32::from(cache_hit));
             cache_writes = cache_writes.saturating_add(u32::from(cache_write));
+
+            // Some providers echo the last cursor on an empty terminal page.
+            // Accept only a count-reconciled run that began at the first page.
+            if started_from_first_page
+                && request.cursor.is_some()
+                && page.next_cursor == request.cursor
+                && page.records.is_empty()
+                && page.total_available == Some(usize_to_u64(records.len()))
+            {
+                warnings.push(
+                    "empty terminal cursor echo reconciled with provider-reported total".to_owned(),
+                );
+                break;
+            }
 
             let mut records_truncated = false;
             for record in page.records {
@@ -1183,6 +1198,10 @@ mod tests {
         has_next_page: bool,
     }
 
+    struct TerminalEchoFixture {
+        total: u64,
+    }
+
     struct CountingLive {
         calls: Arc<AtomicUsize>,
         endpoint: String,
@@ -1404,6 +1423,35 @@ mod tests {
     }
 
     #[async_trait]
+    impl SearchProvider for TerminalEchoFixture {
+        fn manifest(&self) -> ProviderManifest {
+            EmptyFixture.manifest()
+        }
+
+        fn mode(&self) -> ProviderMode {
+            ProviderMode::Fixture
+        }
+
+        fn endpoint_label(&self) -> Option<String> {
+            None
+        }
+
+        async fn execute_page(
+            &self,
+            request: &SearchRequest,
+        ) -> Result<ProviderPage, ProviderError> {
+            let mut page = if request.cursor.is_none() {
+                RecordFixture.execute_page(request).await?
+            } else {
+                EmptyFixture.execute_page(request).await?
+            };
+            page.next_cursor = Some("next-page".to_owned());
+            page.total_available = Some(self.total);
+            Ok(page)
+        }
+    }
+
+    #[async_trait]
     impl SearchProvider for CountingLive {
         fn manifest(&self) -> ProviderManifest {
             ProviderManifest {
@@ -1553,6 +1601,36 @@ mod tests {
     #[tokio::test]
     async fn record_budget_within_page_overflow_warns_once() -> Result<(), ProviderError> {
         assert_record_budget_warning(true, true, 1).await
+    }
+
+    #[tokio::test]
+    async fn reconciled_empty_terminal_cursor_echo_completes() -> Result<(), ProviderError> {
+        let mut registry = ProviderRegistry::new();
+        registry.register(Arc::new(TerminalEchoFixture { total: 1 }))?;
+        let mut bounded = request();
+        bounded.policy.max_pages = 3;
+        let result = registry.execute("empty", bounded, "fixture").await?;
+        assert_eq!(result.records.len(), 1);
+        assert_eq!(result.receipt.pages_retrieved, 2);
+        assert!(result.receipt.warnings.iter().any(|warning| {
+            warning == "empty terminal cursor echo reconciled with provider-reported total"
+        }));
+        Ok(())
+    }
+
+    #[tokio::test]
+    async fn unreconciled_empty_cursor_echo_fails_closed() -> Result<(), ProviderError> {
+        let mut registry = ProviderRegistry::new();
+        registry.register(Arc::new(TerminalEchoFixture { total: 2 }))?;
+        let mut bounded = request();
+        bounded.policy.max_pages = 3;
+        let result = registry.execute("empty", bounded, "fixture").await;
+        assert!(matches!(
+            result,
+            Err(ProviderError::Upstream { message, .. })
+                if message == "provider repeated a pagination cursor"
+        ));
+        Ok(())
     }
 
     #[tokio::test]
