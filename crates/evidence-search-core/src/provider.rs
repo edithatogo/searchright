@@ -677,6 +677,19 @@ impl ProviderRegistry {
             }
         }
 
+        // A provider-qualified record identity must occur at most once in this
+        // source run. Never silently drop an observation or issue a success
+        // receipt for overlapping pages; distinct sources remain separate.
+        let mut emitted = BTreeSet::new();
+        for record in &records {
+            if !emitted.insert(&record.record_id) {
+                return Err(ProviderError::Upstream {
+                    provider: provider_id.to_owned(),
+                    message: "provider repeated a record identity across pages".to_owned(),
+                });
+            }
+        }
+
         let executed_at = OffsetDateTime::now_utc().format(&Rfc3339)?;
         let query_hash = {
             let bytes = serde_json::to_vec(&request_fingerprint)?;
@@ -1213,6 +1226,8 @@ mod tests {
         has_next_page: bool,
     }
 
+    struct DuplicateRecordFixture;
+
     struct TerminalEchoFixture {
         total: u64,
     }
@@ -1438,6 +1453,31 @@ mod tests {
     }
 
     #[async_trait]
+    impl SearchProvider for DuplicateRecordFixture {
+        fn manifest(&self) -> ProviderManifest {
+            EmptyFixture.manifest()
+        }
+
+        fn mode(&self) -> ProviderMode {
+            ProviderMode::Fixture
+        }
+
+        fn endpoint_label(&self) -> Option<String> {
+            None
+        }
+
+        async fn execute_page(
+            &self,
+            request: &SearchRequest,
+        ) -> Result<ProviderPage, ProviderError> {
+            let mut page = RecordFixture.execute_page(request).await?;
+            page.next_cursor = request.cursor.is_none().then(|| "next-page".to_owned());
+            page.total_available = Some(2);
+            Ok(page)
+        }
+    }
+
+    #[async_trait]
     impl SearchProvider for TerminalEchoFixture {
         fn manifest(&self) -> ProviderManifest {
             EmptyFixture.manifest()
@@ -1645,6 +1685,28 @@ mod tests {
             Err(ProviderError::Upstream { message, .. })
                 if message == "provider repeated a pagination cursor"
         ));
+        Ok(())
+    }
+
+    #[tokio::test]
+    async fn overlapping_pages_cannot_emit_a_successful_receipt() -> Result<(), ProviderError> {
+        let cache = Arc::new(MemoryPageCache::new());
+        let mut registry = registry_with_cache(cache.clone(), "duplicate-page-fixture");
+        registry.register(Arc::new(DuplicateRecordFixture))?;
+        let mut bounded = request();
+        bounded.policy.cache_write_enabled = true;
+        for _ in 0..2 {
+            let result = registry
+                .execute("empty", bounded.clone(), "fixture")
+                .await;
+            assert!(matches!(
+                result,
+                Err(ProviderError::Upstream { provider, message })
+                    if provider == "empty"
+                        && message == "provider repeated a record identity across pages"
+            ));
+        }
+        assert_eq!(cache.len().await, 2);
         Ok(())
     }
 
