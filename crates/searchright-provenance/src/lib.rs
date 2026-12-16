@@ -3,7 +3,10 @@
 #![forbid(unsafe_code)]
 
 use schemars::JsonSchema;
-use searchright_contracts::{AuditEvent, BibliographicRecord, ContractError, ReviewPlan, SearchRequest, SourceReceipt, TlsTranscriptCommitment};
+use searchright_contracts::{
+    AuditEvent, BibliographicRecord, ContractError, ReviewPlan, SearchRequest, SourceReceipt,
+    TlsTranscriptCommitment,
+};
 use serde::{Deserialize, Serialize};
 use serde_json::{Value, json};
 use std::collections::{BTreeMap, BTreeSet};

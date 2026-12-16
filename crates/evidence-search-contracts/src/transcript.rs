@@ -164,7 +164,9 @@ fn credential_mask_ranges(request: &[u8]) -> Result<Vec<(usize, usize)>, Contrac
     if !request.is_ascii() || request.len() > 1024 * 1024 {
         return Err(redaction_error());
     }
-    let framed = request.strip_suffix("\r\n\r\n").ok_or_else(redaction_error)?;
+    let framed = request
+        .strip_suffix("\r\n\r\n")
+        .ok_or_else(redaction_error)?;
     let mut lines = framed.split("\r\n");
     let first = lines.next().ok_or_else(redaction_error)?;
     let target = first
@@ -173,7 +175,9 @@ fn credential_mask_ranges(request: &[u8]) -> Result<Vec<(usize, usize)>, Contrac
         .ok_or_else(redaction_error)?;
     if !target.starts_with('/')
         || target.starts_with("//")
-        || target.bytes().any(|byte| byte.is_ascii_control() || byte == b' ' || byte == b'#')
+        || target
+            .bytes()
+            .any(|byte| byte.is_ascii_control() || byte == b' ' || byte == b'#')
     {
         return Err(redaction_error());
     }
@@ -183,7 +187,9 @@ fn credential_mask_ranges(request: &[u8]) -> Result<Vec<(usize, usize)>, Contrac
         for field in query.split('&') {
             let (name, value) = field.split_once('=').ok_or_else(redaction_error)?;
             if name.is_empty()
-                || !name.bytes().all(|byte| byte.is_ascii_alphanumeric() || byte == b'_')
+                || !name
+                    .bytes()
+                    .all(|byte| byte.is_ascii_alphanumeric() || byte == b'_')
             {
                 return Err(redaction_error());
             }
@@ -199,7 +205,9 @@ fn credential_mask_ranges(request: &[u8]) -> Result<Vec<(usize, usize)>, Contrac
     for line in lines {
         let (name, value) = line.split_once(':').ok_or_else(redaction_error)?;
         if name.is_empty()
-            || !name.bytes().all(|byte| byte.is_ascii_alphanumeric() || byte == b'-')
+            || !name
+                .bytes()
+                .all(|byte| byte.is_ascii_alphanumeric() || byte == b'-')
             || value.bytes().any(|byte| byte.is_ascii_control())
         {
             return Err(redaction_error());
@@ -220,9 +228,7 @@ fn credential_mask_ranges(request: &[u8]) -> Result<Vec<(usize, usize)>, Contrac
                 value_start + trimmed.len() - credential.len(),
                 credential,
             )?;
-        } else if name.eq_ignore_ascii_case("x-api-key")
-            || name.eq_ignore_ascii_case("cookie")
-        {
+        } else if name.eq_ignore_ascii_case("x-api-key") || name.eq_ignore_ascii_case("cookie") {
             push_mask(&mut ranges, value_start, trimmed)?;
         }
         offset += line.len() + 2;
@@ -280,10 +286,15 @@ mod tests {
 
     #[test]
     fn redactions_are_confined_to_complete_credential_values() -> Result<(), ContractError> {
-        let request = b"GET /search?term=example&api_key=*** HTTP/1.1\r\nAuthorization: Bearer ****\r\n\r\n";
-        let first = request.windows(3).position(|part| part == b"***")
+        let request =
+            b"GET /search?term=example&api_key=*** HTTP/1.1\r\nAuthorization: Bearer ****\r\n\r\n";
+        let first = request
+            .windows(3)
+            .position(|part| part == b"***")
             .ok_or_else(redaction_error)?;
-        let second = request.windows(4).position(|part| part == b"****")
+        let second = request
+            .windows(4)
+            .position(|part| part == b"****")
             .ok_or_else(redaction_error)?;
         assert_eq!(
             credential_mask_ranges(request)?,
@@ -291,7 +302,9 @@ mod tests {
         );
         let query_mask = b"GET /search?term=*** HTTP/1.1\r\n\r\n";
         assert!(credential_mask_ranges(query_mask)?.is_empty());
-        let query_start = query_mask.windows(3).position(|part| part == b"***")
+        let query_start = query_mask
+            .windows(3)
+            .position(|part| part == b"***")
             .ok_or_else(redaction_error)?;
         let commitment = TlsTranscriptCommitment {
             protocol_version: TLS_TRANSCRIPT_COMMITMENT_VERSION.to_owned(),
@@ -304,7 +317,11 @@ mod tests {
             notary_signature_hex: None,
             redacted_byte_ranges: vec![(query_start, query_start + 3)],
         };
-        assert!(commitment.verify_retained_bytes(query_mask, b"abc").is_err());
+        assert!(
+            commitment
+                .verify_retained_bytes(query_mask, b"abc")
+                .is_err()
+        );
         for bad in [
             &b"GET /search?api_key=unmasked HTTP/1.1\r\n\r\n"[..],
             &b"GET /search HTTP/1.1\r\nAuthorization: Bearer unmasked\r\n\r\n"[..],

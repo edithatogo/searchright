@@ -1,5 +1,5 @@
 use std::{
-    collections::BTreeMap,
+    collections::{BTreeMap, BTreeSet},
     future::Future,
     net::{IpAddr, Ipv4Addr, Ipv6Addr},
     sync::{
@@ -979,7 +979,7 @@ pub fn verify_source_receipt_inputs(
             "retained request or record sequence does not match source receipt".to_owned(),
         ));
     }
-    let mut identities = std::collections::BTreeSet::new();
+    let mut identities = BTreeSet::new();
     for record in records {
         if record.source_receipt_id != receipt.receipt_id
             || record.validate().is_err()

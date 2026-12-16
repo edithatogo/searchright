@@ -8,7 +8,8 @@ use searchright_contracts::{
 use searchright_provenance::verify_retained_source_evidence;
 
 #[test]
-fn retained_source_evidence_checks_receipt_inputs_and_provider() -> Result<(), Box<dyn std::error::Error>> {
+fn retained_source_evidence_checks_receipt_inputs_and_provider()
+-> Result<(), Box<dyn std::error::Error>> {
     let mut receipt: SourceReceipt = noyalib::from_str(include_str!(
         "../../../contracts/examples/source-receipt.yaml"
     ))?;
