@@ -9,9 +9,9 @@ Canonical task state: **open evidence or implementation task**.
 
 - [ ] **41.4 — Full-replay equivalence versus incremental results**
   - Prerequisite: 41.3; property tests and explicit ordering semantics.
-  - Acceptance: cargo test --locked -p searchright-living.
-  - Verification: `undefined`.
-  - Record input/output revisions and test evidence before completion.
+  - Acceptance command: `cargo test --locked -p searchright-living`.
+  - Verification: pending exact-head acceptance and any applicable live, consumer or external evidence.
+  - Preserve tested input/output revisions, outcomes and blockers; source presence does not establish live or external evidence.
 
 ## Completion and evidence contract
 

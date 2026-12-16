@@ -6,7 +6,7 @@ Conductor plan: `conductor/tracks/41-salsa-incremental-living-reviews/plan.md`
 
 ## Task subissues
 
-- [ ] T01: Implement the new scope and bind assertions to actual source symbols. (`track-41-phase-1-task-01`)
+- [ ] T01: Implement every acceptance assertion with source symbols, tests and explicit evidence boundaries. (`track-41-phase-1-task-01`)
 
 ## Evidence rule
 

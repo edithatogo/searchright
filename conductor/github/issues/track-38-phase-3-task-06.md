@@ -9,9 +9,9 @@ Canonical task state: **open evidence or implementation task**.
 
 - [ ] **38.6 — Authorised two-source live run and independent retained-input replay**
   - Prerequisite: 38.5, rights and access; externally checked redacted receipts.
-  - Acceptance: ./scripts/verify.sh.
-  - Verification: `undefined`.
-  - Preserve the tested input/output revisions, outcomes and blockers; do not promote source presence to live or external evidence.
+  - Acceptance command: `./scripts/verify.sh`.
+  - Verification: pending exact-head acceptance and any applicable live, consumer or external evidence.
+  - Preserve tested input/output revisions, outcomes and blockers; source presence does not establish live or external evidence.
 
 ## Completion and evidence contract
 

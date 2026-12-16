@@ -127,3 +127,75 @@ fn full_schema_validation_is_not_claimed() -> Result<(), CslCorpusError> {
     );
     Ok(())
 }
+
+#[test]
+fn duplicate_members_are_rejected_before_canonicalisation() {
+    for input in [
+        r#"[{"id":"a","id":"b","type":"report"}]"#,
+        r#"[{"id":"a","type":"report","type":"article-journal"}]"#,
+        r#"[{"id":"a","type":"report","title":"first","title":"second"}]"#,
+        r#"[{"id":"a","type":"report","custom":{"source_id":"first","source_id":"second"}}]"#,
+        r#"[{"id":"a","type":"report","author":[{"family":"first","family":"second"}]}]"#,
+        r#"[{"id":"a","\u0069d":"b","type":"report"}]"#,
+    ] {
+        let result = canonical_csl_bibliography(input);
+        assert!(
+            matches!(result, Err(CslCorpusError::Json(ref error)) if error.to_string().contains("duplicate JSON member"))
+        );
+    }
+}
+
+#[test]
+fn duplicate_member_errors_do_not_disclose_the_member_name() {
+    let result = canonical_csl_bibliography(
+        r#"[{"id":"a","type":"report","custom":{"private-person":"first","private-person":"second"}}]"#,
+    );
+    assert!(
+        matches!(result, Err(CslCorpusError::Json(ref error)) if !error.to_string().contains("private-person"))
+    );
+}
+
+#[test]
+fn members_in_distinct_objects_remain_valid() -> Result<(), CslCorpusError> {
+    let output = canonical_csl_bibliography(
+        r#"[{"id":"a","type":"report","custom":{"x":1}},{"id":"b","type":"report","custom":{"x":2}}]"#,
+    )?;
+    assert_eq!(output.references.len(), 2);
+    Ok(())
+}
+
+#[test]
+fn numbers_outside_exact_integer_profile_are_rejected() {
+    for token in [
+        "1.0",
+        "1e0",
+        "0.123456789012345678901",
+        "18446744073709551616",
+        "-9223372036854775809",
+        "-0",
+        "-0.0",
+    ] {
+        let input = format!(r#"[{{"id":"a","type":"report","custom":{{"value":{token}}}}}]"#);
+        assert!(matches!(
+            canonical_csl_bibliography(&input),
+            Err(CslCorpusError::Json(_))
+        ));
+    }
+}
+
+#[test]
+fn exact_large_integer_metadata_is_preserved_without_f64_conversion() -> Result<(), CslCorpusError>
+{
+    let output = canonical_csl_bibliography(
+        r#"[{"id":"a","type":"report","custom":{"low":-9223372036854775808,"high":18446744073709551615,"above_f64":9007199254740993}}]"#,
+    )?;
+    assert_eq!(
+        serde_json::to_string(&output.references)?,
+        r#"[{"custom":{"above_f64":9007199254740993,"high":18446744073709551615,"low":-9223372036854775808},"id":"a","type":"report"}]"#,
+    );
+    let neighbour = canonical_csl_bibliography(
+        r#"[{"id":"a","type":"report","custom":{"low":-9223372036854775808,"high":18446744073709551615,"above_f64":9007199254740992}}]"#,
+    )?;
+    assert_ne!(output.revision, neighbour.revision);
+    Ok(())
+}

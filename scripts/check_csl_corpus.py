@@ -7,7 +7,10 @@ The original MIT-licensed upstream schema is pinned to commit
 https://github.com/citation-style-language/schema/blob/506040022f6c37846343edd36658b23e85b5b8ff/schemas/input/csl-data.json
 The adjacent LICENSE.txt preserves the upstream notice. The schema alone is
 not fully normative. Searchright additionally requires unique nonblank string
-IDs (the local whitespace check is conservative). The 32 MiB preflight limit
+IDs (the local whitespace check is conservative) and the same exact 64-bit
+integer numeric profile as the Rust identity boundary. Fractional, exponent,
+negative-zero and out-of-range number tokens are rejected, never rounded.
+The 32 MiB preflight limit
 is not a corpus-size limit for production Searchright. This gate never rewrites
 fields, computes the BLAKE3 corpus revision,
 asserts source rights, or accepts a downstream consumer.
@@ -17,7 +20,6 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
-import math
 from pathlib import Path
 from typing import Any
 
@@ -42,11 +44,15 @@ def unique_object(pairs: list[tuple[str, Any]]) -> dict[str, Any]:
     return result
 
 
-def finite_float(value: str) -> float:
-    parsed = float(value)
-    if not math.isfinite(parsed):
-        raise CorpusError("non-finite JSON number")
+def exact_integer(value: str) -> int:
+    parsed = int(value)
+    if value == "-0" or not -(2**63) <= parsed <= 2**64 - 1:
+        raise CorpusError("CSL identity requires exact 64-bit integer JSON numbers")
     return parsed
+
+
+def unsupported_number(_value: str) -> float:
+    raise CorpusError("CSL identity requires exact 64-bit integer JSON numbers")
 
 
 def check(raw: bytes) -> int:
@@ -65,8 +71,9 @@ def check(raw: bytes) -> int:
         data = json.loads(
             raw.decode("utf-8"),
             object_pairs_hook=unique_object,
-            parse_constant=finite_float,
-            parse_float=finite_float,
+            parse_int=exact_integer,
+            parse_constant=unsupported_number,
+            parse_float=unsupported_number,
         )
         # JSON escape sequences may decode to unpaired surrogates in Python.
         json.dumps(data, ensure_ascii=False, allow_nan=False).encode("utf-8")

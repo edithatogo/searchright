@@ -38,41 +38,41 @@ Source-level planning or implementation is not compiler, authorised live, real-c
 
 **Prerequisites:** Existing compiler fixtures; unsupported semantics explicit Unknown.
 
-**Acceptance:** cargo test --locked -p evidence-search-core.
+**Acceptance command:** `cargo test --locked -p evidence-search-core`.
 
-**Command:** `undefined`.
+**Verification:** Pending exact-head acceptance and applicable external evidence.
 
 ### 39.2: Semantic comparison classification under declared assumptions
 
 **Prerequisites:** 39.1; equivalence/broadening/narrowing/incomparable/unknown fixtures.
 
-**Acceptance:** cargo test --locked -p searchright-validation.
+**Acceptance command:** `cargo test --locked -p searchright-validation`.
 
-**Command:** `undefined`.
+**Verification:** Pending exact-head acceptance and applicable external evidence.
 
 ### 39.3: Property and metamorphic differential tests with verified witnesses
 
 **Prerequisites:** 39.2; independently evaluated counterexamples.
 
-**Acceptance:** cargo test --locked -p searchright-validation.
+**Acceptance command:** `cargo test --locked -p searchright-validation`.
 
-**Command:** `undefined`.
+**Verification:** Pending exact-head acceptance and applicable external evidence.
 
 ### 39.4: Measure OxiDD/SMT reuse against existing implementation, do not adopt without benefit
 
 **Prerequisites:** 39.3; memory, security, MSRV, licence, maintenance and parity report.
 
-**Acceptance:** cargo test --locked -p searchright-validation.
+**Acceptance command:** `cargo test --locked -p searchright-validation`.
 
-**Command:** `undefined`.
+**Verification:** Pending exact-head acceptance and applicable external evidence.
 
 ### 39.5: Held-out real expert strategies and known-study retention benchmark
 
 **Prerequisites:** 39.1–4, lawful source access and independent assessors.
 
-**Acceptance:** ./scripts/verify.sh.
+**Acceptance command:** `./scripts/verify.sh`.
 
-**Command:** `undefined`.
+**Verification:** Pending exact-head acceptance and applicable external evidence.
 
 
 Follow `conductor/refinements/38-44-search-scope-20261110.json` for task identity and sequence. Keep any optional integration outside the critical path and never advertise an untested source or a paper result.

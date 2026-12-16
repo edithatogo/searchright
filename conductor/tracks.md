@@ -6,7 +6,7 @@ dependencies, research studies and versioned outputs. Historical evidence and
 archived acceptance below remain historical; new planned modes are not current
 runtime claims. Do not generate a second phase/task hierarchy for this programme.
 
-Track status, implementation completeness and evidence level are separate. On 10 November 2026 the forward scopes 38–44 were reconciled to systematic searching; historical stable slugs and issue keys remain unchanged. All seven tracks retain open acceptance gates, so none is eligible for archival.
+Track status, implementation completeness and evidence level are separate.
 `scaffolded` and `partially_implemented` prevent path presence from being
 misrepresented as completed behaviour; `traceability.json` owns assertion-level claims.
 
@@ -17,13 +17,13 @@ an explicit, approval-gated apply receipt exists.
 
 | ID | Track | Horizon | Status | Implementation | Evidence | Outcome |
 | --- | --- | --- | --- | --- | --- | --- |
-| 38 | [Bounded live search, recovery and source receipts](tracks/38-zktls-verifiable-live-execution/spec.md) | mature | scaffolded | scaffolded | source_verified | Search-specific delivery; downstream TLSNotary optional and must be real notary evidence, not local Merkle/hash claims. |
-| 39 | [Conditional dialect semantics and translation fidelity](tracks/39-smt-query-equivalence-calculus/spec.md) | mature | scaffolded | scaffolded | source_verified | Search-specific delivery; downstream A BDD proof is never itself proof of live database retrieval equivalence. |
-| 40 | [Canonical CSL-JSON and downstream consumer interoperability](tracks/40-martingale-conformal-stopping/spec.md) | mature | partially_implemented | partially_implemented | source_verified | Search-specific delivery; downstream ASReview screening/stopping and bibliometric network analysis remain downstream. |
-| 41 | [Temporal acquisition and versioned living-search corpora](tracks/41-salsa-incremental-living-reviews/spec.md) | mature | scaffolded | scaffolded | source_verified | Search-specific delivery; downstream Salsa and DVC are optional; fresh live source observation is never inferred from cache. |
-| 42 | [Search provenance, integrity notices and independent evidence packages](tracks/42-subdocument-entailment-retraction/spec.md) | mature | scaffolded | scaffolded | source_verified | Search-specific delivery; downstream Document extraction stays with CiteWeft, canonical reference verification with Sourceright. |
-| 43 | [Search strategy auditing and SEARCH-REPLAY evaluation](tracks/43-adversarial-multi-agent-deliberation/spec.md) | mature | scaffolded | scaffolded | source_verified | Search-specific delivery; downstream No new multi-agent screening arbitration or simulated independent human reviewers. |
-| 44 | [Generic versioned corpus and downstream-research handoff](tracks/44-tobac-living-evidence-transport/spec.md) | mature | scaffolded | scaffolded | source_verified | Search-specific delivery; downstream tobac/voiage own effects, bias transport and VOI; source neutrality is the default. |
+| 38 | [Bounded live search, recovery and source receipts](tracks/38-zktls-verifiable-live-execution/spec.md) | mature | scaffolded | scaffolded | source_verified | Searchright systematic-search contract: Bounded live search, recovery and source receipts. TLSNotary optional and must be real notary evidence, not local Merkle/hash claims. |
+| 39 | [Conditional dialect semantics and translation fidelity](tracks/39-smt-query-equivalence-calculus/spec.md) | mature | scaffolded | scaffolded | source_verified | Searchright systematic-search contract: Conditional dialect semantics and translation fidelity. A BDD proof is never itself proof of live database retrieval equivalence. |
+| 40 | [Canonical CSL-JSON and downstream consumer interoperability](tracks/40-martingale-conformal-stopping/spec.md) | mature | partially_implemented | partially_implemented | source_verified | Searchright systematic-search contract: Canonical CSL-JSON and downstream consumer interoperability. ASReview screening/stopping and bibliometric network analysis remain downstream. |
+| 41 | [Temporal acquisition and versioned living-search corpora](tracks/41-salsa-incremental-living-reviews/spec.md) | mature | scaffolded | scaffolded | source_verified | Searchright systematic-search contract: Temporal acquisition and versioned living-search corpora. Salsa and DVC are optional; fresh live source observation is never inferred from cache. |
+| 42 | [Search provenance, integrity notices and independent evidence packages](tracks/42-subdocument-entailment-retraction/spec.md) | mature | scaffolded | scaffolded | source_verified | Searchright systematic-search contract: Search provenance, integrity notices and independent evidence packages. Document extraction stays with CiteWeft, canonical reference verification with Sourceright. |
+| 43 | [Search strategy auditing and SEARCH-REPLAY evaluation](tracks/43-adversarial-multi-agent-deliberation/spec.md) | mature | scaffolded | scaffolded | source_verified | Searchright systematic-search contract: Search strategy auditing and SEARCH-REPLAY evaluation. No new multi-agent screening arbitration or simulated independent human reviewers. |
+| 44 | [Generic versioned corpus and downstream-research handoff](tracks/44-tobac-living-evidence-transport/spec.md) | mature | scaffolded | scaffolded | source_verified | Searchright systematic-search contract: Generic versioned corpus and downstream-research handoff. tobac/voiage own effects, bias transport and VOI; source neutrality is the default. |
 
 ## Archived tracks
 

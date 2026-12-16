@@ -1,0 +1,130 @@
+{
+  "schema_version": "org.searchright.cargo-vet-obsolete-exemption-retirement.v1",
+  "candidate_revision": "dfb132e5f29269f4d37f71bd9fe65f610f6025ad",
+  "cargo_lock_blob": "a60f99eba4e872c2a6c2d7d66299a0ef665b8e8e",
+  "source_run": "https://github.com/edithatogo/searchright/actions/runs/47514248659",
+  "artifact_id": 15930223234,
+  "archive_sha256": "30a8457c737942d4ff52a15c70764baf2bc0412de0c5ebddaf0e44c0e43e99b5",
+  "report_sha256": "a6fd0096c574b3f69f1c8756427e56bfc18b96448c58dbfcf0c548e0c49251bf",
+  "observed_on": "2026-12-05",
+  "retired": [
+    {
+      "id": "CVX-0002",
+      "crate": "android_system_properties",
+      "version": "0.1.6",
+      "criteria": "safe-to-deploy"
+    },
+    {
+      "id": "CVX-0026",
+      "crate": "chrono",
+      "version": "0.4.45",
+      "criteria": "safe-to-deploy"
+    },
+    {
+      "id": "CVX-0077",
+      "crate": "iana-time-zone",
+      "version": "0.1.65",
+      "criteria": "safe-to-deploy"
+    },
+    {
+      "id": "CVX-0115",
+      "crate": "pin-project-lite",
+      "version": "0.2.17",
+      "criteria": "safe-to-deploy"
+    },
+    {
+      "id": "CVX-0141",
+      "crate": "rmcp",
+      "version": "3.1.2",
+      "criteria": "safe-to-deploy"
+    },
+    {
+      "id": "CVX-0142",
+      "crate": "rmcp-macros",
+      "version": "3.1.2",
+      "criteria": "safe-to-deploy"
+    },
+    {
+      "id": "CVX-0144",
+      "crate": "rustix",
+      "version": "1.1.4",
+      "criteria": "safe-to-deploy"
+    },
+    {
+      "id": "CVX-0145",
+      "crate": "rustls",
+      "version": "0.23.43",
+      "criteria": "safe-to-deploy"
+    },
+    {
+      "id": "CVX-0150",
+      "crate": "rustls-webpki",
+      "version": "0.103.13",
+      "criteria": "safe-to-deploy"
+    },
+    {
+      "id": "CVX-0156",
+      "crate": "schemars",
+      "version": "1.2.2",
+      "criteria": "safe-to-deploy"
+    },
+    {
+      "id": "CVX-0157",
+      "crate": "schemars_derive",
+      "version": "1.2.2",
+      "criteria": "safe-to-deploy"
+    },
+    {
+      "id": "CVX-0195",
+      "crate": "tokio",
+      "version": "1.53.1",
+      "criteria": "safe-to-deploy"
+    },
+    {
+      "id": "CVX-0215",
+      "crate": "url",
+      "version": "2.5.8",
+      "criteria": "safe-to-deploy"
+    },
+    {
+      "id": "CVX-0230",
+      "crate": "windows-core",
+      "version": "0.62.2",
+      "criteria": "safe-to-deploy"
+    },
+    {
+      "id": "CVX-0231",
+      "crate": "windows-implement",
+      "version": "0.60.2",
+      "criteria": "safe-to-deploy"
+    },
+    {
+      "id": "CVX-0232",
+      "crate": "windows-interface",
+      "version": "0.59.3",
+      "criteria": "safe-to-deploy"
+    },
+    {
+      "id": "CVX-0234",
+      "crate": "windows-strings",
+      "version": "0.5.1",
+      "criteria": "safe-to-deploy"
+    }
+  ],
+  "before_effective": 235,
+  "after_effective": 218,
+  "missing_audits": {
+    "baseline_existing_exemptions": 14,
+    "exemption_free_committed_imports": 234,
+    "exemption_free_refreshed_imports": 232,
+    "additional_peer_evidence_candidates": [
+      "portable-atomic-util:0.2.8",
+      "unicode-normalization:0.1.26"
+    ],
+    "refreshed_imports_lock_unchanged": true
+  },
+  "risk_approval_granted": false,
+  "audit_certification_granted": false,
+  "security_admission": false,
+  "limitation": "Retirement reflects absent exact versions, not source safety or authority to renew expired exemptions. Refreshed peer-audit results are not promoted until locked evidence can be received and rechecked."
+}

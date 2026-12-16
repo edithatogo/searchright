@@ -59,6 +59,16 @@ class CslCorpusSchemaTests(unittest.TestCase):
             with self.assertRaisesRegex(gate.CorpusError, "schema digest"):
                 gate.check(b"[]")
 
+    def test_numeric_profile_never_rounds_before_identity(self) -> None:
+        for token in ("1.0", "1e0", "0.123456789012345678901", "18446744073709551616", "-9223372036854775809", "-0", "-0.0"):
+            raw = ('[{"id":"a","type":"report","custom":{"value":' + token + '}}]').encode()
+            with self.subTest(token=token), self.assertRaises(gate.CorpusError):
+                gate.check(raw)
+        for value in (-(2**63), 0, 2**53 + 1, 2**64 - 1):
+            with self.subTest(value=value):
+                raw = json.dumps([{"id":"a", "type":"report", "custom":{"value":value}}]).encode()
+                self.assertEqual(gate.check(raw), 1)
+
     def test_preflight_limit_and_cli_exit_status(self) -> None:
         with patch.object(gate, "MAX_BYTES", 1):
             with self.assertRaisesRegex(gate.CorpusError, "byte limit"):

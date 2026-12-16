@@ -42,49 +42,49 @@ Source-level planning or implementation is not compiler, authorised live, real-c
 
 **Prerequisites:** Provider contract fixtures; fail-closed unauthorized requests.
 
-**Acceptance:** cargo test --locked -p evidence-search-core.
+**Acceptance command:** `cargo test --locked -p evidence-search-core`.
 
-**Command:** `undefined`.
+**Verification:** Pending exact-head acceptance and applicable external evidence.
 
 ### 38.2: PubMed and Europe PMC cursor paging through the existing shared runtime
 
 **Prerequisites:** 38.1; retry/429, failed-page, duplicate-page fixtures.
 
-**Acceptance:** cargo test --locked -p searchright-connectors.
+**Acceptance command:** `cargo test --locked -p searchright-connectors`.
 
-**Command:** `undefined`.
+**Verification:** Pending exact-head acceptance and applicable external evidence.
 
 ### 38.3: Atomic checkpoints, resume and idempotent record emission
 
 **Prerequisites:** 38.2; crash/restart and cancellation fixture.
 
-**Acceptance:** cargo test --locked -p evidence-search-core -p searchright-store.
+**Acceptance command:** `cargo test --locked -p evidence-search-core -p searchright-store`.
 
-**Command:** `undefined`.
+**Verification:** Pending exact-head acceptance and applicable external evidence.
 
 ### 38.4: CLI/MCP parity with denied-by-default consequential operations
 
 **Prerequisites:** 38.3; same query, source, identity and approval semantics.
 
-**Acceptance:** cargo test --locked -p searchright-cli -p searchright-mcp.
+**Acceptance command:** `cargo test --locked -p searchright-cli -p searchright-mcp`.
 
-**Command:** `undefined`.
+**Verification:** Pending exact-head acceptance and applicable external evidence.
 
 ### 38.5: Canonical CSL export plus source-record retention and loss receipts
 
 **Prerequisites:** 38.4 and 40.1; no dropped/native source records.
 
-**Acceptance:** cargo test --locked -p searchright-interchange.
+**Acceptance command:** `cargo test --locked -p searchright-interchange`.
 
-**Command:** `undefined`.
+**Verification:** Pending exact-head acceptance and applicable external evidence.
 
 ### 38.6: Authorised two-source live run and independent retained-input replay
 
 **Prerequisites:** 38.5, rights and access; externally checked redacted receipts.
 
-**Acceptance:** ./scripts/verify.sh.
+**Acceptance command:** `./scripts/verify.sh`.
 
-**Command:** `undefined`.
+**Verification:** Pending exact-head acceptance and applicable external evidence.
 
 
 Follow `conductor/refinements/38-44-search-scope-20261110.json` for task identity and sequence. Keep any optional integration outside the critical path and never advertise an untested source or a paper result.

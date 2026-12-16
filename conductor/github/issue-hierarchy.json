@@ -19052,7 +19052,7 @@
     },
     {
       "key": "track-38-phase-1-task-01",
-      "title": "Track 38 / P1 / T01: Implement the current scope and bind each assertion to source symbols and evidence",
+      "title": "Track 38 / P1 / T01: Implement every acceptance assertion with source symbols, tests and explicit evidence boundaries",
       "kind": "task",
       "parent_key": "track-38-phase-1",
       "body_path": "conductor/github/issues/track-38-phase-1-task-01.md",
@@ -19116,7 +19116,7 @@
     },
     {
       "key": "track-38-phase-2-task-01",
-      "title": "Track 38 / P2 / T01: Historical network-free source validation exists (not evidence of current functional completeness)",
+      "title": "Track 38 / P2 / T01: Historical network-free source validation exists; it does not prove the revised behaviour",
       "kind": "task",
       "parent_key": "track-38-phase-2",
       "body_path": "conductor/github/issues/track-38-phase-2-task-01.md",
@@ -19442,7 +19442,7 @@
     },
     {
       "key": "track-38-phase-4-task-01",
-      "title": "Track 38 / P4 / T01: Run an actual Conductor review if available, or equivalent repository-native checks with limitation stated",
+      "title": "Track 38 / P4 / T01: Follow the installed Conductor review skill, recording findings and verification limits",
       "kind": "task",
       "parent_key": "track-38-phase-4",
       "body_path": "conductor/github/issues/track-38-phase-4-task-01.md",
@@ -19475,7 +19475,7 @@
     },
     {
       "key": "track-38-phase-4-task-02",
-      "title": "Track 38 / P4 / T02: Apply findings, rebuild, run security/source-integrity and relevant consumer/live tests on the exact head",
+      "title": "Track 38 / P4 / T02: Apply findings and pass exact-head compiler, security and applicable live/consumer acceptance checks",
       "kind": "task",
       "parent_key": "track-38-phase-4",
       "body_path": "conductor/github/issues/track-38-phase-4-task-02.md",
@@ -19508,7 +19508,7 @@
     },
     {
       "key": "track-38-phase-4-task-03",
-      "title": "Track 38 / P4 / T03: Reconcile roadmap coverage, traceability and receipts and archive only if every applicable gate passes; otherwise retain active status",
+      "title": "Track 38 / P4 / T03: Archive only after every applicable assertion, provenance and external gate is evidenced; otherwise retain active status",
       "kind": "task",
       "parent_key": "track-38-phase-4",
       "body_path": "conductor/github/issues/track-38-phase-4-task-03.md",
@@ -19603,7 +19603,7 @@
     },
     {
       "key": "track-39-phase-1-task-01",
-      "title": "Track 39 / P1 / T01: Implement the current scope and bind each assertion to source symbols and evidence",
+      "title": "Track 39 / P1 / T01: Implement every acceptance assertion with source symbols, tests and explicit evidence boundaries",
       "kind": "task",
       "parent_key": "track-39-phase-1",
       "body_path": "conductor/github/issues/track-39-phase-1-task-01.md",
@@ -19667,7 +19667,7 @@
     },
     {
       "key": "track-39-phase-2-task-01",
-      "title": "Track 39 / P2 / T01: Historical network-free source validation exists (not evidence of current functional completeness)",
+      "title": "Track 39 / P2 / T01: Historical network-free source validation exists; it does not prove the revised behaviour",
       "kind": "task",
       "parent_key": "track-39-phase-2",
       "body_path": "conductor/github/issues/track-39-phase-2-task-01.md",
@@ -19960,7 +19960,7 @@
     },
     {
       "key": "track-39-phase-4-task-01",
-      "title": "Track 39 / P4 / T01: Run an actual Conductor review if available, or equivalent repository-native checks with limitation stated",
+      "title": "Track 39 / P4 / T01: Follow the installed Conductor review skill, recording findings and verification limits",
       "kind": "task",
       "parent_key": "track-39-phase-4",
       "body_path": "conductor/github/issues/track-39-phase-4-task-01.md",
@@ -19993,7 +19993,7 @@
     },
     {
       "key": "track-39-phase-4-task-02",
-      "title": "Track 39 / P4 / T02: Apply findings, rebuild, run security/source-integrity and relevant consumer/live tests on the exact head",
+      "title": "Track 39 / P4 / T02: Apply findings and pass exact-head compiler, security and applicable live/consumer acceptance checks",
       "kind": "task",
       "parent_key": "track-39-phase-4",
       "body_path": "conductor/github/issues/track-39-phase-4-task-02.md",
@@ -20026,7 +20026,7 @@
     },
     {
       "key": "track-39-phase-4-task-03",
-      "title": "Track 39 / P4 / T03: Reconcile roadmap coverage, traceability and receipts and archive only if every applicable gate passes; otherwise retain active status",
+      "title": "Track 39 / P4 / T03: Archive only after every applicable assertion, provenance and external gate is evidenced; otherwise retain active status",
       "kind": "task",
       "parent_key": "track-39-phase-4",
       "body_path": "conductor/github/issues/track-39-phase-4-task-03.md",
@@ -20121,7 +20121,7 @@
     },
     {
       "key": "track-40-phase-1-task-01",
-      "title": "Track 40 / P1 / T01: Implement the current scope and bind each assertion to source symbols and evidence",
+      "title": "Track 40 / P1 / T01: Implement every acceptance assertion with source symbols, tests and explicit evidence boundaries",
       "kind": "task",
       "parent_key": "track-40-phase-1",
       "body_path": "conductor/github/issues/track-40-phase-1-task-01.md",
@@ -20185,7 +20185,7 @@
     },
     {
       "key": "track-40-phase-2-task-01",
-      "title": "Track 40 / P2 / T01: Historical network-free source validation exists (not evidence of current functional completeness)",
+      "title": "Track 40 / P2 / T01: Historical network-free source validation exists; it does not prove the revised behaviour",
       "kind": "task",
       "parent_key": "track-40-phase-2",
       "body_path": "conductor/github/issues/track-40-phase-2-task-01.md",
@@ -20511,7 +20511,7 @@
     },
     {
       "key": "track-40-phase-4-task-01",
-      "title": "Track 40 / P4 / T01: Run an actual Conductor review if available, or equivalent repository-native checks with limitation stated",
+      "title": "Track 40 / P4 / T01: Follow the installed Conductor review skill, recording findings and verification limits",
       "kind": "task",
       "parent_key": "track-40-phase-4",
       "body_path": "conductor/github/issues/track-40-phase-4-task-01.md",
@@ -20544,7 +20544,7 @@
     },
     {
       "key": "track-40-phase-4-task-02",
-      "title": "Track 40 / P4 / T02: Apply findings, rebuild, run security/source-integrity and relevant consumer/live tests on the exact head",
+      "title": "Track 40 / P4 / T02: Apply findings and pass exact-head compiler, security and applicable live/consumer acceptance checks",
       "kind": "task",
       "parent_key": "track-40-phase-4",
       "body_path": "conductor/github/issues/track-40-phase-4-task-02.md",
@@ -20577,7 +20577,7 @@
     },
     {
       "key": "track-40-phase-4-task-03",
-      "title": "Track 40 / P4 / T03: Reconcile roadmap coverage, traceability and receipts and archive only if every applicable gate passes; otherwise retain active status",
+      "title": "Track 40 / P4 / T03: Archive only after every applicable assertion, provenance and external gate is evidenced; otherwise retain active status",
       "kind": "task",
       "parent_key": "track-40-phase-4",
       "body_path": "conductor/github/issues/track-40-phase-4-task-03.md",
@@ -20672,7 +20672,7 @@
     },
     {
       "key": "track-41-phase-1-task-01",
-      "title": "Track 41 / P1 / T01: Implement the new scope and bind assertions to actual source symbols",
+      "title": "Track 41 / P1 / T01: Implement every acceptance assertion with source symbols, tests and explicit evidence boundaries",
       "kind": "task",
       "parent_key": "track-41-phase-1",
       "body_path": "conductor/github/issues/track-41-phase-1-task-01.md",
@@ -20736,7 +20736,7 @@
     },
     {
       "key": "track-41-phase-2-task-01",
-      "title": "Track 41 / P2 / T01: Historical network-free source validation existed (not current behaviour proof)",
+      "title": "Track 41 / P2 / T01: Historical network-free source validation exists; it does not prove the revised behaviour",
       "kind": "task",
       "parent_key": "track-41-phase-2",
       "body_path": "conductor/github/issues/track-41-phase-2-task-01.md",
@@ -20769,7 +20769,7 @@
     },
     {
       "key": "track-41-phase-2-task-02",
-      "title": "Track 41 / P2 / T02: Re-run static and traceability validators on the revised exact head",
+      "title": "Track 41 / P2 / T02: Re-run the static source/evidence validators on the exact revised head",
       "kind": "task",
       "parent_key": "track-41-phase-2",
       "body_path": "conductor/github/issues/track-41-phase-2-task-02.md",
@@ -21029,7 +21029,7 @@
     },
     {
       "key": "track-41-phase-4-task-01",
-      "title": "Track 41 / P4 / T01: Run an actual Conductor review where available or state limits of repository-native review",
+      "title": "Track 41 / P4 / T01: Follow the installed Conductor review skill, recording findings and verification limits",
       "kind": "task",
       "parent_key": "track-41-phase-4",
       "body_path": "conductor/github/issues/track-41-phase-4-task-01.md",
@@ -21062,7 +21062,7 @@
     },
     {
       "key": "track-41-phase-4-task-02",
-      "title": "Track 41 / P4 / T02: Apply review findings and pass exact-head security, compiler and relevant consumer tests",
+      "title": "Track 41 / P4 / T02: Apply findings and pass exact-head compiler, security and applicable live/consumer acceptance checks",
       "kind": "task",
       "parent_key": "track-41-phase-4",
       "body_path": "conductor/github/issues/track-41-phase-4-task-02.md",
@@ -21095,7 +21095,7 @@
     },
     {
       "key": "track-41-phase-4-task-03",
-      "title": "Track 41 / P4 / T03: Archive only after all applicable assertions, provenance and external gates pass; otherwise keep open",
+      "title": "Track 41 / P4 / T03: Archive only after every applicable assertion, provenance and external gate is evidenced; otherwise retain active status",
       "kind": "task",
       "parent_key": "track-41-phase-4",
       "body_path": "conductor/github/issues/track-41-phase-4-task-03.md",
@@ -21190,7 +21190,7 @@
     },
     {
       "key": "track-42-phase-1-task-01",
-      "title": "Track 42 / P1 / T01: Implement the new scope and bind assertions to actual source symbols",
+      "title": "Track 42 / P1 / T01: Implement every acceptance assertion with source symbols, tests and explicit evidence boundaries",
       "kind": "task",
       "parent_key": "track-42-phase-1",
       "body_path": "conductor/github/issues/track-42-phase-1-task-01.md",
@@ -21254,7 +21254,7 @@
     },
     {
       "key": "track-42-phase-2-task-01",
-      "title": "Track 42 / P2 / T01: Historical network-free source validation existed (not current behaviour proof)",
+      "title": "Track 42 / P2 / T01: Historical network-free source validation exists; it does not prove the revised behaviour",
       "kind": "task",
       "parent_key": "track-42-phase-2",
       "body_path": "conductor/github/issues/track-42-phase-2-task-01.md",
@@ -21287,7 +21287,7 @@
     },
     {
       "key": "track-42-phase-2-task-02",
-      "title": "Track 42 / P2 / T02: Re-run static and traceability validators on the revised exact head",
+      "title": "Track 42 / P2 / T02: Re-run the static source/evidence validators on the exact revised head",
       "kind": "task",
       "parent_key": "track-42-phase-2",
       "body_path": "conductor/github/issues/track-42-phase-2-task-02.md",
@@ -21547,7 +21547,7 @@
     },
     {
       "key": "track-42-phase-4-task-01",
-      "title": "Track 42 / P4 / T01: Run an actual Conductor review where available or state limits of repository-native review",
+      "title": "Track 42 / P4 / T01: Follow the installed Conductor review skill, recording findings and verification limits",
       "kind": "task",
       "parent_key": "track-42-phase-4",
       "body_path": "conductor/github/issues/track-42-phase-4-task-01.md",
@@ -21580,7 +21580,7 @@
     },
     {
       "key": "track-42-phase-4-task-02",
-      "title": "Track 42 / P4 / T02: Apply review findings and pass exact-head security, compiler and relevant consumer tests",
+      "title": "Track 42 / P4 / T02: Apply findings and pass exact-head compiler, security and applicable live/consumer acceptance checks",
       "kind": "task",
       "parent_key": "track-42-phase-4",
       "body_path": "conductor/github/issues/track-42-phase-4-task-02.md",
@@ -21613,7 +21613,7 @@
     },
     {
       "key": "track-42-phase-4-task-03",
-      "title": "Track 42 / P4 / T03: Archive only after all applicable assertions, provenance and external gates pass; otherwise keep open",
+      "title": "Track 42 / P4 / T03: Archive only after every applicable assertion, provenance and external gate is evidenced; otherwise retain active status",
       "kind": "task",
       "parent_key": "track-42-phase-4",
       "body_path": "conductor/github/issues/track-42-phase-4-task-03.md",
@@ -21708,7 +21708,7 @@
     },
     {
       "key": "track-43-phase-1-task-01",
-      "title": "Track 43 / P1 / T01: Implement the new scope and bind assertions to actual source symbols",
+      "title": "Track 43 / P1 / T01: Implement every acceptance assertion with source symbols, tests and explicit evidence boundaries",
       "kind": "task",
       "parent_key": "track-43-phase-1",
       "body_path": "conductor/github/issues/track-43-phase-1-task-01.md",
@@ -21772,7 +21772,7 @@
     },
     {
       "key": "track-43-phase-2-task-01",
-      "title": "Track 43 / P2 / T01: Historical network-free source validation existed (not current behaviour proof)",
+      "title": "Track 43 / P2 / T01: Historical network-free source validation exists; it does not prove the revised behaviour",
       "kind": "task",
       "parent_key": "track-43-phase-2",
       "body_path": "conductor/github/issues/track-43-phase-2-task-01.md",
@@ -21805,7 +21805,7 @@
     },
     {
       "key": "track-43-phase-2-task-02",
-      "title": "Track 43 / P2 / T02: Re-run static and traceability validators on the revised exact head",
+      "title": "Track 43 / P2 / T02: Re-run the static source/evidence validators on the exact revised head",
       "kind": "task",
       "parent_key": "track-43-phase-2",
       "body_path": "conductor/github/issues/track-43-phase-2-task-02.md",
@@ -22065,7 +22065,7 @@
     },
     {
       "key": "track-43-phase-4-task-01",
-      "title": "Track 43 / P4 / T01: Run an actual Conductor review where available or state limits of repository-native review",
+      "title": "Track 43 / P4 / T01: Follow the installed Conductor review skill, recording findings and verification limits",
       "kind": "task",
       "parent_key": "track-43-phase-4",
       "body_path": "conductor/github/issues/track-43-phase-4-task-01.md",
@@ -22098,7 +22098,7 @@
     },
     {
       "key": "track-43-phase-4-task-02",
-      "title": "Track 43 / P4 / T02: Apply review findings and pass exact-head security, compiler and relevant consumer tests",
+      "title": "Track 43 / P4 / T02: Apply findings and pass exact-head compiler, security and applicable live/consumer acceptance checks",
       "kind": "task",
       "parent_key": "track-43-phase-4",
       "body_path": "conductor/github/issues/track-43-phase-4-task-02.md",
@@ -22131,7 +22131,7 @@
     },
     {
       "key": "track-43-phase-4-task-03",
-      "title": "Track 43 / P4 / T03: Archive only after all applicable assertions, provenance and external gates pass; otherwise keep open",
+      "title": "Track 43 / P4 / T03: Archive only after every applicable assertion, provenance and external gate is evidenced; otherwise retain active status",
       "kind": "task",
       "parent_key": "track-43-phase-4",
       "body_path": "conductor/github/issues/track-43-phase-4-task-03.md",
@@ -22226,7 +22226,7 @@
     },
     {
       "key": "track-44-phase-1-task-01",
-      "title": "Track 44 / P1 / T01: Implement task-scoped source changes with symbols and positive/negative tests",
+      "title": "Track 44 / P1 / T01: Implement every acceptance assertion with source symbols, tests and explicit evidence boundaries",
       "kind": "task",
       "parent_key": "track-44-phase-1",
       "body_path": "conductor/github/issues/track-44-phase-1-task-01.md",
@@ -22290,7 +22290,7 @@
     },
     {
       "key": "track-44-phase-2-task-01",
-      "title": "Track 44 / P2 / T01: Historical network-free scaffolding checks were recorded",
+      "title": "Track 44 / P2 / T01: Historical network-free source validation exists; it does not prove the revised behaviour",
       "kind": "task",
       "parent_key": "track-44-phase-2",
       "body_path": "conductor/github/issues/track-44-phase-2-task-01.md",
@@ -22323,7 +22323,7 @@
     },
     {
       "key": "track-44-phase-2-task-02",
-      "title": "Track 44 / P2 / T02: Re-run traceability and static validators on this revised head",
+      "title": "Track 44 / P2 / T02: Re-run the static source/evidence validators on the exact revised head",
       "kind": "task",
       "parent_key": "track-44-phase-2",
       "body_path": "conductor/github/issues/track-44-phase-2-task-02.md",
@@ -22583,7 +22583,7 @@
     },
     {
       "key": "track-44-phase-4-task-01",
-      "title": "Track 44 / P4 / T01: Run Conductor review or clearly scoped repository-native parity checks",
+      "title": "Track 44 / P4 / T01: Follow the installed Conductor review skill, recording findings and verification limits",
       "kind": "task",
       "parent_key": "track-44-phase-4",
       "body_path": "conductor/github/issues/track-44-phase-4-task-01.md",
@@ -22616,7 +22616,7 @@
     },
     {
       "key": "track-44-phase-4-task-02",
-      "title": "Track 44 / P4 / T02: Correct findings and pass current CI/security/live/consumer checks relevant to claims",
+      "title": "Track 44 / P4 / T02: Apply findings and pass exact-head compiler, security and applicable live/consumer acceptance checks",
       "kind": "task",
       "parent_key": "track-44-phase-4",
       "body_path": "conductor/github/issues/track-44-phase-4-task-02.md",
@@ -22649,7 +22649,7 @@
     },
     {
       "key": "track-44-phase-4-task-03",
-      "title": "Track 44 / P4 / T03: Archive only with all higher-evidence and traceability gates passed",
+      "title": "Track 44 / P4 / T03: Archive only after every applicable assertion, provenance and external gate is evidenced; otherwise retain active status",
       "kind": "task",
       "parent_key": "track-44-phase-4",
       "body_path": "conductor/github/issues/track-44-phase-4-task-03.md",

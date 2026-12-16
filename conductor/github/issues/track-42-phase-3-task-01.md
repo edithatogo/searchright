@@ -9,9 +9,9 @@ Canonical task state: **open evidence or implementation task**.
 
 - [ ] **42.1 — Reference-field provenance and rights sidecars with source observation links**
   - Prerequisite: 40.2/38.5; fail unresolved identities and restricted disclosures.
-  - Acceptance: cargo test --locked -p searchright-provenance.
-  - Verification: `undefined`.
-  - Record input/output revisions and test evidence before completion.
+  - Acceptance command: `cargo test --locked -p searchright-provenance`.
+  - Verification: pending exact-head acceptance and any applicable live, consumer or external evidence.
+  - Preserve tested input/output revisions, outcomes and blockers; source presence does not establish live or external evidence.
 
 ## Completion and evidence contract
 

@@ -9,9 +9,9 @@ Canonical task state: **open evidence or implementation task**.
 
 - [ ] **43.3 — Record-set differences, known-study retention and interpretation uncertainty envelopes**
   - Prerequisite: 43.2/38.6; index drift separate and no false confidence intervals.
-  - Acceptance: cargo test --locked -p searchright-validation.
-  - Verification: `undefined`.
-  - Record input/output revisions and test evidence before completion.
+  - Acceptance command: `cargo test --locked -p searchright-validation`.
+  - Verification: pending exact-head acceptance and any applicable live, consumer or external evidence.
+  - Preserve tested input/output revisions, outcomes and blockers; source presence does not establish live or external evidence.
 
 ## Completion and evidence contract
 

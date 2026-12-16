@@ -9,9 +9,9 @@ Canonical task state: **open evidence or implementation task**.
 
 - [ ] **38.3 — Atomic checkpoints, resume and idempotent record emission**
   - Prerequisite: 38.2; crash/restart and cancellation fixture.
-  - Acceptance: cargo test --locked -p evidence-search-core -p searchright-store.
-  - Verification: `undefined`.
-  - Preserve the tested input/output revisions, outcomes and blockers; do not promote source presence to live or external evidence.
+  - Acceptance command: `cargo test --locked -p evidence-search-core -p searchright-store`.
+  - Verification: pending exact-head acceptance and any applicable live, consumer or external evidence.
+  - Preserve tested input/output revisions, outcomes and blockers; source presence does not establish live or external evidence.
 
 ## Completion and evidence contract
 

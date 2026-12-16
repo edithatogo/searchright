@@ -3071,7 +3071,11 @@
       "slug": "zktls-verifiable-live-execution",
       "status": "scaffolded",
       "title": "Bounded live search, recovery and source receipts",
-      "track_id": "38"
+      "track_id": "38",
+      "refinement_ledger": "conductor/refinements/38-44-search-scope-20261110.json",
+      "phase_3_task_count": 6,
+      "updated": "2026-12-16",
+      "source_verified_on": "2026-11-10"
     },
     {
       "active_plan": "conductor/tracks/39-smt-query-equivalence-calculus/plan.md",
@@ -3112,7 +3116,11 @@
       "slug": "smt-query-equivalence-calculus",
       "status": "scaffolded",
       "title": "Conditional dialect semantics and translation fidelity",
-      "track_id": "39"
+      "track_id": "39",
+      "refinement_ledger": "conductor/refinements/38-44-search-scope-20261110.json",
+      "phase_3_task_count": 5,
+      "updated": "2026-12-16",
+      "source_verified_on": "2026-11-10"
     },
     {
       "active_plan": "conductor/tracks/40-martingale-conformal-stopping/plan.md",
@@ -3153,7 +3161,11 @@
       "slug": "martingale-conformal-stopping",
       "status": "partially_implemented",
       "title": "Canonical CSL-JSON and downstream consumer interoperability",
-      "track_id": "40"
+      "track_id": "40",
+      "refinement_ledger": "conductor/refinements/38-44-search-scope-20261110.json",
+      "phase_3_task_count": 6,
+      "updated": "2026-12-16",
+      "source_verified_on": "2026-11-10"
     },
     {
       "active_plan": "conductor/tracks/41-salsa-incremental-living-reviews/plan.md",
@@ -3193,7 +3205,11 @@
       "slug": "salsa-incremental-living-reviews",
       "status": "scaffolded",
       "title": "Temporal acquisition and versioned living-search corpora",
-      "track_id": "41"
+      "track_id": "41",
+      "refinement_ledger": "conductor/refinements/38-44-search-scope-20261110.json",
+      "phase_3_task_count": 5,
+      "updated": "2026-12-16",
+      "source_verified_on": "2026-11-10"
     },
     {
       "active_plan": "conductor/tracks/42-subdocument-entailment-retraction/plan.md",
@@ -3234,7 +3250,11 @@
       "slug": "subdocument-entailment-retraction",
       "status": "scaffolded",
       "title": "Search provenance, integrity notices and independent evidence packages",
-      "track_id": "42"
+      "track_id": "42",
+      "refinement_ledger": "conductor/refinements/38-44-search-scope-20261110.json",
+      "phase_3_task_count": 5,
+      "updated": "2026-12-16",
+      "source_verified_on": "2026-11-10"
     },
     {
       "active_plan": "conductor/tracks/43-adversarial-multi-agent-deliberation/plan.md",
@@ -3275,7 +3295,11 @@
       "slug": "adversarial-multi-agent-deliberation",
       "status": "scaffolded",
       "title": "Search strategy auditing and SEARCH-REPLAY evaluation",
-      "track_id": "43"
+      "track_id": "43",
+      "refinement_ledger": "conductor/refinements/38-44-search-scope-20261110.json",
+      "phase_3_task_count": 5,
+      "updated": "2026-12-16",
+      "source_verified_on": "2026-11-10"
     },
     {
       "active_plan": "conductor/tracks/44-tobac-living-evidence-transport/plan.md",
@@ -3315,7 +3339,11 @@
       "slug": "tobac-living-evidence-transport",
       "status": "scaffolded",
       "title": "Generic versioned corpus and downstream-research handoff",
-      "track_id": "44"
+      "track_id": "44",
+      "refinement_ledger": "conductor/refinements/38-44-search-scope-20261110.json",
+      "phase_3_task_count": 5,
+      "updated": "2026-12-16",
+      "source_verified_on": "2026-11-10"
     }
   ],
   "updated": "2026-11-10"

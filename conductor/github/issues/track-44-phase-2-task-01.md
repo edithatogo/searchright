@@ -7,7 +7,7 @@ Canonical task state: **source task complete**.
 
 ## Canonical task
 
-- [x] Historical network-free scaffolding checks were recorded.
+- [x] Historical network-free source validation exists; it does not prove the revised behaviour.
 
 ## Completion and evidence contract
 

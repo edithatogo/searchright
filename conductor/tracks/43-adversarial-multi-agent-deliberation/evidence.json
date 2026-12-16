@@ -28,7 +28,7 @@
     "43.4: Optional agent audits with deterministic verification and human amendments",
     "43.5: SEARCH-REPLAY pilot/confirmation protocol, research datasets and publication contracts"
   ],
-  "claim_boundary": "Source-level planning is not compiler, authorised live, real-consumer or independent methodological evidence. Screening/stopping, extraction/entailment and VOI remain with their downstream owners; track closure requires verified acceptance.",
+  "claim_boundary": "Planned scope is not working, live, externally reproducible or validated behaviour. Searchright owns systematic search and CSL-JSON corpora; screening, extraction, entailment, bibliometrics and VOI belong downstream. No track archive without verified acceptance.",
   "github_issue_keys": {
     "epic": "roadmap-epic",
     "track": "track-43",
@@ -46,10 +46,10 @@
       "track-43-phase-3-task-02",
       "track-43-phase-3-task-03",
       "track-43-phase-3-task-04",
+      "track-43-phase-3-task-05",
       "track-43-phase-4-task-01",
       "track-43-phase-4-task-02",
-      "track-43-phase-4-task-03",
-      "track-43-phase-4-task-04"
+      "track-43-phase-4-task-03"
     ]
   },
   "remote_github_evidence": [],

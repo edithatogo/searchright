@@ -9,9 +9,9 @@ Canonical task state: **open evidence or implementation task**.
 
 - [ ] **42.4 — Independent preserved-input replay and missing/tampered asset rejection**
   - Prerequisite: 42.2–3; non-author verifier fixture.
-  - Acceptance: ./scripts/verify.sh.
-  - Verification: `undefined`.
-  - Record input/output revisions and test evidence before completion.
+  - Acceptance command: `./scripts/verify.sh`.
+  - Verification: pending exact-head acceptance and any applicable live, consumer or external evidence.
+  - Preserve tested input/output revisions, outcomes and blockers; source presence does not establish live or external evidence.
 
 ## Completion and evidence contract
 

@@ -6,7 +6,7 @@
   "status": "scaffolded",
   "implementation_state": "scaffolded",
   "created": "2026-08-08",
-  "updated": "2026-11-10",
+  "updated": "2026-12-16",
   "dependencies": [
     "02",
     "21",
@@ -35,10 +35,10 @@
       "track-39-phase-3-task-02",
       "track-39-phase-3-task-03",
       "track-39-phase-3-task-04",
+      "track-39-phase-3-task-05",
       "track-39-phase-4-task-01",
       "track-39-phase-4-task-02",
-      "track-39-phase-4-task-03",
-      "track-39-phase-4-task-04"
+      "track-39-phase-4-task-03"
     ],
     "remote_issue_number": null,
     "remote_phase_issue_numbers": [],

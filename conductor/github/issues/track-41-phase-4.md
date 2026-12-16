@@ -6,9 +6,9 @@ Conductor plan: `conductor/tracks/41-salsa-incremental-living-reviews/plan.md`
 
 ## Task subissues
 
-- [ ] T01: Run an actual Conductor review where available or state limits of repository-native review. (`track-41-phase-4-task-01`)
-- [ ] T02: Apply review findings and pass exact-head security, compiler and relevant consumer tests. (`track-41-phase-4-task-02`)
-- [ ] T03: Archive only after all applicable assertions, provenance and external gates pass; otherwise keep open. (`track-41-phase-4-task-03`)
+- [ ] T01: Follow the installed Conductor review skill, recording findings and verification limits. (`track-41-phase-4-task-01`)
+- [ ] T02: Apply findings and pass exact-head compiler, security and applicable live/consumer acceptance checks. (`track-41-phase-4-task-02`)
+- [ ] T03: Archive only after every applicable assertion, provenance and external gate is evidenced; otherwise retain active status. (`track-41-phase-4-task-03`)
 
 ## Evidence rule
 

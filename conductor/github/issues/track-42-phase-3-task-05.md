@@ -9,9 +9,9 @@ Canonical task state: **open evidence or implementation task**.
 
 - [ ] **42.5 — Evaluate RO-Crate compatibility, optional TLSNotary and OpenLineage**
   - Prerequisite: 42.4; independently validated versions and no fabricated proof.
-  - Acceptance: python scripts/validate_repository.py.
-  - Verification: `undefined`.
-  - Record input/output revisions and test evidence before completion.
+  - Acceptance command: `python scripts/validate_repository.py`.
+  - Verification: pending exact-head acceptance and any applicable live, consumer or external evidence.
+  - Preserve tested input/output revisions, outcomes and blockers; source presence does not establish live or external evidence.
 
 ## Completion and evidence contract
 

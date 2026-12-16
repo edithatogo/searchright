@@ -9,9 +9,9 @@ Canonical task state: **open evidence or implementation task**.
 
 - [ ] **41.3 — Narrow safe invalidation for strategy, metadata, vocabulary and identity changes**
   - Prerequisite: 41.2; dependency-change metamorphic fixtures.
-  - Acceptance: cargo test --locked -p searchright-living.
-  - Verification: `undefined`.
-  - Record input/output revisions and test evidence before completion.
+  - Acceptance command: `cargo test --locked -p searchright-living`.
+  - Verification: pending exact-head acceptance and any applicable live, consumer or external evidence.
+  - Preserve tested input/output revisions, outcomes and blockers; source presence does not establish live or external evidence.
 
 ## Completion and evidence contract
 

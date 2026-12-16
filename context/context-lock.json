@@ -23,8 +23,8 @@
     },
     {
       "path": "conductor/github/issue-hierarchy.json",
-      "sha256": "11b79124ecd2fd8853b671cd8558b1e218ba86b5905b13f826b948ddcd6fbfa0",
-      "size": 736073
+      "sha256": "653c55a9e416972d0b8aabf9a956b94879888ea9fcad7d4f5172de303c3fe9c3",
+      "size": 736326
     },
     {
       "path": "conductor/github/project.json",
@@ -53,8 +53,8 @@
     },
     {
       "path": "conductor/roadmap-coverage.json",
-      "sha256": "dce1c5c718a4e78e57a173bac0c0247aa37993891eccc68e4a0457c82dfa7622",
-      "size": 192847
+      "sha256": "a3d15363790143767128f53eb1c54261d48e83e961ee5578bd8f41279f05493e",
+      "size": 194170
     },
     {
       "path": "conductor/traceability-overrides.json",
@@ -123,8 +123,8 @@
     },
     {
       "path": "integration/ecosystem-lock.json",
-      "sha256": "a6e0bf34e58adcfd6d6bd4137cc2d55212d9d7946b1504888579c134fb2d0915",
-      "size": 2784
+      "sha256": "655aee4b0d78dac594f983d96236c2b0e5e6a9fe28de60c0f7757f05ac2ea542",
+      "size": 2785
     },
     {
       "path": "integration/github/portfolio-project.json",
@@ -188,8 +188,8 @@
     },
     {
       "path": "verification/gate-catalog.json",
-      "sha256": "e9ca77440118666efed74028a6857981044c112566e08b74a670f6f5bb2be341",
-      "size": 56657
+      "sha256": "0bf01469c9aa3691c261410bd2c0832dddfe610caca276ae5311ef1661b81f45",
+      "size": 55297
     },
     {
       "path": "verification/harness-matrix.json",

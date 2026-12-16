@@ -9,9 +9,9 @@ Canonical task state: **open evidence or implementation task**.
 
 - [ ] **43.5 — SEARCH-REPLAY pilot/confirmation protocol, research datasets and publication contracts**
   - Prerequisite: 43.3–4; independently reviewable design and rights gates.
-  - Acceptance: ./scripts/verify.sh.
-  - Verification: `undefined`.
-  - Record input/output revisions and test evidence before completion.
+  - Acceptance command: `./scripts/verify.sh`.
+  - Verification: pending exact-head acceptance and any applicable live, consumer or external evidence.
+  - Preserve tested input/output revisions, outcomes and blockers; source presence does not establish live or external evidence.
 
 ## Completion and evidence contract
 
