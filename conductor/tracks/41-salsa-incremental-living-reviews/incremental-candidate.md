@@ -95,12 +95,20 @@ batch result to be reused. A genuine corpus change reports `full_dedup_pass` and
 the actual `dedup_pair_comparisons` from the existing engine.
 
 `recomputed_nodes` counts derived computation bodies, not input leaves or unused
-nodes. `reused_clean_nodes` counts distinct demanded memo hits. These fields do
-not measure validation, hashing, dependency traversal, memory copying, wall time
-or batch-dedup cost; dividing them is not evidence for the original performance
-target. Incremental pair matching, scalable bounded cache storage and broader
-performance measurement remain open. The current implementation uses an
-in-memory transactional copy and a complete supplied revision.
+nodes. Its subset `recomputed_unchanged_nodes` identifies computations that ran
+but produced the same meaningful output. `early_cutoff_nodes` instead records
+demanded downstream computations actually skipped because an upstream output
+remained unchanged. These two lists are disjoint. Unrelated clean memo hits,
+undemanded computations and newly demanded computations without a cached value
+are not labelled as cutoff work. `reused_clean_nodes` counts all distinct demanded
+memo hits, including the skipped downstream computations.
+
+These fields do not measure validation, hashing, dependency traversal, memory
+copying, wall time or batch-dedup cost; dividing them is not evidence for the
+original performance target. Incremental pair matching, scalable bounded cache
+storage and broader performance measurement remain open. The current
+implementation uses an in-memory transactional copy and a complete supplied
+revision.
 
 ## Focused verification
 
@@ -118,6 +126,12 @@ missing records; priority-only edits; deterministic input reordering; atomic
 failure; immutable human history; conflicting or incomplete independent votes;
 agent rejection; and criterion role changes. These tests do not constitute the
 original complete multi-provider acceptance suite.
+
+The cutoff receipt regressions distinguish the recomputed unchanged cluster
+from skipped screening cells, record decisions, study projections and partial
+counters. They also check ordinary clean memo reuse, first-time demand and a
+simultaneously changed criterion so that no executed or unrequested computation
+is reported as skipped work.
 
 Two additional internal tests use benign, preconstructed inconsistent deduplication
 results to check duplicate component identities and invalid partitions. They do

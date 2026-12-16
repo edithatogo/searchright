@@ -92,6 +92,11 @@ pub struct IncrementalUpdateReceipt {
     /// Derived computation bodies executed; input hashing is counted separately.
     pub recomputed_nodes: Vec<DagNodeKey>,
     /// Recomputed nodes whose meaningful output did not change.
+    pub recomputed_unchanged_nodes: Vec<DagNodeKey>,
+    /// Demanded downstream computations skipped after an unchanged upstream output.
+    ///
+    /// These are verified memo hits, disjoint from `recomputed_nodes`. Unrelated
+    /// clean memo hits are counted only in `reused_clean_nodes`.
     pub early_cutoff_nodes: Vec<DagNodeKey>,
     /// Distinct demanded derived nodes served from verified memos.
     pub reused_clean_nodes: usize,

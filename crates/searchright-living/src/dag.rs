@@ -100,6 +100,7 @@ impl IncrementalReviewDag {
             input_sha256,
             dirty_input_keys: Vec::new(),
             recomputed_nodes: Vec::new(),
+            recomputed_unchanged_nodes: Vec::new(),
             early_cutoff_nodes: Vec::new(),
             reused_clean_nodes: 0,
             observations_fingerprinted: input.observations.len(),
@@ -172,6 +173,7 @@ impl IncrementalReviewDag {
             memos: &mut self.memos,
             values: &mut self.values,
             visited: BTreeSet::new(),
+            cutoff_propagation: BTreeSet::new(),
             receipt,
         };
         let cluster_ids: Vec<String> = evaluation.topology.keys().cloned().collect();
@@ -214,6 +216,7 @@ impl IncrementalReviewDag {
         evaluation.receipt.state_root_sha256 = fingerprint(&snapshot)?;
         evaluation.receipt.dirty_input_keys.sort();
         evaluation.receipt.recomputed_nodes.sort();
+        evaluation.receipt.recomputed_unchanged_nodes.sort();
         evaluation.receipt.early_cutoff_nodes.sort();
         Ok((snapshot, evaluation.receipt))
     }
@@ -302,6 +305,8 @@ struct Evaluation<'a> {
     memos: &'a mut BTreeMap<DagNodeKey, NodeMemoEntry>,
     values: &'a mut BTreeMap<DagNodeKey, Value>,
     visited: BTreeSet<DagNodeKey>,
+    // Unchanged recomputations and their skipped descendants in this evaluation.
+    cutoff_propagation: BTreeSet<DagNodeKey>,
     receipt: IncrementalUpdateReceipt,
 }
 
@@ -330,6 +335,13 @@ impl Evaluation<'_> {
             let result = serde_json::from_value(value.clone())?;
             if self.visited.insert(key.clone()) {
                 self.receipt.reused_clean_nodes += 1;
+                if dependencies
+                    .iter()
+                    .any(|(upstream, _)| self.cutoff_propagation.contains(upstream))
+                {
+                    self.receipt.early_cutoff_nodes.push(key.clone());
+                    self.cutoff_propagation.insert(key.clone());
+                }
             }
             if let Some(memo) = self.memos.get_mut(&key) {
                 memo.last_verified_revision = self.revision;
@@ -359,7 +371,8 @@ impl Evaluation<'_> {
         self.visited.insert(key.clone());
         self.receipt.recomputed_nodes.push(key.clone());
         if unchanged {
-            self.receipt.early_cutoff_nodes.push(key);
+            self.receipt.recomputed_unchanged_nodes.push(key.clone());
+            self.cutoff_propagation.insert(key);
         }
         Ok(result)
     }

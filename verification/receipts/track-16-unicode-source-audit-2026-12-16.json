@@ -1,0 +1,343 @@
+{
+  "schema_version": 1,
+  "observed_utc": "2026-12-16T13:41:03.691174+00:00",
+  "review_date": "2026-12-16",
+  "track": "16",
+  "purpose": "Diagnostic resolver check of one exact full source audit; not repository admission",
+  "base_commit": "3709e7b03f5485bc0d49b5fccd908b6a85c46f3d",
+  "audited_candidate_commit": "b5c927438af77fb8009d24c2fbc990f31b5209ea",
+  "cargo_lock_sha256": "8bbb29a9386fc2bbd13a96197271e85552bb814b3e8f9da89ead7a6448387e85",
+  "tool": {
+    "name": "cargo-vet",
+    "version": "0.10.5",
+    "source_url": "https://github.com/mozilla/cargo-vet/releases/download/v0.10.5/cargo-vet-x86_64-unknown-linux-gnu.tar.xz",
+    "archive_sha256": "b4f365ae6acf5f4600e3d4f39102e1ea01228e8b91690ca928324a0aadc267ae",
+    "repository_ci_pin": "0.10.2",
+    "matches_ci_pin": false
+  },
+  "command": "cargo vet --store-path <isolated-store> --locked --frozen --no-minimize-exemptions --no-registry-suggestions --cache-dir <isolated-cache> --output-format json",
+  "workspace_all_features": true,
+  "graph_filters": [],
+  "network_during_vet": false,
+  "stores": {
+    "before": "Exact committed store at base",
+    "after": "Same store with only unicode-general-category 1.1.0 full audit added",
+    "exemptions_retained_for_diagnostic": true,
+    "expired_approval_count": 218
+  },
+  "before": {
+    "exit_code": 255,
+    "result": {
+      "conclusion": "fail (vetting)",
+      "failures": [
+        {
+          "name": "foldhash",
+          "version": "0.2.0",
+          "missing_criteria": [
+            "safe-to-deploy"
+          ]
+        },
+        {
+          "name": "jiff",
+          "version": "1.1.0",
+          "missing_criteria": [
+            "safe-to-deploy"
+          ]
+        },
+        {
+          "name": "jiff-core",
+          "version": "1.1.0",
+          "missing_criteria": [
+            "safe-to-deploy"
+          ]
+        },
+        {
+          "name": "jiff-static",
+          "version": "1.1.0",
+          "missing_criteria": [
+            "safe-to-deploy"
+          ]
+        },
+        {
+          "name": "pin-project-lite",
+          "version": "0.2.19",
+          "missing_criteria": [
+            "safe-to-deploy"
+          ]
+        },
+        {
+          "name": "portable-atomic",
+          "version": "1.15.0",
+          "missing_criteria": [
+            "safe-to-deploy"
+          ]
+        },
+        {
+          "name": "portable-atomic-util",
+          "version": "0.2.8",
+          "missing_criteria": [
+            "safe-to-deploy"
+          ]
+        },
+        {
+          "name": "rmcp",
+          "version": "3.12.0",
+          "missing_criteria": [
+            "safe-to-deploy"
+          ]
+        },
+        {
+          "name": "rustix",
+          "version": "1.1.6",
+          "missing_criteria": [
+            "safe-to-deploy"
+          ]
+        },
+        {
+          "name": "rustls",
+          "version": "0.23.46",
+          "missing_criteria": [
+            "safe-to-deploy"
+          ]
+        },
+        {
+          "name": "rustls-webpki",
+          "version": "0.103.16",
+          "missing_criteria": [
+            "safe-to-deploy"
+          ]
+        },
+        {
+          "name": "serde",
+          "version": "1.0.230",
+          "missing_criteria": [
+            "safe-to-deploy"
+          ]
+        },
+        {
+          "name": "serde_core",
+          "version": "1.0.230",
+          "missing_criteria": [
+            "safe-to-deploy"
+          ]
+        },
+        {
+          "name": "serde_derive",
+          "version": "1.0.230",
+          "missing_criteria": [
+            "safe-to-deploy"
+          ]
+        },
+        {
+          "name": "serde_json",
+          "version": "1.0.157",
+          "missing_criteria": [
+            "safe-to-deploy"
+          ]
+        },
+        {
+          "name": "tinyvec",
+          "version": "1.13.3",
+          "missing_criteria": [
+            "safe-to-deploy"
+          ]
+        },
+        {
+          "name": "tokio",
+          "version": "1.54.1",
+          "missing_criteria": [
+            "safe-to-deploy"
+          ]
+        },
+        {
+          "name": "unicode-general-category",
+          "version": "1.1.0",
+          "missing_criteria": [
+            "safe-to-deploy"
+          ]
+        },
+        {
+          "name": "unicode-normalization",
+          "version": "0.1.26",
+          "missing_criteria": [
+            "safe-to-deploy"
+          ]
+        },
+        {
+          "name": "url",
+          "version": "2.5.9",
+          "missing_criteria": [
+            "safe-to-deploy"
+          ]
+        }
+      ],
+      "suggest": null
+    }
+  },
+  "after": {
+    "exit_code": 255,
+    "result": {
+      "conclusion": "fail (vetting)",
+      "failures": [
+        {
+          "name": "foldhash",
+          "version": "0.2.0",
+          "missing_criteria": [
+            "safe-to-deploy"
+          ]
+        },
+        {
+          "name": "jiff",
+          "version": "1.1.0",
+          "missing_criteria": [
+            "safe-to-deploy"
+          ]
+        },
+        {
+          "name": "jiff-core",
+          "version": "1.1.0",
+          "missing_criteria": [
+            "safe-to-deploy"
+          ]
+        },
+        {
+          "name": "jiff-static",
+          "version": "1.1.0",
+          "missing_criteria": [
+            "safe-to-deploy"
+          ]
+        },
+        {
+          "name": "pin-project-lite",
+          "version": "0.2.19",
+          "missing_criteria": [
+            "safe-to-deploy"
+          ]
+        },
+        {
+          "name": "portable-atomic",
+          "version": "1.15.0",
+          "missing_criteria": [
+            "safe-to-deploy"
+          ]
+        },
+        {
+          "name": "portable-atomic-util",
+          "version": "0.2.8",
+          "missing_criteria": [
+            "safe-to-deploy"
+          ]
+        },
+        {
+          "name": "rmcp",
+          "version": "3.12.0",
+          "missing_criteria": [
+            "safe-to-deploy"
+          ]
+        },
+        {
+          "name": "rustix",
+          "version": "1.1.6",
+          "missing_criteria": [
+            "safe-to-deploy"
+          ]
+        },
+        {
+          "name": "rustls",
+          "version": "0.23.46",
+          "missing_criteria": [
+            "safe-to-deploy"
+          ]
+        },
+        {
+          "name": "rustls-webpki",
+          "version": "0.103.16",
+          "missing_criteria": [
+            "safe-to-deploy"
+          ]
+        },
+        {
+          "name": "serde",
+          "version": "1.0.230",
+          "missing_criteria": [
+            "safe-to-deploy"
+          ]
+        },
+        {
+          "name": "serde_core",
+          "version": "1.0.230",
+          "missing_criteria": [
+            "safe-to-deploy"
+          ]
+        },
+        {
+          "name": "serde_derive",
+          "version": "1.0.230",
+          "missing_criteria": [
+            "safe-to-deploy"
+          ]
+        },
+        {
+          "name": "serde_json",
+          "version": "1.0.157",
+          "missing_criteria": [
+            "safe-to-deploy"
+          ]
+        },
+        {
+          "name": "tinyvec",
+          "version": "1.13.3",
+          "missing_criteria": [
+            "safe-to-deploy"
+          ]
+        },
+        {
+          "name": "tokio",
+          "version": "1.54.1",
+          "missing_criteria": [
+            "safe-to-deploy"
+          ]
+        },
+        {
+          "name": "unicode-normalization",
+          "version": "0.1.26",
+          "missing_criteria": [
+            "safe-to-deploy"
+          ]
+        },
+        {
+          "name": "url",
+          "version": "2.5.9",
+          "missing_criteria": [
+            "safe-to-deploy"
+          ]
+        }
+      ],
+      "suggest": null
+    }
+  },
+  "failures_before": 20,
+  "failures_after": 19,
+  "only_resolved_version": {
+    "name": "unicode-general-category",
+    "version": "1.1.0",
+    "criterion": "safe-to-deploy"
+  },
+  "new_failures": [],
+  "explain_audit": {
+    "exit_code": 0,
+    "output": "The package unicode-general-category 1.1.0 certifies for safe-to-deploy\n1) [local] full audit for 1.1.0 by OpenAI ChatGPT coding agent\n"
+  },
+  "unchanged_store_hashes": {
+    "config.toml": "3815cc72b2fa8b1d96d8b659e659e24abc64f58cbd8a05dc38064ddad654df65",
+    "imports.lock": "49dc91ae08cd23f874fb967a5bea9e74d5649dd4d738086622e7bcf16e5a266e"
+  },
+  "qualification": {
+    "full_graph_vet_passed": false,
+    "repository_governance_passed": false,
+    "ci_pinned_resolver_executed_for_this_batch": false,
+    "exemptions_retired": 0,
+    "expiry_renewals": 0,
+    "claim": "The 0.10.5 diagnostic resolves only the reviewed exact version. Expired approvals remain invalid; other vet failures and CI qualification remain open."
+  }
+}

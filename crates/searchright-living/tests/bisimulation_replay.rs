@@ -227,6 +227,19 @@ fn assert_replay_equivalent(
     actual: &ReviewDagSnapshot,
     receipt: &IncrementalUpdateReceipt,
 ) -> TestResult {
+    let recomputed: BTreeSet<_> = receipt.recomputed_nodes.iter().collect();
+    assert!(
+        receipt
+            .early_cutoff_nodes
+            .iter()
+            .all(|key| !recomputed.contains(key))
+    );
+    assert!(
+        receipt
+            .recomputed_unchanged_nodes
+            .iter()
+            .all(|key| recomputed.contains(key))
+    );
     let (cold, cold_receipt) = dag()?.evaluate(input, &full_demand(input))?;
     assert_eq!(actual, &cold);
     assert_eq!(receipt.state_root_sha256, cold_receipt.state_root_sha256);
@@ -432,7 +445,29 @@ fn provenance_refresh_cuts_off_screening_but_updates_provenance() -> TestResult 
     assert_eq!(before.studies, after.studies);
     assert_eq!(before.screening_counts, after.screening_counts);
     assert_eq!(receipt.recomputed_nodes, vec![key.clone()]);
-    assert_eq!(receipt.early_cutoff_nodes, vec![key.clone()]);
+    assert_eq!(receipt.recomputed_unchanged_nodes, vec![key.clone()]);
+    assert_eq!(
+        receipt.early_cutoff_nodes,
+        vec![
+            DagNodeKey::ScreeningCell {
+                cluster_id: "record:r2".to_owned(),
+                criterion_id: "C1".to_owned(),
+            },
+            DagNodeKey::ScreeningCell {
+                cluster_id: "record:r2".to_owned(),
+                criterion_id: "C2".to_owned(),
+            },
+            DagNodeKey::RecordDecision {
+                cluster_id: "record:r2".to_owned(),
+            },
+            DagNodeKey::StudyGroup {
+                study_id: "study-A".to_owned(),
+            },
+            DagNodeKey::PrismaCounter {
+                counter_name: "screening_frontier".to_owned(),
+            },
+        ]
+    );
     assert!(!receipt.full_dedup_pass);
     assert_eq!(receipt.dedup_pair_comparisons, 0);
     assert_eq!(
@@ -444,7 +479,120 @@ fn provenance_refresh_cuts_off_screening_but_updates_provenance() -> TestResult 
     let memo = engine.memos().get(&key).ok_or("memo missing")?;
     assert_eq!(memo.last_changed_revision, old_changed);
     assert_eq!(memo.last_verified_revision, receipt.revision);
-    assert_replay_equivalent(&input, &after, &receipt)
+    assert_replay_equivalent(&input, &after, &receipt)?;
+    let (unchanged, clean_receipt) = engine.evaluate(&input, &demand)?;
+    assert_eq!(after, unchanged);
+    assert!(clean_receipt.recomputed_nodes.is_empty());
+    assert!(clean_receipt.recomputed_unchanged_nodes.is_empty());
+    assert!(clean_receipt.early_cutoff_nodes.is_empty());
+    assert!(clean_receipt.reused_clean_nodes > 0);
+    Ok(())
+}
+
+#[test]
+fn cutoff_receipt_excludes_newly_demanded_and_undemanded_computations() -> TestResult {
+    let mut input = fixture()?;
+    let mut engine = dag()?;
+    engine.evaluate(
+        &input,
+        &ReviewDemand {
+            record_ids: vec!["r3".to_owned()],
+            ..ReviewDemand::default()
+        },
+    )?;
+    input
+        .observations
+        .iter_mut()
+        .find(|record| record.record_id == "r2")
+        .ok_or("record missing")?
+        .source_receipt_id = "receipt-r2-refreshed".to_owned();
+    let (snapshot, receipt) = engine.evaluate(
+        &input,
+        &ReviewDemand {
+            record_ids: vec!["r2".to_owned()],
+            ..ReviewDemand::default()
+        },
+    )?;
+    assert_eq!(
+        state(&snapshot, "r2")?.disposition,
+        ScreeningDisposition::Eligible
+    );
+    assert_eq!(
+        receipt.recomputed_nodes,
+        vec![
+            DagNodeKey::DedupCluster {
+                cluster_id: "record:r2".to_owned(),
+            },
+            DagNodeKey::ScreeningCell {
+                cluster_id: "record:r2".to_owned(),
+                criterion_id: "C1".to_owned(),
+            },
+            DagNodeKey::ScreeningCell {
+                cluster_id: "record:r2".to_owned(),
+                criterion_id: "C2".to_owned(),
+            },
+            DagNodeKey::RecordDecision {
+                cluster_id: "record:r2".to_owned(),
+            },
+        ]
+    );
+    assert_eq!(
+        receipt.recomputed_unchanged_nodes,
+        vec![DagNodeKey::DedupCluster {
+            cluster_id: "record:r2".to_owned(),
+        }]
+    );
+    assert!(receipt.early_cutoff_nodes.is_empty());
+    Ok(())
+}
+
+#[test]
+fn unchanged_upstream_does_not_hide_another_changed_dependency() -> TestResult {
+    let mut input = fixture()?;
+    let mut engine = dag()?;
+    let demand = ReviewDemand {
+        record_ids: vec!["r2".to_owned()],
+        ..ReviewDemand::default()
+    };
+    engine.evaluate(&input, &demand)?;
+    input
+        .observations
+        .iter_mut()
+        .find(|record| record.record_id == "r2")
+        .ok_or("record missing")?
+        .source_receipt_id = "receipt-r2-refreshed".to_owned();
+    input.eligibility.version = "v2".to_owned();
+    input
+        .eligibility
+        .include
+        .iter_mut()
+        .find(|criterion| criterion.id == "C2")
+        .ok_or("criterion missing")?
+        .rule
+        .push_str(" amended");
+    let (snapshot, receipt) = engine.evaluate(&input, &demand)?;
+    assert_eq!(state(&snapshot, "r2")?.pending_criterion_ids, vec!["C2"]);
+    assert_eq!(
+        receipt.early_cutoff_nodes,
+        vec![DagNodeKey::ScreeningCell {
+            cluster_id: "record:r2".to_owned(),
+            criterion_id: "C1".to_owned(),
+        }]
+    );
+    assert!(
+        receipt
+            .recomputed_nodes
+            .contains(&DagNodeKey::RecordDecision {
+                cluster_id: "record:r2".to_owned(),
+            })
+    );
+    assert_eq!(
+        receipt.recomputed_unchanged_nodes,
+        vec![DagNodeKey::DedupCluster {
+            cluster_id: "record:r2".to_owned(),
+        }]
+    );
+    Ok(())
 }
 
 #[test]
@@ -667,7 +815,7 @@ fn priority_only_amendment_reorders_pending_criteria_even_after_cell_cutoff() ->
     );
     assert!(
         receipt
-            .early_cutoff_nodes
+            .recomputed_unchanged_nodes
             .iter()
             .any(|key| matches!(key, DagNodeKey::ScreeningCell { .. }))
     );
