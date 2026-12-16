@@ -1232,7 +1232,7 @@ mod tests {
         assert_eq!(receipt.cache_writes, 1);
         assert_eq!(receipt.cache_hits, 0);
         assert_eq!(
-            std::fs::read_dir(store.root().join("provider-page-cache"))?.count(),
+            fs::read_dir(store.root().join("provider-page-cache"))?.count(),
             1
         );
         let reopened = FileReviewStore::open(&directory.0)?;
