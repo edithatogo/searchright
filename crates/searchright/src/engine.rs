@@ -1127,7 +1127,7 @@ mod tests {
     }
 
     #[tokio::test]
-    async fn interrupted_europe_pmc_fixture_replays_from_disk()
+    async fn interrupted_fixture_cannot_reset_exhausted_retry_budget()
     -> Result<(), Box<dyn std::error::Error>> {
         use searchright_connectors::{FixtureProvider, parse_europe_pmc_page};
         use serde_json::json;
@@ -1174,24 +1174,19 @@ mod tests {
             "Europe PMC synthetic fixture",
             BTreeMap::from([(Some("next".to_owned()), second)]),
         )))?;
-        let recovered = registry
-            .execute("europe-pmc", request.clone(), "fixture")
-            .await?;
-        assert_eq!(recovered.receipt.cache_hits, 1);
-        assert_eq!(recovered.receipt.cache_writes, 1);
-        assert_eq!(recovered.receipt.pages_retrieved, 2);
-        assert_eq!(recovered.receipt.records_retrieved, 2);
+        // The missing second page already consumed its only admitted attempt.
+        // Reopening the registry must not grant an extra attempt when retries
+        // are disabled. The successfully cached prefix remains available.
+        assert!(matches!(
+            registry.execute("europe-pmc", request, "fixture").await,
+            Err(evidence_search_core::ProviderError::BudgetExceeded {
+                kind: "page_attempts",
+                limit: 1,
+            })
+        ));
         assert_eq!(
-            recovered
-                .records
-                .iter()
-                .map(|record| record.native_id.as_str())
-                .collect::<Vec<_>>(),
-            ["1", "2"]
-        );
-        assert_eq!(
-            recovered.receipt.result_digest,
-            evidence_search_core::canonical_record_digest(&recovered.records)?
+            fs::read_dir(reopened.root().join("provider-page-cache"))?.count(),
+            1
         );
         Ok(())
     }

@@ -11,7 +11,7 @@ use std::{
 
 use async_trait::async_trait;
 use evidence_search_contracts::{
-    BibliographicRecord, ProviderCapability, ProviderManifest, ProviderPage, SearchRequest,
+    BibliographicRecord, ExecutionPolicy, ProviderCapability, ProviderManifest, ProviderPage, SearchRequest,
     SourceReceipt, Validate,
 };
 use time::{OffsetDateTime, format_description::well_known::Rfc3339};
@@ -83,6 +83,53 @@ pub trait PageCache: Send + Sync {
     async fn get(&self, key: &str) -> Result<Option<CachedProviderPage>, ProviderError>;
     /// Store one page by a non-secret cache key.
     async fn put(&self, key: &str, page: &CachedProviderPage) -> Result<(), ProviderError>;
+
+    /// Open optional cumulative recovery accounting for this exact execution.
+    ///
+    /// A supporting backend returns elapsed wall time since its original start.
+    /// The registry calls this only for writable fixture/replay caches. Read-only
+    /// replay and backends without recovery support retain their existing behavior.
+    async fn begin_recovery(
+        &self,
+        _execution_key: &str,
+        _policy: &ExecutionPolicy,
+    ) -> Result<Option<Duration>, ProviderError> {
+        Ok(None)
+    }
+
+    /// Persist an admission before the adapter operation starts; never refund it
+    /// after cancellation. Return the zero-based admission number for this page.
+    async fn reserve_recovery(
+        &self,
+        _execution_key: &str,
+        _page_key: &str,
+        _reservation: RecoveryReservation,
+        _policy: &ExecutionPolicy,
+    ) -> Result<u32, ProviderError> {
+        Err(ProviderError::Cache(
+            "page cache does not support recovery accounting".to_owned(),
+        ))
+    }
+}
+
+/// Cumulative admissions retained by a recovery-capable page cache.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum RecoveryReservation {
+    /// One page attempt, including an interrupted or cancelled attempt.
+    PageAttempt,
+    /// One operation admitted through the page context, across all attempts.
+    Subrequest,
+}
+
+impl RecoveryReservation {
+    /// Maximum admissions for one page under the existing execution policy.
+    #[must_use]
+    pub fn limit(self, policy: &ExecutionPolicy) -> u32 {
+        match self {
+            Self::PageAttempt => u32::from(policy.max_retries) + 1,
+            Self::Subrequest => MAX_SUBREQUESTS_PER_PAGE,
+        }
+    }
 }
 
 /// Corruption-detecting page envelope stored behind an authority-derived cache namespace.
@@ -382,6 +429,15 @@ pub struct PageExecutionContext<'a> {
     attempt_deadline: tokio::time::Instant,
     per_operation_seconds: u64,
     used: &'a mut u32,
+    recovery: Option<RecoveryContext<'a>>,
+}
+
+#[derive(Clone, Copy)]
+struct RecoveryContext<'a> {
+    cache: &'a dyn PageCache,
+    execution_key: &'a str,
+    page_key: &'a str,
+    policy: &'a ExecutionPolicy,
 }
 
 impl PageExecutionContext<'_> {
@@ -408,7 +464,31 @@ impl PageExecutionContext<'_> {
             if tokio::time::Instant::now() >= deadline {
                 return Err(self.timeout_error());
             }
-            *self.used += 1;
+            if let Some(recovery) = self.recovery {
+                let previous = recovery
+                    .cache
+                    .reserve_recovery(
+                        recovery.execution_key,
+                        recovery.page_key,
+                        RecoveryReservation::Subrequest,
+                        recovery.policy,
+                    )
+                    .await?;
+                if previous >= MAX_SUBREQUESTS_PER_PAGE {
+                    return Err(ProviderError::BudgetExceeded {
+                        kind: "subrequests_per_page",
+                        limit: u64::from(MAX_SUBREQUESTS_PER_PAGE),
+                    });
+                }
+                *self.used = previous + 1;
+            } else {
+                *self.used += 1;
+            }
+            // A durable reservation may itself take time or finish after its
+            // caller is cancelled. Charge it conservatively before invoking I/O.
+            if tokio::time::Instant::now() >= deadline {
+                return Err(self.timeout_error());
+            }
             let future = operation();
             self.limiter
                 .floor_ms
@@ -572,11 +652,47 @@ impl ProviderRegistry {
         }
 
         let manifest = &slot.manifest;
-        let started = tokio::time::Instant::now();
+        let mut started = tokio::time::Instant::now();
         let total_timeout = request
             .policy
             .total_timeout_seconds
             .map(Duration::from_secs);
+        let mut recovery_key = None;
+        if request.policy.cache_write_enabled
+            && request.policy.replay_enabled
+            && mode != ProviderMode::Live
+            && let Some(cache) = &self.cache
+        {
+            let key = canonical_digest(&serde_json::json!({
+                "namespace": &self.cache_namespace,
+                "provider_id": provider_id,
+                "provider_version": &manifest.version,
+                "mode": mode.as_str(),
+                "endpoint": &slot.endpoint_label,
+                "runtime_version": env!("CARGO_PKG_VERSION"),
+                "request": &request,
+            }))?;
+            if let Some(elapsed) = tokio::time::timeout(
+                remaining_operation_timeout(started, total_timeout, request.policy.timeout_seconds)?,
+                cache.begin_recovery(&key, &request.policy),
+            )
+            .await
+            .map_err(|_| operation_timeout_error(
+                provider_id,
+                request.policy.timeout_seconds,
+                started,
+                total_timeout,
+            ))??
+            {
+                // Charge the recovery lookup as well as persisted elapsed time.
+                // Using the pre-lookup instant avoids granting time while a
+                // completed blocking lookup waits to resume on this executor.
+                started = started.checked_sub(elapsed).ok_or_else(|| {
+                    ProviderError::Cache("recovery start exceeds platform clock range".to_owned())
+                })?;
+                recovery_key = Some(key);
+            }
+        }
         let minimum_interval_ms = request
             .policy
             .min_interval_ms
@@ -634,6 +750,7 @@ impl ProviderRegistry {
                     started,
                     total_timeout,
                     minimum_interval_ms,
+                    recovery_key.as_deref(),
                     &mut warnings,
                 )
                 .await?;
@@ -747,6 +864,7 @@ impl ProviderRegistry {
         started: tokio::time::Instant,
         total_timeout: Option<Duration>,
         minimum_interval_ms: u64,
+        recovery_key: Option<&str>,
         warnings: &mut Vec<String>,
     ) -> Result<(ProviderPage, bool, bool), ProviderError> {
         let cache_key = if self.cache.is_some() {
@@ -783,6 +901,15 @@ impl ProviderRegistry {
             return Ok((cached.page, true, false));
         }
 
+        let recovery = match (recovery_key, self.cache.as_deref(), cache_key.as_deref()) {
+            (Some(execution_key), Some(cache), Some(page_key)) => Some(RecoveryContext {
+                cache,
+                execution_key,
+                page_key,
+                policy: &request.policy,
+            }),
+            _ => None,
+        };
         let mut retry_count = 0_u8;
         let mut subrequests_used = 0_u32;
         loop {
@@ -801,6 +928,34 @@ impl ProviderRegistry {
                         "operation deadline exceeds platform range".to_owned(),
                     )
                 })?;
+            if let Some(recovery) = recovery {
+                let previous = tokio::time::timeout_at(
+                    attempt_deadline,
+                    recovery.cache.reserve_recovery(
+                        recovery.execution_key,
+                        recovery.page_key,
+                        RecoveryReservation::PageAttempt,
+                        recovery.policy,
+                    ),
+                )
+                .await
+                .map_err(|_| operation_timeout_error(
+                    provider_id,
+                    request.policy.timeout_seconds,
+                    started,
+                    total_timeout,
+                ))??;
+                retry_count = u8::try_from(previous).map_err(|_| ProviderError::BudgetExceeded {
+                    kind: "page_attempts",
+                    limit: u64::from(RecoveryReservation::PageAttempt.limit(&request.policy)),
+                })?;
+                if retry_count > request.policy.max_retries {
+                    return Err(ProviderError::BudgetExceeded {
+                        kind: "page_attempts",
+                        limit: u64::from(RecoveryReservation::PageAttempt.limit(&request.policy)),
+                    });
+                }
+            }
             let mut context = PageExecutionContext {
                 limiter: &slot.limiter,
                 provider_id,
@@ -812,6 +967,7 @@ impl ProviderRegistry {
                 attempt_deadline,
                 per_operation_seconds: request.policy.timeout_seconds,
                 used: &mut subrequests_used,
+                recovery,
             };
             let result = tokio::time::timeout_at(
                 attempt_deadline,
