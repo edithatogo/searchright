@@ -8,9 +8,10 @@ Canonical task state: **open evidence or implementation task**.
 ## Canonical task
 
 - [ ] **44.1 — Consumer-neutral versioned CSL+sidecar+rights+identity manifest**
-  - Depends on: 40/42; reference resolution and access invariants
-  - Required result: cargo test --locked -p searchright-interchange
-  - Verify: `undefined`
+  - Prerequisite: 40/42; reference resolution and access invariants.
+  - Acceptance command: `cargo test --locked -p searchright-interchange`.
+  - Verification: pending exact-head acceptance and any applicable live, consumer or external evidence.
+  - Preserve tested input/output revisions, outcomes and blockers; source presence does not establish live or external evidence.
 
 ## Completion and evidence contract
 

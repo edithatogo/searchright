@@ -7,7 +7,7 @@ Canonical task state: **open evidence or implementation task**.
 
 ## Canonical task
 
-- [ ] Reconcile roadmap coverage, traceability and receipts and archive only if every applicable gate passes; otherwise retain active status.
+- [ ] Archive only after every applicable assertion, provenance and external gate is evidenced; otherwise retain active status.
 
 ## Completion and evidence contract
 

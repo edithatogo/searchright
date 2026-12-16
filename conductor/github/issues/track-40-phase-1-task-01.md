@@ -7,7 +7,7 @@ Canonical task state: **open evidence or implementation task**.
 
 ## Canonical task
 
-- [ ] Implement the current scope and bind each assertion to source symbols and evidence.
+- [ ] Implement every acceptance assertion with source symbols, tests and explicit evidence boundaries.
 
 ## Completion and evidence contract
 

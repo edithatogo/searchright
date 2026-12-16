@@ -8,9 +8,10 @@ Canonical task state: **open evidence or implementation task**.
 ## Canonical task
 
 - [ ] **44.2 — Deterministic full and delta corpora with typed change notices**
-  - Depends on: 44.1/41; full-replay fixture parity
-  - Required result: cargo test --locked -p searchright-living
-  - Verify: `undefined`
+  - Prerequisite: 44.1/41; full-replay fixture parity.
+  - Acceptance command: `cargo test --locked -p searchright-living`.
+  - Verification: pending exact-head acceptance and any applicable live, consumer or external evidence.
+  - Preserve tested input/output revisions, outcomes and blockers; source presence does not establish live or external evidence.
 
 ## Completion and evidence contract
 

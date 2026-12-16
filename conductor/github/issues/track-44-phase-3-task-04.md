@@ -8,9 +8,10 @@ Canonical task state: **open evidence or implementation task**.
 ## Canonical task
 
 - [ ] **44.4 — Consumer compatibility, SemVer, access and tamper negative tests**
-  - Depends on: 44.3; two independently qualified imports
-  - Required result: ./scripts/verify.sh
-  - Verify: `undefined`
+  - Prerequisite: 44.3; two independently qualified imports.
+  - Acceptance command: `./scripts/verify.sh`.
+  - Verification: pending exact-head acceptance and any applicable live, consumer or external evidence.
+  - Preserve tested input/output revisions, outcomes and blockers; source presence does not establish live or external evidence.
 
 ## Completion and evidence contract
 

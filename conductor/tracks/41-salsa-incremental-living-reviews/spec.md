@@ -38,41 +38,41 @@ Source-level planning is not compiler, authorised live, real-consumer or indepen
 
 **Prerequisites:** 40.1–2; immutable identity tests.
 
-**Acceptance:** cargo test --locked -p searchright-living.
+**Acceptance command:** `cargo test --locked -p searchright-living`.
 
-**Command:** `undefined`.
+**Verification:** Pending exact-head acceptance and applicable external evidence.
 
 ### 41.2: New, changed, withdrawn, corrected and delayed-index source observations
 
 **Prerequisites:** 41.1; three-wave delta fixtures.
 
-**Acceptance:** cargo test --locked -p searchright-living.
+**Acceptance command:** `cargo test --locked -p searchright-living`.
 
-**Command:** `undefined`.
+**Verification:** Pending exact-head acceptance and applicable external evidence.
 
 ### 41.3: Narrow safe invalidation for strategy, metadata, vocabulary and identity changes
 
 **Prerequisites:** 41.2; dependency-change metamorphic fixtures.
 
-**Acceptance:** cargo test --locked -p searchright-living.
+**Acceptance command:** `cargo test --locked -p searchright-living`.
 
-**Command:** `undefined`.
+**Verification:** Pending exact-head acceptance and applicable external evidence.
 
 ### 41.4: Full-replay equivalence versus incremental results
 
 **Prerequisites:** 41.3; property tests and explicit ordering semantics.
 
-**Acceptance:** cargo test --locked -p searchright-living.
+**Acceptance command:** `cargo test --locked -p searchright-living`.
 
-**Command:** `undefined`.
+**Verification:** Pending exact-head acceptance and applicable external evidence.
 
 ### 41.5: Qualify Salsa/DVC against simple existing Rust/CI baseline
 
 **Prerequisites:** 41.4; measured value/maintenance/rollback decision.
 
-**Acceptance:** ./scripts/verify.sh.
+**Acceptance command:** `./scripts/verify.sh`.
 
-**Command:** `undefined`.
+**Verification:** Pending exact-head acceptance and applicable external evidence.
 
 
 Follow `conductor/refinements/38-44-search-scope-20261110.json` for task identity and sequence. Do not advertise an untested source or research result.

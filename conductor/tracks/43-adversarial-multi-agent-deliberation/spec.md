@@ -38,41 +38,41 @@ Source-level planning is not compiler, authorised live, real-consumer or indepen
 
 **Prerequisites:** Existing standards; distinguish missing, ambiguous, contradictory, inaccessible.
 
-**Acceptance:** cargo test --locked -p searchright-validation.
+**Acceptance command:** `cargo test --locked -p searchright-validation`.
 
-**Command:** `undefined`.
+**Verification:** Pending exact-head acceptance and applicable external evidence.
 
 ### 43.2: Literal and plausible query reconstruction scenarios with frozen assumptions
 
 **Prerequisites:** 43.1; negative tests for auto-repair.
 
-**Acceptance:** cargo test --locked -p searchright-validation.
+**Acceptance command:** `cargo test --locked -p searchright-validation`.
 
-**Command:** `undefined`.
+**Verification:** Pending exact-head acceptance and applicable external evidence.
 
 ### 43.3: Record-set differences, known-study retention and interpretation uncertainty envelopes
 
 **Prerequisites:** 43.2/38.6; index drift separate and no false confidence intervals.
 
-**Acceptance:** cargo test --locked -p searchright-validation.
+**Acceptance command:** `cargo test --locked -p searchright-validation`.
 
-**Command:** `undefined`.
+**Verification:** Pending exact-head acceptance and applicable external evidence.
 
 ### 43.4: Optional agent audits with deterministic verification and human amendments
 
 **Prerequisites:** 43.1–3; prompt injection and false expert-independence tests.
 
-**Acceptance:** cargo test --locked -p searchright-agent.
+**Acceptance command:** `cargo test --locked -p searchright-agent`.
 
-**Command:** `undefined`.
+**Verification:** Pending exact-head acceptance and applicable external evidence.
 
 ### 43.5: SEARCH-REPLAY pilot/confirmation protocol, research datasets and publication contracts
 
 **Prerequisites:** 43.3–4; independently reviewable design and rights gates.
 
-**Acceptance:** ./scripts/verify.sh.
+**Acceptance command:** `./scripts/verify.sh`.
 
-**Command:** `undefined`.
+**Verification:** Pending exact-head acceptance and applicable external evidence.
 
 
 Follow `conductor/refinements/38-44-search-scope-20261110.json` for task identity and sequence. Do not advertise an untested source or research result.

@@ -7,7 +7,7 @@ Canonical task state: **open evidence or implementation task**.
 
 ## Canonical task
 
-- [ ] Run Conductor review or clearly scoped repository-native parity checks.
+- [ ] Follow the installed Conductor review skill, recording findings and verification limits.
 
 ## Completion and evidence contract
 

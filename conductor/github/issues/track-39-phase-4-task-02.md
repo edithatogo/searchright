@@ -7,7 +7,7 @@ Canonical task state: **open evidence or implementation task**.
 
 ## Canonical task
 
-- [ ] Apply findings, rebuild, run security/source-integrity and relevant consumer/live tests on the exact head.
+- [ ] Apply findings and pass exact-head compiler, security and applicable live/consumer acceptance checks.
 
 ## Completion and evidence contract
 

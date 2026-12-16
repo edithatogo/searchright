@@ -7,7 +7,7 @@ Canonical task state: **source task complete**.
 
 ## Canonical task
 
-- [x] Historical network-free source validation exists (not evidence of current functional completeness).
+- [x] Historical network-free source validation exists; it does not prove the revised behaviour.
 
 ## Completion and evidence contract
 

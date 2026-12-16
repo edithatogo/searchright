@@ -9,9 +9,9 @@ Canonical task state: **open evidence or implementation task**.
 
 - [ ] **38.4 — CLI/MCP parity with denied-by-default consequential operations**
   - Prerequisite: 38.3; same query, source, identity and approval semantics.
-  - Acceptance: cargo test --locked -p searchright-cli -p searchright-mcp.
-  - Verification: `undefined`.
-  - Preserve the tested input/output revisions, outcomes and blockers; do not promote source presence to live or external evidence.
+  - Acceptance command: `cargo test --locked -p searchright-cli -p searchright-mcp`.
+  - Verification: pending exact-head acceptance and any applicable live, consumer or external evidence.
+  - Preserve tested input/output revisions, outcomes and blockers; source presence does not establish live or external evidence.
 
 ## Completion and evidence contract
 

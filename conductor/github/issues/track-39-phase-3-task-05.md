@@ -9,9 +9,9 @@ Canonical task state: **open evidence or implementation task**.
 
 - [ ] **39.5 — Held-out real expert strategies and known-study retention benchmark**
   - Prerequisite: 39.1–4, lawful source access and independent assessors.
-  - Acceptance: ./scripts/verify.sh.
-  - Verification: `undefined`.
-  - Preserve the tested input/output revisions, outcomes and blockers; do not promote source presence to live or external evidence.
+  - Acceptance command: `./scripts/verify.sh`.
+  - Verification: pending exact-head acceptance and any applicable live, consumer or external evidence.
+  - Preserve tested input/output revisions, outcomes and blockers; source presence does not establish live or external evidence.
 
 ## Completion and evidence contract
 

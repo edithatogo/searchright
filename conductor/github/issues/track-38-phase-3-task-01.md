@@ -9,9 +9,9 @@ Canonical task state: **open evidence or implementation task**.
 
 - [ ] **38.1 — Authorised provider contracts and explicit query/source/budget policy**
   - Prerequisite: Provider contract fixtures; fail-closed unauthorized requests.
-  - Acceptance: cargo test --locked -p evidence-search-core.
-  - Verification: `undefined`.
-  - Preserve the tested input/output revisions, outcomes and blockers; do not promote source presence to live or external evidence.
+  - Acceptance command: `cargo test --locked -p evidence-search-core`.
+  - Verification: pending exact-head acceptance and any applicable live, consumer or external evidence.
+  - Preserve tested input/output revisions, outcomes and blockers; source presence does not establish live or external evidence.
 
 ## Completion and evidence contract
 

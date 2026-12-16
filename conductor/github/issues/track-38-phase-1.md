@@ -6,7 +6,7 @@ Conductor plan: `conductor/tracks/38-zktls-verifiable-live-execution/plan.md`
 
 ## Task subissues
 
-- [ ] T01: Implement the current scope and bind each assertion to source symbols and evidence. (`track-38-phase-1-task-01`)
+- [ ] T01: Implement every acceptance assertion with source symbols, tests and explicit evidence boundaries. (`track-38-phase-1-task-01`)
 
 ## Evidence rule
 

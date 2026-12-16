@@ -8,9 +8,10 @@ Canonical task state: **open evidence or implementation task**.
 ## Canonical task
 
 - [ ] **44.5 — Reproducible package and versioned API release once exact-head gates pass**
-  - Depends on: 44.4; no publication/registry acceptance claim
-  - Required result: ./scripts/verify.sh
-  - Verify: `undefined`
+  - Prerequisite: 44.4; no publication/registry acceptance claim.
+  - Acceptance command: `./scripts/verify.sh`.
+  - Verification: pending exact-head acceptance and any applicable live, consumer or external evidence.
+  - Preserve tested input/output revisions, outcomes and blockers; source presence does not establish live or external evidence.
 
 ## Completion and evidence contract
 

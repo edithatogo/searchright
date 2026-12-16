@@ -7,7 +7,7 @@ Canonical task state: **open evidence or implementation task**.
 
 ## Canonical task
 
-- [ ] Re-run traceability and static validators on this revised head.
+- [ ] Re-run the static source/evidence validators on the exact revised head.
 
 ## Completion and evidence contract
 

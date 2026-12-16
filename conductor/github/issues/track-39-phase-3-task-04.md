@@ -9,9 +9,9 @@ Canonical task state: **open evidence or implementation task**.
 
 - [ ] **39.4 — Measure OxiDD/SMT reuse against existing implementation, do not adopt without benefit**
   - Prerequisite: 39.3; memory, security, MSRV, licence, maintenance and parity report.
-  - Acceptance: cargo test --locked -p searchright-validation.
-  - Verification: `undefined`.
-  - Preserve the tested input/output revisions, outcomes and blockers; do not promote source presence to live or external evidence.
+  - Acceptance command: `cargo test --locked -p searchright-validation`.
+  - Verification: pending exact-head acceptance and any applicable live, consumer or external evidence.
+  - Preserve tested input/output revisions, outcomes and blockers; source presence does not establish live or external evidence.
 
 ## Completion and evidence contract
 

@@ -38,41 +38,41 @@ Source-level planning is not compiler, authorised live, real-consumer or indepen
 
 **Prerequisites:** 40.2/38.5; fail unresolved identities and restricted disclosures.
 
-**Acceptance:** cargo test --locked -p searchright-provenance.
+**Acceptance command:** `cargo test --locked -p searchright-provenance`.
 
-**Command:** `undefined`.
+**Verification:** Pending exact-head acceptance and applicable external evidence.
 
 ### 42.2: Deterministic manifest of native query, source, CSL, sidecar, code and environment revisions
 
 **Prerequisites:** 42.1; cross-platform content and tamper tests.
 
-**Acceptance:** cargo test --locked -p searchright-provenance.
+**Acceptance command:** `cargo test --locked -p searchright-provenance`.
 
-**Command:** `undefined`.
+**Verification:** Pending exact-head acceptance and applicable external evidence.
 
 ### 42.3: Correction, withdrawal and retraction notices, without changing downstream conclusions
 
 **Prerequisites:** 42.2; notification propagation tests.
 
-**Acceptance:** cargo test --locked -p searchright-living.
+**Acceptance command:** `cargo test --locked -p searchright-living`.
 
-**Command:** `undefined`.
+**Verification:** Pending exact-head acceptance and applicable external evidence.
 
 ### 42.4: Independent preserved-input replay and missing/tampered asset rejection
 
 **Prerequisites:** 42.2–3; non-author verifier fixture.
 
-**Acceptance:** ./scripts/verify.sh.
+**Acceptance command:** `./scripts/verify.sh`.
 
-**Command:** `undefined`.
+**Verification:** Pending exact-head acceptance and applicable external evidence.
 
 ### 42.5: Evaluate RO-Crate compatibility, optional TLSNotary and OpenLineage
 
 **Prerequisites:** 42.4; independently validated versions and no fabricated proof.
 
-**Acceptance:** python scripts/validate_repository.py.
+**Acceptance command:** `python scripts/validate_repository.py`.
 
-**Command:** `undefined`.
+**Verification:** Pending exact-head acceptance and applicable external evidence.
 
 
 Follow `conductor/refinements/38-44-search-scope-20261110.json` for task identity and sequence. Do not advertise an untested source or research result.
