@@ -272,6 +272,8 @@ def load_manifest(archive: zipfile.ZipFile) -> dict[str, Any]:
         manifest = json.loads(raw)
     except (KeyError, json.JSONDecodeError, UnicodeDecodeError) as exc:
         raise BundleError(f"bundle manifest is missing or malformed: {exc}") from exc
+    if not isinstance(manifest, dict):
+        raise BundleError("bundle manifest must be an object")
     if manifest.get("schema_version") != SCHEMA_VERSION or manifest.get("format_version") != FORMAT_VERSION:
         raise BundleError("unsupported review bundle manifest version")
     return manifest
@@ -324,6 +326,8 @@ def verify(bundle_path: Path) -> dict[str, Any]:
                 raise BundleError("manifest entries must be a non-empty array")
             destinations: set[str] = set()
             policy = manifest.get("policy", {})
+            if not isinstance(policy, dict):
+                raise BundleError("manifest policy must be an object")
             policy_limits = {
                 "max_files": VERIFY_MAX_FILES,
                 "max_total_bytes": VERIFY_MAX_TOTAL_BYTES,

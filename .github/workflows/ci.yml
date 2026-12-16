@@ -30,6 +30,38 @@ jobs:
           cache-dependency-path: requirements/validation.txt
       - name: Install validation dependencies
         run: python -m pip install --disable-pip-version-check -r requirements/validation.txt
+      - name: Verify pinned workspace Conductor checkout
+        shell: bash
+        run: |
+          git submodule update --init --checkout -- .agents/plugins/conductor
+          python - <<'PY'
+          import json
+          import subprocess
+          from pathlib import Path
+
+          workspace = json.loads(Path("conductor/upstream.lock.json").read_text(encoding="utf-8"))["workspace_skills"]
+          conductor_path = Path(".agents/plugins/conductor")
+          checked_out = subprocess.check_output(
+              ["git", "-C", str(conductor_path), "rev-parse", "HEAD"], text=True
+          ).strip()
+          if workspace["path"] != conductor_path.as_posix() or checked_out != workspace["commit"]:
+              raise SystemExit("Workspace Conductor checkout does not match upstream.lock.json")
+          expected = (
+              "conductor-implement", "conductor-new-track", "conductor-revert",
+              "conductor-review", "conductor-setup", "conductor-status",
+          )
+          if sorted(workspace["workspace_entrypoints"]) != sorted(expected):
+              raise SystemExit("Workspace Conductor entrypoints differ from the six required skills")
+          for name in expected:
+              for skill in (
+                  conductor_path / "skills" / name / "SKILL.md",
+                  Path(".agents/skills") / name / "SKILL.md",
+              ):
+                  if not skill.is_file():
+                      raise SystemExit(f"Missing Conductor skill: {skill}")
+          print(f"Verified workspace Conductor checkout {checked_out}: six pinned skills and local entrypoints")
+          PY
+          python -B scripts/conductor_status.py
       - name: Run complete network-free static harness
         # Installation is separate from the network-free validation gate.
         run: |
@@ -65,6 +97,23 @@ jobs:
         run: cargo clippy --workspace --all-targets --all-features --locked -- -D warnings
       - name: Run unit and integration tests
         run: cargo test --workspace --all-features --locked
+      - name: Install Python for MCP authority state machines
+        if: matrix.os == 'ubuntu-latest'
+        uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
+        with:
+          python-version: '3.13'
+      - name: Install pinned MCP state-machine dependencies
+        if: matrix.os == 'ubuntu-latest'
+        run: |
+          python -m pip install --disable-pip-version-check -r requirements/validation.txt
+          python -m pip install --disable-pip-version-check --no-deps --require-hashes -r requirements/mcp-state-machine.txt
+      - name: Exercise both MCP protocol authority boundaries
+        if: matrix.os == 'ubuntu-latest'
+        env:
+          SEARCHRIGHT_REQUIRE_MCP_STATE_MACHINE: '1'
+        run: |
+          cargo build --locked --all-features -p searchright-mcp
+          python -m unittest discover -s tests -p test_mcp_authority_state_machine.py -v
       - name: Verify compiled canonical-schema drift baseline
         run: python scripts/check_rust_schema_parity.py --check
       - name: Exercise built and installed CLI distribution contract

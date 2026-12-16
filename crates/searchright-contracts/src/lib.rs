@@ -12,6 +12,7 @@ mod diagnostic;
 mod discovery;
 mod document;
 mod governance;
+mod incremental;
 mod integration;
 mod interchange;
 mod licensed;
@@ -42,6 +43,9 @@ pub use evidence_search_contracts::{
     SearchDialect, SearchField, SearchLimit, SearchRequest, SearchRun, SearchStrategy, SearchTerm,
     SourceReceipt, StrategyWarning, TranslationFidelity, Validate,
 };
+pub use evidence_search_contracts::{
+    TLS_TRANSCRIPT_COMMITMENT_VERSION, TlsTranscriptCommitment, compute_response_merkle_root,
+};
 pub(crate) use evidence_search_contracts::{require_schema_version, require_text};
 
 pub use access::{AccessDecision, AccessRequest, AccessScope, PrincipalKind, TenantPolicy};
@@ -70,6 +74,12 @@ pub use governance::{
     DataClassification, DataHandlingDecision, DataHandlingRequest, DataLifecycleAction,
     DataLifecycleDecision, DataLifecycleRequest, DataOperationKind, DeploymentMode,
     InstitutionalPolicy, LifecycleApproval, LifecycleExecutionMode,
+};
+pub use incremental::{
+    ClusterScreeningState, CriterionOutcome, CriterionScreeningState, DagNodeKey,
+    IncrementalUpdateReceipt, LivingScreeningCounts, NodeMemoEntry, RecordedCriterionDecision,
+    ReportScreeningFrontier, ReviewCluster, ReviewDagSnapshot, ReviewDemand, ReviewRevision,
+    ScreeningDisposition, StudyScreeningFrontier,
 };
 pub use integration::{
     ConsumerContractInteraction, ConsumerContractStatus, ConsumerContractSuite,

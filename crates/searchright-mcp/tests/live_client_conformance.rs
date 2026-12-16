@@ -93,6 +93,17 @@ fn assert_successful_structured_result(
     let structured = result
         .structured_content
         .ok_or_else(|| anyhow::anyhow!("{tool_name} did not expose structuredContent"))?;
+    if tool_name == "verify_source_evidence" {
+        anyhow::ensure!(
+            structured.get("transport_authenticated") == Some(&serde_json::json!(false)),
+            "local source verification must not claim transport authentication"
+        );
+        anyhow::ensure!(
+            structured.get("verification_scope")
+                == Some(&serde_json::json!("local_request_response_record_binding")),
+            "source verification must retain its local derivation scope"
+        );
+    }
     validate_observed_schema(output_schema, &structured).map_err(|error| {
         anyhow::anyhow!("{tool_name} structuredContent failed outputSchema: {error}")
     })?;
@@ -263,8 +274,8 @@ async fn assert_every_success_path(
     let cases = live_client_success_cases().map_err(anyhow::Error::msg)?;
     assert_eq!(
         cases.len(),
-        41,
-        "35 tools plus six additional PRISMA rendering branches"
+        42,
+        "36 tools plus six additional PRISMA rendering branches"
     );
     let advertised_names = advertised.keys().cloned().collect::<BTreeSet<_>>();
     let case_names = cases
@@ -340,6 +351,19 @@ fn assert_complete_advertised_catalogue(tools: &[rmcp::model::Tool], expected: u
             .all(|pair| matches!(pair, [left, right] if left < right))
     );
     assert!(tools.iter().all(|tool| tool.output_schema.is_some()));
+    let Some(evidence_tool) = tools
+        .iter()
+        .find(|tool| tool.name == "verify_source_evidence")
+    else {
+        panic!("source evidence verification must be advertised")
+    };
+    let Some(annotations) = evidence_tool.annotations.as_ref() else {
+        panic!("source evidence verification must disclose effects")
+    };
+    assert_eq!(annotations.read_only_hint, Some(true));
+    assert_eq!(annotations.destructive_hint, Some(false));
+    assert_eq!(annotations.idempotent_hint, Some(true));
+    assert_eq!(annotations.open_world_hint, Some(false));
 }
 
 fn semantically_invalid_plan_arguments() -> JsonObject {
@@ -359,6 +383,44 @@ fn semantically_invalid_plan_arguments() -> JsonObject {
     arguments
 }
 
+async fn assert_source_evidence_rejects_rehashed_records(
+    client: &ClientService,
+) -> anyhow::Result<()> {
+    let mut case = live_client_success_cases()
+        .map_err(anyhow::Error::msg)?
+        .into_iter()
+        .find(|case| case.tool_name == "verify_source_evidence")
+        .ok_or_else(|| anyhow::anyhow!("source evidence fixture is absent"))?;
+    let document = case
+        .arguments
+        .get("document")
+        .and_then(serde_json::Value::as_str)
+        .ok_or_else(|| anyhow::anyhow!("source evidence document is absent"))?;
+    let mut evidence: searchright::RetainedSourceEvidence = serde_json::from_str(document)?;
+    "Unrelated normalized record".clone_into(
+        &mut evidence
+            .records
+            .first_mut()
+            .ok_or_else(|| anyhow::anyhow!("source evidence record is absent"))?
+            .title,
+    );
+    evidence.receipt.result_digest = searchright::core::canonical_record_digest(&evidence.records)?;
+    case.arguments.insert(
+        "document".to_owned(),
+        serde_json::Value::String(serde_json::to_string(&evidence)?),
+    );
+    let response = client
+        .peer()
+        .call_tool_once(CallToolRequestParams::new(case.tool_name).with_arguments(case.arguments))
+        .await?;
+    let CallToolResponse::Complete(result) = response else {
+        anyhow::bail!("source verification unexpectedly returned a task response")
+    };
+    assert_eq!(result.is_error, Some(true));
+    assert!(result.structured_content.is_none());
+    Ok(())
+}
+
 #[tokio::test]
 async fn official_rmcp_current_client_consumes_structured_results_and_governed_errors()
 -> anyhow::Result<()> {
@@ -368,10 +430,23 @@ async fn official_rmcp_current_client_consumes_structured_results_and_governed_e
         .ok_or_else(|| anyhow::anyhow!("current server peer information is absent"))?;
     assert_eq!(peer.protocol_version, ProtocolVersion::V_2026_07_28);
     let tools = client.list_tools(None).await?.tools;
-    assert_complete_advertised_catalogue(&tools, 35);
+    assert_complete_advertised_catalogue(&tools, 36);
+    assert_eq!(
+        tools
+            .iter()
+            .filter(|tool| tool
+                .output_schema
+                .as_ref()
+                .and_then(|schema| schema.get("type"))
+                .and_then(serde_json::Value::as_str)
+                == Some("array"))
+            .count(),
+        5
+    );
 
     let successes = assert_every_success_path(&client, &[]).await?;
-    assert_eq!(successes, 40);
+    assert_eq!(successes, 41);
+    assert_source_evidence_rejects_rehashed_records(&client).await?;
     report_observed_conformance("2026-07-28", &tools, successes);
 
     let governed_error = client
@@ -400,7 +475,39 @@ async fn official_rmcp_previous_era_client_consumes_structured_results_and_gover
         .ok_or_else(|| anyhow::anyhow!("previous-era server peer information is absent"))?;
     assert_eq!(peer.protocol_version, ProtocolVersion::V_2025_11_25);
     let tools = client.list_tools(None).await?.tools;
-    assert_complete_advertised_catalogue(&tools, 31);
+    assert_complete_advertised_catalogue(&tools, 32);
+    assert!(tools.iter().all(|tool| {
+        tool.output_schema
+            .as_ref()
+            .and_then(|schema| schema.get("type"))
+            .and_then(serde_json::Value::as_str)
+            == Some("object")
+    }));
+    for name in [
+        "living_diff",
+        "rank_records",
+        "inspect_untrusted_content",
+        "discovery_candidates",
+        "list_providers",
+    ] {
+        let tool = tools
+            .iter()
+            .find(|tool| tool.name.as_ref() == name)
+            .ok_or_else(|| anyhow::anyhow!("missing legacy array tool {name}"))?;
+        let schema = tool
+            .output_schema
+            .as_ref()
+            .ok_or_else(|| anyhow::anyhow!("missing legacy schema {name}"))?;
+        assert_eq!(schema.get("required"), Some(&serde_json::json!(["items"])));
+        assert_eq!(
+            schema
+                .get("properties")
+                .and_then(|properties| properties.get("items"))
+                .and_then(|items| items.get("type"))
+                .and_then(serde_json::Value::as_str),
+            Some("array")
+        );
+    }
 
     let successes = assert_every_success_path(
         &client,
@@ -412,7 +519,8 @@ async fn official_rmcp_previous_era_client_consumes_structured_results_and_gover
         ],
     )
     .await?;
-    assert_eq!(successes, 37);
+    assert_eq!(successes, 38);
+    assert_source_evidence_rejects_rehashed_records(&client).await?;
     report_observed_conformance("2025-11-25", &tools, successes);
 
     let governed_error = client

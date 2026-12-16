@@ -2,6 +2,12 @@
 
 #![forbid(unsafe_code)]
 
+mod dag;
+
+pub use dag::{
+    IncrementalReviewDag, ReviewDagError, criterion_fingerprint, record_content_fingerprint,
+};
+
 use std::collections::{BTreeMap, BTreeSet};
 
 pub use searchright_contracts::LivingUpdateRun;
