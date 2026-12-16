@@ -1,5 +1,5 @@
 use std::{
-    collections::BTreeMap,
+    collections::{BTreeMap, BTreeSet},
     future::Future,
     net::{IpAddr, Ipv4Addr, Ipv6Addr},
     sync::{
@@ -560,6 +560,7 @@ impl ProviderRegistry {
         }));
 
         let mut records = Vec::new();
+        let mut visited_cursors = BTreeSet::new();
         let mut pages = 0_u32;
         let mut cache_hits = 0_u32;
         let mut cache_writes = 0_u32;
@@ -578,6 +579,18 @@ impl ProviderRegistry {
                     warnings.push("pagination stopped at max_pages budget".to_owned());
                 }
                 break;
+            }
+            // A repeated opaque cursor cannot advance this execution. Do not issue
+            // another request or return a misleading successful source receipt.
+            if request
+                .cursor
+                .as_ref()
+                .is_some_and(|cursor| !visited_cursors.insert(cursor.clone()))
+            {
+                return Err(ProviderError::Upstream {
+                    provider: provider_id.to_owned(),
+                    message: "provider repeated a pagination cursor".to_owned(),
+                });
             }
             let (page, cache_hit, cache_write) = self
                 .execute_page_with_retries(
@@ -1540,6 +1553,30 @@ mod tests {
     #[tokio::test]
     async fn record_budget_within_page_overflow_warns_once() -> Result<(), ProviderError> {
         assert_record_budget_warning(true, true, 1).await
+    }
+
+    #[tokio::test]
+    async fn repeated_cursor_fails_closed() -> Result<(), ProviderError> {
+        for (initial_cursor, expected_calls) in [(None, 2), (Some("next-page".to_owned()), 1)] {
+            let calls = Arc::new(AtomicUsize::new(0));
+            let mut registry = ProviderRegistry::new();
+            registry.register(Arc::new(BudgetFixture {
+                calls: Arc::clone(&calls),
+                extra_record: false,
+                has_next_page: true,
+            }))?;
+            let mut bounded = request();
+            bounded.cursor = initial_cursor;
+            bounded.policy.max_pages = 3;
+            let result = registry.execute("empty", bounded, "fixture").await;
+            assert!(matches!(
+                result,
+                Err(ProviderError::Upstream { provider, message })
+                    if provider == "empty" && message == "provider repeated a pagination cursor"
+            ));
+            assert_eq!(calls.load(Ordering::SeqCst), expected_calls);
+        }
+        Ok(())
     }
 
     #[tokio::test]
