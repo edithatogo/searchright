@@ -1346,7 +1346,7 @@ d6f7d6ff9f5c0a533875aea45de50d0b974faf8044d0e7c0253a507a3194bd6c  ./crates/searc
 f492b560eb4132d643d8eefa32c694bf4ca0500932cd6cf25a5ed8507353b5e6  ./crates/searchright-mcp/Cargo.toml
 fbc8228717db086f4d7b07fb97fb2d2597ec331e956c5d284cdfc9752f620686  ./crates/searchright-mcp/src/bin/searchright-mcp-http.rs
 0bb9c244ad8479f626119793a2979b503ab161fd246d831337b246e3220b3b59  ./crates/searchright-mcp/src/effect_policy.rs
-660dcebefb714af02053a6f101be18c7727ebf9ce0a59a7b30af892bfaf18014  ./crates/searchright-mcp/src/lib.rs
+23d2c99aadc7774be4f16e1c397b15eb01aa0e72ba1a854494c054a76ff38a96  ./crates/searchright-mcp/src/lib.rs
 866b71a08e589b44b2265f0f95481d0a6f9c3cea456d0ed941b3377178ff4734  ./crates/searchright-mcp/src/main.rs
 2913ed7f5512a026e323e7cb2b25713fa7a2321aef024ca55cd921565e5cbd89  ./crates/searchright-mcp/src/remote.rs
 01869372dc68d17bae4bd2fd981384c3b642afa0e1077b2dae37cbaaa8ebb3c3  ./crates/searchright-mcp/tests/advanced_mcp.rs
