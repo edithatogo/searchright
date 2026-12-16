@@ -1696,9 +1696,7 @@ mod tests {
         let mut bounded = request();
         bounded.policy.cache_write_enabled = true;
         for _ in 0..2 {
-            let result = registry
-                .execute("empty", bounded.clone(), "fixture")
-                .await;
+            let result = registry.execute("empty", bounded.clone(), "fixture").await;
             assert!(matches!(
                 result,
                 Err(ProviderError::Upstream { provider, message })
