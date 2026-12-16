@@ -2144,6 +2144,7 @@ dependencies = [
 name = "searchright-provenance"
 version = "0.1.0-alpha.1"
 dependencies = [
+ "evidence-search-core",
  "noyalib",
  "schemars",
  "searchright-contracts",
