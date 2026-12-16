@@ -295,6 +295,7 @@ fn write_progress(path: &Path, progress: &RecoveryProgress) -> Result<(), Provid
     fs::rename(&temporary.path, path)
         .map_err(|_| cache_error("cannot replace provider recovery checkpoint"))?;
     sync_directory(Some(directory))
+        .map_err(|_| cache_error("cannot sync provider recovery directory"))?;
     temporary.committed = true;
     Ok(())
 }

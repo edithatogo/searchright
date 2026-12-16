@@ -674,6 +674,10 @@ impl ProviderRegistry {
             }))?;
             if let Some(elapsed) = tokio::time::timeout(
                 remaining_operation_timeout(
+                    started,
+                    total_timeout,
+                    request.policy.timeout_seconds,
+                )?,
                 cache.begin_recovery(&key, &request.policy),
             )
             .await

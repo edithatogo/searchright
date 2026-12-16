@@ -1234,7 +1234,7 @@ c54949fa90a22a5470e17401546b2beb92b98acb8446852d61008722aef3e273  ./crates/evide
 0b67ffbeddcc2f1976f4025ed0978c2a9c58d357878009bbf9e8768059d2a849  ./crates/evidence-search-core/src/compiler.rs
 1ae3a25994e1cd11f13c83a0590f755a255a1684888153b7b44d6080b414f45f  ./crates/evidence-search-core/src/lib.rs
 738dd673a419f5a68643cd1e43a41a1d111939f20a73b93690ff97b16f87dead  ./crates/evidence-search-core/src/native.rs
-b77dd00061ea652439b91de3358de24d72542b444ea579790052957cadac4340  ./crates/evidence-search-core/src/provider.rs
+57727fff55266c096ab679440bed44df2e2f9efcfa4577fe0ec6b4b635117bf0  ./crates/evidence-search-core/src/provider.rs
 698689e88b2ab5a8f245b768b3c31d7a02b0e7593a1a39448a4f37b21585b405  ./crates/evidence-search-core/tests/native_adversarial_tests.rs
 3512e076971ff9b61a000d2768ec5730a75a93161e00eb389d976cedd8210579  ./crates/evidence-search-core/tests/property_tests.proptest-regressions
 dcebb6b29b2f2143e2cace33cc3c5e2ca7be85614b67eec0aea8ffd6596cc679  ./crates/evidence-search-core/tests/property_tests.rs
@@ -1396,7 +1396,7 @@ a24e4aaa6579c3f217983a2631d7d11cdc381a086c5f6ebd61a7a831bcddebe4  ./crates/searc
 b808371aa9aa803a18b6e26387cf9dc1941f4b28b8d5483f125cfb5c1da4f2c4  ./crates/searchright-store/Cargo.toml
 d421f370b23da7228bc0a5a74e5aae4a344e6f9f4e98e97ad7c6eef40abd5fdd  ./crates/searchright-store/src/lib.rs
 e763e084c3955ada4a5a6e55bf8b8b79e8e15dc9d7c9f17f150544aff63cbbba  ./crates/searchright-store/src/lifecycle.rs
-0f572a260cf6a7a603dc265c35b45d7186a2feeb14e2e6315868afde1cfc5da2  ./crates/searchright-store/src/page_cache.rs
+c0f75eaf4b9520af3b6cb059d37ac2df9cc4a40a74ce6de1484d75641867d023  ./crates/searchright-store/src/page_cache.rs
 ff2c9432063b31071b15586d854086c6fa327441f241be12fb3323a7a5d5a817  ./crates/searchright-study/Cargo.toml
 2ae129e1f6e2bd11806e1506ce5822856218f7f76be6f1646b397d8d5552173c  ./crates/searchright-study/src/lib.rs
 aa934eed28084a829bdcd12d17158c0d31cd4ef3963821cd42bfbf140cf577ed  ./crates/searchright-study/tests/graph_operations.rs
