@@ -4,12 +4,12 @@
 //! digest of source observations, rights or provenance sidecars. Those have
 //! separate immutable revisions in the search-run evidence manifest.
 
-use std::collections::BTreeSet;
+use std::collections::BTreeMap;
 
-use serde_json::{Map, Value};
+use serde_json::Value;
 
 /// A canonically ordered CSL-JSON bibliography and its BLAKE3 content revision.
-#[derive(Debug, Clone, PartialEq)]
+#[derive(Debug, Clone, PartialEq, Eq)]
 pub struct CslBibliography {
     /// Items sorted by stable CSL reference id, with recursive object-key ordering.
     pub references: Vec<Value>,
@@ -47,20 +47,25 @@ pub enum CslCorpusError {
 /// is deliberately delegated to a pinned upstream CSL schema validator.
 /// It does not create source identifiers, merge records or discard extra fields.
 pub fn canonical_csl_bibliography(input: &str) -> Result<CslBibliography, CslCorpusError> {
-    let document: Value = serde_json::from_str(input)?;
-    let items = document.as_array().ok_or(CslCorpusError::NotArray)?;
-    let mut ids = BTreeSet::new();
-    let mut normalised = Vec::with_capacity(items.len());
-    for (index, item) in items.iter().enumerate() {
+    let mut document: Value = serde_json::from_str(input)?;
+    document.sort_all_objects();
+    let Value::Array(items) = document else {
+        return Err(CslCorpusError::NotArray);
+    };
+    let mut normalised = BTreeMap::new();
+    for (index, item) in items.into_iter().enumerate() {
         let object = item.as_object().ok_or(CslCorpusError::NotObject(index))?;
         let id = object
             .get("id")
             .and_then(Value::as_str)
             .filter(|id| !id.trim().is_empty())
             .ok_or(CslCorpusError::InvalidId(index))?;
-        if !ids.insert(id.to_owned()) {
-            return Err(CslCorpusError::DuplicateId(id.to_owned()));
-        }
+        let slot = match normalised.entry(id.to_owned()) {
+            std::collections::btree_map::Entry::Vacant(slot) => slot,
+            std::collections::btree_map::Entry::Occupied(slot) => {
+                return Err(CslCorpusError::DuplicateId(slot.key().clone()));
+            }
+        };
         if object
             .get("type")
             .and_then(Value::as_str)
@@ -68,10 +73,9 @@ pub fn canonical_csl_bibliography(input: &str) -> Result<CslBibliography, CslCor
         {
             return Err(CslCorpusError::InvalidType(index));
         }
-        normalised.push((id.to_owned(), sort_json_keys(item)));
+        slot.insert(item);
     }
-    normalised.sort_by(|left, right| left.0.cmp(&right.0));
-    let references: Vec<Value> = normalised.into_iter().map(|(_, item)| item).collect();
+    let references: Vec<Value> = normalised.into_values().collect();
     let payload = serde_json::to_vec(&references)?;
     let mut hasher = blake3::Hasher::new();
     hasher.update(b"searchright/csl-bibliography/v1\n");
@@ -83,48 +87,28 @@ pub fn canonical_csl_bibliography(input: &str) -> Result<CslBibliography, CslCor
     })
 }
 
-fn sort_json_keys(value: &Value) -> Value {
-    match value {
-        Value::Object(fields) => {
-            let mut pairs: Vec<_> = fields.iter().collect();
-            pairs.sort_by(|(left, _), (right, _)| left.cmp(right));
-            let mut sorted = Map::new();
-            for (key, item) in pairs {
-                sorted.insert(key.to_owned(), sort_json_keys(item));
-            }
-            Value::Object(sorted)
-        }
-        Value::Array(items) => Value::Array(items.iter().map(sort_json_keys).collect()),
-        other => other.clone(),
-    }
-}
-
 #[cfg(test)]
-#[allow(
-    clippy::expect_used,
-    clippy::indexing_slicing,
-    reason = "bounded CSL regression fixtures"
-)]
+#[allow(clippy::indexing_slicing, reason = "bounded CSL regression fixtures")]
 mod tests {
     use super::*;
 
     #[test]
-    fn input_order_and_object_order_do_not_change_revision() {
+    fn input_order_and_object_order_do_not_change_revision() -> Result<(), CslCorpusError> {
         let first = r#"[{"id":"z","type":"report","custom":{"b":2,"a":1}},{"type":"article-journal","id":"a","title":"Study"}]"#;
         let second = r#"[{"title":"Study","id":"a","type":"article-journal"},{"custom":{"a":1,"b":2},"type":"report","id":"z"}]"#;
-        let a = canonical_csl_bibliography(first).expect("valid bibliography");
-        let b = canonical_csl_bibliography(second).expect("valid bibliography");
+        let a = canonical_csl_bibliography(first)?;
+        let b = canonical_csl_bibliography(second)?;
         assert_eq!(a, b);
         assert_eq!(a.references[0]["id"], "a");
+        Ok(())
     }
 
     #[test]
-    fn bibliographic_change_creates_new_revision() {
-        let a = canonical_csl_bibliography(r#"[{"id":"a","type":"report","title":"Before"}]"#)
-            .expect("a");
-        let b = canonical_csl_bibliography(r#"[{"id":"a","type":"report","title":"After"}]"#)
-            .expect("b");
+    fn bibliographic_change_creates_new_revision() -> Result<(), CslCorpusError> {
+        let a = canonical_csl_bibliography(r#"[{"id":"a","type":"report","title":"Before"}]"#)?;
+        let b = canonical_csl_bibliography(r#"[{"id":"a","type":"report","title":"After"}]"#)?;
         assert_ne!(a.revision, b.revision);
+        Ok(())
     }
 
     #[test]
@@ -154,20 +138,22 @@ mod tests {
     }
 
     #[test]
-    fn requires_type_and_preserves_source_fields() {
+    fn requires_type_and_preserves_source_fields() -> Result<(), CslCorpusError> {
         assert!(matches!(
             canonical_csl_bibliography(r#"[{"id":"a"}]"#),
             Err(CslCorpusError::InvalidType(0))
         ));
-        let a = canonical_csl_bibliography(r#"[{"id":"a","type":"article-journal","publisher":"Example","author":[{"given":"Jane","family":"Doe"}]}]"#).expect("valid");
+        let a = canonical_csl_bibliography(r#"[{"id":"a","type":"article-journal","publisher":"Example","author":[{"given":"Jane","family":"Doe"}]}]"#)?;
         assert_eq!(a.references[0]["publisher"], "Example");
         assert_eq!(a.references[0]["author"][0]["family"], "Doe");
+        Ok(())
     }
 
     #[test]
-    fn empty_bibliography_has_stable_revision() {
-        let a = canonical_csl_bibliography("[]").expect("empty allowed");
-        let b = canonical_csl_bibliography("[ ]").expect("empty allowed");
+    fn empty_bibliography_has_stable_revision() -> Result<(), CslCorpusError> {
+        let a = canonical_csl_bibliography("[]")?;
+        let b = canonical_csl_bibliography("[ ]")?;
         assert_eq!(a.revision, b.revision);
+        Ok(())
     }
 }

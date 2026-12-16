@@ -70,7 +70,7 @@ db6e5881a3fca95b3d239f6a455de4223a75542acc716acec8c54432eb6548ef  ./benchmarks/s
 daada8d2ffd7cf4154a04e29db29ce457410d01750bbd24528df73fdec82d7eb  ./compose.yaml
 1cf888df82b42dc75a048d2bcec654c9226c038b2f82ea9d0d9e9d14de426897  ./conductor/code_styleguides/rust.md
 cfd257985d77b8ef86d4e1c5890a92d22c376b8e6f1fa6f75bdae6b111250c4f  ./conductor/design.md
-c146b4b3e3278fc4e64ff48ec886ff4cb8f8a296e5c90e40fed693d3b8c6665c  ./conductor/frontier-plan.md
+a443f71d7afc8d173673ed6f26ada628b9221112352708720090a1dff9c59106  ./conductor/frontier-plan.md
 0735e60ae7509844102d89832e43f76241aca28c80f308887f64246ad5ae4633  ./conductor/github/README.md
 11b79124ecd2fd8853b671cd8558b1e218ba86b5905b13f826b948ddcd6fbfa0  ./conductor/github/issue-hierarchy.json
 13d502e700c1497d73bb3467121434176a7105a23eaab7bb4e2c5005853a1176  ./conductor/github/issues/roadmap-epic.md
@@ -1334,7 +1334,7 @@ f6db78be86ae1b301d9160a919e186e1c2e11cbf9b5290c3b35bbd70d1dc9c0f  ./crates/searc
 ddd77a85d1af83aaf060b8f0f479d03dcd0cdc684887be3bdefdb6659e2594f3  ./crates/searchright-governance/src/lib.rs
 edc0da914fc2d1fc362902ed6295751cd63dd50b76de75fa8d56e79ecf025f37  ./crates/searchright-governance/tests/governance_scenarios.rs
 dc08697cbba5a225793267093734068fe2e4a247c3b94e85c61669aa8104c026  ./crates/searchright-interchange/Cargo.toml
-d6120ae643dfe3d24c04c6a881b34a6096e4352c1e64881f292fdc12471b59b4  ./crates/searchright-interchange/src/csl_corpus.rs
+6b61c1fd59cb81125f22b68f2ad8635d29602c484d59505fbd0303fd0e67c6e7  ./crates/searchright-interchange/src/csl_corpus.rs
 d35847264f044290652063c06288e8ab239df94efd74ea88b29bcc571d3d5a01  ./crates/searchright-interchange/src/lib.rs
 2b19d862c41d7640b98ba04b9337bd25d4ac69b05922be49205df28eb82914e0  ./crates/searchright-interchange/src/xml.rs
 2c9a1f1f6332104a1295e97d22dfa8b13ce1cd89c9015318765dcd5c7fbeb525  ./crates/searchright-interchange/tests/csv_integrity.rs
