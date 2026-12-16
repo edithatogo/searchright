@@ -54,7 +54,11 @@ impl FilePageCache {
 
     fn recovery_path(&self, key: &str) -> Result<PathBuf, ProviderError> {
         validate_key(key)?;
-        Ok(self.store.root().join("provider-execution-progress").join(format!("{key}.json")))
+        Ok(self
+            .store
+            .root()
+            .join("provider-execution-progress")
+            .join(format!("{key}.json")))
     }
 
     fn update_recovery(
@@ -64,10 +68,14 @@ impl FilePageCache {
         reservation: Option<(&str, RecoveryReservation)>,
     ) -> Result<(Duration, u32), ProviderError> {
         let target = self.recovery_path(key)?;
-        let _lock = self.store.acquire_write_lock("provider-recovery")
+        let _lock = self
+            .store
+            .acquire_write_lock("provider-recovery")
             .map_err(|_| cache_error("cannot acquire provider recovery writer lock"))?;
         let now = unix_nanos()?;
-        let policy_digest = blake3::hash(&serde_json::to_vec(policy)?).to_hex().to_string();
+        let policy_digest = blake3::hash(&serde_json::to_vec(policy)?)
+            .to_hex()
+            .to_string();
         let mut progress = match read_progress(&target)? {
             Some(progress) => progress,
             None if reservation.is_none() => RecoveryProgress {
@@ -85,9 +93,13 @@ impl FilePageCache {
             validate_key(page_key)?;
             if !progress.pages.contains_key(page_key) {
                 if kind == RecoveryReservation::Subrequest {
-                    return Err(cache_error("provider subrequest has no reserved page attempt"));
+                    return Err(cache_error(
+                        "provider subrequest has no reserved page attempt",
+                    ));
                 }
-                if u64::try_from(progress.pages.len()).unwrap_or(u64::MAX) >= u64::from(policy.max_pages) {
+                if u64::try_from(progress.pages.len()).unwrap_or(u64::MAX)
+                    >= u64::from(policy.max_pages)
+                {
                     return Err(ProviderError::BudgetExceeded {
                         kind: "max_pages",
                         limit: u64::from(policy.max_pages),
@@ -101,7 +113,9 @@ impl FilePageCache {
                     (&mut page.subrequests, "subrequests_per_page")
                 }
                 RecoveryReservation::Subrequest => {
-                    return Err(cache_error("provider subrequest has no reserved page attempt"));
+                    return Err(cache_error(
+                        "provider subrequest has no reserved page attempt",
+                    ));
                 }
             };
             if *count >= kind.limit(policy) {
@@ -127,7 +141,9 @@ impl FilePageCache {
 
 fn validate_key(key: &str) -> Result<(), ProviderError> {
     if key.len() != 64
-        || !key.bytes().all(|byte| byte.is_ascii_hexdigit() && !byte.is_ascii_uppercase())
+        || !key
+            .bytes()
+            .all(|byte| byte.is_ascii_hexdigit() && !byte.is_ascii_uppercase())
     {
         return Err(cache_error("invalid provider cache or recovery key"));
     }
@@ -172,7 +188,9 @@ impl RecoveryProgress {
             || self.policy_digest != policy_digest
             || u64::try_from(self.pages.len()).unwrap_or(u64::MAX) > u64::from(policy.max_pages)
         {
-            return Err(cache_error("provider recovery checkpoint binding is invalid"));
+            return Err(cache_error(
+                "provider recovery checkpoint binding is invalid",
+            ));
         }
         for (page_key, page) in &self.pages {
             validate_key(page_key)?;
@@ -180,7 +198,9 @@ impl RecoveryProgress {
                 || page.attempts > RecoveryReservation::PageAttempt.limit(policy)
                 || page.subrequests > RecoveryReservation::Subrequest.limit(policy)
             {
-                return Err(cache_error("provider recovery checkpoint counters are invalid"));
+                return Err(cache_error(
+                    "provider recovery checkpoint counters are invalid",
+                ));
             }
         }
         self.elapsed(policy, now).map(|_| ())
@@ -204,7 +224,8 @@ impl RecoveryProgress {
 }
 
 fn unix_nanos() -> Result<u64, ProviderError> {
-    let elapsed = SystemTime::now().duration_since(UNIX_EPOCH)
+    let elapsed = SystemTime::now()
+        .duration_since(UNIX_EPOCH)
         .map_err(|_| cache_error("provider recovery clock precedes Unix epoch"))?;
     u64::try_from(elapsed.as_nanos())
         .map_err(|_| cache_error("provider recovery clock exceeds supported range"))
@@ -217,15 +238,24 @@ fn read_progress(path: &Path) -> Result<Option<RecoveryProgress>, ProviderError>
         Err(_) => return Err(cache_error("cannot open provider recovery checkpoint")),
     };
     let mut bytes = Vec::new();
-    file.take(MAXIMUM_RECOVERY_BYTES + 1).read_to_end(&mut bytes)
+    file.take(MAXIMUM_RECOVERY_BYTES + 1)
+        .read_to_end(&mut bytes)
         .map_err(|_| cache_error("cannot read provider recovery checkpoint"))?;
     if u64::try_from(bytes.len()).unwrap_or(u64::MAX) > MAXIMUM_RECOVERY_BYTES {
-        return Err(cache_error("provider recovery checkpoint exceeds size limit"));
+        return Err(cache_error(
+            "provider recovery checkpoint exceeds size limit",
+        ));
     }
     let checkpoint: RecoveryCheckpoint = serde_json::from_slice(&bytes)
         .map_err(|_| cache_error("invalid provider recovery checkpoint JSON"))?;
-    if blake3::hash(&serde_json::to_vec(&checkpoint.progress)?).to_hex().as_str() != checkpoint.digest {
-        return Err(cache_error("provider recovery checkpoint failed its digest check"));
+    if blake3::hash(&serde_json::to_vec(&checkpoint.progress)?)
+        .to_hex()
+        .as_str()
+        != checkpoint.digest
+    {
+        return Err(cache_error(
+            "provider recovery checkpoint failed its digest check",
+        ));
     }
     Ok(Some(checkpoint.progress))
 }
@@ -237,23 +267,34 @@ fn write_progress(path: &Path, progress: &RecoveryProgress) -> Result<(), Provid
         "digest": blake3::hash(&payload).to_hex().to_string(),
     }))?;
     if u64::try_from(bytes.len()).unwrap_or(u64::MAX) > MAXIMUM_RECOVERY_BYTES {
-        return Err(cache_error("provider recovery checkpoint exceeds size limit"));
+        return Err(cache_error(
+            "provider recovery checkpoint exceeds size limit",
+        ));
     }
-    let directory = path.parent().ok_or_else(|| cache_error("invalid provider recovery directory"))?;
-    fs::create_dir_all(directory).map_err(|_| cache_error("cannot create provider recovery directory"))?;
-    sync_directory(directory.parent()).map_err(|_| cache_error("cannot sync provider recovery parent"))?;
+    let directory = path
+        .parent()
+        .ok_or_else(|| cache_error("invalid provider recovery directory"))?;
+    fs::create_dir_all(directory)
+        .map_err(|_| cache_error("cannot create provider recovery directory"))?;
+    sync_directory(directory.parent())
+        .map_err(|_| cache_error("cannot sync provider recovery parent"))?;
     let mut temporary = TemporaryFile {
         path: directory.join(format!(".{}.tmp", uuid::Uuid::now_v7())),
         committed: false,
     };
     {
-        let mut file = OpenOptions::new().write(true).create_new(true).open(&temporary.path)
+        let mut file = OpenOptions::new()
+            .write(true)
+            .create_new(true)
+            .open(&temporary.path)
             .map_err(|_| cache_error("cannot create provider recovery temporary file"))?;
-        file.write_all(&bytes).and_then(|()| file.sync_all())
+        file.write_all(&bytes)
+            .and_then(|()| file.sync_all())
             .map_err(|_| cache_error("cannot sync provider recovery checkpoint"))?;
     }
-    fs::rename(&temporary.path, path).map_err(|_| cache_error("cannot replace provider recovery checkpoint"))?;
-    sync_directory(Some(directory)).map_err(|_| cache_error("cannot sync provider recovery directory"))?;
+    fs::rename(&temporary.path, path)
+        .map_err(|_| cache_error("cannot replace provider recovery checkpoint"))?;
+    sync_directory(Some(directory))
     temporary.committed = true;
     Ok(())
 }
@@ -356,7 +397,9 @@ impl PageCache for FilePageCache {
         let key = execution_key.to_owned();
         let policy = policy.clone();
         tokio::task::spawn_blocking(move || {
-            cache.update_recovery(&key, &policy, None).map(|(elapsed, _)| Some(elapsed))
+            cache
+                .update_recovery(&key, &policy, None)
+                .map(|(elapsed, _)| Some(elapsed))
         })
         .await
         .map_err(|_| cache_error("provider recovery start task failed"))?
@@ -374,28 +417,31 @@ impl PageCache for FilePageCache {
         let page_key = page_key.to_owned();
         let policy = policy.clone();
         tokio::task::spawn_blocking(move || {
-            cache.update_recovery(&execution_key, &policy, Some((&page_key, reservation)))
+            cache
+                .update_recovery(&execution_key, &policy, Some((&page_key, reservation)))
                 .map(|(_, previous)| previous)
         })
         .await
         .map_err(|_| cache_error("provider recovery reservation task failed"))?
     }
-
 }
 
 #[cfg(test)]
 mod tests {
     use super::*;
-    use std::sync::{Arc, atomic::{AtomicUsize, Ordering}};
+    use std::sync::{
+        Arc,
+        atomic::{AtomicUsize, Ordering},
+    };
 
     use evidence_search_core::{
         PageExecutionContext, ProviderMode, ProviderRegistry, SearchProvider,
         canonical_record_digest,
     };
     use searchright_contracts::{
-        BibliographicRecord, CompiledStrategy, ProviderCapability, ProviderManifest,
-        ProviderSupportLevel, RecordIdentifiers, RecordKind, SearchDialect, SearchRequest,
-        TranslationFidelity, PROVIDER_PAGE_SCHEMA_VERSION, ProviderPage,
+        BibliographicRecord, CompiledStrategy, PROVIDER_PAGE_SCHEMA_VERSION, ProviderCapability,
+        ProviderManifest, ProviderPage, ProviderSupportLevel, RecordIdentifiers, RecordKind,
+        SearchDialect, SearchRequest, TranslationFidelity,
     };
     use tokio::sync::Notify;
 
@@ -527,8 +573,13 @@ mod tests {
             None
         }
 
-        async fn execute_page(&self, _request: &SearchRequest) -> Result<ProviderPage, ProviderError> {
-            Err(ProviderError::InvalidRequest("fixture requires admission context".to_owned()))
+        async fn execute_page(
+            &self,
+            _request: &SearchRequest,
+        ) -> Result<ProviderPage, ProviderError> {
+            Err(ProviderError::InvalidRequest(
+                "fixture requires admission context".to_owned(),
+            ))
         }
 
         async fn execute_page_with_context(
@@ -537,25 +588,30 @@ mod tests {
             context: &mut PageExecutionContext<'_>,
         ) -> Result<ProviderPage, ProviderError> {
             for _ in 0..self.steps {
-                context.run_subrequest(|| async {
-                    self.calls.fetch_add(1, Ordering::SeqCst);
-                    if request.cursor.is_some()
-                        && let Some(notify) = &self.pause_second
-                    {
-                        notify.notify_one();
-                        std::future::pending::<()>().await;
-                    }
-                    Ok(())
-                }).await?;
+                context
+                    .run_subrequest(|| async {
+                        self.calls.fetch_add(1, Ordering::SeqCst);
+                        if request.cursor.is_some()
+                            && let Some(notify) = &self.pause_second
+                        {
+                            notify.notify_one();
+                            std::future::pending::<()>().await;
+                        }
+                        Ok(())
+                    })
+                    .await?;
             }
             if self.cancel {
-                return Err(ProviderError::Cancelled { provider: "recovery-fixture".to_owned() });
+                return Err(ProviderError::Cancelled {
+                    provider: "recovery-fixture".to_owned(),
+                });
             }
             let id = if request.cursor.is_none() { "1" } else { "2" };
             Ok(ProviderPage {
                 schema_version: PROVIDER_PAGE_SCHEMA_VERSION.to_owned(),
                 records: vec![BibliographicRecord {
-                    schema_version: searchright_contracts::BIBLIOGRAPHIC_RECORD_SCHEMA_VERSION.to_owned(),
+                    schema_version: searchright_contracts::BIBLIOGRAPHIC_RECORD_SCHEMA_VERSION
+                        .to_owned(),
                     record_id: format!("recovery:{id}"),
                     source_receipt_id: "pending".to_owned(),
                     native_id: id.to_owned(),
@@ -590,9 +646,9 @@ mod tests {
     }
 
     fn recovery_directory() -> TestDirectory {
-        TestDirectory(std::env::temp_dir().join(format!(
-            "searchright-recovery-{}", uuid::Uuid::now_v7()
-        )))
+        TestDirectory(
+            std::env::temp_dir().join(format!("searchright-recovery-{}", uuid::Uuid::now_v7())),
+        )
     }
 
     #[tokio::test]
@@ -610,7 +666,9 @@ mod tests {
             request.policy.max_retries = retries;
             let interrupted_request = request.clone();
             let task = tokio::spawn(async move {
-                registry.execute("recovery-fixture", interrupted_request, "fixture").await
+                registry
+                    .execute("recovery-fixture", interrupted_request, "fixture")
+                    .await
             });
             tokio::time::timeout(Duration::from_secs(5), entered.notified()).await?;
             task.abort();
@@ -619,13 +677,22 @@ mod tests {
 
             let reopened = FileReviewStore::open(&directory.0)?;
             let registry = recovery_registry(&reopened, RecoveryFixture::new(&calls))?;
-            let result = registry.execute("recovery-fixture", request, "fixture").await;
+            let result = registry
+                .execute("recovery-fixture", request, "fixture")
+                .await;
             if retries == 0 {
-                assert!(matches!(result, Err(ProviderError::BudgetExceeded {
-                    kind: "page_attempts", limit: 1,
-                })));
+                assert!(matches!(
+                    result,
+                    Err(ProviderError::BudgetExceeded {
+                        kind: "page_attempts",
+                        limit: 1,
+                    })
+                ));
                 assert_eq!(calls.load(Ordering::SeqCst), 2);
-                assert_eq!(fs::read_dir(store.root().join("provider-page-cache"))?.count(), 1);
+                assert_eq!(
+                    fs::read_dir(store.root().join("provider-page-cache"))?.count(),
+                    1
+                );
             } else {
                 let recovered = result?;
                 assert_eq!(calls.load(Ordering::SeqCst), 3);
@@ -634,18 +701,25 @@ mod tests {
                 assert_eq!(recovered.receipt.pages_retrieved, 2);
                 assert_eq!(recovered.receipt.records_retrieved, 2);
                 assert_eq!(
-                    recovered.records.iter().map(|record| record.native_id.as_str()).collect::<Vec<_>>(),
+                    recovered
+                        .records
+                        .iter()
+                        .map(|record| record.native_id.as_str())
+                        .collect::<Vec<_>>(),
                     ["1", "2"]
                 );
-                assert_eq!(recovered.receipt.result_digest, canonical_record_digest(&recovered.records)?);
+                assert_eq!(
+                    recovered.receipt.result_digest,
+                    canonical_record_digest(&recovered.records)?
+                );
             }
         }
         Ok(())
     }
 
     #[tokio::test]
-    async fn subrequest_budget_survives_reopened_attempt()
-    -> Result<(), Box<dyn std::error::Error>> {
+    async fn subrequest_budget_survives_reopened_attempt() -> Result<(), Box<dyn std::error::Error>>
+    {
         let directory = recovery_directory();
         let store = FileReviewStore::open(&directory.0)?;
         let calls = Arc::new(AtomicUsize::new(0));
@@ -655,7 +729,9 @@ mod tests {
         fixture.cancel = true;
         let registry = recovery_registry(&store, fixture)?;
         assert!(matches!(
-            registry.execute("recovery-fixture", request.clone(), "fixture").await,
+            registry
+                .execute("recovery-fixture", request.clone(), "fixture")
+                .await,
             Err(ProviderError::Cancelled { .. })
         ));
         assert_eq!(calls.load(Ordering::SeqCst), 32);
@@ -663,8 +739,13 @@ mod tests {
         let reopened = FileReviewStore::open(&directory.0)?;
         let registry = recovery_registry(&reopened, RecoveryFixture::new(&calls))?;
         assert!(matches!(
-            registry.execute("recovery-fixture", request, "fixture").await,
-            Err(ProviderError::BudgetExceeded { kind: "subrequests_per_page", limit: 32 })
+            registry
+                .execute("recovery-fixture", request, "fixture")
+                .await,
+            Err(ProviderError::BudgetExceeded {
+                kind: "subrequests_per_page",
+                limit: 32
+            })
         ));
         assert_eq!(calls.load(Ordering::SeqCst), 32);
         Ok(())
@@ -681,13 +762,25 @@ mod tests {
         let registry = recovery_registry(&store, fixture)?;
         let request = recovery_request();
         assert!(matches!(
-            registry.execute("recovery-fixture", request.clone(), "fixture").await,
+            registry
+                .execute("recovery-fixture", request.clone(), "fixture")
+                .await,
             Err(ProviderError::Cancelled { .. })
         ));
         let path = fs::read_dir(store.root().join("provider-execution-progress"))?
-            .next().ok_or("missing recovery checkpoint")??.path();
+            .next()
+            .ok_or("missing recovery checkpoint")??
+            .path();
         let original = fs::read(&path)?;
-        for case in ["expired", "rollback", "counter", "binding", "digest", "oversized", "json"] {
+        for case in [
+            "expired",
+            "rollback",
+            "counter",
+            "binding",
+            "digest",
+            "oversized",
+            "json",
+        ] {
             let mut checkpoint: RecoveryCheckpoint = serde_json::from_slice(&original)?;
             match case {
                 "expired" => {
@@ -700,7 +793,13 @@ mod tests {
                     write_progress(&path, &checkpoint.progress)?;
                 }
                 "counter" => {
-                    checkpoint.progress.pages.values_mut().next().ok_or("missing page progress")?.attempts = 3;
+                    checkpoint
+                        .progress
+                        .pages
+                        .values_mut()
+                        .next()
+                        .ok_or("missing page progress")?
+                        .attempts = 3;
                     write_progress(&path, &checkpoint.progress)?;
                 }
                 "binding" => {
@@ -711,19 +810,31 @@ mod tests {
                     checkpoint.digest = "0".repeat(64);
                     fs::write(&path, serde_json::to_vec(&checkpoint)?)?;
                 }
-                "oversized" => fs::write(&path, vec![b' '; usize::try_from(MAXIMUM_RECOVERY_BYTES)? + 1])?,
+                "oversized" => fs::write(
+                    &path,
+                    vec![b' '; usize::try_from(MAXIMUM_RECOVERY_BYTES)? + 1],
+                )?,
                 _ => fs::write(&path, b"{partial")?,
             }
             let before = fs::read(&path)?;
             let reopened = FileReviewStore::open(&directory.0)?;
             let registry = recovery_registry(&reopened, RecoveryFixture::new(&calls))?;
-            let result = registry.execute("recovery-fixture", request.clone(), "fixture").await;
+            let result = registry
+                .execute("recovery-fixture", request.clone(), "fixture")
+                .await;
             if case == "expired" {
-                assert!(matches!(result, Err(ProviderError::BudgetExceeded {
-                    kind: "total_timeout_seconds", limit: 60,
-                })));
+                assert!(matches!(
+                    result,
+                    Err(ProviderError::BudgetExceeded {
+                        kind: "total_timeout_seconds",
+                        limit: 60,
+                    })
+                ));
             } else {
-                assert!(matches!(result, Err(ProviderError::Cache(_))), "{case}: {result:?}");
+                assert!(
+                    matches!(result, Err(ProviderError::Cache(_))),
+                    "{case}: {result:?}"
+                );
             }
             assert_eq!(calls.load(Ordering::SeqCst), 1, "{case}");
             assert_eq!(fs::read(&path)?, before, "{case}");
@@ -740,26 +851,36 @@ mod tests {
         let mut request = recovery_request();
         request.policy.cache_write_enabled = false;
         let registry = recovery_registry(&store, RecoveryFixture::new(&calls))?;
-        registry.execute("recovery-fixture", request.clone(), "fixture").await?;
+        registry
+            .execute("recovery-fixture", request.clone(), "fixture")
+            .await?;
         assert!(!store.root().join("provider-execution-progress").exists());
         assert!(!store.root().join("provider-page-cache").exists());
 
         request.policy.cache_write_enabled = true;
-        registry.execute("recovery-fixture", request.clone(), "fixture").await?;
+        registry
+            .execute("recovery-fixture", request.clone(), "fixture")
+            .await?;
         let path = fs::read_dir(store.root().join("provider-execution-progress"))?
-            .next().ok_or("missing recovery checkpoint")??.path();
+            .next()
+            .ok_or("missing recovery checkpoint")??
+            .path();
         let before = fs::read(&path)?;
         let calls_before = calls.load(Ordering::SeqCst);
         request.policy.cache_write_enabled = false;
         let reopened = FileReviewStore::open(&directory.0)?;
         let registry = recovery_registry(&reopened, RecoveryFixture::new(&calls))?;
-        let result = registry.execute("recovery-fixture", request, "fixture").await?;
+        let result = registry
+            .execute("recovery-fixture", request, "fixture")
+            .await?;
         assert_eq!(result.receipt.cache_hits, 2);
         assert_eq!(result.receipt.cache_writes, 0);
         assert_eq!(calls.load(Ordering::SeqCst), calls_before);
         assert_eq!(fs::read(&path)?, before);
-        assert_eq!(fs::read_dir(store.root().join("provider-execution-progress"))?.count(), 1);
+        assert_eq!(
+            fs::read_dir(store.root().join("provider-execution-progress"))?.count(),
+            1
+        );
         Ok(())
     }
-
 }

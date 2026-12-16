@@ -11,8 +11,8 @@ use std::{
 
 use async_trait::async_trait;
 use evidence_search_contracts::{
-    BibliographicRecord, ExecutionPolicy, ProviderCapability, ProviderManifest, ProviderPage, SearchRequest,
-    SourceReceipt, Validate,
+    BibliographicRecord, ExecutionPolicy, ProviderCapability, ProviderManifest, ProviderPage,
+    SearchRequest, SourceReceipt, Validate,
 };
 use time::{OffsetDateTime, format_description::well_known::Rfc3339};
 use tokio::sync::Mutex;
@@ -673,17 +673,18 @@ impl ProviderRegistry {
                 "request": &request,
             }))?;
             if let Some(elapsed) = tokio::time::timeout(
-                remaining_operation_timeout(started, total_timeout, request.policy.timeout_seconds)?,
+                remaining_operation_timeout(
                 cache.begin_recovery(&key, &request.policy),
             )
             .await
-            .map_err(|_| operation_timeout_error(
-                provider_id,
-                request.policy.timeout_seconds,
-                started,
-                total_timeout,
-            ))??
-            {
+            .map_err(|_| {
+                operation_timeout_error(
+                    provider_id,
+                    request.policy.timeout_seconds,
+                    started,
+                    total_timeout,
+                )
+            })?? {
                 // Charge the recovery lookup as well as persisted elapsed time.
                 // Using the pre-lookup instant avoids granting time while a
                 // completed blocking lookup waits to resume on this executor.
@@ -939,16 +940,19 @@ impl ProviderRegistry {
                     ),
                 )
                 .await
-                .map_err(|_| operation_timeout_error(
-                    provider_id,
-                    request.policy.timeout_seconds,
-                    started,
-                    total_timeout,
-                ))??;
-                retry_count = u8::try_from(previous).map_err(|_| ProviderError::BudgetExceeded {
-                    kind: "page_attempts",
-                    limit: u64::from(RecoveryReservation::PageAttempt.limit(&request.policy)),
-                })?;
+                .map_err(|_| {
+                    operation_timeout_error(
+                        provider_id,
+                        request.policy.timeout_seconds,
+                        started,
+                        total_timeout,
+                    )
+                })??;
+                retry_count =
+                    u8::try_from(previous).map_err(|_| ProviderError::BudgetExceeded {
+                        kind: "page_attempts",
+                        limit: u64::from(RecoveryReservation::PageAttempt.limit(&request.policy)),
+                    })?;
                 if retry_count > request.policy.max_retries {
                     return Err(ProviderError::BudgetExceeded {
                         kind: "page_attempts",
