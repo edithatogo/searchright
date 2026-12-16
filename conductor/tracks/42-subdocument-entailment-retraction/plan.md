@@ -1,50 +1,60 @@
-# Plan: 42 Sub-document byte-span entailment and transitive retraction propagation
+# Plan: 42 Search provenance, integrity notices and independent evidence packages
 
 Current status: **scaffolded**. Implementation state: **scaffolded**. Evidence level: **source_verified**.
 
-GitHub issue key: `track-42`. Each numbered phase maps to the same-numbered native subissue.
-
-## Active forward plan
-
-[Agent-led frontier programme](../../../conductor/frontier-plan.md) defines current milestones and optional operating/release profiles. The legacy phases below retain their evidence history; no new phase/task hierarchy is required for the programme.
+GitHub issue key: `track-42`. Task identities are retained from `conductor/refinements/38-44-search-scope-20261110.json`.
 
 ## Phase 1: Source implementation
 
 <!-- github-subissue-key: track-42-phase-1 -->
 
-- [ ] Complete every acceptance assertion; existing paths are scaffolding or partial implementation only.
-  - [x] Present source path: `conductor/tracks/42-subdocument-entailment-retraction/spec.md`
-  - [x] Present source path: `crates/searchright-contracts/src/document.rs`
-  - [x] Present source path: `crates/searchright-contracts/src/study.rs`
-  - [x] Present source path: `crates/searchright-citeweft/src/lib.rs`
-  - [x] Present source path: `crates/searchright-study/src/lib.rs`
-  - [x] Present source path: `crates/searchright-living/src/lib.rs`
-  - [x] Assertion ledger: `conductor/tracks/42-subdocument-entailment-retraction/traceability.json`
+- [ ] Implement every acceptance assertion with source symbols, tests and explicit evidence boundaries.
 
 ## Phase 2: Source-level verification
 
 <!-- github-subissue-key: track-42-phase-2 -->
 
-- [x] Run deterministic, network-free contract and policy checks.
-  - [x] `python scripts/validate_repository.py`
-  - [x] `python scripts/check_roadmap_coverage.py`
-  - [x] `python scripts/check_traceability.py`
-- [x] Record machine-readable evidence without promoting compiler, live or external claims.
+- [x] Historical network-free source validation exists; it does not prove the revised behaviour.
+- [ ] Re-run the static source/evidence validators on the exact revised head.
 
 ## Phase 3: Higher-evidence gates
 
 <!-- github-subissue-key: track-42-phase-3 -->
 
-- [ ] Define PdfBoundingBox, ProofCarryingSpan, GroundedClaim, IntegrityNotice, and SynthesisQuarantineFlag contracts in crates/searchright-contracts/src/document.rs and crates/searchright-contracts/src/study.rs.
-- [ ] Implement deterministic UTF-8 byte-slice verification and negation-aware claim entailment checking in crates/searchright-citeweft/src/lib.rs.
-- [ ] Implement transitive retraction and expression-of-concern poisoning across Report-to-Study-to-Synthesis graphs in crates/searchright-study/src/lib.rs and crates/searchright-living/src/lib.rs.
-- [ ] Add end-to-end span-tampering rejection and post-inclusion retraction quarantine tests across study synthesis and PRISMA living flow outputs.
+- [ ] **42.1 — Reference-field provenance and rights sidecars with source observation links**
+  - Prerequisite: 40.2/38.5; fail unresolved identities and restricted disclosures.
+  - Acceptance command: `cargo test --locked -p searchright-provenance`.
+  - Verification: pending exact-head acceptance and any applicable live, consumer or external evidence.
+  - Preserve tested input/output revisions, outcomes and blockers; source presence does not establish live or external evidence.
+
+- [ ] **42.2 — Deterministic manifest of native query, source, CSL, sidecar, code and environment revisions**
+  - Prerequisite: 42.1; cross-platform content and tamper tests.
+  - Acceptance command: `cargo test --locked -p searchright-provenance`.
+  - Verification: pending exact-head acceptance and any applicable live, consumer or external evidence.
+  - Preserve tested input/output revisions, outcomes and blockers; source presence does not establish live or external evidence.
+
+- [ ] **42.3 — Correction, withdrawal and retraction notices, without changing downstream conclusions**
+  - Prerequisite: 42.2; notification propagation tests.
+  - Acceptance command: `cargo test --locked -p searchright-living`.
+  - Verification: pending exact-head acceptance and any applicable live, consumer or external evidence.
+  - Preserve tested input/output revisions, outcomes and blockers; source presence does not establish live or external evidence.
+
+- [ ] **42.4 — Independent preserved-input replay and missing/tampered asset rejection**
+  - Prerequisite: 42.2–3; non-author verifier fixture.
+  - Acceptance command: `./scripts/verify.sh`.
+  - Verification: pending exact-head acceptance and any applicable live, consumer or external evidence.
+  - Preserve tested input/output revisions, outcomes and blockers; source presence does not establish live or external evidence.
+
+- [ ] **42.5 — Evaluate RO-Crate compatibility, optional TLSNotary and OpenLineage**
+  - Prerequisite: 42.4; independently validated versions and no fabricated proof.
+  - Acceptance command: `python scripts/validate_repository.py`.
+  - Verification: pending exact-head acceptance and any applicable live, consumer or external evidence.
+  - Preserve tested input/output revisions, outcomes and blockers; source presence does not establish live or external evidence.
 
 ## Phase 4: Review and closeout
 
 <!-- github-subissue-key: track-42-phase-4 -->
 
-- [x] Reconcile source paths, requirements, interface effects and claim boundaries.
-- [x] Record unresolved blockers in `evidence.json` and the roadmap coverage ledger.
-- [ ] Run compiler-backed Conductor review and append review fixes after Cargo gates execute.
-- [ ] Close the track only when all applicable live, downstream, human and external gates are evidenced.
+- [ ] Follow the installed Conductor review skill, recording findings and verification limits.
+- [ ] Apply findings and pass exact-head compiler, security and applicable live/consumer acceptance checks.
+- [ ] Archive only after every applicable assertion, provenance and external gate is evidenced; otherwise retain active status.
