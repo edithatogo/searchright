@@ -143,7 +143,9 @@ mod tests {
             canonical_csl_bibliography(r#"[{"id":"a"}]"#),
             Err(CslCorpusError::InvalidType(0))
         ));
-        let a = canonical_csl_bibliography(r#"[{"id":"a","type":"article-journal","publisher":"Example","author":[{"given":"Jane","family":"Doe"}]}]"#)?;
+        let a = canonical_csl_bibliography(
+            r#"[{"id":"a","type":"article-journal","publisher":"Example","author":[{"given":"Jane","family":"Doe"}]}]"#,
+        )?;
         assert_eq!(a.references[0]["publisher"], "Example");
         assert_eq!(a.references[0]["author"][0]["family"], "Doe");
         Ok(())
