@@ -244,7 +244,8 @@ fn source_qualified_identity_and_title_budgets_are_enforced() -> TestResult {
             json!("x".repeat(129)),
         ] {
             let mut row = json!({"source": "geo", "id": "SYNTH", "title": "Synthetic"});
-            row[field] = value;
+            *row.get_mut(field)
+                .ok_or("synthetic identity field missing")? = value;
             assert!(parse_omicsdi_page(&json!({"count": 1, "datasets": [row]}), 0, 1).is_err());
         }
     }
