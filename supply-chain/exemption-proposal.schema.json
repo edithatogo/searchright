@@ -87,9 +87,11 @@
         "status": {
           "enum": [
             "proposed",
+            "not_authorized",
             "approved",
             "rejected",
-            "expired"
+            "expired",
+            "retired"
           ]
         },
         "owner": {
@@ -131,9 +133,97 @@
         "expires_at": {
           "type": "string",
           "format": "date"
+        },
+        "owner_decision_id": {
+          "const": "SR-20261217-232"
+        },
+        "inventory_entry_id": {
+          "type": "string",
+          "pattern": "^SR-846-REVIEW-[0-9]{3}$"
+        },
+        "registry_source": {
+          "const": "registry+https://github.com/rust-lang/crates.io-index"
+        },
+        "checksum": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "history_transition": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "decision_id",
+            "previous_status",
+            "recorded_at",
+            "evidence",
+            "reason"
+          ],
+          "properties": {
+            "decision_id": {
+              "const": "SR-20261217-232"
+            },
+            "previous_status": {
+              "const": "approved"
+            },
+            "recorded_at": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "evidence": {
+              "const": "verification/receipts/track-16-dependency-risk-approval-20261217.json"
+            },
+            "reason": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        },
+        "retired_on": {
+          "type": "string",
+          "format": "date"
+        },
+        "retirement_reason": {
+          "type": "string",
+          "minLength": 1
+        },
+        "retirement_evidence": {
+          "type": "string",
+          "minLength": 1
+        },
+        "prior_retirement_reason": {
+          "type": "string",
+          "minLength": 1
+        },
+        "retirement_classification_correction": {
+          "type": "string",
+          "minLength": 1
         }
       },
       "allOf": [
+        {
+          "if": {
+            "required": ["owner_decision_id"]
+          },
+          "then": {
+            "required": [
+              "inventory_entry_id",
+              "registry_source",
+              "checksum"
+            ]
+          }
+        },
+        {
+          "if": {
+            "required": ["history_transition"]
+          },
+          "then": {
+            "properties": {
+              "status": {
+                "enum": ["expired", "retired"]
+              }
+            }
+          }
+        },
         {
           "if": {
             "properties": {

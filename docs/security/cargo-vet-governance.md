@@ -38,12 +38,14 @@ The preferred resolution is a dependency-review campaign:
    runtimes.
 
 An exemption is a temporary risk acceptance, not audit evidence. The accountable
-owner authorised the current set only as exact crate-version-and-criterion entries with a
+owner authorised the August 2026 baseline only as exact crate-version-and-criterion entries with a
 linked GitHub issue, rationale, risk summary, replacement plan, decision
 evidence and an expiry no more than 90 days after proposal. Wildcard publisher
-trust is prohibited. Every current exemption is linked to issue #241 and expires
-on 2026-11-10; the dependency-review backlog remains open until audits replace
-the exemptions.
+trust is prohibited. Those historical baseline exemptions were linked to issue
+#241 and expired on 2026-11-10. Their original decisions remain in the ledger;
+the separate 17 December decision below does not rewrite that deadline. The
+dependency-review backlog remains open until qualifying audits replace the
+temporary risk acceptances.
 
 ## Obsolete exemption retirement (2026-11-06)
 
@@ -192,3 +194,92 @@ an unresolved review into a passing claim.
 ## December 2026 correction and review
 
 See [measured December triage and exact source review](cargo-vet-december-triage-2026-12-05.md). Three expired audit-chain roots were reclassified accurately without restoring their removed exemptions. The original deadline remains expired; current security admission still requires qualifying exact evidence or a separate accountable decision under the unchanged policy.
+
+## Exact owner decision of 17 December 2026
+
+The owner explicitly approved the presented **232 exact current dependency
+tuples**, with the statement "I approve". The immutable approved inventory has
+SHA-256
+`cec90b4644f0282a34b4263f9983abed13ee7b9f08a37daf8974bca20c6194b3`.
+The [separate owner decision](../../verification/receipts/track-16-dependency-risk-approval-20261217.json)
+preserves the received statement and its recording metadata; the recording
+timestamp is not represented as the user's unavailable message-send timestamp.
+The [approved inventory](../../verification/receipts/track-16-dependency-risk-inventory-20261217.json)
+is retained byte-for-byte, including its original proposal status. That proposal
+file does not itself grant authority: the separate decision does.
+
+The acceptance covers **214 safe-to-deploy and 18 safe-to-run tuples**, each bound
+to its exact crate, version, registry and archive checksum. It applies only to
+the graph at source revision
+`83431d632ec01ce51af1ea5eb49e9feb86cf6a5b`,
+whose Cargo.lock SHA-256 is
+`8bbb29a9386fc2bbd13a96197271e85552bb814b3e8f9da89ead7a6448387e85`.
+The decision binds all 32 relevant workspace/path manifests, the Rust toolchain
+selection, and relevant present or absent Cargo configuration files. A feature
+or dependency-kind change therefore cannot inherit the acceptance merely by
+leaving Cargo.lock unchanged.
+
+The deadline is **2026-12-31 under the existing runner-calendar rule**:
+the checker accepts that calendar date and rejects the decision from
+**2027-01-01**. There is no automatic extension. The proposed dates differ by
+14 days and span 15 inclusive calendar dates. This is temporary acceptance of
+unresolved source-review risk, not source-audit evidence, publisher trust or
+a safety certification.
+
+### Separate records and preserved history
+
+New proposals CVX-0260 through CVX-0491 record decision SR-20261217-232.
+All 259 prior proposal records remain in the ledger with their original
+owner, rationale, risk summary, replacement plan, issue, decision evidence,
+proposal/decision timestamps and expiry. An additive history_transition closes
+the old approved status without replacing those original fields. Reconstructing
+the prior ledger from those transitions must match its recorded canonical hash.
+
+Of the 218 previously approved records, 212 are now explicitly expired and six
+are retired independently of the new acceptance:
+
+| Historical proposal | Exact version | Retirement basis |
+| --- | --- | --- |
+| CVX-0058 | futures-sink 0.3.34 | Pinned Bytecode Alliance full audit at 0.3.27, Mozilla delta to 0.3.28, then Bytecode Alliance deltas to 0.3.31 and 0.3.34 |
+| CVX-0113 | pastey 0.2.3 | Pinned Bytecode Alliance full audit at 0.2.1 and Mozilla delta to 0.2.3 |
+| CVX-0161 | serde 1.0.229 | Absent current lock; no retained local or pinned full/delta/wildcard audit-root role |
+| CVX-0162 | serde_core 1.0.229 | Same absence and audit-root finding |
+| CVX-0163 | serde_derive 1.0.229 | Same absence and audit-root finding |
+| CVX-0165 | serde_json 1.0.151 | Same absence and audit-root finding |
+
+The two peer paths are qualified with the pinned resolver in the
+[candidate admission record](../../verification/receipts/track-16-dependency-admission-20261217.json).
+The six retired versions are excluded from the new approved inventory.
+No old exemption deadline was extended.
+
+The already expired rustls 0.23.43, rustls-webpki 0.103.13 and tokio 1.53.1
+roots remain expired. The new decision names their current targets directly.
+The November description of untrusted 0.9.0 as fully audited was incomplete:
+its pinned delta depends on the still-unreviewed 0.7.1 root. Both current
+untrusted versions are included independently in the new exact acceptance.
+The windows-result 0.4.1 scope is narrowed to safe-to-run.
+
+### Enforcement and evidence boundaries
+
+The checker pins the complete owner receipt and approved inventory digests,
+requires the complete 232 active ID/tuple set, validates every locked source
+and checksum, and verifies the original ledger history and graph inputs.
+Removing a current record, relabelling it, silently marking it retired, or
+stripping all mutable decision markers cannot turn the current decision into
+a successful zero-exemption metadata check. A later scope change requires its
+own reviewed reconciliation with qualifying evidence; this implementation
+does not silently prune the recorded decision.
+
+The existing four-peer allowlist, publisher-trust prohibition, 90-day maximum,
+historical November deadline and Track 06 special restriction remain intact.
+The ledger schema names the new decision/history fields explicitly and retains
+additionalProperties=false; its positive and adversarial regressions run in the
+existing CI Python validation environment with exact-pinned dependencies.
+The production governance scripts remain standard-library-only.
+
+All acceptance and test results, source/tool identities, pinned Cargo Vet 0.10.2
+qualification and receiving-head CI status belong in the single
+[candidate admission record](../../verification/receipts/track-16-dependency-admission-20261217.json).
+The owner decision does not waive Cargo Vet, advisory, build, test, coverage,
+thread-resolution or branch-protection gates, and does not promote the archived
+Track 16 evidence level. The substantive source-review campaign remains open.
