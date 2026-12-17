@@ -11,6 +11,28 @@ The read-only [howfairis](https://github.com/fair-software/howfairis) action che
 - A failed or unavailable assessment stays **unknown**, never inferred as a pass.
 - External action pinned to upstream v0.2.1 commit `4c11146488125aa6e1531184eed51d781bcd5871`; review supply-chain and hosted execution before admission.
 
+## Action provenance and bounded hosted observation — 17 December 2026
+
+The pinned upstream [action definition](https://github.com/fair-software/howfairis-github-action/blob/4c11146488125aa6e1531184eed51d781bcd5871/action.yml)
+passes the public repository URL to the `howfairis` Docker entrypoint. This
+workflow declares `contents: read`, checks out no repository code, supplies no
+explicit secret, and limits the advisory job to ten minutes.
+
+The reviewed [Dockerfile](https://github.com/fair-software/howfairis-github-action/blob/4c11146488125aa6e1531184eed51d781bcd5871/Dockerfile)
+uses the mutable `python:3.9-alpine` image tag and installs pip, wheel and
+howfairis without exact version or hash pins. The action commit identifies the
+wrapper; it does not identify an immutable transitive runtime or establish
+reproducibility of an assessment. Existing security and scientific gates remain
+independent of this descriptive result.
+
+The retained [16 December hosted observation](https://github.com/edithatogo/searchright/actions/runs/49904441471/job/153819631798)
+detected repository, licence and citation signals; registry and quality-checklist
+signals were not detected. The action queried the public repository URL and did
+not report the evaluated default-branch commit. The workflow head must not be
+substituted for that missing identity. This is historical evidence, not a fresh
+assessment of the receiving branch update, a third-party rights determination,
+or FAIR4RS certification. The manual review dispositions below remain open.
+
 ## Evidence-based review
 
 | Question | Evidence required | Current disposition |
