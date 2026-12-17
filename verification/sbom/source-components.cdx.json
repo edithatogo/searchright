@@ -254,7 +254,7 @@
       "version": "0.13.2"
     },
     {
-      "bom-ref": "cargo-requirement:rmcp@=3.9.0",
+      "bom-ref": "cargo-requirement:rmcp@=3.12.0",
       "name": "rmcp",
       "properties": [
         {
@@ -262,10 +262,10 @@
           "value": "version-requirement-not-resolved"
         }
       ],
-      "purl": "pkg:cargo/rmcp@=3.9.0",
+      "purl": "pkg:cargo/rmcp@=3.12.0",
       "scope": "required",
       "type": "library",
-      "version": "=3.9.0"
+      "version": "=3.12.0"
     },
     {
       "bom-ref": "cargo-requirement:rustls@0.23",
@@ -1302,6 +1302,18 @@
       "version": "985503bc8eae58e7d6ef36a6e5427d0077e0193c"
     },
     {
+      "bom-ref": "github-action:fair-software/howfairis-github-action@4c11146488125aa6e1531184eed51d781bcd5871",
+      "name": "fair-software/howfairis-github-action",
+      "properties": [
+        {
+          "name": "searchright:component-kind",
+          "value": "github-action"
+        }
+      ],
+      "type": "application",
+      "version": "4c11146488125aa6e1531184eed51d781bcd5871"
+    },
+    {
       "bom-ref": "github-action:github/codeql-action/analyze@5595ccaf912efad79be6eef63a5619ff05969be3",
       "name": "github/codeql-action/analyze",
       "properties": [
@@ -1586,7 +1598,7 @@
         "cargo-requirement:blake3@1.8",
         "cargo-requirement:jsonwebtoken@11",
         "cargo-requirement:noyalib@=0.0.58",
-        "cargo-requirement:rmcp@=3.9.0",
+        "cargo-requirement:rmcp@=3.12.0",
         "cargo-requirement:serde@1.0",
         "cargo-requirement:serde_json@1.0",
         "cargo-requirement:sha2@0.11",
@@ -1780,7 +1792,7 @@
       }
     ]
   },
-  "serialNumber": "urn:uuid:51b094b1-0678-55f8-99bf-05dba795a6ac",
+  "serialNumber": "urn:uuid:6dd190e5-7fbb-56fc-b161-eb68becd43a9",
   "specVersion": "1.6",
   "version": 1
 }
