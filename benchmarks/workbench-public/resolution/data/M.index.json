@@ -1,0 +1,170 @@
+[
+  {
+    "pmid": "pmid:31562798",
+    "doi": "doi:10.1056/nejmoa1909406",
+    "title": "Five-Year Outcomes after PCI or CABG for Left Main Coronary Disease.",
+    "date": "2019 Nov 07",
+    "accessed": "2026-12-18",
+    "abstractSHA256": "9a56459beac86fdd2a033251dffbb019453756728dbc2842bd0eb947847fa604",
+    "anchors": [
+      {
+        "row": "e0",
+        "value": 22,
+        "measure": "percent",
+        "n": 948,
+        "occurrences": [
+          729
+        ],
+        "denominatorOccurrences": 1
+      },
+      {
+        "row": "e1",
+        "value": 19.2,
+        "measure": "percent",
+        "n": 957,
+        "occurrences": [
+          775
+        ],
+        "denominatorOccurrences": 1
+      }
+    ]
+  },
+  {
+    "pmid": "pmid:31879028",
+    "doi": "doi:10.1016/s0140-6736(19)32972-1",
+    "title": "Percutaneous coronary angioplasty versus coronary artery bypass grafting in the treatment of unprotected left main stenosis: updated 5-year outcomes from the randomised, non-inferiority NOBLE trial.",
+    "date": "2020 Jan 18",
+    "accessed": "2026-12-18",
+    "abstractSHA256": "3f276485bff7dfed48ad8e05cccdce5fb36ee71bad5fa999a829830fc7f00bcc",
+    "anchors": [
+      {
+        "row": "n0",
+        "value": 28,
+        "measure": "percent",
+        "n": 592,
+        "occurrences": [
+          1734
+        ],
+        "denominatorOccurrences": 1
+      },
+      {
+        "row": "n1",
+        "value": 19,
+        "measure": "percent",
+        "n": 592,
+        "occurrences": [
+          1763
+        ],
+        "denominatorOccurrences": 1
+      }
+    ]
+  },
+  {
+    "pmid": "pmid:33004126",
+    "doi": "doi:10.1016/j.jacc.2020.08.016",
+    "title": "Implications of Alternative Definitions of Peri-Procedural Myocardial Infarction After Coronary Revascularization.",
+    "date": "2020 Oct 06",
+    "accessed": "2026-12-18",
+    "abstractSHA256": "a99e5e91856d7bccc96fbaf3abb663936b9b232d4d128c91c3d97407b879bb55",
+    "anchors": [
+      {
+        "row": "p0",
+        "value": 3.6,
+        "measure": "percent",
+        "n": 935,
+        "occurrences": [
+          1079
+        ],
+        "denominatorOccurrences": 1
+      },
+      {
+        "row": "p1",
+        "value": 6.1,
+        "measure": "percent",
+        "n": 923,
+        "occurrences": [
+          1119
+        ],
+        "denominatorOccurrences": 1
+      },
+      {
+        "row": "u0",
+        "value": 4,
+        "measure": "percent",
+        "n": 935,
+        "occurrences": [
+          1264
+        ],
+        "denominatorOccurrences": 1
+      },
+      {
+        "row": "u1",
+        "value": 2.2,
+        "measure": "percent",
+        "n": 923,
+        "occurrences": [
+          1278
+        ],
+        "denominatorOccurrences": 1
+      }
+    ]
+  },
+  {
+    "pmid": "pmid:34793745",
+    "doi": "doi:10.1016/s0140-6736(21)02334-5",
+    "title": "Percutaneous coronary intervention with drug-eluting stents versus coronary artery bypass grafting in left main coronary artery disease: an individual patient data meta-analysis.",
+    "date": "2021 Dec 18",
+    "accessed": "2026-12-18",
+    "abstractSHA256": "d582b48dcabacaca68ede73a922ebe7c8d2a5b91dce1fa1e37bb88e43770c341",
+    "anchors": [
+      {
+        "row": "h0",
+        "value": 1.1,
+        "measure": "HR",
+        "n": 4394,
+        "occurrences": [],
+        "denominatorOccurrences": 1
+      },
+      {
+        "row": "h1",
+        "value": 2.35,
+        "measure": "HR",
+        "n": 4394,
+        "occurrences": [],
+        "denominatorOccurrences": 1
+      },
+      {
+        "row": "d0",
+        "value": 11.2,
+        "measure": "percent",
+        "n": 2197,
+        "occurrences": [],
+        "denominatorOccurrences": 2
+      },
+      {
+        "row": "d1",
+        "value": 10.2,
+        "measure": "percent",
+        "n": 2197,
+        "occurrences": [],
+        "denominatorOccurrences": 2
+      },
+      {
+        "row": "s0",
+        "value": 6.2,
+        "measure": "percent",
+        "n": 2197,
+        "occurrences": [],
+        "denominatorOccurrences": 2
+      },
+      {
+        "row": "s1",
+        "value": 2.6,
+        "measure": "percent",
+        "n": 2197,
+        "occurrences": [],
+        "denominatorOccurrences": 2
+      }
+    ]
+  }
+]

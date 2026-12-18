@@ -1,0 +1,26 @@
+{
+  "created": "2026-12-18T10:58:30.065Z",
+  "cutoff": "2025-12-31",
+  "tasks": {
+    "M": [
+      "Left main revascularisation. Can divergent PCI vs CABG conclusions survive harmonisation?",
+      "EXCEL 5y vs NOBLE 5y composites, denominators and what can be compared",
+      "EXCEL protocol vs universal procedural MI, denominators and whether direction reverses",
+      "Patient-level meta-analysis spontaneous MI versus mortality, direction and residual uncertainty. Which cohorts are reused?"
+    ],
+    "R": [
+      "ALS and AMX0035. Can the original signal be reconciled with failed replication?",
+      "CENTAUR ALSFRS-R slope vs PHOENIX 48wk change and CENTAUR-like subgroup. Are these commensurate?",
+      "Survival by randomisation vs as-treated or switching-adjusted estimates. Does a causal interpretation survive?",
+      "Does an external-control survival claim independently reproduce the effect? Trace repeated patients, comparator and time origin."
+    ],
+    "A": [
+      "Voxelotor in sickle cell disease. Reconcile early response with later harms and jurisdiction-specific withdrawal.",
+      "HOPE 24 week Hb response versus 72 week clinical outcomes, attrition, why might these disagree?",
+      "Reconcile actual death counts and periods in HOPE Kids 2 and RESOLVE. Which comparisons are randomised?",
+      "Compare US withdrawal with EU suspension, legal versus announcement dates and unresolved causality."
+    ]
+  },
+  "rules": "Public research only through 31 Dec 2025. Primary sources and official records. Resolve three questions. Exactly three plain lines, each under 68 words, format 1 | key estimates or exact dates (include % (a/b) where possible) | strongest rival explanation or contradiction | remaining uncertainty or decisive test | PMID and/or official HTTPS URL with locator. Use 1, 2, 3 in order. No title, tables or other contributions. No private library, uploads, permissions, extensions or clinical advice. Unknown if unsupported.",
+  "design": "Freeze direct decisions and run the pre-existing code before reading returns. One credit per question for a verified change in judgement or a distinct test. Record repairs, holds and duplicates separately. No credit for citations alone. W access, coordination and batch including monitor, D independent direct evidence, V all collection of returns, screening and verification including corrections, S common design, I development and tests. Subtract synchronous tool waits. D-W-V gives substitution net. Include the extra cost of building any common direct evidence packet separately. No savings credit for overlap, post hoc enhancements or file distribution. Sample only at planned checkpoints. Monitor extension offers only as required."
+}
