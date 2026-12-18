@@ -58,6 +58,17 @@ enum CompletionShell {
 
 #[derive(Debug, Subcommand)]
 enum Command {
+    /// Preview or explicitly collect bounded public dataset metadata for a local export.
+    CollectDatasets {
+        manifest: PathBuf,
+        #[arg(long)]
+        producer_revision: String,
+        #[arg(long, conflicts_with = "live")]
+        fixtures: Option<PathBuf>,
+        /// Execute the manifest's explicit live policy; requires the live Cargo feature.
+        #[arg(long)]
+        live: bool,
+    },
     /// Preview or apply creation of a conservative local CLI configuration.
     Init {
         #[arg(long, default_value = ".searchright.json")]
@@ -293,6 +304,16 @@ enum PlanCommand {
 
 #[derive(Debug, Subcommand)]
 enum SourceCommand {
+    /// Preview or explicitly collect bounded dataset metadata (local CLI, no archive write).
+    Collect {
+        manifest: PathBuf,
+        #[arg(long)]
+        producer_revision: String,
+        #[arg(long, conflicts_with = "live")]
+        fixtures: Option<PathBuf>,
+        #[arg(long)]
+        live: bool,
+    },
     /// Read a bounded publisher JSON response and emit a regulatory record with provenance.
     RegulatoryRecord {
         provider: String,
@@ -620,6 +641,7 @@ fn main() -> ExitCode {
 
 const fn command_stage(command: &Command) -> &'static str {
     match command {
+        Command::CollectDatasets { .. } => "collect-datasets",
         Command::Init { .. } => "init",
         Command::PlanReview { .. } => "plan-review",
         Command::PressReviewStrategy { .. } => "press-review-strategy",
@@ -691,6 +713,17 @@ fn canonical_command(command: Command) -> Command {
             PlanCommand::Workflow => Command::Workflow,
         },
         Command::Source { command } => match command {
+            SourceCommand::Collect {
+                manifest,
+                producer_revision,
+                fixtures,
+                live,
+            } => Command::CollectDatasets {
+                manifest,
+                producer_revision,
+                fixtures,
+                live,
+            },
             SourceCommand::RegulatoryRecord {
                 provider,
                 id,
@@ -852,6 +885,14 @@ fn canonical_command(command: Command) -> Command {
 
 fn execute(command: Command) -> Result<()> {
     match command {
+        Command::CollectDatasets {
+            manifest,
+            producer_revision,
+            fixtures,
+            live,
+        } => {
+            collect_datasets(&manifest, &producer_revision, fixtures.as_deref(), live)?;
+        }
         Command::Init { target, apply } => initialise(&target, apply)?,
         Command::PlanReview {
             input,
@@ -1180,6 +1221,72 @@ fn execute(command: Command) -> Result<()> {
         Command::Workflow => print_json(&SearchrightEngine::workflow())?,
     }
     Ok(())
+}
+
+fn read_collection_document<T: serde::de::DeserializeOwned>(
+    path: &Path,
+    maximum: u64,
+) -> Result<T> {
+    use std::io::Read;
+    let mut bytes = Vec::new();
+    fs::File::open(path)?
+        .take(maximum + 1)
+        .read_to_end(&mut bytes)?;
+    if bytes.len() as u64 > maximum {
+        bail!("collection input exceeds byte budget");
+    }
+    Ok(serde_json::from_slice(&bytes)?)
+}
+
+fn collect_datasets(
+    path: &Path,
+    revision: &str,
+    fixtures: Option<&Path>,
+    live: bool,
+) -> Result<()> {
+    use searchright::contracts::{DatasetCollectionManifest, Validate};
+    let manifest: DatasetCollectionManifest = read_collection_document(path, 1_048_576)?;
+    manifest.validate()?;
+    if revision.len() != 40
+        || !revision
+            .bytes()
+            .all(|byte| byte.is_ascii_digit() || (b'a'..=b'f').contains(&byte))
+    {
+        bail!("producer revision must be a full lowercase Git SHA");
+    }
+    if !live && fixtures.is_none() {
+        let requests = manifest
+            .requests
+            .iter()
+            .map(|source| searchright::collection::dataset_search_request(&manifest, source))
+            .collect::<Result<Vec<_>, _>>()?;
+        return print_json(
+            &serde_json::json!({"execution":"preview", "manifest":manifest,
+            "producer_revision":revision,"requests":requests,"scientific_admission":false}),
+        );
+    }
+    let runtime = tokio::runtime::Builder::new_current_thread()
+        .enable_all()
+        .build()?;
+    if let Some(path) = fixtures {
+        let fixtures: searchright::collection::DatasetCollectionFixtures =
+            read_collection_document(path, 67_108_864)?;
+        return print_json(&runtime.block_on(
+            searchright::collection::collect_dataset_fixtures(&manifest, revision, &fixtures),
+        )?);
+    }
+    #[cfg(feature = "live")]
+    {
+        print_json(
+            &runtime.block_on(searchright::collection::collect_live_dataset_metadata(
+                &manifest, revision,
+            ))?,
+        )
+    }
+    #[cfg(not(feature = "live"))]
+    {
+        bail!("live collection requires a build with --features live");
+    }
 }
 
 fn initialise(target: &Path, apply: bool) -> Result<()> {

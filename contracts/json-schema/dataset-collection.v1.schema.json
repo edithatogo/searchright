@@ -1,0 +1,243 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.searchright.dev/dataset-collection.v1.schema.json",
+  "title": "Dataset Collection",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "collection_id",
+    "profile_id",
+    "producer_revision",
+    "generated_at",
+    "scientific_admission",
+    "sources",
+    "records"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "org.searchright.dataset-collection.v1"
+    },
+    "collection_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128,
+      "pattern": "^[A-Za-z0-9_.:-]+$"
+    },
+    "profile_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128,
+      "pattern": "^[A-Za-z0-9_.:-]+$"
+    },
+    "producer_revision": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{40}$"
+    },
+    "generated_at": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "format": "date-time"
+    },
+    "scientific_admission": {
+      "const": false
+    },
+    "sources": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 32,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "request_id",
+          "provider_id",
+          "source_label",
+          "native_query",
+          "request",
+          "status",
+          "receipt",
+          "error_code"
+        ],
+        "properties": {
+          "request_id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "pattern": "^[A-Za-z0-9_.:-]+$"
+          },
+          "provider_id": {
+            "enum": [
+              "omicsdi",
+              "datacite",
+              "geo"
+            ]
+          },
+          "source_label": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256
+          },
+          "native_query": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 16384
+          },
+          "request": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "review_id",
+              "run_id",
+              "strategy",
+              "cursor",
+              "page_size",
+              "policy"
+            ],
+            "properties": {
+              "review_id": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 128,
+                "pattern": "^[A-Za-z0-9_.:-]+$"
+              },
+              "run_id": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 128,
+                "pattern": "^[A-Za-z0-9_.:-]+$"
+              },
+              "strategy": {
+                "$ref": "https://schemas.searchright.dev/compiled-strategy.v1.schema.json"
+              },
+              "cursor": {
+                "type": "null"
+              },
+              "page_size": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 100
+              },
+              "policy": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "live_enabled",
+                  "max_records",
+                  "max_pages",
+                  "timeout_seconds",
+                  "max_retries",
+                  "min_interval_ms",
+                  "replay_enabled",
+                  "cache_write_enabled",
+                  "total_timeout_seconds",
+                  "max_response_bytes"
+                ],
+                "properties": {
+                  "live_enabled": {
+                    "type": "boolean"
+                  },
+                  "max_records": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 10000
+                  },
+                  "max_pages": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 1000
+                  },
+                  "timeout_seconds": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 120
+                  },
+                  "max_retries": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 5
+                  },
+                  "min_interval_ms": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 60000
+                  },
+                  "replay_enabled": {
+                    "const": false
+                  },
+                  "cache_write_enabled": {
+                    "const": false
+                  },
+                  "total_timeout_seconds": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 3600
+                  },
+                  "retry_base_delay_ms": {
+                    "type": [
+                      "integer",
+                      "null"
+                    ],
+                    "minimum": 1,
+                    "maximum": 60000
+                  },
+                  "retry_max_delay_ms": {
+                    "type": [
+                      "integer",
+                      "null"
+                    ],
+                    "minimum": 1,
+                    "maximum": 60000
+                  },
+                  "max_response_bytes": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 16777216
+                  }
+                }
+              }
+            }
+          },
+          "status": {
+            "enum": [
+              "complete",
+              "partial",
+              "failed"
+            ]
+          },
+          "receipt": {
+            "oneOf": [
+              {
+                "$ref": "https://schemas.searchright.dev/source-receipt.v1.schema.json"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "error_code": {
+            "oneOf": [
+              {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 128,
+                "pattern": "^[A-Za-z0-9_.:-]+$"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        }
+      }
+    },
+    "records": {
+      "type": "array",
+      "maxItems": 100000,
+      "items": {
+        "$ref": "https://schemas.searchright.dev/bibliographic-record.v1.schema.json"
+      }
+    }
+  }
+}
