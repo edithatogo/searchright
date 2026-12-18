@@ -77,18 +77,17 @@ fn source_collect_refuses_ambiguous_mode_and_unpinned_revision()
 }
 
 #[test]
-fn source_collect_live_requires_manifest_permission()
--> Result<(), Box<dyn std::error::Error>> {
+fn source_collect_live_requires_manifest_permission() -> Result<(), Box<dyn std::error::Error>> {
     let result = Command::new(env!("CARGO_BIN_EXE_searchright"))
         .args(["source", "collect"])
         .arg(root().join("contracts/examples/dataset-collection-manifest.v1.json"))
         .args(["--producer-revision", REVISION, "--live"])
         .output()?;
-    assert!(!result.status.success());
+    assert_eq!(result.status.code(), Some(3));
     assert!(result.stdout.is_empty());
-    assert!(
-        String::from_utf8_lossy(&result.stderr)
-            .contains("live collection requires manifest live_enabled=true")
-    );
+    let error: serde_json::Value = serde_json::from_slice(&result.stderr)?;
+    assert_eq!(error["code"], "cli.contract_or_authority");
+    assert_eq!(error["stage"], "collect-datasets");
+    assert_eq!(error["partial_output_safe"], false);
     Ok(())
 }

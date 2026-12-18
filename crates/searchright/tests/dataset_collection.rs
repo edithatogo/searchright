@@ -19,6 +19,19 @@ fn inputs() -> Result<(DatasetCollectionManifest, DatasetCollectionFixtures), se
     ))
 }
 
+#[tokio::test]
+async fn live_collection_rejects_manifest_without_permission()
+-> Result<(), Box<dyn std::error::Error>> {
+    let (manifest, _) = inputs()?;
+    let result = searchright::collection::collect_live_dataset_metadata(&manifest, REVISION).await;
+    assert!(matches!(
+        result,
+        Err(evidence_search_core::ProviderError::InvalidRequest(message))
+            if message == "live collection requires manifest live_enabled=true"
+    ));
+    Ok(())
+}
+
 #[cfg(not(feature = "live"))]
 #[tokio::test]
 async fn live_collection_rejects_enabled_manifest_without_compiled_feature()

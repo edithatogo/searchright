@@ -1283,7 +1283,7 @@ ba8d10541b25dbf09e2b6b1a6d49b9bcb811bfd7baebac6844fa594581309160  ./crates/searc
 5ee9f2b8180e5491362fe946057e5dbadc11105362458e769b9f9a92fc2a658d  ./crates/searchright-cli/assets/completions/searchright.zsh
 37d93c90332058aaa0bed234c2dc4ff0fc7d6266e14f7991fd521d98b241b5ef  ./crates/searchright-cli/src/main.rs
 08ed78bbcfe17b45ad04d85ac59b9b505cd20defe0136c451d08d030c4f23c32  ./crates/searchright-cli/tests/cli_e2e.rs
-0d0ab86598a698995929eefc5899223c614a9076261d2df4a2486104b30105ee  ./crates/searchright-cli/tests/dataset_collection_cli.rs
+4e7d96f9e952748f43fe62322c1b51b54a2477f7214f57d05f8826874067143f  ./crates/searchright-cli/tests/dataset_collection_cli.rs
 901be063db971b21f882523f607acab93051919f9e836d0c6e1b2ae3c7a5d543  ./crates/searchright-cli/tests/snapshots/help.txt
 ce23fcb1de921c16a75e7c7dae232d41435e847a81a416cf317b3358f1ab86cb  ./crates/searchright-cli/tests/snapshots/init.json
 d4fce610b9b698c766ab0060c778b208f03759a2d466cf321360e03a05e18825  ./crates/searchright-cli/tests/snapshots/usage-error.json
@@ -1430,7 +1430,7 @@ d594d6f38cfe7dca9b4fb86768f18ea5a909e89437149ec6f2e9b654e6928b33  ./crates/searc
 765d65af2b985baa2f0ed2c5b0434c04d2f91d99383d19a96421263302aebde8  ./crates/searchright/src/collection.rs
 819899e7e8302b578b75deb0d70a92b47b8181ed836be989080bd351e1584458  ./crates/searchright/src/engine.rs
 0b00ed9c91e996ddd57d58c04f716f3539267104504210ebde7d2e660a4ee183  ./crates/searchright/src/lib.rs
-8485226585df176d6bb3506d3a71e148645299b2168f84697cadf94647e0b696  ./crates/searchright/tests/dataset_collection.rs
+61671dcfb3e4000c5f948e27c7c980b1fcfa7db98074039095080cdf490f5def  ./crates/searchright/tests/dataset_collection.rs
 4082922de8b7e23a26e424592dfc0ad10c39155149a4ff3b0f8230f6bee91923  ./crates/searchright/tests/facade_edges.rs
 4291be3d3653f322bcbb228735d5ebfe4722ff1f02ba45efd2c51fe087ba2d75  ./data/source-selection/catalogue.v1.json
 2d811b953443c10380bf2c28987502642955a0745e454a3cf55fa746d5ac8cb4  ./data/source-selection/directories.v1.json
