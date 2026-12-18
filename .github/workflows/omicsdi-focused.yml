@@ -20,6 +20,11 @@ on:
       - crates/searchright-cli/**
       - .github/workflows/omicsdi-focused.yml
   workflow_dispatch:
+    inputs:
+      replay_held_queries:
+        description: Replay the eight held Rare Venomics queries (metadata diagnostics only)
+        type: boolean
+        default: false
 permissions:
   contents: read
 jobs:
@@ -138,4 +143,169 @@ jobs:
             ${{ runner.temp }}/dataset-collection-export.json
             ${{ runner.temp }}/dataset-collection-export.sha256
           if-no-files-found: warn
+          retention-days: 14
+      - name: Replay the reviewed held-query subset with unchanged source budgets
+        if: >-
+          !cancelled() &&
+          ((github.event_name == 'pull_request' &&
+          contains(github.event.pull_request.labels.*.name, 'track:20') &&
+          contains(github.event.pull_request.labels.*.name, 'state:evidence-open')) ||
+          (github.event_name == 'workflow_dispatch' && inputs.replay_held_queries))
+        shell: bash
+        run: |
+          set -euo pipefail
+          export DIAGNOSTIC_MANIFEST="$RUNNER_TEMP/held-query-manifest.json"
+          export DIAGNOSTIC_EXPORT="$RUNNER_TEMP/held-query-export.json"
+          export DIAGNOSTIC_REVISION="$(git rev-parse HEAD)"
+          # Exact eight-request subset of the archived consumer profile:
+          # rare-venomics commit 3ef7e465b7fd4c9f82a69424d32e87ea69c3da9a
+          # research/registries/searchright-collection.json
+          cat > "$DIAGNOSTIC_MANIFEST" <<'JSON'
+          {
+            "schema_version": "org.searchright.dataset-collection-manifest.v1",
+            "collection_id": "held-source-diagnostic",
+            "profile_id": "biomedical-datasets-v1",
+            "requests": [
+              {
+                "request_id": "omicsdi-kabuki",
+                "provider_id": "omicsdi",
+                "source_label": "OmicsDI",
+                "native_query": "Kabuki",
+                "page_size": 50
+              },
+              {
+                "request_id": "omicsdi-sotos",
+                "provider_id": "omicsdi",
+                "source_label": "OmicsDI",
+                "native_query": "Sotos",
+                "page_size": 50
+              },
+              {
+                "request_id": "omicsdi-adnp",
+                "provider_id": "omicsdi",
+                "source_label": "OmicsDI",
+                "native_query": "ADNP",
+                "page_size": 50
+              },
+              {
+                "request_id": "omicsdi-fabry",
+                "provider_id": "omicsdi",
+                "source_label": "OmicsDI",
+                "native_query": "Fabry",
+                "page_size": 50
+              },
+              {
+                "request_id": "omicsdi-gaucher",
+                "provider_id": "omicsdi",
+                "source_label": "OmicsDI",
+                "native_query": "Gaucher",
+                "page_size": 50
+              },
+              {
+                "request_id": "omicsdi-niemann-pick",
+                "provider_id": "omicsdi",
+                "source_label": "OmicsDI",
+                "native_query": "Niemann Pick",
+                "page_size": 50
+              },
+              {
+                "request_id": "datacite-fabry",
+                "provider_id": "datacite",
+                "source_label": "DataCite",
+                "native_query": "Fabry",
+                "page_size": 50
+              },
+              {
+                "request_id": "datacite-gaucher",
+                "provider_id": "datacite",
+                "source_label": "DataCite",
+                "native_query": "Gaucher",
+                "page_size": 50
+              }
+            ],
+            "policy": {
+              "live_enabled": true,
+              "max_records": 500,
+              "max_pages": 10,
+              "timeout_seconds": 30,
+              "total_timeout_seconds": 120,
+              "max_retries": 2,
+              "min_interval_ms": 400,
+              "retry_base_delay_ms": 1000,
+              "retry_max_delay_ms": 10000,
+              "max_response_bytes": 2097152,
+              "replay_enabled": false,
+              "cache_write_enabled": false
+            }
+          }
+          JSON
+          cargo +1.97.1 run --locked -p searchright-cli --features searchright/live -- source collect \
+            "$DIAGNOSTIC_MANIFEST" --producer-revision "$DIAGNOSTIC_REVISION" --live \
+            > "$DIAGNOSTIC_EXPORT"
+          python3 - <<'PY'
+          import hashlib
+          import json
+          import os
+          import re
+          from pathlib import Path
+
+          manifest = json.loads(Path(os.environ["DIAGNOSTIC_MANIFEST"]).read_text())
+          raw = Path(os.environ["DIAGNOSTIC_EXPORT"]).read_bytes()
+          value = json.loads(raw)
+          assert value["scientific_admission"] is False
+          assert value["producer_revision"] == os.environ["DIAGNOSTIC_REVISION"]
+          assert value["collection_id"] == manifest["collection_id"]
+          assert value["profile_id"] == manifest["profile_id"]
+          expected = {r["request_id"]: r for r in manifest["requests"]}
+          assert len(value["sources"]) == len(expected) == 8
+          outcomes = []
+          for source in value["sources"]:
+              request = expected.pop(source["request_id"])
+              assert all(source[key] == request[key] for key in (
+                  "provider_id", "source_label", "native_query"
+              ))
+              assert source["request"]["policy"] == manifest["policy"]
+              assert source["request"]["page_size"] == request["page_size"]
+              status, code, receipt = source["status"], source["error_code"], source["receipt"]
+              outcome = {"request_id": request["request_id"],
+                         "provider_id": request["provider_id"],
+                         "status": status, "error_code": code}
+              if status == "failed":
+                  assert receipt is None
+                  assert isinstance(code, str) and re.fullmatch(r"[A-Za-z0-9_.:-]{1,128}", code)
+              else:
+                  assert status in ("complete", "partial") and code is None
+                  assert receipt["execution_mode"] == "live"
+                  outcome["records_retrieved"] = receipt["records_retrieved"]
+                  outcome["receipt_sha256"] = hashlib.sha256(
+                      json.dumps(receipt, sort_keys=True, separators=(",", ":")).encode()
+                  ).hexdigest()
+              outcomes.append(outcome)
+          assert not expected
+          report = {"producer_revision": value["producer_revision"],
+                    "profile_id": value["profile_id"],
+                    "collection_id": value["collection_id"],
+                    "generated_at": value["generated_at"],
+                    "export_sha256": hashlib.sha256(raw).hexdigest(),
+                    "scientific_admission": False,
+                    "outcomes": outcomes}
+          # Retain only the fixed public manifest and redacted diagnostic projection.
+          Path(os.environ["RUNNER_TEMP"], "held-query-diagnostics.json").write_text(
+              json.dumps(report, indent=2) + "\n"
+          )
+          PY
+      - name: Retain redacted held-query outcomes and exact input manifest
+        if: >-
+          !cancelled() &&
+          ((github.event_name == 'pull_request' &&
+          contains(github.event.pull_request.labels.*.name, 'track:20') &&
+          contains(github.event.pull_request.labels.*.name, 'state:evidence-open')) ||
+          (github.event_name == 'workflow_dispatch' && inputs.replay_held_queries))
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: dataset-held-query-diagnostics-${{ github.sha }}
+          path: |
+            ${{ runner.temp }}/held-query-manifest.json
+            ${{ runner.temp }}/held-query-diagnostics.json
+          if-no-files-found: error
           retention-days: 14
