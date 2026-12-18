@@ -1,0 +1,141 @@
+name: Dataset collection qualification
+on:
+  pull_request:
+    paths:
+      - crates/searchright-connectors/**
+      - crates/evidence-search-contracts/src/collection.rs
+      - crates/evidence-search-core/src/provider.rs
+      - crates/searchright/src/collection.rs
+      - crates/searchright/tests/dataset_collection.rs
+      - crates/searchright-cli/**
+      - .github/workflows/omicsdi-focused.yml
+  push:
+    branches: [main]
+    paths:
+      - crates/searchright-connectors/**
+      - crates/evidence-search-contracts/src/collection.rs
+      - crates/evidence-search-core/src/provider.rs
+      - crates/searchright/src/collection.rs
+      - crates/searchright/tests/dataset_collection.rs
+      - crates/searchright-cli/**
+      - .github/workflows/omicsdi-focused.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  regression:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - run: rustup toolchain install 1.97.1 --profile minimal
+      # One all-feature connector suite includes the focused parser regressions.
+      - run: cargo +1.97.1 test --locked -p searchright-connectors --all-features
+      - name: Qualify collection with live transport disabled
+        run: cargo +1.97.1 test --locked -p searchright --test dataset_collection
+  live-qualification:
+    if: >-
+      github.repository == 'edithatogo/searchright' &&
+      ((github.event_name == 'pull_request' && github.event.pull_request.head.repo.id == 1331063740) ||
+      (github.event_name != 'pull_request' && github.ref == 'refs/heads/main'))
+    needs: regression
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      SEARCHRIGHT_OMICS_LIVE: "1"
+      CARGO_BUILD_JOBS: '2'
+      CARGO_PROFILE_DEV_DEBUG: '0'
+      CARGO_INCREMENTAL: '0'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - run: rustup toolchain install 1.97.1 --profile minimal
+      - name: Execute the guarded shared registry adapter explicitly
+        run: |
+          set -euo pipefail
+          export SEARCHRIGHT_OMICS_RECEIPT_PATH="$RUNNER_TEMP/omicsdi-live-receipt.json"
+          cargo +1.97.1 test --locked -p searchright-connectors --all-features --test omicsdi_live -- --ignored
+          python3 - "$SEARCHRIGHT_OMICS_RECEIPT_PATH" <<'PY'
+          import json
+          import sys
+          from pathlib import Path
+          path = Path(sys.argv[1])
+          value = json.loads(path.read_text())
+          if not isinstance(value, dict) or value.get("scientific_admission") is not False:
+              raise ValueError("invalid projected live receipt")
+          value["source_revision"] = __import__("subprocess").check_output(["git", "rev-parse", "HEAD"], text=True).strip()
+          path.write_text(json.dumps(value, indent=2) + "\n")
+          PY
+      - name: Preserve only projected live receipt
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: omicsdi-live-receipt-${{ github.sha }}
+          path: ${{ runner.temp }}/omicsdi-live-receipt.json
+          if-no-files-found: error
+          retention-days: 14
+      - name: Qualify the exact CLI producer against the three bounded sources
+        # Keep the strict paginated OmicsDI failure above visible while still
+        # retaining independent evidence for each bounded collection source.
+        if: always()
+        shell: bash
+        run: |
+          set -euo pipefail
+          export COLLECTION_MANIFEST="$RUNNER_TEMP/dataset-collection-manifest.json"
+          export COLLECTION_EXPORT="$RUNNER_TEMP/dataset-collection-export.json"
+          python3 - <<'PY'
+          import json
+          import os
+          from pathlib import Path
+          requests = [
+              {"request_id": name, "provider_id": name, "source_label": name,
+               "native_query": "Fabry AND gse[Entry Type]" if name == "geo" else "Fabry",
+               "page_size": 1}
+              for name in ("omicsdi", "geo", "datacite")
+          ]
+          manifest = {
+              "schema_version": "org.searchright.dataset-collection-manifest.v1",
+              "collection_id": "live-cli-qualification", "profile_id": "bounded-source-canary",
+              "requests": requests,
+              "policy": {"live_enabled": True, "max_records": 1, "max_pages": 1,
+                  "timeout_seconds": 30, "total_timeout_seconds": 90,
+                  "max_retries": 2, "min_interval_ms": 400,
+                  "retry_base_delay_ms": 1000, "retry_max_delay_ms": 10000,
+                  "max_response_bytes": 2097152, "replay_enabled": False,
+                  "cache_write_enabled": False},
+          }
+          Path(os.environ["COLLECTION_MANIFEST"]).write_text(json.dumps(manifest) + "\n")
+          PY
+          cargo +1.97.1 run --locked -p searchright-cli --features searchright/live -- source collect \
+            "$COLLECTION_MANIFEST" --producer-revision "$(git rev-parse HEAD)" --live \
+            > "$COLLECTION_EXPORT"
+          python3 - <<'PY'
+          import hashlib
+          import json
+          import os
+          from pathlib import Path
+          path = Path(os.environ["COLLECTION_EXPORT"])
+          raw = path.read_bytes()
+          value = json.loads(raw)
+          assert value["scientific_admission"] is False
+          assert len(value["sources"]) == 3
+          assert {s["provider_id"] for s in value["sources"]} == {"omicsdi", "geo", "datacite"}
+          for source in value["sources"]:
+              assert source["status"] in ("complete", "partial"), source["error_code"]
+              assert source["receipt"]["execution_mode"] == "live"
+              assert source["receipt"]["records_retrieved"] == 1
+          path.with_suffix(".sha256").write_text(hashlib.sha256(raw).hexdigest() + "\n")
+          PY
+      - name: Retain the exact CLI collection and query manifest
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: dataset-collection-live-${{ github.sha }}
+          path: |
+            ${{ runner.temp }}/dataset-collection-manifest.json
+            ${{ runner.temp }}/dataset-collection-export.json
+            ${{ runner.temp }}/dataset-collection-export.sha256
+          if-no-files-found: warn
+          retention-days: 14

@@ -1266,6 +1266,18 @@
       "version": "043fb46d1a93c77aae656e7c1c64a875d1fc6a0a"
     },
     {
+      "bom-ref": "github-action:actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9",
+      "name": "actions/upload-artifact",
+      "properties": [
+        {
+          "name": "searchright:component-kind",
+          "value": "github-action"
+        }
+      ],
+      "type": "application",
+      "version": "cf430e030ddbb5b0abf93d22962f4752f3646cd9"
+    },
+    {
       "bom-ref": "github-action:codecov/codecov-action@fb8b3582c8e4def4969c97caa2f19720cb33a72f",
       "name": "codecov/codecov-action",
       "properties": [
@@ -1780,7 +1792,7 @@
       },
       {
         "name": "searchright:schema-count",
-        "value": "74"
+        "value": "76"
       },
       {
         "name": "searchright:standard-pack-count",
@@ -1792,7 +1804,7 @@
       }
     ]
   },
-  "serialNumber": "urn:uuid:6dd190e5-7fbb-56fc-b161-eb68becd43a9",
+  "serialNumber": "urn:uuid:695e0acb-3d78-5e59-8f7f-201440402f18",
   "specVersion": "1.6",
   "version": 1
 }

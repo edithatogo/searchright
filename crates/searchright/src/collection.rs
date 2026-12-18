@@ -1,0 +1,376 @@
+//! Explicit local metadata collection. The generic review/MCP execution authority is unchanged.
+
+use std::collections::{BTreeMap, BTreeSet};
+use std::sync::Arc;
+
+use evidence_search_core::{ProviderError, ProviderRegistry};
+use searchright_contracts::{
+    BibliographicRecord, COMPILED_STRATEGY_SCHEMA_VERSION, CompiledStrategy,
+    DATASET_COLLECTION_SCHEMA_VERSION, DatasetCollection, DatasetCollectionManifest,
+    DatasetCollectionRequest, DatasetCollectionSource, DatasetCollectionStatus, ProviderPage,
+    SearchDialect, SearchRequest, StrategyWarning, TranslationFidelity, Validate,
+};
+use serde::{Deserialize, Serialize};
+use sha2::{Digest, Sha256};
+use time::{OffsetDateTime, format_description::well_known::Rfc3339};
+
+/// Deterministic normalized pages for one manifest request; no network or stored credentials.
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct DatasetSourceFixture {
+    /// Unique manifest request identity.
+    pub request_id: String,
+    /// Ordered pages. Each preceding `next_cursor` selects the next page.
+    pub pages: Vec<ProviderPage>,
+}
+
+/// Explicit fixture input for the same collection operation and shared provider runtime.
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct DatasetCollectionFixtures {
+    /// Exactly one fixture entry for each manifest request.
+    pub requests: Vec<DatasetSourceFixture>,
+}
+
+fn invalid(message: &str) -> ProviderError {
+    ProviderError::InvalidRequest(message.to_owned())
+}
+
+fn validate_inputs(
+    manifest: &DatasetCollectionManifest,
+    revision: &str,
+) -> Result<(), ProviderError> {
+    manifest
+        .validate()
+        .map_err(|_| invalid("invalid dataset collection manifest"))?;
+    if revision.len() != 40
+        || !revision
+            .bytes()
+            .all(|byte| byte.is_ascii_digit() || (b'a'..=b'f').contains(&byte))
+    {
+        return Err(invalid(
+            "producer revision must be a full lowercase Git SHA",
+        ));
+    }
+    Ok(())
+}
+
+/// Construct the exact shared-runtime native request without executing it.
+pub fn dataset_search_request(
+    manifest: &DatasetCollectionManifest,
+    source: &DatasetCollectionRequest,
+) -> Result<SearchRequest, ProviderError> {
+    manifest
+        .validate()
+        .map_err(|_| invalid("invalid dataset collection manifest"))?;
+    source
+        .validate()
+        .map_err(|_| invalid("invalid dataset collection request"))?;
+    let declaration = serde_json::to_vec(source)?;
+    let digest = Sha256::digest(&declaration)
+        .iter()
+        .map(|byte| format!("{byte:02x}"))
+        .collect();
+    Ok(SearchRequest {
+        review_id: manifest.profile_id.clone(), run_id: manifest.collection_id.clone(),
+        strategy: CompiledStrategy {
+            schema_version: COMPILED_STRATEGY_SCHEMA_VERSION.to_owned(),
+            strategy_id: source.request_id.clone(),
+            dialect: SearchDialect::Custom(format!("{}.native", source.provider_id)),
+            query: source.native_query.clone(),
+            warnings: vec![StrategyWarning { code: "native_query_passthrough".to_owned(),
+                message: "Exact means unchanged source-native input, not cross-source equivalence; DataCite uses the explicit Dataset resource filter".to_owned(), review_required: false }],
+            fidelity: TranslationFidelity::Exact, review_required: false, loss_codes: Vec::new(),
+            compilation_hash: digest, compiler_version: "dataset-native-v1".to_owned(),
+        },
+        cursor: None, page_size: source.page_size, policy: manifest.policy.clone(),
+    })
+}
+
+fn empty_collection(
+    manifest: &DatasetCollectionManifest,
+    revision: &str,
+) -> Result<DatasetCollection, ProviderError> {
+    validate_inputs(manifest, revision)?;
+    Ok(DatasetCollection {
+        schema_version: DATASET_COLLECTION_SCHEMA_VERSION.to_owned(),
+        collection_id: manifest.collection_id.clone(),
+        profile_id: manifest.profile_id.clone(),
+        producer_revision: revision.to_owned(),
+        generated_at: OffsetDateTime::now_utc().format(&Rfc3339)?,
+        scientific_admission: false,
+        sources: Vec::new(),
+        records: Vec::new(),
+    })
+}
+
+fn safe_text(value: &serde_json::Value, maximum: usize) -> bool {
+    value
+        .as_str()
+        .is_some_and(|text| text.len() <= maximum && !text.contains('\0'))
+}
+
+fn public_metadata(record: &BibliographicRecord, provider: &str) -> bool {
+    if record.title.len() > 16_384
+        || record.abstract_text.is_some()
+        || !record.authors.is_empty()
+        || record.container_title.is_some()
+        || !record.languages.is_empty()
+        || !record.subjects.is_empty()
+        || !record.urls.is_empty()
+        || record.publication_year.is_some()
+        || record.publication_date.is_some()
+        || record.native_id.len() > 2_048
+        || record.record_id.len() > 4_096
+        || record.identifiers.other.len() != 1
+        || record.identifiers.pmid.is_some()
+        || record.identifiers.pmcid.is_some()
+        || record.identifiers.openalex.is_some()
+        || record.identifiers.trial_registration.is_some()
+        || record.identifiers.isbn.is_some()
+    {
+        return false;
+    }
+    let Some(metadata) = record.provider_metadata.as_object() else {
+        return false;
+    };
+    let Some(source) = metadata.get("source").and_then(serde_json::Value::as_str) else {
+        return false;
+    };
+    if source.is_empty()
+        || source.len() > 128
+        || !source
+            .bytes()
+            .all(|byte| byte.is_ascii_alphanumeric() || matches!(byte, b'-' | b'_' | b'.' | b':'))
+        || metadata
+            .get("accession")
+            .and_then(serde_json::Value::as_str)
+            != Some(record.native_id.as_str())
+        || record
+            .identifiers
+            .other
+            .get(&format!("{provider}:{source}"))
+            != Some(&record.native_id)
+        || record.identifiers.doi.as_deref()
+            != (provider == "datacite").then_some(record.native_id.as_str())
+    {
+        return false;
+    }
+    match (&record.kind, provider) {
+        (searchright_contracts::RecordKind::Dataset, _) => {}
+        (searchright_contracts::RecordKind::Other(kind), "omicsdi")
+            if kind == "omicsdi_literature_mirror" => {}
+        (searchright_contracts::RecordKind::Other(kind), "geo") if kind == "geo_non_series" => {}
+        _ => return false,
+    }
+    if ![
+        "source",
+        "accession",
+        "taxonomy_ids",
+        "rights_status",
+        "file_availability",
+    ]
+    .iter()
+    .all(|key| metadata.contains_key(*key))
+    {
+        return false;
+    }
+    metadata.iter().all(|(key, value)| match key.as_str() {
+        "source" | "accession" => safe_text(value, 2_048),
+        "rights_status" | "file_availability" => value.as_str() == Some("unverified"),
+        "taxonomy_ids" => value.as_array().is_some_and(|values| {
+            values.len() <= 128
+                && values.iter().all(|value| {
+                    value.as_str().is_some_and(|text| {
+                        !text.is_empty()
+                            && text.len() <= 16
+                            && text.bytes().all(|byte| byte.is_ascii_digit())
+                    })
+                })
+        }),
+        "assay_labels" => value.as_array().is_some_and(|labels| {
+            labels.len() <= 32 && labels.iter().all(|label| safe_text(label, 4_096))
+        }),
+        "version" | "metadata_updated_at" | "metadata_created_at" | "entry_type" => {
+            safe_text(value, 256)
+        }
+        "assay_type" | "organism_label" | "reported_platform_ids" => safe_text(value, 4_096),
+        "source_query_translation" => safe_text(value, 16_384),
+        "reported_sample_count" => value.as_u64().is_some(),
+        "sample_count_unit" => value.as_str() == Some("source_samples"),
+        "related_identifiers" => value.as_array().is_some_and(|relations| {
+            relations.len() <= 128
+                && relations.iter().all(|relation| {
+                    relation.as_object().is_some_and(|relation| {
+                        relation.len() == 3
+                            && relation
+                                .get("relation_type")
+                                .is_some_and(|value| safe_text(value, 128))
+                            && relation
+                                .get("identifier_type")
+                                .is_some_and(|value| safe_text(value, 128))
+                            && relation
+                                .get("identifier")
+                                .is_some_and(|value| safe_text(value, 2_048))
+                    })
+                })
+        }),
+        _ => false,
+    })
+}
+
+fn failure_code(error: &ProviderError) -> String {
+    match error {
+        ProviderError::HttpStatus { status, .. } => format!("http_status_{status}"),
+        ProviderError::Timeout { .. } => "timeout".to_owned(),
+        ProviderError::RateLimited { .. } => "rate_limited".to_owned(),
+        ProviderError::BudgetExceeded { .. } => "budget_exceeded".to_owned(),
+        ProviderError::LiveDisabled(_) => "live_disabled".to_owned(),
+        ProviderError::NotRegistered(_) => "not_registered".to_owned(),
+        ProviderError::MalformedResponse { .. } | ProviderError::InvalidRecord { .. } => {
+            "invalid_response".to_owned()
+        }
+        ProviderError::PolicyViolation { .. } => "policy_violation".to_owned(),
+        _ => "provider_failed".to_owned(),
+    }
+}
+
+async fn append_source(
+    export: &mut DatasetCollection,
+    manifest: &DatasetCollectionManifest,
+    source: &DatasetCollectionRequest,
+    registry: &ProviderRegistry,
+) -> Result<(), ProviderError> {
+    let request = dataset_search_request(manifest, source)?;
+    let outcome = registry
+        .execute(&source.provider_id, request.clone(), &source.source_label)
+        .await;
+    let mut result = DatasetCollectionSource {
+        request_id: source.request_id.clone(),
+        provider_id: source.provider_id.clone(),
+        source_label: source.source_label.clone(),
+        native_query: source.native_query.clone(),
+        request,
+        status: DatasetCollectionStatus::Failed,
+        receipt: None,
+        error_code: None,
+    };
+    match outcome {
+        Ok(outcome) => {
+            let mut ids = BTreeSet::new();
+            if outcome.records.iter().any(|record| {
+                !ids.insert(&record.record_id) || !public_metadata(record, &source.provider_id)
+            }) {
+                result.error_code = Some("invalid_metadata_sequence".to_owned());
+            } else {
+                result.status = if outcome.complete {
+                    DatasetCollectionStatus::Complete
+                } else {
+                    DatasetCollectionStatus::Partial
+                };
+                result.receipt = Some(outcome.receipt);
+                export.records.extend(outcome.records);
+            }
+        }
+        Err(error) => result.error_code = Some(failure_code(&error)),
+    }
+    export.sources.push(result);
+    Ok(())
+}
+
+/// Collect explicitly registered providers through the shared bounded runtime.
+/// Failed sources are retained as failures; unrelated successful records remain available.
+pub async fn collect_dataset_metadata(
+    manifest: &DatasetCollectionManifest,
+    revision: &str,
+    registry: &ProviderRegistry,
+) -> Result<DatasetCollection, ProviderError> {
+    let mut export = empty_collection(manifest, revision)?;
+    for source in &manifest.requests {
+        append_source(&mut export, manifest, source, registry).await?;
+    }
+    export
+        .validate()
+        .map_err(|_| invalid("dataset collection failed final binding validation"))?;
+    Ok(export)
+}
+
+/// Execute normalized fixture pages through the same runtime; refuses a live-enabled manifest.
+pub async fn collect_dataset_fixtures(
+    manifest: &DatasetCollectionManifest,
+    revision: &str,
+    fixtures: &DatasetCollectionFixtures,
+) -> Result<DatasetCollection, ProviderError> {
+    let mut export = empty_collection(manifest, revision)?;
+    if manifest.policy.live_enabled {
+        return Err(invalid("fixture collection requires live_enabled=false"));
+    }
+    let fixture_map: BTreeMap<_, _> = fixtures
+        .requests
+        .iter()
+        .map(|fixture| (&fixture.request_id, fixture))
+        .collect();
+    if fixture_map.len() != fixtures.requests.len()
+        || fixture_map.len() != manifest.requests.len()
+        || manifest
+            .requests
+            .iter()
+            .any(|request| !fixture_map.contains_key(&request.request_id))
+    {
+        return Err(invalid(
+            "fixtures must bind exactly once to every manifest request",
+        ));
+    }
+    for source in &manifest.requests {
+        let fixture = fixture_map
+            .get(&source.request_id)
+            .ok_or_else(|| invalid("missing source fixture"))?;
+        if fixture.pages.len() > 1_000 {
+            return Err(invalid("too many fixture pages"));
+        }
+        let mut pages = BTreeMap::new();
+        let mut cursor = None;
+        for page in &fixture.pages {
+            if page.records.len() > 100 || pages.insert(cursor, page.clone()).is_some() {
+                return Err(invalid("invalid fixture page sequence or record budget"));
+            }
+            cursor = page.next_cursor.clone();
+        }
+        let mut registry = ProviderRegistry::new();
+        registry.register(Arc::new(searchright_connectors::FixtureProvider::new(
+            &source.provider_id,
+            &source.source_label,
+            pages,
+        )))?;
+        append_source(&mut export, manifest, source, &registry).await?;
+    }
+    export
+        .validate()
+        .map_err(|_| invalid("dataset fixture collection failed final binding validation"))?;
+    Ok(export)
+}
+
+/// Explicit local live execution. The opt-in feature and manifest permission are both required.
+pub async fn collect_live_dataset_metadata(
+    manifest: &DatasetCollectionManifest,
+    revision: &str,
+) -> Result<DatasetCollection, ProviderError> {
+    validate_inputs(manifest, revision)?;
+    if !manifest.policy.live_enabled {
+        return Err(invalid(
+            "live collection requires manifest live_enabled=true",
+        ));
+    }
+    #[cfg(feature = "live")]
+    {
+        let mut registry = ProviderRegistry::new();
+        searchright_connectors::register_dataset_live_providers(&mut registry)?;
+        collect_dataset_metadata(manifest, revision, &registry).await
+    }
+    #[cfg(not(feature = "live"))]
+    {
+        Err(invalid(
+            "live collection requires the compiled searchright/live feature",
+        ))
+    }
+}

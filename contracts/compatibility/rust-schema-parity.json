@@ -18,6 +18,14 @@
       "canonical_sha256": "6e506efe654fd8623e6869407985c42fd67b7ac1943091f43a070412cc219dcd",
       "generated_sha256": "ca8dfabc351781e84643228ad6a47700dfc788aeee3884ac130f89e7911e4aa1"
     },
+    "dataset-collection": {
+      "canonical_sha256": "7418d8842ad08157549025e246819c3e148b72b15485f7abf636b38099275e24",
+      "generated_sha256": "0fbcf49d3b2528eef107325141be5f96d5b0136c0001591e87c8b3a1119d32a2"
+    },
+    "dataset-collection-manifest": {
+      "canonical_sha256": "6615e47a3f86cccae56b8e2205492ac8e2528e06cc33de7631aaa119e73add4c",
+      "generated_sha256": "7d5e609c8a158f2b0e953fccb43f09300b67199f5170e88e83635223ac609d81"
+    },
     "named-filter-pack": {
       "canonical_sha256": "a6d91f47a9488b7228b5f1995379179c72f0f9924b6f6f82a7f4cea7714c9546",
       "generated_sha256": "56a20f654561d1438946714ca586bacdca943aaa161f43da2900b8e23f040ce7"
@@ -141,6 +149,63 @@
         "/properties/warnings/items/required",
         "/properties/warnings/items/type",
         "/required"
+      ]
+    },
+    "dataset-collection": {
+      "difference_count": 25,
+      "difference_paths": [
+        "/$defs",
+        "/$id",
+        "/properties/collection_id/maxLength",
+        "/properties/collection_id/minLength",
+        "/properties/collection_id/pattern",
+        "/properties/generated_at/format",
+        "/properties/generated_at/maxLength",
+        "/properties/generated_at/minLength",
+        "/properties/producer_revision/pattern",
+        "/properties/profile_id/maxLength",
+        "/properties/profile_id/minLength",
+        "/properties/profile_id/pattern",
+        "/properties/records/maxItems",
+        "/properties/records/items/$ref",
+        "/properties/schema_version/const",
+        "/properties/schema_version/type",
+        "/properties/scientific_admission/const",
+        "/properties/scientific_admission/type",
+        "/properties/sources/maxItems",
+        "/properties/sources/minItems",
+        "/properties/sources/items/$ref",
+        "/properties/sources/items/additionalProperties",
+        "/properties/sources/items/properties",
+        "/properties/sources/items/required",
+        "/properties/sources/items/type"
+      ]
+    },
+    "dataset-collection-manifest": {
+      "difference_count": 22,
+      "difference_paths": [
+        "/$defs",
+        "/$id",
+        "/properties/collection_id/maxLength",
+        "/properties/collection_id/minLength",
+        "/properties/collection_id/pattern",
+        "/properties/policy/$ref",
+        "/properties/policy/additionalProperties",
+        "/properties/policy/properties",
+        "/properties/policy/required",
+        "/properties/policy/type",
+        "/properties/profile_id/maxLength",
+        "/properties/profile_id/minLength",
+        "/properties/profile_id/pattern",
+        "/properties/requests/maxItems",
+        "/properties/requests/minItems",
+        "/properties/requests/items/$ref",
+        "/properties/requests/items/additionalProperties",
+        "/properties/requests/items/properties",
+        "/properties/requests/items/required",
+        "/properties/requests/items/type",
+        "/properties/schema_version/const",
+        "/properties/schema_version/type"
       ]
     },
     "named-filter-pack": {
@@ -358,7 +423,7 @@
     }
   },
   "exact_semantic_parity": false,
-  "registered_roots": 10,
+  "registered_roots": 12,
   "resolution": "Generated Schemars documents are compiler-backed drift diagnostics, not substitutes for the canonical JSON Schemas. Every observed validation-shape difference is recorded and exact semantic parity remains fail-closed.",
   "schema_version": "org.searchright.rust-schema-parity-report.v1"
 }
