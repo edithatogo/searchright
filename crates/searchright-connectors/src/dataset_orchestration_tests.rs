@@ -57,7 +57,12 @@ async fn geo_subrequests_share_ncbi_admission_with_pubmed() -> TestResult {
         .execute("pubmed", request(), "PubMed fixture transport")
         .await?;
     let summary_time = {
-        let calls = geo.transport.calls.lock().map_err(|_| "calls poisoned")?;
+        let calls = geo
+            .transport
+            .calls
+            .lock()
+            .map_err(|_| "calls poisoned")?
+            .clone();
         assert_eq!(calls.len(), 2);
         let first = calls.first().ok_or("first request missing")?;
         let second = calls.get(1).ok_or("summary missing")?;
