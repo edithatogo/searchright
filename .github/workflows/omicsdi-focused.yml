@@ -34,7 +34,7 @@ jobs:
       # One all-feature connector suite includes the focused parser regressions.
       - run: cargo +1.97.1 test --locked -p searchright-connectors --all-features
       - name: Qualify collection with live transport disabled
-        run: cargo +1.97.1 test --locked -p searchright --test dataset_collection
+        run: cargo +1.97.1 test --locked -p searchright --lib --test dataset_collection
   live-qualification:
     if: >-
       github.repository == 'edithatogo/searchright' &&
