@@ -153,3 +153,12 @@ per-source budgets. On main, explicitly select the `replay_held_queries`
 workflow-dispatch input. The diagnostic report preserves each source status,
 redacted error code and available receipt evidence. Producing the report does
 not qualify a failed or partial source, and the report is not an archive release.
+
+OmicsDI's logical cursor is a zero-based row offset. The adapter's page-index
+candidate translates an aligned offset to the wire start parameter using the
+fixed request page size. The published interface paper describes page numbers,
+while the help page describes offsets; live two-page qualification is required
+before treating this translation as accepted. Unaligned resume offsets fail
+rather than round down. Page counts and uniqueness checks remain unchanged.
+Specific redacted source, accession, title, taxonomy and relationship-budget
+failures distinguish metadata limitations from malformed response shapes.

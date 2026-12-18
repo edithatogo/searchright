@@ -248,7 +248,23 @@ fn malformed_failure_code(provider: &str, message: &str) -> &'static str {
         ("omicsdi", "invalid declared omics labels" | "invalid declared omics label") => {
             "invalid_response.omicsdi.assay"
         }
-        ("omicsdi", "dataset title exceeds metadata budget") => "invalid_response.omicsdi.title",
+        ("omicsdi", "missing or malformed OmicsDI source") => {
+            "invalid_response.omicsdi.source_missing"
+        }
+        ("omicsdi", "missing or malformed OmicsDI accession") => {
+            "invalid_response.omicsdi.accession_missing"
+        }
+        ("omicsdi", "invalid OmicsDI source format") => "invalid_response.omicsdi.source_format",
+        ("omicsdi", "invalid OmicsDI accession format") => {
+            "invalid_response.omicsdi.accession_format"
+        }
+        ("omicsdi", "record is not an object or reports an error") => {
+            "invalid_response.omicsdi.row"
+        }
+        (
+            "omicsdi",
+            "dataset title exceeds metadata budget" | "missing or malformed OmicsDI title",
+        ) => "invalid_response.omicsdi.title",
         (
             "datacite",
             "missing cursor links"
@@ -277,6 +293,9 @@ fn malformed_failure_code(provider: &str, message: &str) -> &'static str {
         ("datacite", "missing dataset title") => "invalid_response.datacite.title",
         ("datacite", "invalid related identifier collection") => {
             "invalid_response.datacite.related_identifier"
+        }
+        ("datacite", "related identifier collection exceeds metadata budget") => {
+            "invalid_response.datacite.related_identifier_budget"
         }
         ("datacite", "metadata text exceeds allowed shape or budget") => {
             "invalid_response.datacite.metadata_text"
@@ -499,6 +518,63 @@ mod failure_tests {
         assert_eq!(
             failure_code(&error),
             "invalid_response.datacite.related_identifier"
+        );
+        Ok(())
+    }
+
+    #[test]
+    fn field_and_relationship_budget_failures_are_distinguishable()
+    -> Result<(), Box<dyn std::error::Error>> {
+        for (row, expected) in [
+            (
+                json!({"source":"geo","id":"SYNTH","title":""}),
+                "invalid_response.omicsdi.title",
+            ),
+            (
+                json!({"source":"geo","id":"10.1234/example","title":"Synthetic"}),
+                "invalid_response.omicsdi.accession_format",
+            ),
+            (
+                json!({"source":"geo","id":"SYNTH","title":"Synthetic",
+                       "organisms":[{}]}),
+                "invalid_response.omicsdi.taxonomy",
+            ),
+            (
+                json!({"source":"","id":"SYNTH","title":"Synthetic"}),
+                "invalid_response.omicsdi.source_missing",
+            ),
+        ] {
+            let error = parse_omicsdi_page(&json!({"count":1,"datasets":[row]}), 0, 1)
+                .err()
+                .ok_or("invalid field was accepted")?;
+            assert_eq!(failure_code(&error), expected);
+        }
+        let request = DataCiteRequest {
+            query: "synthetic".to_owned(),
+            cursor: None,
+            page_size: 1,
+        };
+        let relation = json!({
+            "relationType":"HasPart",
+            "relatedIdentifierType":"DOI",
+            "relatedIdentifier":"10.1234/example"
+        });
+        let payload = json!({
+            "meta":{"total":1},
+            "data":[{"id":"10.1234/dataset","type":"dois","attributes":{
+                "doi":"10.1234/dataset","state":"findable",
+                "types":{"resourceTypeGeneral":"Dataset"},
+                "titles":[{"title":"Synthetic"}],
+                "relatedIdentifiers":vec![relation;129]
+            }}],
+            "links":{"next":null}
+        });
+        let error = parse_datacite_page(&payload, &request)
+            .err()
+            .ok_or("oversized related identifier array was accepted")?;
+        assert_eq!(
+            failure_code(&error),
+            "invalid_response.datacite.related_identifier_budget"
         );
         Ok(())
     }
