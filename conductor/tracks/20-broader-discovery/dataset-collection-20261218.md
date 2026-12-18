@@ -69,3 +69,9 @@ No additional provider, dependency, scheduler, schema, publication authority
 or scientific admission is introduced. A diagnostic category is not evidence
 of a root cause until the live query is replayed. Native confirmation remains
 pending until the actual hosted checks complete.
+
+The existing qualification workflow includes a bounded diagnostic replay of the
+eight held requests at their original page, record, retry and timeout budgets.
+It runs on same-repository Track 20 evidence-open PRs or on explicit main
+workflow dispatch. The diagnostic artifact contains the input manifest, source
+outcomes and export/receipt digests, not record metadata or raw messages.

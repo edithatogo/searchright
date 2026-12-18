@@ -18,7 +18,7 @@ cce714669169df331306081360d5d495e972a1278bb5afdd4b4056bf74fa249a  ./.github/work
 3eecaf638e0d04618c3931fdd0ed68f25eee1af352963a3c0481f990059e45d8  ./.github/workflows/integration-release-train.yml
 49502be90d24abcf52e8a6b8891bb1532fc7786c48f9a422cd9e197bfc45776a  ./.github/workflows/issue-sync.yml
 52c55e6f2a76b9b485470512d19e2699fc503f67fa88c3aa65a789b60a51c10d  ./.github/workflows/nightly.yml
-dea68dd145c940a303cc5b9c503c641010e8287a88360011e08036ba64b68c62  ./.github/workflows/omicsdi-focused.yml
+db2ae4c7fe4ab2749d425fe617678241c71962b8948ef94a696addbf7b099026  ./.github/workflows/omicsdi-focused.yml
 73318e5deed92dbb0e10eb9a76327b25b138a949e74d3cd39fccfbf78b502111  ./.github/workflows/pr-delivery.yml
 f4485513368b250cdaf37c2083603d9179e409413a93f36e3ef27831580ab688  ./.github/workflows/privacy-secrets.yml
 5995257bccc044979cf2147ab57eb9b1e2165c41ba0af201dcf0668a061601de  ./.github/workflows/public-api.yml
@@ -897,7 +897,7 @@ ce54b8e9cf387d136a9229056431de0a7086a35d353cafc615908631f5e8112f  ./conductor/tr
 39d6dc1026431c7ef72756c515a6ab3e9b5dfcb154e94c690a8e1b6235cfa638  ./conductor/tracks/19-registries-publication/plan.md
 af180e208a77ca003564805768a79bf49485d19ea4d2282afcc4cab72ed88aae  ./conductor/tracks/19-registries-publication/spec.md
 ef086f3dd0cd9b46fc94a31f9a96853794dead57ce7272a4cda08c85d45bdcc6  ./conductor/tracks/19-registries-publication/traceability.json
-ee0d4319fe811b38b8657f25f4a9336cfd2e2425f36976757ae2c98499bf660b  ./conductor/tracks/20-broader-discovery/dataset-collection-20261218.md
+821a873694e524145be021680bd72a1d55644a941db5db2de54fb54351e5f316  ./conductor/tracks/20-broader-discovery/dataset-collection-20261218.md
 fb02fc4c37f9aa255bc82fa94089eefabe9188b86dbe9cede7db06f543952dce  ./conductor/tracks/20-broader-discovery/evidence.json
 9c230be779f7de647fa1493515800c1c1e779a705aa04483ff581e726449c311  ./conductor/tracks/20-broader-discovery/metadata.json
 afabc1641255a52e0c578fc3023b381ab154dd0aa56ba7c852f00e9f6ad8b035  ./conductor/tracks/20-broader-discovery/plan.md
@@ -1427,7 +1427,7 @@ ef486c84fbb779cfe250d25ce7c0b70d83c9fdf13cddbd3032fbeae4e3ace101  ./crates/searc
 3ceda4ebe0180c192ca550bca9346a55af7fb75af1673d950b6204b8f25dc1a6  ./crates/searchright-validation/tests/assessment_gates.rs
 0835d72d1e2edf1b0673b504a3cd00907e07f8356be18a31663aadd0a5e3c8df  ./crates/searchright/Cargo.toml
 d594d6f38cfe7dca9b4fb86768f18ea5a909e89437149ec6f2e9b654e6928b33  ./crates/searchright/src/authority.rs
-765d65af2b985baa2f0ed2c5b0434c04d2f91d99383d19a96421263302aebde8  ./crates/searchright/src/collection.rs
+8bc27329026efe9708a5b18883955a35e24c85b6f8fc3a9cff866e6812ca3f0e  ./crates/searchright/src/collection.rs
 819899e7e8302b578b75deb0d70a92b47b8181ed836be989080bd351e1584458  ./crates/searchright/src/engine.rs
 0b00ed9c91e996ddd57d58c04f716f3539267104504210ebde7d2e660a4ee183  ./crates/searchright/src/lib.rs
 61671dcfb3e4000c5f948e27c7c980b1fcfa7db98074039095080cdf490f5def  ./crates/searchright/tests/dataset_collection.rs
@@ -1463,7 +1463,7 @@ ddb66e132fc3e30574df2083df00ea0636c04e729af0b0c65f50af4d6bad1b28  ./docs/contrac
 fd7d4170d5077bf4168884c7932044687050e6d4d8e2e61f654f2ae91bac03c4  ./docs/contracts/schema-evolution.md
 8d0dbfca5c69eb1c05674b9d5d25a13fb6e02bfc965d8a885abb3a6ed091ad78  ./docs/csv-dependency-decision.md
 8df42ca40e886d3218efdac0470cb5e0533d404a40ee9299b2d9cf41579ce566  ./docs/data-lifecycle-policy.md
-53ac79197ffc5ebeac74d5bac876870a23f26416d517a542a6f10b8d70d5c71f  ./docs/dataset-collection.md
+e100ee2910842c436915d999794268a6f2b894508c233d08e57698696fff057d  ./docs/dataset-collection.md
 ccc5172549f76b0da1b3535f8890460f9d0ce5abb37defb6003c10dca5144c53  ./docs/efetch-orchestration-design.md
 1d9c26ed2a9750878408b05652ebd62c2d09b1d248f68ee8163fe4d09be4bbe4  ./docs/estate-integration.md
 9d5b2afcda6599546b277f7e0a19d6894f52147d320ee0a93cf232457fd5248c  ./docs/evaluation/benchmark-and-calibration-protocol.md

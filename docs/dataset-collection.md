@@ -146,3 +146,10 @@ The generic review execution and hosted MCP authority guards are unchanged.
 This operation does not persist to a review store, admit candidates, publish to
 Hugging Face, or provide hosted MCP networking. Workflows invoke this same CLI
 and the existing archive owner; they do not contain another adapter runtime.
+
+For the previously held Rare Venomics requests, the existing dataset collection
+qualification workflow can run the reviewed eight-request subset at the original
+per-source budgets. On main, explicitly select the `replay_held_queries`
+workflow-dispatch input. The diagnostic report preserves each source status,
+redacted error code and available receipt evidence. Producing the report does
+not qualify a failed or partial source, and the report is not an archive release.
