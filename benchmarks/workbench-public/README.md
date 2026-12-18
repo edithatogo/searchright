@@ -1,4 +1,13 @@
 # Public research evaluation benchmarks
+
+## Start with local reconciliation
+Run `node benchmarks/workbench-public/reconcile.mjs` from the repository root.
+The default checks public evidence offline. Add `--json` for the source trail.
+[Compare a new question](local/README.md) or inspect [current decisions](local/decisions.json).
+Use Workbench only for a specific scientific uncertainty that could change an interpretation.
+This edition traces overlapping trials and tests how endpoint definitions affect interpretation.
+
+## Earlier exercises
 Run node audit.mjs and node --test in editions/contradictions using Node.js 26.15.0.
 The nine decisions compare a direct baseline against three capped investigations.
 They test whether a finding changes interpretation after source review. See decisions.csv.
