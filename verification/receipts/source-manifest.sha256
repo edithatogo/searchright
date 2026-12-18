@@ -18,7 +18,7 @@ cce714669169df331306081360d5d495e972a1278bb5afdd4b4056bf74fa249a  ./.github/work
 3eecaf638e0d04618c3931fdd0ed68f25eee1af352963a3c0481f990059e45d8  ./.github/workflows/integration-release-train.yml
 49502be90d24abcf52e8a6b8891bb1532fc7786c48f9a422cd9e197bfc45776a  ./.github/workflows/issue-sync.yml
 52c55e6f2a76b9b485470512d19e2699fc503f67fa88c3aa65a789b60a51c10d  ./.github/workflows/nightly.yml
-46b9f3667f363405bd35ed45957ad07cfbba7ffa88ba34055a1f7dfd7868410e  ./.github/workflows/omicsdi-focused.yml
+76bd1476486295e5ed963cd299a7541253b13f01dd33ef35573c9c590c1c33bd  ./.github/workflows/omicsdi-focused.yml
 73318e5deed92dbb0e10eb9a76327b25b138a949e74d3cd39fccfbf78b502111  ./.github/workflows/pr-delivery.yml
 f4485513368b250cdaf37c2083603d9179e409413a93f36e3ef27831580ab688  ./.github/workflows/privacy-secrets.yml
 5995257bccc044979cf2147ab57eb9b1e2165c41ba0af201dcf0668a061601de  ./.github/workflows/public-api.yml
@@ -813,7 +813,7 @@ f704be405ac300af421b95fcb3095f2998fb7cce09f425c09d933850a2702069  ./conductor/tr
 b25c64a6307e876dc797aa6150e7d49ef6872ba17f1d1f2f772f9d4b4134b3bf  ./conductor/tracks/03-shared-provider-runtime/spec.md
 c1a4347f75bb1ec0fd3b85befab36a4ab4078d53ff5d71c5795bbbdf97495c43  ./conductor/tracks/03-shared-provider-runtime/traceability.json
 ee72975c0bf94017bfb99f3eecc7b481cc593e3206f59f4b878487295bdfa2c7  ./conductor/tracks/04-open-connectors-mvp/ci-repair-20261217.md
-7f03d46b9a99fa34b9abda6866f65c2620c2a09362cb155f92e33ad90f442190  ./conductor/tracks/04-open-connectors-mvp/dataset-collection-20261218.md
+63aee80673905d05d5c537410360b0707241bace6e7d39ea9ed18fc2226e46a8  ./conductor/tracks/04-open-connectors-mvp/dataset-collection-20261218.md
 aa4d070114d9bf671fe7d02376cc708bb7b1314425b00a131051b4def474747a  ./conductor/tracks/04-open-connectors-mvp/evidence.json
 2d1597b089f84a3cc19b93802aae49b2b82e15107218756eeae22124d6e802e6  ./conductor/tracks/04-open-connectors-mvp/metadata.json
 6f9a692d525a282d45f365ae6ad9c0644d0b500c01dd2bcf17573c47e88005aa  ./conductor/tracks/04-open-connectors-mvp/plan.md
@@ -1289,7 +1289,7 @@ ce23fcb1de921c16a75e7c7dae232d41435e847a81a416cf317b3358f1ab86cb  ./crates/searc
 d4fce610b9b698c766ab0060c778b208f03759a2d466cf321360e03a05e18825  ./crates/searchright-cli/tests/snapshots/usage-error.json
 7aa3bb62274ac7a124db022e8b2dd4e1a572680c2f0359a8f2e4e2b2f4ea4736  ./crates/searchright-connectors/Cargo.toml
 0aaa9cc05b7ffa084e02786f2f53c9b9e4020aa1c2b77e342e6f1faa3bf2c3ff  ./crates/searchright-connectors/src/dataset_live.rs
-17a6c544a037ae4c8889717b1f3c307f5d686c513aa1aad4f9790858ff2589b5  ./crates/searchright-connectors/src/dataset_orchestration_tests.rs
+f68d0477ac6d6ab82ebb96bf2953e07865935b6f74b8f34ebbe45b5f17e33c0e  ./crates/searchright-connectors/src/dataset_orchestration_tests.rs
 0629d075330b63c64ff19efc3a89ba4a770a9160045896a24b97682da5622500  ./crates/searchright-connectors/src/datasets.rs
 4ea5396c6c7270456b312a20e71f5218b15239aad401d2a2868b3fa4e6c4e948  ./crates/searchright-connectors/src/efetch.rs
 54595c9e88c3fce641337e41dfbe3f3fc0d66d466810979a46077d709d2d3df7  ./crates/searchright-connectors/src/lib.rs
@@ -1427,7 +1427,7 @@ ef486c84fbb779cfe250d25ce7c0b70d83c9fdf13cddbd3032fbeae4e3ace101  ./crates/searc
 3ceda4ebe0180c192ca550bca9346a55af7fb75af1673d950b6204b8f25dc1a6  ./crates/searchright-validation/tests/assessment_gates.rs
 0835d72d1e2edf1b0673b504a3cd00907e07f8356be18a31663aadd0a5e3c8df  ./crates/searchright/Cargo.toml
 d594d6f38cfe7dca9b4fb86768f18ea5a909e89437149ec6f2e9b654e6928b33  ./crates/searchright/src/authority.rs
-838e2d7008bee793559f5230f95d00a790afc1a2a2f5d2f930fffe04bff5549f  ./crates/searchright/src/collection.rs
+d99e2b9bcc2f4c543daf39691e94fb5c32081d03d945b8c36ffbbc93743ffe6a  ./crates/searchright/src/collection.rs
 819899e7e8302b578b75deb0d70a92b47b8181ed836be989080bd351e1584458  ./crates/searchright/src/engine.rs
 0b00ed9c91e996ddd57d58c04f716f3539267104504210ebde7d2e660a4ee183  ./crates/searchright/src/lib.rs
 826f5764776525ee19d8f9e3bcb8a72cb02ebea76366144d00163194ba9d800d  ./crates/searchright/tests/dataset_collection.rs
@@ -1806,7 +1806,7 @@ c4f3286880ea9ab3b664b92c421ed488784e5e435b4cd2a8310f94052f141f04  ./tests/test_q
 5877c90f476923a657c20ba000d12ff5a9feeade4843472fe294cab8aae355df  ./tests/test_release_candidate_pilots_governance.py
 c763140d45f6b9a612586fa381b5df72e941b64dc9aafe64a0533c46bcb2f5d3  ./tests/test_review_bundle_security.py
 c4947c1214f79cfd17acd4b8927c5a19fbd46fc1d917d29efbf6f84034fd6cb8  ./tests/test_rmcp_chrono_free_lock.py
-d80786caa7aae45739a898a198145c742223353fdf0a556cd44e51d687b93d6e  ./tests/test_sdk_docs_adoption_governance.py
+29041c59a8a93d6ad3c4aa67fd4f8a619a7db58f07e794ba362e68d4bee643f2  ./tests/test_sdk_docs_adoption_governance.py
 d60434562916fdb6851b29f1452c685649eac2f0b9d806d9014253eea5b7aabc  ./tests/test_serde_json_security_lock.py
 983457bb23a6f2b8ebcc19c466013989bfb84df0878575a1e94b160c1b9e68c1  ./tests/test_shared_provider_runtime_governance.py
 02fc6daeca4071a3a3e5a35badcbd2658282c2b2d1ec76c3728121417c8a048e  ./tests/test_source_catalogue.py

@@ -56,26 +56,25 @@ async fn geo_subrequests_share_ncbi_admission_with_pubmed() -> TestResult {
     registry
         .execute("pubmed", request(), "PubMed fixture transport")
         .await?;
-    let calls = geo.transport.calls.lock().map_err(|_| "calls poisoned")?;
-    assert_eq!(calls.len(), 2);
-    let first = calls.first().ok_or("first request missing")?;
-    let second = calls.get(1).ok_or("summary missing")?;
-    assert!(first.0.contains("db=gds"));
-    assert!(second.0.contains("esummary.fcgi"));
-    assert!(second.1.duration_since(first.1) >= std::time::Duration::from_millis(1_000));
-    let pubmed_calls = pubmed
+    let summary_time = {
+        let calls = geo.transport.calls.lock().map_err(|_| "calls poisoned")?;
+        assert_eq!(calls.len(), 2);
+        let first = calls.first().ok_or("first request missing")?;
+        let second = calls.get(1).ok_or("summary missing")?;
+        assert!(first.0.contains("db=gds"));
+        assert!(second.0.contains("esummary.fcgi"));
+        assert!(second.1.duration_since(first.1) >= std::time::Duration::from_secs(1));
+        second.1
+    };
+    let pubmed_time = pubmed
         .transport
         .calls
         .lock()
-        .map_err(|_| "calls poisoned")?;
-    assert!(
-        pubmed_calls
-            .first()
-            .ok_or("PubMed request missing")?
-            .1
-            .duration_since(second.1)
-            >= std::time::Duration::from_millis(1_000)
-    );
+        .map_err(|_| "calls poisoned")?
+        .first()
+        .ok_or("PubMed request missing")?
+        .1;
+    assert!(pubmed_time.duration_since(summary_time) >= std::time::Duration::from_secs(1));
     Ok(())
 }
 

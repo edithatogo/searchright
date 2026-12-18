@@ -20,7 +20,7 @@ use time::{OffsetDateTime, format_description::well_known::Rfc3339};
 pub struct DatasetSourceFixture {
     /// Unique manifest request identity.
     pub request_id: String,
-    /// Ordered pages. Each preceding next_cursor selects the next page.
+    /// Ordered pages. Each preceding `next_cursor` selects the next page.
     pub pages: Vec<ProviderPage>,
 }
 
