@@ -992,7 +992,7 @@ aa44616c5195bf4906cd93c3e6de7c3f8dd2c29eab2f8972e70aa644db1c076f  ./conductor/tr
 8f0cae008a21195a362127faf8969591fd7de1becc66e4455afe178c2d1e977c  ./conductor/tracks/38-zktls-verifiable-live-execution/evidence.json
 6492dda9107d1057086ea4d8c1f22988ed814252ea7ac39652c7541bb9b937fd  ./conductor/tracks/38-zktls-verifiable-live-execution/metadata.json
 1997db998c3254a93f0bf098ceaab580a93b1df39a3b2ace4f20bfef0418c414  ./conductor/tracks/38-zktls-verifiable-live-execution/plan.md
-6d03e928797b98cfa1ba6886853a82a30d75394a4891b69adfe5c07dd08b92ed  ./conductor/tracks/38-zktls-verifiable-live-execution/spec.md
+a333f1532061691f157f299363d025160f2cac84ae9f38fd774c7f0f6d587ec3  ./conductor/tracks/38-zktls-verifiable-live-execution/spec.md
 9b5b5af8191c72ec39a58ef6f5d128418b3d45b4ee05c6f0ade13d8cff8b365b  ./conductor/tracks/38-zktls-verifiable-live-execution/traceability.json
 e3cac20b1417e2e67712e5751fd3eee3546b41ad863fca9d8a9954325df65e24  ./conductor/tracks/39-smt-query-equivalence-calculus/evidence.json
 1ea480a7d915687ba7118ee391435200089dd3315496857b58e6721ca84fc2a0  ./conductor/tracks/39-smt-query-equivalence-calculus/metadata.json
@@ -1002,7 +1002,7 @@ a71485e5897bb021358047c10c34dfcc95fb7050fa24802a77d74428a4b19efc  ./conductor/tr
 5615f52a5c5f8b88ed171423679a4e45e89ca79865adbaa763a51276c54df39e  ./conductor/tracks/40-martingale-conformal-stopping/evidence.json
 b42fb41ffd13f4598f03a661335da52fe31d2d4a50514a4f282f1d740bb685d3  ./conductor/tracks/40-martingale-conformal-stopping/metadata.json
 0c004fd638d6803e17c59ee1100450150a43a75a99408d46a7fb67de8ced6e29  ./conductor/tracks/40-martingale-conformal-stopping/plan.md
-b3d2af720d539db503977837ae6bae6607b714061eaeca6afb3b9116612b951d  ./conductor/tracks/40-martingale-conformal-stopping/spec.md
+4897bcfe92aa6e2b19ac1aadc1bc4ca614ffa638a2b60ad557fd4c9a9963ff21  ./conductor/tracks/40-martingale-conformal-stopping/spec.md
 bbc4b7520a1cbe1b33527f0eb88ff91367c90c880c6e82207c190a0217892556  ./conductor/tracks/40-martingale-conformal-stopping/traceability.json
 538b98598b641f53e35e0583f5b5e606c1316578e5d889ba1c6bee339da1f4ea  ./conductor/tracks/41-salsa-incremental-living-reviews/evidence.json
 6bec4482b13c40a7c2725f2de3e137fec65488f52f6e52407ee28c79265f0c51  ./conductor/tracks/41-salsa-incremental-living-reviews/metadata.json
@@ -1012,12 +1012,12 @@ a15b3d4a0553aa457ad14c4580581620f9151850d34427dab60ac38552caeac5  ./conductor/tr
 26eec20e714cb8bb7103a3cdffbd02dca6c72196c3f7ce3e195d1de0b62e3b1b  ./conductor/tracks/42-subdocument-entailment-retraction/evidence.json
 b4adc4a180baf60bd5b2fb7930a6baf6279b2e53a711dbe1557ada47e877808a  ./conductor/tracks/42-subdocument-entailment-retraction/metadata.json
 3ca0d2682142beca3211152992e41d6a51c8f53cdc2fc7a18e4b2135634d03dc  ./conductor/tracks/42-subdocument-entailment-retraction/plan.md
-7f9847d68bebcfe2c68e588eef739be1d31f258e323521ec94001061b8dca5bb  ./conductor/tracks/42-subdocument-entailment-retraction/spec.md
+8573231014c6b18e98fe7e4b09a52ab52ff2989e359786bc11fcb76bfca49e7d  ./conductor/tracks/42-subdocument-entailment-retraction/spec.md
 739d6c8a5c864d62ca6d5cf798cb27d832cacc849d6e540f75d4c2e6d9068006  ./conductor/tracks/42-subdocument-entailment-retraction/traceability.json
 284aaf567b2905eed88c70ba831616d9b04c796f233bfd548ad53cb7dc564963  ./conductor/tracks/43-adversarial-multi-agent-deliberation/evidence.json
 0c1600152f542e0fa8c3b8b766625417794c3e2cbcd2e5ab25a3e24521d71ee1  ./conductor/tracks/43-adversarial-multi-agent-deliberation/metadata.json
 f80f6eba5603c7dcd663eefd1dea3976ed1a119244d80a90dc88e98cc88ad576  ./conductor/tracks/43-adversarial-multi-agent-deliberation/plan.md
-0b962d2d6463261e0a5bbd7674d8cc52f40571579988eafc30802a3d2fc358ed  ./conductor/tracks/43-adversarial-multi-agent-deliberation/spec.md
+3bb87878d6f3ce794188f4b2addd112ca07ee4650ef8594321b8de18c5185f09  ./conductor/tracks/43-adversarial-multi-agent-deliberation/spec.md
 606c852c85551223976a823c1ed0165d1eb2bf216d7040d513863b3d656676b0  ./conductor/tracks/43-adversarial-multi-agent-deliberation/traceability.json
 fab99b682ca79fb0a8524e22e58ba9d895eea31b4695d22f5cf9c71f2d32c9de  ./conductor/tracks/44-tobac-living-evidence-transport/evidence.json
 0fb73f7be38932e55fe184ec54147f1d26777b02c0d4f3c0b5cf01a79d81a36f  ./conductor/tracks/44-tobac-living-evidence-transport/metadata.json
