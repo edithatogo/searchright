@@ -1,0 +1,67 @@
+[
+  {
+    "id": "M",
+    "url": "https://workbench.invalid/science/workbench/projects/00000000-0000-4000-8000-000000000003/threads/00000000-0000-4000-8000-000000000013",
+    "sent": "06:10:05.635",
+    "events": [
+      [
+        "06:10:06.047",
+        "running"
+      ],
+      [
+        "06:13:23.027",
+        "running"
+      ],
+      [
+        "06:17:21.150",
+        "running"
+      ],
+      [
+        "06:19:16.571",
+        "response"
+      ]
+    ]
+  },
+  {
+    "id": "R",
+    "url": "https://workbench.invalid/science/workbench/projects/00000000-0000-4000-8000-000000000005/threads/00000000-0000-4000-8000-000000000014",
+    "sent": "06:10:05.635",
+    "events": [
+      [
+        "06:10:06.021",
+        "running"
+      ],
+      [
+        "06:13:22.994",
+        "running"
+      ],
+      [
+        "06:17:21.121",
+        "running"
+      ],
+      [
+        "06:19:16.551",
+        "response"
+      ]
+    ]
+  },
+  {
+    "id": "A",
+    "url": "https://workbench.invalid/science/workbench/projects/00000000-0000-4000-8000-000000000001/threads/00000000-0000-4000-8000-000000000015",
+    "sent": "06:10:05.631",
+    "events": [
+      [
+        "06:10:05.920",
+        "running"
+      ],
+      [
+        "06:13:22.892",
+        "running"
+      ],
+      [
+        "06:17:21.029",
+        "response"
+      ]
+    ]
+  }
+]

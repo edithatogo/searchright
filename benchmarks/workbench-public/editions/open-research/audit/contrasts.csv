@@ -1,0 +1,7 @@
+"id","week","printedDifferencePP","rawDifferencePP","marginalLowPP","marginalHighPP","nestedLowPP","nestedHighPP","nestedDirection","source","locator"
+"Meis","32","-8.2","-8.169935","-8.317521","-7.027198","-8.317521","-7.027198","lower","https://www.nejm.org/doi/pdf/10.1056/NEJMoa035140#page=5","Table 2, rows for overall delivery before each threshold"
+"Meis","35","-10.1","-10.130719","-10.396374","-9.106051","-10.396374","-9.106051","lower","https://www.nejm.org/doi/pdf/10.1056/NEJMoa035140#page=5","Table 2, rows for overall delivery before each threshold"
+"Meis","37","-18.6","-18.627451","-19.095509","-17.805187","-19.095509","-17.805187","lower","https://www.nejm.org/doi/pdf/10.1056/NEJMoa035140#page=5","Table 2, rows for overall delivery before each threshold"
+"PROLONG","32","-0.4","-0.387771","-1.103592","0.827388","-1.103592","0.827388","unresolved","https://www.fda.gov/media/162305/download#page=20","Trial 003, Table 7, PTB rows. Use raw counts separately from stratified differences."
+"PROLONG","35","-0.5","-0.536892","-1.314266","0.8822","-1.314266","0.8822","unresolved","https://www.fda.gov/media/162305/download#page=20","Trial 003, Table 7, PTB rows. Use raw counts separately from stratified differences."
+"PROLONG","37","1.2","1.258364","0.079003","2.709986","0.079003","2.709986","higher","https://www.fda.gov/media/162305/download#page=20","Trial 003, Table 7, PTB rows. Use raw counts separately from stratified differences."

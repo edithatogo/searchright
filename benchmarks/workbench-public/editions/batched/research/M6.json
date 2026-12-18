@@ -1,0 +1,67 @@
+{
+  "id": "M6",
+  "question": "Can DanGer-Shock overturn neutral mechanical support trials in infarct shock? Compare IABP-SHOCK II and long follow-up, ECLS-SHOCK, DanGer-Shock, IMPRESS. Include harm and exclusions.",
+  "decision": "DanGer-Shock supports a device-specific survival difference in selected STEMI shock, accompanied by substantial harm. It cannot overturn results for balloon counterpulsation or extracorporeal support. The small IMPRESS comparison used an active comparator.",
+  "rival": "Shock severity, neurologic injury after arrest, timing, different devices and a longer mortality horizon can separate trial effects. Chance remains plausible at the confidence limit.",
+  "test": "Restrict to intersecting eligibility at the same decision time, then compare 30- and 180-day assigned-arm mortality and component harms. Require replication before applying the mortality estimate to excluded patients.",
+  "records": [
+    {
+      "id": "M6-1",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/22920912/",
+      "role": "trial",
+      "groups": [
+        "IABP-II"
+      ],
+      "locator": "IABP-SHOCK II results",
+      "finding": "30-day mortality 39.7% vs 41.3%."
+    },
+    {
+      "id": "M6-2",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/30586721/",
+      "role": "extension",
+      "groups": [
+        "IABP-II"
+      ],
+      "locator": "IABP-SHOCK II six years",
+      "finding": "Same trial, mortality 66.3% vs 67.0%."
+    },
+    {
+      "id": "M6-3",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/37634145/",
+      "role": "trial",
+      "groups": [
+        "ECLS"
+      ],
+      "locator": "ECLS-SHOCK results",
+      "finding": "30-day mortality 47.8% vs 49.0%, moderate or severe bleeding 23.4% vs 9.6%."
+    },
+    {
+      "id": "M6-4",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/38587239/",
+      "role": "trial",
+      "groups": [
+        "DANGER"
+      ],
+      "locator": "DanGer-Shock results",
+      "finding": "180-day mortality 82/179 vs 103/176, HR 0.74 (0.55–0.99). Safety composite 24.0% vs 6.2%."
+    },
+    {
+      "id": "M6-5",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/27810347/",
+      "role": "trial",
+      "groups": [
+        "IMPRESS"
+      ],
+      "locator": "IMPRESS methods and results",
+      "finding": "Required ventilation. Pump vs balloon mortality 46% vs 50% at 30 days."
+    },
+    {
+      "id": "M6-6",
+      "url": "https://www.acc.org/latest-in-cardiology/clinical-trials/2024/04/05/04/44/danger-shock",
+      "role": "document",
+      "groups": [],
+      "locator": "ACC trial summary, exclusions",
+      "finding": "Out-of-hospital arrest with persistent severe impairment of consciousness after resuscitation excluded."
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "runtime": "v26.15.0",
+  "localTests": {
+    "tests": 109,
+    "pass": 109,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0
+  },
+  "browser": {
+    "exercise": {
+      "widths": [
+        320,
+        768,
+        1024,
+        1440
+      ],
+      "checked": [
+        "keyboard",
+        "partial export validation",
+        "save and resume",
+        "CLI replay"
+      ]
+    },
+    "comparisons": {
+      "widths": [
+        320,
+        768,
+        1024,
+        1280
+      ],
+      "checked": [
+        "twelve case selections",
+        "twelve canonical project and thread links",
+        "three corrected cases after filtering",
+        "PROMOVI search",
+        "no horizontal overflow at tested widths"
+      ]
+    }
+  },
+  "savedLocalEdition": "2026-12-18",
+  "dateBasis": "local creation and verification date in Brisbane",
+  "sources": "Clinical and regulatory sources are referenced by original public locators in evidence extracts. Fingerprints identify local data and outputs, not remote pages. Live services may change."
+}

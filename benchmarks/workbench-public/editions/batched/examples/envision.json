@@ -1,0 +1,23 @@
+{
+  "parent": 94,
+  "sets": [
+    {
+      "label": "R8-3 acute intermittent porphyria",
+      "n": 89
+    },
+    {
+      "label": "R8-3 originally placebo",
+      "n": 46
+    },
+    {
+      "label": "R8-4 entered extension",
+      "n": 93
+    }
+  ],
+  "pairs": {
+    "bc": {
+      "count": 46,
+      "basis": "R8-4 all 46 originally assigned placebo crossed over"
+    }
+  }
+}
