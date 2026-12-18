@@ -1,3 +1,9 @@
+03b42ed80d09581bf4a15beb8c0b85c496833a012ba97828e2217015712c76eb  ./.agents/skills/conductor-implement/SKILL.md
+c3a84e5ce7b802827b6ed869691256f6431b4e18aca4a4c418df559f90c2b80f  ./.agents/skills/conductor-new-track/SKILL.md
+96970705488f639b6672d5af503da719e363e6339bf3b2e66ef0d148da5f944a  ./.agents/skills/conductor-revert/SKILL.md
+b51c8f600b457e2b2ab461eef889c1fa978a91daccf0f7a94c51a6699f62372d  ./.agents/skills/conductor-review/SKILL.md
+9b2f409f5a0ba476a6c0905af194ef4cfa9a52b07370b6a629d2c7618e9e257d  ./.agents/skills/conductor-setup/SKILL.md
+ebbd78d25bd14c263e88607e9f081dd9af0978e8fd757bd901fb7db6bbea1cf5  ./.agents/skills/conductor-status/SKILL.md
 1e13bb8db48456e0de1abda9de45cc10fe61d6747ff97320492d1f1624f4dd64  ./.cargo/config.toml
 566da27cea124bd6cb62fbb44e94a1e44488f2e75635f800ef05ce79ee4f4f44  ./.editorconfig
 17bea21e8f20c124f5b9df336fbbdd87e5ffc937ed3530533370abd03f8aa74d  ./.env.example
@@ -7,7 +13,7 @@ ed52073385e93f7d864e262070366de5c2d7b0496fda20541ba4819fa92d074b  ./.github/ISSU
 4d7959b2ccfbfd01e913e1d10db9dd52b243c3d257ffd2e301eb4c023ea5ce82  ./.github/copilot-instructions.md
 5f2586e3fc3c921c49a1870f8e2d3d73879ff9de9215231c3bd65f2358f60b67  ./.github/dependabot.yml
 981a0e128be8e3b7c190935d1680264e9a854d1ee1339627287d7cd57eb9f350  ./.github/pull_request_template.md
-ed885101114ecd525ee170babaf5a4e479ea8a1cbdd2f24659fd2dd5dc736f88  ./.github/workflows/ci.yml
+129078e437665513976e435aa5b753e4702de79b2b96160ca8accbaad24bb1c4  ./.github/workflows/ci.yml
 455bb5a1bdcb1a09914fd9fcb56da4f4e2e8496e76f9932a425eb7c72be499fc  ./.github/workflows/clean-room.yml
 03c8e9e49e69b588ec7fc762ecc0bd34827aa97f479dc5206817d2f30cadba3a  ./.github/workflows/coverage.yml
 fd53e4c245cce3db0bb996c9ff19a11d4a2ef2cd5094130163b9aea2df88412a  ./.github/workflows/fair-software.yml
@@ -28,6 +34,7 @@ f4485513368b250cdaf37c2083603d9179e409413a93f36e3ef27831580ab688  ./.github/work
 767f9b8a7eb702bd3a27109cc7cc095a13fe05955691e9d958e9465b5aed2814  ./.github/workflows/security.yml
 8a6c385c390a2316e0aeaf69a300e2656a05e6247881f12e6201a4bd114a7318  ./.gitignore
 ed5f8c3a259fbdfb99d06d519b5dd72f7838bcc0fb0e810545683725d6b6b0b7  ./.gitleaks.toml
+8ac86784b19269cf8b4be69b062fb7a937e8238983ef44f563442545b5418dc6  ./.gitmodules
 6594d7d20dad9cb44f9393d5da8163a12170b357a9a77bbfa3ec131b1bd0bdb1  ./.markdownlint-cli2.jsonc
 9ed9cb84a6594f41b50938a3fccfa8e6b0c470927a8143978443e564393f8ba6  ./.vale.ini
 8a5376570af4908c830d7aadfd5a4466d3630712377cd1a9a28249af754a254c  ./.vale/config/vocabularies/Searchright/accept.txt
@@ -1024,9 +1031,9 @@ fab99b682ca79fb0a8524e22e58ba9d895eea31b4695d22f5cf9c71f2d32c9de  ./conductor/tr
 fde306707b3f883a20e21504032601ee7a6b49eaece1fc0cdbcfc0e338dc1525  ./conductor/tracks/44-tobac-living-evidence-transport/plan.md
 9d83ea492c5aacba40677a2368387fb97d86c961c7543fe10862726fdf83245c  ./conductor/tracks/44-tobac-living-evidence-transport/spec.md
 b63417c5763a4840019d57c72d8ba5d97656811c0eba198149d6f0585c8daab9  ./conductor/tracks/44-tobac-living-evidence-transport/traceability.json
-19d939741e903a281edafa8aaef51f713bf525a41ec8e6231855087bc0d59abe  ./conductor/upstream-capabilities.md
-e940cfec67cdd7e23fa2d659e879ec1905322ee15e910f0079ebc8d7fe59326b  ./conductor/upstream.lock.json
-49a1c1e7898c99cf28469b17e73aca05c551dc07d93e6b26df727130b53e917f  ./conductor/workflow.md
+a8287fa71f024346d84553da0e4be5d4e4e136f94c289b9d5a8f86f484199d73  ./conductor/upstream-capabilities.md
+4eb51e1e68cc56b52db4338886a44d7a563edb37f6500c54c1c321fe2fb18c7f  ./conductor/upstream.lock.json
+76bcfdfcd4a403b859e2f4a6ded0e60f568ab05fa90f398b98f959214a1acd1d  ./conductor/workflow.md
 944dd756c58e5a02da9667700204cde5ee5550c3ca83a87013ec9e9e640089c2  ./context/capability-matrix.json
 7c00ec4afecf5a27e9aab5785ccb34d54c7fb328fa0ee2c2e5aa0a1f789e513d  ./context/claim-boundaries.json
 8688afa7146c994ed3710d65609d80c3eac01a02c3f29b55614fbb91e2e32f08  ./context/context-lock.json
