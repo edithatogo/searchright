@@ -90,7 +90,12 @@ cursor have no known prefix count and cannot use this whole-run check.
 provider exhaustion contradicted a reported total.
 `failed` means that source did not produce a trustworthy complete sequence for
 export. A failed source has a stable error code, no receipt and no records;
-successful independent sources remain in the export. A network or parsing
+successful independent sources remain in the export. Known parser failures
+use fixed redacted rule codes (for example,
+`invalid_response.omicsdi.page_count` or `invalid_response.datacite.cursor`).
+Unknown failures retain `invalid_response`; runtime record-contract failures use
+`invalid_response.record_contract`. No raw provider message is exported.
+These categories do not relax any validation rule. A network or parsing
 failure after earlier pages does not turn those pages into a complete snapshot.
 
 The process returns a valid export even when one or every source failed, so its

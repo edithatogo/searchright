@@ -47,3 +47,25 @@ Use the candidate PR/CI record for commands, observed results and unrun checks.
 Link the final producer and consumer commit plus the SHA-256 of the exact UTF-8
 export. A source response or an offline fixture is not a live adapter receipt;
 an archived export is not evidence of exhaustive discovery or cohort independence.
+
+## Follow-up: held live-source queries
+
+The first independently verified downstream archive recorded ten completed
+queries and eight invalid responses (six OmicsDI, two DataCite). The original
+export remains immutable. Continue this work package without reopening the
+archived parent track or changing its historical acceptance.
+
+- [ ] Reproduce the collapsed failure category with parser-driven regressions.
+- [ ] Export fixed redacted rule categories via the existing error-code field.
+      Unknown messages remain generic; no raw text, identities or cursors.
+- [ ] Verify the exact candidate with pinned Rust and existing live checks.
+- [ ] Replay the eight held native queries using the unchanged reviewed
+      consumer profile; retain statuses, rule codes and source evidence.
+- [ ] Repair only demonstrated provider defects with deterministic regressions.
+- [ ] Receive the verified producer revision in Rare Venomics and verify
+      the next archive; preserve the prior archive and unresolved holds.
+
+No additional provider, dependency, scheduler, schema, publication authority
+or scientific admission is introduced. A diagnostic category is not evidence
+of a root cause until the live query is replayed. Native confirmation remains
+pending until the actual hosted checks complete.
