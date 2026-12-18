@@ -6,6 +6,7 @@ on:
       - crates/evidence-search-contracts/src/collection.rs
       - crates/evidence-search-core/src/provider.rs
       - crates/searchright/src/collection.rs
+      - crates/searchright/tests/dataset_collection.rs
       - crates/searchright-cli/**
       - .github/workflows/omicsdi-focused.yml
   push:
@@ -15,6 +16,7 @@ on:
       - crates/evidence-search-contracts/src/collection.rs
       - crates/evidence-search-core/src/provider.rs
       - crates/searchright/src/collection.rs
+      - crates/searchright/tests/dataset_collection.rs
       - crates/searchright-cli/**
       - .github/workflows/omicsdi-focused.yml
   workflow_dispatch:
@@ -31,6 +33,8 @@ jobs:
       - run: rustup toolchain install 1.97.1 --profile minimal
       # One all-feature connector suite includes the focused parser regressions.
       - run: cargo +1.97.1 test --locked -p searchright-connectors --all-features
+      - name: Qualify collection with live transport disabled
+        run: cargo +1.97.1 test --locked -p searchright --test dataset_collection
   live-qualification:
     if: >-
       github.repository == 'edithatogo/searchright' &&
@@ -104,7 +108,7 @@ jobs:
           }
           Path(os.environ["COLLECTION_MANIFEST"]).write_text(json.dumps(manifest) + "\n")
           PY
-          cargo +1.97.1 run --locked -p searchright-cli --features live -- source collect \
+          cargo +1.97.1 run --locked -p searchright-cli --features searchright/live -- source collect \
             "$COLLECTION_MANIFEST" --producer-revision "$(git rev-parse HEAD)" --live \
             > "$COLLECTION_EXPORT"
           python3 - <<'PY'

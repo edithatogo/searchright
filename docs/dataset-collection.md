@@ -34,11 +34,11 @@ refuses a live-enabled manifest.
 
 ## Explicit live execution
 
-Build the CLI with its opt-in `live` feature. Use an operator-owned manifest
+Build the CLI with the facade's existing opt-in `searchright/live` dependency feature. Use an operator-owned manifest
 whose `policy.live_enabled` is true, then select live execution explicitly:
 
 ```sh
-cargo build --locked -p searchright-cli --features live
+cargo build --locked -p searchright-cli --features searchright/live
 target/debug/searchright source collect collection-manifest.json \
   --producer-revision FULL_40_CHARACTER_GIT_SHA --live > collection.json
 ```

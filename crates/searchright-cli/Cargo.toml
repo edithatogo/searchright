@@ -12,10 +12,6 @@ publish = false
 name = "searchright"
 path = "src/main.rs"
 
-[features]
-default = []
-live = ["searchright/live"]
-
 [dependencies]
 anyhow.workspace = true
 clap.workspace = true

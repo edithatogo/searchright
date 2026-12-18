@@ -351,7 +351,6 @@ pub async fn collect_dataset_fixtures(
 }
 
 /// Explicit local live execution. The opt-in feature and manifest permission are both required.
-#[cfg(feature = "live")]
 pub async fn collect_live_dataset_metadata(
     manifest: &DatasetCollectionManifest,
     revision: &str,
@@ -362,7 +361,16 @@ pub async fn collect_live_dataset_metadata(
             "live collection requires manifest live_enabled=true",
         ));
     }
-    let mut registry = ProviderRegistry::new();
-    searchright_connectors::register_dataset_live_providers(&mut registry)?;
-    collect_dataset_metadata(manifest, revision, &registry).await
+    #[cfg(feature = "live")]
+    {
+        let mut registry = ProviderRegistry::new();
+        searchright_connectors::register_dataset_live_providers(&mut registry)?;
+        collect_dataset_metadata(manifest, revision, &registry).await
+    }
+    #[cfg(not(feature = "live"))]
+    {
+        Err(invalid(
+            "live collection requires the compiled searchright/live feature",
+        ))
+    }
 }

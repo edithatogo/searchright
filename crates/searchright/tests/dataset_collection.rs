@@ -19,6 +19,21 @@ fn inputs() -> Result<(DatasetCollectionManifest, DatasetCollectionFixtures), se
     ))
 }
 
+#[cfg(not(feature = "live"))]
+#[tokio::test]
+async fn live_collection_rejects_enabled_manifest_without_compiled_feature()
+-> Result<(), Box<dyn std::error::Error>> {
+    let (mut manifest, _) = inputs()?;
+    manifest.policy.live_enabled = true;
+    let result = searchright::collection::collect_live_dataset_metadata(&manifest, REVISION).await;
+    assert!(matches!(
+        result,
+        Err(evidence_search_core::ProviderError::InvalidRequest(message))
+            if message == "live collection requires the compiled searchright/live feature"
+    ));
+    Ok(())
+}
+
 #[tokio::test]
 async fn fixture_export_is_metadata_only_and_every_record_binds_to_exact_receipt()
 -> Result<(), Box<dyn std::error::Error>> {

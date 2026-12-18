@@ -1275,18 +1275,11 @@ fn collect_datasets(
             searchright::collection::collect_dataset_fixtures(&manifest, revision, &fixtures),
         )?);
     }
-    #[cfg(feature = "live")]
-    {
-        print_json(
-            &runtime.block_on(searchright::collection::collect_live_dataset_metadata(
-                &manifest, revision,
-            ))?,
-        )
-    }
-    #[cfg(not(feature = "live"))]
-    {
-        bail!("live collection requires a build with --features live");
-    }
+    print_json(
+        &runtime.block_on(searchright::collection::collect_live_dataset_metadata(
+            &manifest, revision,
+        ))?,
+    )
 }
 
 fn initialise(target: &Path, apply: bool) -> Result<()> {
