@@ -7,6 +7,12 @@ The default checks public evidence offline. Add `--json` for the source trail.
 Use Workbench only for a specific scientific uncertainty that could change an interpretation.
 This edition traces overlapping trials and tests how endpoint definitions affect interpretation.
 
+## Current public follow-up
+Use `--question M4 --json` for the [follow-up evidence](selective/record.json).
+The pooled five-year comparison distinguishes hybrid MI definitions from full harmonisation.
+The default text shows this case first. JSON keeps the newer review in `current` and
+preserves the historical array. See [verification](selective/README.md).
+
 ## Earlier exercises
 Run node audit.mjs and node --test in editions/contradictions using Node.js 26.15.0.
 The nine decisions compare a direct baseline against three capped investigations.
