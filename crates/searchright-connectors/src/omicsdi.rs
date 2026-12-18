@@ -1,22 +1,22 @@
 //! `OmicsDI` project metadata normalization. Source data are not proof of rights.
-use std::collections::BTreeMap;
+use std::collections::{BTreeMap, BTreeSet};
 
 use evidence_search_contracts::{BibliographicRecord, ProviderPage, RecordIdentifiers, RecordKind};
 use evidence_search_core::ProviderError;
 use serde_json::{Value, json};
 
-use super::{identity, malformed, stable_record_id, validate_rows};
+use super::{identity, malformed, stable_record_id};
 
 const PROVIDER: &str = "omicsdi";
 /// Fixed documented `OmicsDI` HTTPS search endpoint.
 pub const OMICSDI_ENDPOINT: &str = "https://www.omicsdi.org/ws/dataset/search";
 
-/// Exact native query, with zero-based offset and source-limited page size.
+/// Exact native query, with a logical row offset and source-limited page size.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct OmicsDiRequest {
     /// Native query, not a claim of cross-source semantic equivalence.
     pub query: String,
-    /// Zero-based source offset.
+    /// Zero-based logical row offset, aligned to the requested page size.
     pub offset: u64,
     /// Requested page size (1 through 100).
     pub page_size: u32,
@@ -29,9 +29,10 @@ impl OmicsDiRequest {
             || self.query.len() > 16_384
             || self.query.chars().any(char::is_control)
             || !(1..=100).contains(&self.page_size)
+            || !self.offset.is_multiple_of(u64::from(self.page_size))
         {
             return Err(ProviderError::InvalidRequest(
-                "invalid OmicsDI query or page size".to_owned(),
+                "invalid OmicsDI query, page size or offset alignment".to_owned(),
             ));
         }
         let mut endpoint = url::Url::parse(OMICSDI_ENDPOINT).map_err(|_| {
@@ -40,7 +41,10 @@ impl OmicsDiRequest {
         endpoint
             .query_pairs_mut()
             .append_pair("query", &self.query)
-            .append_pair("start", &self.offset.to_string())
+            .append_pair(
+                "start",
+                &(self.offset / u64::from(self.page_size)).to_string(),
+            )
             .append_pair("size", &self.page_size.to_string());
         Ok(endpoint)
     }
@@ -63,7 +67,8 @@ fn taxonomy_ids(value: &Value) -> Result<Vec<String>, ProviderError> {
         .ok_or_else(|| malformed(PROVIDER, "organisms must be an array"))?;
     let mut ids = Vec::new();
     for organism in organisms {
-        let acc = identity(organism, "acc", PROVIDER)?;
+        let acc = identity(organism, "acc", PROVIDER)
+            .map_err(|_| malformed(PROVIDER, "invalid organism accession"))?;
         if acc.len() > 16 || !acc.bytes().all(|byte| byte.is_ascii_digit()) {
             return Err(malformed(PROVIDER, "invalid organism accession"));
         }
@@ -133,18 +138,30 @@ pub fn parse_omicsdi_page(
             ),
         });
     }
-    validate_rows(rows, PROVIDER, &["source", "id"])?;
+    let mut seen = BTreeSet::new();
     let mut records = Vec::with_capacity(rows.len());
     for row in rows {
-        let source = identity(row, "source", PROVIDER)?;
-        let id = identity(row, "id", PROVIDER)?;
-        if !public_identifier(source) || !public_identifier(id) {
+        if !row.is_object() || row.get("error").is_some() {
             return Err(malformed(
                 PROVIDER,
-                "invalid source-qualified dataset identity",
+                "record is not an object or reports an error",
             ));
         }
-        let title = identity(row, "title", PROVIDER)?;
+        let source = identity(row, "source", PROVIDER)
+            .map_err(|_| malformed(PROVIDER, "missing or malformed OmicsDI source"))?;
+        let id = identity(row, "id", PROVIDER)
+            .map_err(|_| malformed(PROVIDER, "missing or malformed OmicsDI accession"))?;
+        if !public_identifier(source) {
+            return Err(malformed(PROVIDER, "invalid OmicsDI source format"));
+        }
+        if !public_identifier(id) {
+            return Err(malformed(PROVIDER, "invalid OmicsDI accession format"));
+        }
+        if !seen.insert((source, id)) {
+            return Err(malformed(PROVIDER, "duplicate record identity in page"));
+        }
+        let title = identity(row, "title", PROVIDER)
+            .map_err(|_| malformed(PROVIDER, "missing or malformed OmicsDI title"))?;
         if title.len() > 16_384 {
             return Err(malformed(PROVIDER, "dataset title exceeds metadata budget"));
         }

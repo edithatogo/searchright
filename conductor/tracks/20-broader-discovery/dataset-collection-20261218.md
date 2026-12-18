@@ -75,3 +75,29 @@ eight held requests at their original page, record, retry and timeout budgets.
 It runs on same-repository Track 20 evidence-open PRs or on explicit main
 workflow dispatch. The diagnostic artifact contains the input manifest, source
 outcomes and export/receipt digests, not record metadata or raw messages.
+
+### First replay and pagination correction candidate
+
+Run [50290545881](https://github.com/edithatogo/searchright/actions/runs/50290545881)
+produced diagnostic artifact 17222568851. The artifact's recorded digest was
+independently matched. Four OmicsDI queries failed identity validation, two
+failed pagination, and both DataCite queries failed related-identifier array
+validation. No held query completed. The strict Fabry methylation test again
+reported count 7, logical offset 2, requested 2 and returned 0.
+
+The [published REST-interface paper](https://pmc.ncbi.nlm.nih.gov/articles/PMC7319562/)
+describes start as a page number, whereas the API help describes a row offset.
+The candidate translates aligned logical row offsets to zero-based page indices
+for the wire request, retaining strict count validation, query, page size and
+receipt semantics. Reject unaligned resume offsets rather than skip rows.
+Retain the unchanged two-page/four-distinct-record live qualification as the
+acceptance gate. A passing fixture alone does not establish live semantics.
+
+Identity diagnostics distinguish source, accession, title and organism failures;
+DataCite diagnostics distinguish a malformed array from its existing 128-entry
+projection budget. No identifier format or relationship budget is relaxed.
+Use the next exact-revision live replay to determine those remaining causes.
+
+- [ ] Verify the page-index candidate against the unchanged strict live test.
+- [ ] Record refined source outcomes and resolve demonstrated remaining holds.
+- [ ] Verify receiving-main publication and only then receive a new producer pin.

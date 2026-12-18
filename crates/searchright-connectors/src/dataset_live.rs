@@ -13,7 +13,7 @@ impl SearchProvider for DataCiteProvider {
             &["api.datacite.org"],
             1_000,
         );
-        concat!(env!("CARGO_PKG_VERSION"), ".datacite.parser.1").clone_into(&mut manifest.version);
+        concat!(env!("CARGO_PKG_VERSION"), ".datacite.parser.2").clone_into(&mut manifest.version);
         manifest.support_level = ProviderSupportLevel::FixtureBacked;
         manifest.policy_notes.push(
             "public Findable DOI metadata with fixed Dataset filter; rights and files unverified"
