@@ -25,7 +25,7 @@ Upgrade active-learning screening prioritization (`crates/searchright-ranking` a
 
 ## Granular Agent Execution Playbook
 
-Follow these exact mathematical formulas and file targets to implement anytime-valid sequential stopping and conformal calibration in pure Rust.
+Qualify the sampling design and theorem before implementing sequential stopping or conformal calibration. Reuse the existing ranking, empirical calibration and sealed-benchmark paths. The SR-096 finite-sample outcome remains required; an unqualified method must return no stopping recommendation, not a certificate claiming that outcome.
 
 ### Task 1: Define Stopping Certificate & Martingale Contracts (`crates/searchright-contracts`)
 
@@ -58,48 +58,46 @@ Follow these exact mathematical formulas and file targets to implement anytime-v
      - `anytime_p_value: f64`
      - `can_stop_safely: bool`
      - `trajectory_sha256: String`
+   - Bind the certificate to the population, adjudicated-label trajectory, method/version, sampling design and model/policy revisions through the existing evidence metadata. A count and list of observed labels alone do not establish a sampling design.
+   - Validate finite numeric values and expose why a bound is unavailable or the target is unmet. In either case `can_stop_safely` must be `false`; a certificate never grants final screening authority.
 3. **Verification Command**:
    - `cargo test --locked -p searchright-contracts`
 
 ### Task 2: Implement Hypergeometric Betting Martingale Engine (`crates/searchright-ranking`)
 
 1. **Target Files**:
-   - `crates/searchright-ranking/src/martingale.rs` (new module, exported in `crates/searchright-ranking/src/lib.rs`)
-2. **Mathematical Formulation to Implement**:
-   - Let $N$ be total retrieved candidate records. At step $t \in \{1, \dots, N\}$ (1-indexed), $t-1$ records have been screened, finding $R_{t-1}$ relevant items. The remaining pool size is $U_t = N - t + 1$.
-   - To test whether achieved recall is at least $\tau \in (0, 1)$, the null hypothesis $H_0(r_{\text{rem}})$ states that the remaining unscreened pool of size $U_t$ contains at least $r_{\text{rem}}$ relevant documents, where:
-     $$r_{\text{rem}} = \max\left(1, \left\lceil \frac{1 - \tau}{\tau} R_{t-1} \right\rceil \right)$$
-   - Under $H_0(r_{\text{rem}})$ (sampling without replacement, worst-case random order bound), the conditional probability of observing a relevant document at draw $t$ is at least:
-     $$\mu_t = \frac{r_{\text{rem}}}{U_t}$$
-   - Let $Y_t \in \{0, 1\}$ be the observed human relevance label at step $t$. Using predictable Kelly-bounded betting fraction $\lambda_t \in [0, 0.5]$ against observing $Y_t = 0$:
-     - Define factor $M_t(Y_t) = 1 + \lambda_t \left(\frac{\mu_t - Y_t}{\mu_t}\right)$ when $\mu_t > 0$.
-     - Specifically:
-       - If $Y_t = 0$ (irrelevant found), $\frac{\mu_t - 0}{\mu_t} = 1$, so $M_t(0) = 1 + \lambda_t$.
-       - If $Y_t = 1$ (relevant found), $M_t(1) = 1 - \lambda_t \frac{1 - \mu_t}{\mu_t}$, clamped below at $10^{-6}$ by constraining $\lambda_t = \min\left(0.5, \frac{0.5 \mu_t}{1 - \mu_t + 10^{-9}}\right)$.
-     - Since $\mathbb{E}_{H_0}[M_t(Y_t) \mid \mathcal{F}_{t-1}] \le 1$, the cumulative product $W_t = \prod_{i=1}^t M_i(Y_i)$ is a non-negative supermartingale with $W_0 = 1$.
-     - By Ville's Maximal Inequality, $P_{H_0}\left(\exists t \ge 1 : W_t \ge \frac{1}{\alpha}\right) \le \alpha$.
-     - The anytime-valid p-value at step $t$ is $p_t = \min\left(1.0, \min_{1 \le i \le t} \frac{1}{W_i}\right)$.
-     - `can_stop_safely` is `true` if and only if `t >= config.min_screened_records && p_t <= config.alpha`.
-3. **Functions to Implement**:
-   - `pub fn evaluate_martingale_trajectory(total_candidates: usize, observations: &[(String, bool)], config: &StoppingConfig) -> Result<(StoppingCertificate, Vec<MartingaleStep>), RankingError>`
-4. **Unit Tests to Add**:
-   - **Ville's Inequality Calibration Test**: Simulate 500 synthetic streams under $H_0$ where true recall is below $\tau = 0.95$; assert the false-stop rate across the entire trajectory is $\le \alpha + 0.02$.
-   - **Long Tail Zero-Yield Stopping Test**: Feed 20 relevant records followed by 400 consecutive irrelevant records in a pool of $N = 600$; assert `W_t` monotonically grows during the zero-yield tail and `can_stop_safely` flips to `true` once $W_t \ge 1 / \alpha$.
-   - **Reset on Late Relevant Discovery Test**: Inject `is_relevant = true` after 150 irrelevant records; assert `W_t` drops sharply and `can_stop_safely` remains `false`.
+   - `crates/searchright-ranking/src/lib.rs`; extract a `martingale.rs` module only when the implementation warrants it.
+2. **Method and Sampling Qualification**:
+   - Select a published finite-population confidence sequence or e-process and record its theorem, fixed null parameter, observed history, permitted betting choices and numerical conditions in this track's existing plan/evidence. The hypergeometric construction in Waudby-Smith and Ramdas (2020), Sections 1.1 and 2.2, assumes a fixed population observed in uniformly random order without replacement.
+   - Active-learning rank order does not establish that random sampling assumption. A random audit sample from a frozen remaining pool is a candidate design requiring the corresponding review-protocol decision; another adaptive design needs its own applicable theorem. Unsupported selection must yield no stopping recommendation.
+   - Derive a simultaneous upper bound on total or remaining relevant records under the selected theorem, then the corresponding recall lower bound. Do not multiply betting factors for a moving, data-dependent null about remaining relevance as though they test one fixed null.
+   - Establish the conditional supermartingale/e-process property under that design. Positive wealth or simulated coverage alone is insufficient; clipping, floating-point approximations and adaptive bets must preserve the theorem's conditions.
+   - For a fixed test, a running-minimum anytime p-value cannot increase after a late positive label, even if current wealth falls. Preserve its history. A changed population, model/policy, sampling design or restart requires explicit requalification and any required error allocation; it must not silently reset accumulated evidence or significance.
+   - Set `can_stop_safely` only when the current qualified recall lower bound meets `target_recall` and the minimum screened count is met. An unavailable bound or unmet target remains no-stop; define exhausted-pool and zero-relevant cases explicitly.
+3. **Implementation Boundary**:
+   - `evaluate_martingale_trajectory` must receive or resolve verified sampling context in addition to candidate counts, observations and configuration. A caller-supplied `random_sample = true` flag cannot establish qualification.
+   - Reuse existing trajectory and evidence bindings. Document the selected method in the existing track records; do not add a parallel evidence subsystem.
+4. **Tests to Add**:
+   - Enumerate small finite populations and permitted random orders to check false stopping over the whole trajectory, including zero/all-relevant populations and valid no-stop outcomes; compare known answers to the selected theorem.
+   - Reject duplicate observations, nonfinite values, changed population bindings and unqualified ranking-selected sequences.
+   - Test that a late relevant observation may reduce current wealth without erasing a fixed test's running-minimum history. A zero-yield tail alone must not force stopping.
+   - Evaluate larger populations with reported simulation uncertainty and the specified sampling protocol. Simulation complements the method argument; a fixed `alpha + 0.02` tolerance does not prove anytime validity.
 5. **Verification Command**:
    - `cargo test --locked -p searchright-ranking`
 
 ### Task 3: Implement Conformal Risk-Controlling Threshold Calibrator (`crates/searchright-ranking`)
 
 1. **Target Files**:
-   - `crates/searchright-ranking/src/conformal.rs` (new module, exported in `crates/searchright-ranking/src/lib.rs`)
-2. **Algorithm to Implement**:
-   - Given a calibration set of $(s_i, y_i)_{i=1}^n$ where $s_i \in [0, 1]$ is the model score and $y_i \in \{0, 1\}$ is human ground truth:
-   - For candidate threshold $\hat{\lambda} \in [0, 1]$, define the empirical false-negative loss on relevant items ($n_{\text{pos}} = \sum y_i$):
-     $$\hat{R}_n(\hat{\lambda}) = \frac{1}{n_{\text{pos}} + 1} \left( 1 + \sum_{i : y_i = 1} \mathbb{I}(s_i < \hat{\lambda}) \right)$$
-   - Select the largest threshold $\hat{\lambda}^* \in \{s_1, \dots, s_n, 0.0\}$ such that $\hat{R}_n(\hat{\lambda}^*) \le 1 - \tau$.
-   - Implement `pub fn calibrate_conformal_threshold(calibration_scores: &[(f64, bool)], target_recall: f64) -> Result<f64, RankingError>`.
-3. **Verification Command**:
+   - `crates/searchright-ranking/src/lib.rs`; reuse its empirical calibration path and add a `conformal.rs` module only for a qualified method.
+2. **Method and Calibration Qualification**:
+   - Define the calibration unit, bounded loss, threshold direction, exchangeability/sampling assumptions and frozen model before selecting a theorem. Adaptive fitting or threshold reuse needs explicit support from that theorem.
+   - Distinguish expected false-negative loss from the SR-096 probability-of-recall-failure target. The basic guarantee in Angelopoulos et al. (2024), Theorem 1, controls expected bounded monotone loss under exchangeability; it does not by itself establish this track's requested $P(\text{Recall} < \tau) \le \alpha$. Supply the applicable high-probability argument or retain no-stop status for that claim.
+   - Conditioning on positive calibration labels and adding one to the numerator is not a general conformal certificate. Derive any such correction for the declared unit, sampling scheme and target before implementation.
+   - `calibrate_conformal_threshold` must resolve that qualified context. Return an explicit unavailable/no-stop outcome for insufficient positive evidence, unsupported sampling or distribution shift, or an unattainable target. Any screen-all fallback must be justified by the defined loss and review protocol.
+3. **Tests to Add**:
+   - Check published/derived known answers, empty and zero-positive calibration sets, ties, invalid scores and unattainable targets.
+   - Reject incompatible model/calibration revisions and holdout leakage; evaluate the stated guarantee and no-stop behavior on sealed cases, keeping empirical calibration separate from a proven bound.
+4. **Verification Command**:
    - `cargo test --locked -p searchright-ranking`
 
 ### Task 4: Wire Stopping Certificates into Sealed Benchmark Evaluator (`crates/searchright-bench`)
@@ -108,9 +106,14 @@ Follow these exact mathematical formulas and file targets to implement anytime-v
    - `crates/searchright-bench/src/lib.rs`
 2. **Behavior to Implement**:
    - Ensure the ranking simulator never passes unscreened holdout labels into the ranker or martingale evaluator (`assert_no_holdout_leakage`).
-   - Compute `realised_recall_at_stop` and `workload_saved_at_martingale_stop` alongside oracle WSS@95.
+   - Compute `realised_recall_at_stop` and `workload_saved_at_martingale_stop` alongside oracle WSS@95. Report no-stop frequency, empirical coverage and its uncertainty with the sampling/method/model identities; oracle labels remain evaluator-only inputs.
 3. **Verification Command**:
    - `cargo test --locked -p searchright-bench`
+
+### Method qualification references
+
+- Waudby-Smith and Ramdas (2020), [Confidence sequences for sampling without replacement](https://proceedings.neurips.cc/paper/2020/file/e96c7de8f6390b1e6c71556e4e0a4959-Paper.pdf), Sections 1.1 and 2.2: observation model and finite-population hypergeometric construction.
+- Angelopoulos et al. (2024), [Conformal Risk Control](https://proceedings.iclr.cc/paper_files/paper/2024/file/f3549ef9b5ff520a7e41ff3cc306ab2b-Paper-Conference.pdf), Theorem 1: assumptions and expected-loss guarantee to distinguish from the required recall-failure probability.
 
 ## Out of scope
 
