@@ -345,7 +345,12 @@ fn blank_taxonomy_stays_unknown_without_label_or_title_inference() -> TestResult
             Some(&json!([]))
         );
         assert!(record.provider_metadata.get("organism_label").is_none());
-        assert!(!record.provider_metadata.to_string().contains("Homo sapiens"));
+        assert!(
+            !record
+                .provider_metadata
+                .to_string()
+                .contains("Homo sapiens")
+        );
         assert_eq!(
             record.provider_metadata.get("rights_status"),
             Some(&json!("unverified"))
@@ -382,10 +387,7 @@ fn blank_accession_never_hides_a_malformed_other_organism() {
         json!({"acc": "9606;10090"}),
         json!({"acc": "1".repeat(17)}),
     ] {
-        for organisms in [
-            json!([{"acc": ""}, invalid]),
-            json!([invalid, {"acc": ""}]),
-        ] {
+        for organisms in [json!([{"acc": ""}, invalid]), json!([invalid, {"acc": ""}])] {
             let payload = json!({"count": 1, "datasets": [{
                 "source": "geo", "id": "SYNTH", "title": "Synthetic",
                 "organisms": organisms
