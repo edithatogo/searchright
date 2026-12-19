@@ -1,0 +1,154 @@
+{
+  "date": "2026-12-18",
+  "cutoff": "2025-12-31",
+  "cases": [
+    {
+      "id": "M1W",
+      "topic": "Septic shock",
+      "studies": "ADRENAL, APROCCHSS",
+      "question": "Can discordant 90-day mortality results isolate a fludrocortisone effect?"
+    },
+    {
+      "id": "M1D",
+      "topic": "Fluid restriction",
+      "studies": "CLASSIC, CLOVERS",
+      "question": "Do two null trials establish interchangeability from presentation through ICU care?"
+    },
+    {
+      "id": "M2W",
+      "topic": "Arterial pressure",
+      "studies": "SEPSISPAM, 65 trial (Lamontagne)",
+      "question": "Can a benefit of higher pressure in chronic hypertension be inferred across these trials?"
+    },
+    {
+      "id": "M2D",
+      "topic": "ARDS rescue",
+      "studies": "PROSEVA, EOLIA",
+      "question": "Can separate trials rank prone positioning and ECMO for severe ARDS?"
+    },
+    {
+      "id": "M3W",
+      "topic": "Dialysis timing",
+      "studies": "AKIKI, STARRT-AKI",
+      "question": "Do the effects on mortality and subsequent dialysis support automatic accelerated treatment?"
+    },
+    {
+      "id": "M3D",
+      "topic": "Shock resuscitation",
+      "studies": "ANDROMEDA-SHOCK original, CENSER",
+      "question": "Do the trials prove an early perfusion signal translates to better survival?"
+    },
+    {
+      "id": "M4W",
+      "topic": "Fluid composition",
+      "studies": "SMART ICU, PLUS (Finfer)",
+      "question": "Do kidney outcomes and mortality support one universal fluid preference?"
+    },
+    {
+      "id": "M4D",
+      "topic": "Temperature after arrest",
+      "studies": "TTM2, HYPERION",
+      "question": "Can results after cardiac arrest be transported to nonshockable rhythms? Address location and endpoint."
+    },
+    {
+      "id": "R1W",
+      "topic": "Myasthenia",
+      "studies": "REGAIN eculizumab, ADAPT efgartigimod",
+      "question": "Can the primary analyses support ranking benefit in antibody-positive generalised myasthenia?"
+    },
+    {
+      "id": "R1D",
+      "topic": "Complement inhibition",
+      "studies": "PREVENT eculizumab, N-MOmentum inebilizumab",
+      "question": "Can NMOSD relapse prevention be ranked across antibody groups and background therapy?"
+    },
+    {
+      "id": "R2W",
+      "topic": "Pulmonary hypertension",
+      "studies": "SERAPHIN macitentan, GRIPHON selexipag",
+      "question": "Do morbidity composites establish a survival advantage in pulmonary arterial hypertension?"
+    },
+    {
+      "id": "R2D",
+      "topic": "Pulmonary vascular disease",
+      "studies": "STELLAR sotatercept, ZENITH sotatercept",
+      "question": "Does a functional endpoint predict serious events across risk strata?"
+    },
+    {
+      "id": "R3W",
+      "topic": "Inherited angioedema",
+      "studies": "HELP lanadelumab, APeX-2 berotralstat",
+      "question": "Can hereditary angioedema prophylaxis be ranked by absolute attacks across regimens and placebo groups?"
+    },
+    {
+      "id": "R3D",
+      "topic": "Haemophilia",
+      "studies": "HAVEN 1, HAVEN 3",
+      "question": "Do emicizumab bleed-rate reductions establish comparative benefit against factor prophylaxis across inhibitor status?"
+    },
+    {
+      "id": "R4W",
+      "topic": "Progressive ataxia",
+      "studies": "MOXIe part 2 omaveloxolone, phase 3 IONIA idebenone (Lynch)",
+      "question": "Do different scales and analysis sets permit a comparative disease-modification claim in Friedreich ataxia?"
+    },
+    {
+      "id": "R4D",
+      "topic": "Tuberous sclerosis",
+      "studies": "EXIST-1, EXIST-2 everolimus",
+      "question": "Can distinct lesion-response trials establish neurological or renal function benefit?"
+    },
+    {
+      "id": "A1W",
+      "topic": "Lung cancer",
+      "studies": "ADAURA primary, ALINA primary",
+      "question": "Can one transport adjuvant benefit across molecular drivers and comparators?"
+    },
+    {
+      "id": "A1D",
+      "topic": "Lung cancer",
+      "studies": "KEYNOTE-671, CheckMate 816",
+      "question": "Does perioperative evidence isolate the postoperative contribution?"
+    },
+    {
+      "id": "A2W",
+      "topic": "Melanoma",
+      "studies": "KEYNOTE-716, CheckMate 76K",
+      "question": "Can adjuvant recurrence outcomes support drug ranking in stage II?"
+    },
+    {
+      "id": "A2D",
+      "topic": "Breast cancer",
+      "studies": "monarchE primary, NATALEE primary",
+      "question": "Can results justify swapping adjuvant CDK4/6 inhibitors across risk groups?"
+    },
+    {
+      "id": "A3W",
+      "topic": "Renal cancer",
+      "studies": "KEYNOTE-564 original, IMmotion010",
+      "question": "Does postoperative pembrolizumab success establish a checkpoint class effect?"
+    },
+    {
+      "id": "A3D",
+      "topic": "Urothelial cancer",
+      "studies": "CheckMate 274 original, IMvigor010",
+      "question": "Can the positive postoperative result generalise to another checkpoint inhibitor?"
+    },
+    {
+      "id": "A4W",
+      "topic": "Endometrial cancer",
+      "studies": "NRG-GY018 original, RUBY part 1 original",
+      "question": "Do the MMR strata justify ordering first-line chemoimmunotherapy options?"
+    },
+    {
+      "id": "A4D",
+      "topic": "Ovarian cancer",
+      "studies": "SOLO1 original, PAOLA-1 original",
+      "question": "Can one infer bevacizumab's incremental effect on olaparib maintenance across biomarker populations?"
+    }
+  ],
+  "assignment": "One fair random permutation within each project allocated two left and two right topics to Workbench. Other partners are direct controls. Distinct study pairs, identical output rules. The pairings are approximate difficulty matches.",
+  "contract": "Per question two named primary trials. Extract randomized or analysed N with basis, outcome and numerical effect with comparator and timing, plus public source identifier. Give scope-limited decision, rival explanation and discriminating test. For Atlas add the first trial’s specific FDA decision date and eligibility, with official source. No patient advice.",
+  "verification": "Choose primary publication queries independently from the study list. Lock the public corpus before reading Workbench, with a separate FDA search for each Atlas decision. Judge the two anchors and decision per case. Compare quantitative findings and material populations or time. Count reviewed claims only. Retained means core answer supported, qualified needs a material scope addition, corrected needs a change, unresolved lacks usable evidence. Extra claims outside scope receive no credit.",
+  "clock": "Net = direct active D minus Workbench operations W and checking V. Measured UTC intervals minus blocking waits. Assign common collection C in full to EACH standalone route and include corrections on the relevant side. Shared matching S and unrelated implementation I excluded. Log experiment-only work E separately. End at final case verification. Report sensitivity and overlap. No savings credited for parallel implementation."
+}

@@ -1,0 +1,2914 @@
+{
+  "study": {
+    "questions": 12,
+    "facts": 70,
+    "distinctDocumentIds": 69,
+    "priorMatches": [
+      {
+        "id": "A7-5",
+        "prior": [
+          "last/A3"
+        ]
+      },
+      {
+        "id": "A8-4",
+        "prior": [
+          "last/A3"
+        ]
+      }
+    ],
+    "families": 40,
+    "repeatedFamilies": 13,
+    "missingOriginal": [
+      "CLARITY",
+      "CRIT",
+      "FFA-ADULT",
+      "MINT-PILOT"
+    ],
+    "crossQuestionLinks": [
+      {
+        "members": [
+          "A7-5",
+          "A8-4"
+        ],
+        "links": [
+          {
+            "from": "A7-5",
+            "to": "A8-4",
+            "why": "document:https://www.fda.gov/drugs/cancer-approvals/withdrawn-cancer-accelerated-approvals"
+          }
+        ],
+        "train": [],
+        "test": [],
+        "leak": false
+      }
+    ],
+    "repeatedDocuments": [
+      {
+        "key": "https://www.fda.gov/drugs/cancer-approvals/withdrawn-cancer-accelerated-approvals",
+        "ids": [
+          "A7-5",
+          "A8-4"
+        ]
+      }
+    ],
+    "links": [
+      {
+        "group": "ANNOUNCE",
+        "reports": [
+          "A5-2"
+        ],
+        "originals": [
+          "A5-2"
+        ],
+        "repeated": false,
+        "hasOriginal": true
+      },
+      {
+        "group": "ARIEL3",
+        "reports": [
+          "A6-2"
+        ],
+        "originals": [
+          "A6-2"
+        ],
+        "repeated": false,
+        "hasOriginal": true
+      },
+      {
+        "group": "ARIEL4",
+        "reports": [
+          "A6-1"
+        ],
+        "originals": [
+          "A6-1"
+        ],
+        "repeated": false,
+        "hasOriginal": true
+      },
+      {
+        "group": "CLARITY",
+        "reports": [
+          "R5-5"
+        ],
+        "originals": [],
+        "repeated": false,
+        "hasOriginal": false
+      },
+      {
+        "group": "CLN2-201",
+        "reports": [
+          "R6-1",
+          "R6-2"
+        ],
+        "originals": [
+          "R6-1"
+        ],
+        "repeated": true,
+        "hasOriginal": true
+      },
+      {
+        "group": "CLN2-RW",
+        "reports": [
+          "R6-3"
+        ],
+        "originals": [
+          "R6-3"
+        ],
+        "repeated": false,
+        "hasOriginal": true
+      },
+      {
+        "group": "COMPLETE",
+        "reports": [
+          "M7-3"
+        ],
+        "originals": [
+          "M7-3"
+        ],
+        "repeated": false,
+        "hasOriginal": true
+      },
+      {
+        "group": "CRIT",
+        "reports": [
+          "M8-5"
+        ],
+        "originals": [],
+        "repeated": false,
+        "hasOriginal": false
+      },
+      {
+        "group": "CULPRIT",
+        "reports": [
+          "M7-5"
+        ],
+        "originals": [
+          "M7-5"
+        ],
+        "repeated": false,
+        "hasOriginal": true
+      },
+      {
+        "group": "CVLPRIT",
+        "reports": [
+          "M7-2"
+        ],
+        "originals": [
+          "M7-2"
+        ],
+        "repeated": false,
+        "hasOriginal": true
+      },
+      {
+        "group": "DANGER",
+        "reports": [
+          "M6-4"
+        ],
+        "originals": [
+          "M6-4"
+        ],
+        "repeated": false,
+        "hasOriginal": true
+      },
+      {
+        "group": "DEM-CHILD",
+        "reports": [
+          "R6-4"
+        ],
+        "originals": [
+          "R6-4"
+        ],
+        "repeated": false,
+        "hasOriginal": true
+      },
+      {
+        "group": "DREAMM2",
+        "reports": [
+          "A7-1"
+        ],
+        "originals": [
+          "A7-1"
+        ],
+        "repeated": false,
+        "hasOriginal": true
+      },
+      {
+        "group": "DREAMM3",
+        "reports": [
+          "A7-2"
+        ],
+        "originals": [
+          "A7-2"
+        ],
+        "repeated": false,
+        "hasOriginal": true
+      },
+      {
+        "group": "DREAMM7",
+        "reports": [
+          "A7-3"
+        ],
+        "originals": [
+          "A7-3"
+        ],
+        "repeated": false,
+        "hasOriginal": true
+      },
+      {
+        "group": "DREAMM8",
+        "reports": [
+          "A7-4"
+        ],
+        "originals": [
+          "A7-4"
+        ],
+        "repeated": false,
+        "hasOriginal": true
+      },
+      {
+        "group": "ECLS",
+        "reports": [
+          "M6-3"
+        ],
+        "originals": [
+          "M6-3"
+        ],
+        "repeated": false,
+        "hasOriginal": true
+      },
+      {
+        "group": "ENVISION",
+        "reports": [
+          "R8-3",
+          "R8-4",
+          "R8-5"
+        ],
+        "originals": [
+          "R8-3"
+        ],
+        "repeated": true,
+        "hasOriginal": true
+      },
+      {
+        "group": "EVOLUT",
+        "reports": [
+          "M5-3",
+          "M5-4"
+        ],
+        "originals": [
+          "M5-3"
+        ],
+        "repeated": true,
+        "hasOriginal": true
+      },
+      {
+        "group": "FFA-1",
+        "reports": [
+          "R7-1",
+          "R7-4",
+          "R7-5"
+        ],
+        "originals": [
+          "R7-1"
+        ],
+        "repeated": true,
+        "hasOriginal": true
+      },
+      {
+        "group": "FFA-2",
+        "reports": [
+          "R7-2",
+          "R7-4",
+          "R7-5"
+        ],
+        "originals": [
+          "R7-2"
+        ],
+        "repeated": true,
+        "hasOriginal": true
+      },
+      {
+        "group": "FFA-3",
+        "reports": [
+          "R7-3",
+          "R7-4",
+          "R7-5"
+        ],
+        "originals": [
+          "R7-3"
+        ],
+        "repeated": true,
+        "hasOriginal": true
+      },
+      {
+        "group": "FFA-ADULT",
+        "reports": [
+          "R7-4"
+        ],
+        "originals": [],
+        "repeated": false,
+        "hasOriginal": false
+      },
+      {
+        "group": "FLOWER",
+        "reports": [
+          "M7-4"
+        ],
+        "originals": [
+          "M7-4"
+        ],
+        "repeated": false,
+        "hasOriginal": true
+      },
+      {
+        "group": "GIVO-P1",
+        "reports": [
+          "R8-1",
+          "R8-2"
+        ],
+        "originals": [
+          "R8-1"
+        ],
+        "repeated": true,
+        "hasOriginal": true
+      },
+      {
+        "group": "IABP-II",
+        "reports": [
+          "M6-1",
+          "M6-2"
+        ],
+        "originals": [
+          "M6-1"
+        ],
+        "repeated": true,
+        "hasOriginal": true
+      },
+      {
+        "group": "IM130",
+        "reports": [
+          "A8-1",
+          "A8-2"
+        ],
+        "originals": [
+          "A8-1"
+        ],
+        "repeated": true,
+        "hasOriginal": true
+      },
+      {
+        "group": "IM131",
+        "reports": [
+          "A8-3"
+        ],
+        "originals": [
+          "A8-3"
+        ],
+        "repeated": false,
+        "hasOriginal": true
+      },
+      {
+        "group": "IMPRESS",
+        "reports": [
+          "M6-5"
+        ],
+        "originals": [
+          "M6-5"
+        ],
+        "repeated": false,
+        "hasOriginal": true
+      },
+      {
+        "group": "MINT",
+        "reports": [
+          "M8-3",
+          "M8-4",
+          "M8-5"
+        ],
+        "originals": [
+          "M8-3"
+        ],
+        "repeated": true,
+        "hasOriginal": true
+      },
+      {
+        "group": "MINT-PILOT",
+        "reports": [
+          "M8-5"
+        ],
+        "originals": [],
+        "repeated": false,
+        "hasOriginal": false
+      },
+      {
+        "group": "NOTION",
+        "reports": [
+          "M5-5"
+        ],
+        "originals": [
+          "M5-5"
+        ],
+        "repeated": false,
+        "hasOriginal": true
+      },
+      {
+        "group": "OLAR-P2",
+        "reports": [
+          "A5-1"
+        ],
+        "originals": [
+          "A5-1"
+        ],
+        "repeated": false,
+        "hasOriginal": true
+      },
+      {
+        "group": "PARTNER3",
+        "reports": [
+          "M5-1",
+          "M5-2"
+        ],
+        "originals": [
+          "M5-1"
+        ],
+        "repeated": true,
+        "hasOriginal": true
+      },
+      {
+        "group": "PRAMI",
+        "reports": [
+          "M7-1"
+        ],
+        "originals": [
+          "M7-1"
+        ],
+        "repeated": false,
+        "hasOriginal": true
+      },
+      {
+        "group": "REALITY",
+        "reports": [
+          "M8-1",
+          "M8-2",
+          "M8-5"
+        ],
+        "originals": [
+          "M8-1"
+        ],
+        "repeated": true,
+        "hasOriginal": true
+      },
+      {
+        "group": "VOX-INF",
+        "reports": [
+          "R5-4"
+        ],
+        "originals": [
+          "R5-4"
+        ],
+        "repeated": false,
+        "hasOriginal": true
+      },
+      {
+        "group": "VOX-P2",
+        "reports": [
+          "R5-1"
+        ],
+        "originals": [
+          "R5-1"
+        ],
+        "repeated": false,
+        "hasOriginal": true
+      },
+      {
+        "group": "VOX-P3",
+        "reports": [
+          "R5-2",
+          "R5-3",
+          "R5-5",
+          "R5-6"
+        ],
+        "originals": [
+          "R5-2"
+        ],
+        "repeated": true,
+        "hasOriginal": true
+      },
+      {
+        "group": "WCMC",
+        "reports": [
+          "R6-4"
+        ],
+        "originals": [
+          "R6-4"
+        ],
+        "repeated": false,
+        "hasOriginal": true
+      }
+    ],
+    "cases": [
+      {
+        "id": "A5",
+        "question": "Olaratumab in soft tissue sarcoma. Resolve phase 2 vs ANNOUNCE, US and EU approval pathways, suspension or revocation and formal dates.",
+        "decision": "The phase 2 survival difference did not replicate. US accelerated approval and EU conditional authorisation both ended. The EMA referral and product page give different dates for the Commission decision and revocation. Preserve both fields.",
+        "rival": "A small open-label trial, histological mix, post-progression therapy or chance could explain an unusually large survival signal compared with a more modest progression result.",
+        "test": "Reconcile treatment after progression and within-histology interactions across original randomised datasets. Require independent confirmation before inferring a responsive subset. Resolve legal timing from signed and notified instruments separately.",
+        "records": [
+          {
+            "id": "A5-1",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/27291997/",
+            "role": "trial",
+            "groups": [
+              "OLAR-P2"
+            ],
+            "locator": "Randomised phase 2 results",
+            "finding": "Overall survival 26.5 vs 14.7 months, progression-free survival 6.6 vs 4.1.",
+            "doc": "PMID:27291997",
+            "prior": []
+          },
+          {
+            "id": "A5-2",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/32259228/",
+            "role": "trial",
+            "groups": [
+              "ANNOUNCE"
+            ],
+            "locator": "ANNOUNCE results",
+            "finding": "Overall survival 20.4 vs 19.7 months, HR 1.05 (0.84–1.30).",
+            "doc": "PMID:32259228",
+            "prior": []
+          },
+          {
+            "id": "A5-3",
+            "url": "https://www.fda.gov/media/196973/download?attachment=#page=12",
+            "role": "document",
+            "groups": [],
+            "locator": "FDA accelerated approvals, BLA 761038",
+            "finding": "19 October 2016 grant with doxorubicin for specified adult soft tissue sarcoma.",
+            "doc": "https://www.fda.gov/media/196973/download?attachment=",
+            "prior": []
+          },
+          {
+            "id": "A5-4",
+            "url": "https://public-inspection.federalregister.gov/2020-15516.pdf",
+            "role": "document",
+            "groups": [],
+            "locator": "Revocation notice, dates",
+            "finding": "US revocation effective 25 February 2020, separate from July publication.",
+            "doc": "https://public-inspection.federalregister.gov/2020-15516.pdf",
+            "prior": []
+          },
+          {
+            "id": "A5-5",
+            "url": "https://www.ema.europa.eu/en/medicines/human/referrals/lartruvo",
+            "role": "document",
+            "groups": [],
+            "locator": "Article 20 review",
+            "finding": "January 2019 interim action, April assessment, binding Commission decision 19 July 2019.",
+            "doc": "https://www.ema.europa.eu/en/medicines/human/referrals/lartruvo",
+            "prior": []
+          },
+          {
+            "id": "A5-6",
+            "url": "https://www.ema.europa.eu/en/medicines/human/EPAR/lartruvo",
+            "role": "document",
+            "groups": [],
+            "locator": "EPAR product dates",
+            "finding": "Conditional authorisation 9 November 2016. Revocation field 22 July 2019.",
+            "doc": "https://www.ema.europa.eu/en/medicines/human/EPAR/lartruvo",
+            "prior": []
+          }
+        ],
+        "hash": "f44f4889f62fe56508c728e8efac7b57ae7c4efcfef6a72d695a399c1a4a2efb",
+        "families": [
+          "ANNOUNCE",
+          "OLAR-P2"
+        ],
+        "documentCount": 6,
+        "pooled": 0,
+        "evidenceRows": 6,
+        "context": 4
+      },
+      {
+        "id": "A6",
+        "question": "Rucaparib in ovarian cancer. Which later-line treatment actions followed ARIEL4 in the US and EU and what happened to maintenance? Separate ARIEL3, BRCA scope and legal dates.",
+        "decision": "The later-line BRCA-mutated ovarian treatment indication ended after ARIEL4. A 2022 US request preceded a 2024 formal withdrawal. Maintenance after response to platinum is a different indication with differing US and EU biomarker scope.",
+        "rival": "Post-progression treatment and crossover can distort an overall survival comparison. Maintenance selects platinum responders and uses a different comparator, so treatment survival cannot settle maintenance.",
+        "test": "Keep progression and mortality by randomised assignment and test sensitivity to treatment switching. Require regimen-, line- and biomarker-specific authorisation records before inferring identical restrictions.",
+        "records": [
+          {
+            "id": "A6-1",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/39914419/",
+            "role": "trial",
+            "groups": [
+              "ARIEL4"
+            ],
+            "locator": "ARIEL4 final results",
+            "finding": "Treatment median survival 19.4 vs 25.4 months, HR 1.3 versus chemotherapy.",
+            "doc": "PMID:39914419",
+            "prior": []
+          },
+          {
+            "id": "A6-2",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/28916367/",
+            "role": "trial",
+            "groups": [
+              "ARIEL3"
+            ],
+            "locator": "ARIEL3 results",
+            "finding": "BRCA-mutated subgroup maintenance progression-free survival 16.6 vs 5.4 months against placebo.",
+            "doc": "PMID:28916367",
+            "prior": []
+          },
+          {
+            "id": "A6-3",
+            "url": "https://www.fda.gov/drugs/cancer-approvals/verified-clinical-benefit-cancer-accelerated-approvals",
+            "role": "document",
+            "groups": [],
+            "locator": "Rucaparib ovarian row and footnote",
+            "finding": "US accelerated approval 19 December 2016, traditional approval 6 April 2018.",
+            "doc": "https://www.fda.gov/drugs/cancer-approvals/verified-clinical-benefit-cancer-accelerated-approvals",
+            "prior": []
+          },
+          {
+            "id": "A6-4",
+            "url": "https://www.govinfo.gov/content/pkg/FR-2024-03-26/html/2024-06299.htm",
+            "role": "document",
+            "groups": [],
+            "locator": "89 FR notice, Rubraca paragraph",
+            "finding": "BRCA-mutated advanced ovarian treatment after at least two chemotherapies. Request 1 June 2022, withdrawn 26 March 2024.",
+            "doc": "https://www.govinfo.gov/content/pkg/FR-2024-03-26/html/2024-06299.htm",
+            "prior": []
+          },
+          {
+            "id": "A6-5",
+            "url": "https://www.ema.europa.eu/en/medicines/human/referrals/rubraca",
+            "role": "document",
+            "groups": [],
+            "locator": "Article 20 procedure",
+            "finding": "Interim EC action 4 May 2022, final decision 21 September 2022. Relapsed platinum-sensitive maintenance spared without BRCA restriction in this review.",
+            "doc": "https://www.ema.europa.eu/en/medicines/human/referrals/rubraca",
+            "prior": []
+          },
+          {
+            "id": "A6-6",
+            "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2025/209115s014s015lbl.pdf#page=2",
+            "role": "document",
+            "groups": [],
+            "locator": "US label 1.1",
+            "finding": "Recurrent ovarian, tubal or primary peritoneal maintenance after response to platinum requires deleterious germline or somatic BRCA mutation.",
+            "doc": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2025/209115s014s015lbl.pdf",
+            "prior": []
+          }
+        ],
+        "hash": "3fadfd72b5d65185e54cb4b43a19e957cce162af530a5cdf319be4ade06060d1",
+        "families": [
+          "ARIEL3",
+          "ARIEL4"
+        ],
+        "documentCount": 6,
+        "pooled": 0,
+        "evidenceRows": 6,
+        "context": 4
+      },
+      {
+        "id": "A7",
+        "question": "Belantamab mafodotin in myeloma. Compare original US and EU monotherapy exits with 2025 combination indications and lines, DREAMM-2, 3, 7 and 8.",
+        "decision": "The 2025 authorisations concern combinations in different treatment lines. They do not restore the original single-agent licence. EU scope includes two combinations, while the US decision examined here specifies one and requires more prior treatment.",
+        "rival": "Earlier treatment lines, different comparators and added drugs can explain discordance. A median progression gain alone would misread DREAMM-3. Ocular toxicity limits a simple efficacy ranking.",
+        "test": "Align refractory status, prior exposure, treatment line, control backbone, survival and ocular outcomes. Require a trial isolating the single-agent effect before attributing combination benefit to monotherapy.",
+        "records": [
+          {
+            "id": "A7-1",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/31859245/",
+            "role": "trial",
+            "groups": [
+              "DREAMM2"
+            ],
+            "locator": "DREAMM-2 phase 2 response",
+            "finding": "30/97 (31%) at the lower studied dose.",
+            "doc": "PMID:31859245",
+            "prior": []
+          },
+          {
+            "id": "A7-2",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/37793771/",
+            "role": "trial",
+            "groups": [
+              "DREAMM3"
+            ],
+            "locator": "DREAMM-3 results",
+            "finding": "Progression-free medians 11.2 vs 7.0 months but HR 1.03 (0.72–1.47).",
+            "doc": "PMID:37793771",
+            "prior": []
+          },
+          {
+            "id": "A7-3",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/38828933/",
+            "role": "trial",
+            "groups": [
+              "DREAMM7"
+            ],
+            "locator": "DREAMM-7 results",
+            "finding": "With bortezomib and dexamethasone vs daratumumab combination, median progression-free survival 36.6 vs 13.4 months overall.",
+            "doc": "PMID:38828933",
+            "prior": []
+          },
+          {
+            "id": "A7-4",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/38828951/",
+            "role": "trial",
+            "groups": [
+              "DREAMM8"
+            ],
+            "locator": "DREAMM-8 results",
+            "finding": "With pomalidomide and dexamethasone vs PVd, 12-month progression-free survival 71% vs 51%.",
+            "doc": "PMID:38828951",
+            "prior": []
+          },
+          {
+            "id": "A7-5",
+            "url": "https://www.fda.gov/drugs/cancer-approvals/withdrawn-cancer-accelerated-approvals",
+            "role": "document",
+            "groups": [],
+            "locator": "Blenrep row",
+            "finding": "US monotherapy accelerated approval 5 August 2020, withdrawal 6 February 2023.",
+            "doc": "https://www.fda.gov/drugs/cancer-approvals/withdrawn-cancer-accelerated-approvals",
+            "prior": [
+              "last/A3"
+            ]
+          },
+          {
+            "id": "A7-6",
+            "url": "https://www.ema.europa.eu/en/medicines/human/EPAR/blenrep1",
+            "role": "document",
+            "groups": [],
+            "locator": "Original EPAR",
+            "finding": "Conditional grant 25 August 2020. Nonrenewal 23 February 2024.",
+            "doc": "https://www.ema.europa.eu/en/medicines/human/EPAR/blenrep1",
+            "prior": []
+          },
+          {
+            "id": "A7-7",
+            "url": "https://www.ema.europa.eu/en/medicines/human/EPAR/blenrep",
+            "role": "document",
+            "groups": [],
+            "locator": "New EPAR, indication",
+            "finding": "23 July 2025. Bortezomib combination after ≥1 prior therapy, pomalidomide combination requires prior lenalidomide. Both include dexamethasone.",
+            "doc": "https://www.ema.europa.eu/en/medicines/human/EPAR/blenrep",
+            "prior": []
+          },
+          {
+            "id": "A7-8",
+            "url": "https://www.fda.gov/drugs/cancer-approvals/fda-approves-belantamab-mafodotin-blmf-relapsed-or-refractory-multiple-myeloma",
+            "role": "document",
+            "groups": [],
+            "locator": "US approval",
+            "finding": "23 October 2025, bortezomib and dexamethasone after ≥2 prior lines including a proteasome inhibitor and an immunomodulatory agent.",
+            "doc": "https://www.fda.gov/drugs/cancer-approvals/fda-approves-belantamab-mafodotin-blmf-relapsed-or-refractory-multiple-myeloma",
+            "prior": []
+          }
+        ],
+        "hash": "64695cf3ee364ce983fd70f7c132f866b808863f3926ecf4c1d6e977f0e50aed",
+        "families": [
+          "DREAMM2",
+          "DREAMM3",
+          "DREAMM7",
+          "DREAMM8"
+        ],
+        "documentCount": 8,
+        "pooled": 0,
+        "evidenceRows": 8,
+        "context": 4
+      },
+      {
+        "id": "A8",
+        "question": "Atezolizumab in triple-negative breast cancer. Reconcile IMpassion130 and 131 and US and EU decisions. Separate taxane, biomarker, OS hierarchy, announcement and effective date.",
+        "decision": "The US indication for atezolizumab plus albumin-bound paclitaxel was withdrawn. The EU retained the partner-specific indication. Positive progression results in IMpassion130 do not confirm a survival benefit in the subgroup or transfer to conventional paclitaxel.",
+        "rival": "Backbone, steroid premedication, biomarker measurements, baseline prognosis and chance may explain discordance. Cross-trial contrasts cannot identify a treatment-by-backbone interaction.",
+        "test": "Align PD-L1 immune-cell scoring and prior treatment. Test the interaction by randomising the chemotherapy partner within one design and require survival inference that respects the prespecified testing hierarchy.",
+        "records": [
+          {
+            "id": "A8-1",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/30345906/",
+            "role": "trial",
+            "groups": [
+              "IM130"
+            ],
+            "locator": "IMpassion130 results",
+            "finding": "Median progression-free survival 7.2 vs 5.5 months overall, 7.5 vs 5.0 for PD-L1-positive disease.",
+            "doc": "PMID:30345906",
+            "prior": []
+          },
+          {
+            "id": "A8-2",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/34272041/",
+            "role": "extension",
+            "groups": [
+              "IM130"
+            ],
+            "locator": "Final overall survival",
+            "finding": "Overall HR 0.87, p=0.077. PD-L1-positive survival 25.4 vs 17.9 months is exploratory under the hierarchy.",
+            "doc": "PMID:34272041",
+            "prior": []
+          },
+          {
+            "id": "A8-3",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/34219000/",
+            "role": "trial",
+            "groups": [
+              "IM131"
+            ],
+            "locator": "IMpassion131 primary analysis",
+            "finding": "Conventional paclitaxel, PD-L1-positive progression-free survival 6.0 vs 5.7 months, HR 0.82 (0.60–1.12).",
+            "doc": "PMID:34219000",
+            "prior": []
+          },
+          {
+            "id": "A8-4",
+            "url": "https://www.fda.gov/drugs/cancer-approvals/withdrawn-cancer-accelerated-approvals",
+            "role": "document",
+            "groups": [],
+            "locator": "Tecentriq TNBC row",
+            "finding": "US accelerated approval 8 March 2019. Withdrawal 6 October 2021. PD-L1 immune cell area threshold 1%.",
+            "doc": "https://www.fda.gov/drugs/cancer-approvals/withdrawn-cancer-accelerated-approvals",
+            "prior": [
+              "last/A3"
+            ]
+          },
+          {
+            "id": "A8-5",
+            "url": "https://www.gene.com/media/press-releases/14927/2021-08-27/genentech-provides-update-on-tecentriq-u",
+            "role": "document",
+            "groups": [],
+            "locator": "Genentech announcement",
+            "finding": "Voluntary US action announced 27 August 2021.",
+            "doc": "https://www.gene.com/media/press-releases/14927/2021-08-27/genentech-provides-update-on-tecentriq-u",
+            "prior": []
+          },
+          {
+            "id": "A8-6",
+            "url": "https://www.ema.europa.eu/en/documents/product-information/tecentriq-epar-product-information_en.pdf#page=3",
+            "role": "document",
+            "groups": [],
+            "locator": "EU indication, TNBC",
+            "finding": "Nab-paclitaxel combination, PD-L1 ≥1%, no prior chemotherapy for metastatic disease.",
+            "doc": "https://www.ema.europa.eu/en/documents/product-information/tecentriq-epar-product-information_en.pdf",
+            "prior": []
+          },
+          {
+            "id": "A8-7",
+            "url": "https://www.ema.europa.eu/de/news/ema-reminds-physicians-use-tecentriq-nab-paclitaxel-treating-breast-cancer",
+            "role": "document",
+            "groups": [],
+            "locator": "EMA reminder",
+            "finding": "The partner is specifically nab-paclitaxel.",
+            "doc": "https://www.ema.europa.eu/de/news/ema-reminds-physicians-use-tecentriq-nab-paclitaxel-treating-breast-cancer",
+            "prior": []
+          }
+        ],
+        "hash": "5307e51795f53a3efdf7f9f672fd4e87bbfba783c88ea591c10c3c621be4d316",
+        "families": [
+          "IM130",
+          "IM131"
+        ],
+        "documentCount": 7,
+        "pooled": 0,
+        "evidenceRows": 7,
+        "context": 4
+      },
+      {
+        "id": "M5",
+        "question": "Do apparent early TAVR advantages in low-risk aortic stenosis persist? Separate PARTNER 3 and Evolut Low Risk early versus five-year outcomes, plus NOTION ten years.",
+        "decision": "The early balloon-expandable composite advantage was less certain by year five. The self-expanding trial tested a narrower endpoint for noninferiority. Neither establishes durable mortality superiority or equivalence. Five reports describe three randomised families.",
+        "rival": "Recovery and readmission differences can dominate early composite outcomes. Later convergence could also reflect competing mortality, incomplete follow-up or device generation.",
+        "test": "Estimate assigned-arm mortality and disabling stroke separately at identical horizons. Contrast first-year and subsequent absolute risks, accounting for attrition and death before valve failure. Replication across devices would change the judgement.",
+        "records": [
+          {
+            "id": "M5-1",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/30883058/",
+            "role": "trial",
+            "groups": [
+              "PARTNER3"
+            ],
+            "locator": "PARTNER 3, methods and results",
+            "finding": "One-year death, stroke or rehospitalisation 8.5% vs 15.1%, as treated, transcatheter first.",
+            "doc": "PMID:30883058",
+            "prior": []
+          },
+          {
+            "id": "M5-2",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/37874020/",
+            "role": "extension",
+            "groups": [
+              "PARTNER3"
+            ],
+            "locator": "PARTNER 3 five years",
+            "finding": "22.8% vs 27.2%, reported difference −4.3 points (95% CI −9.9 to 1.3).",
+            "doc": "PMID:37874020",
+            "prior": []
+          },
+          {
+            "id": "M5-3",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/30883053/",
+            "role": "trial",
+            "groups": [
+              "EVOLUT"
+            ],
+            "locator": "Evolut Low Risk primary endpoint",
+            "finding": "Two-year death or disabling stroke 5.3% vs 6.7%. Bayesian noninferiority probability >0.999.",
+            "doc": "PMID:30883053",
+            "prior": []
+          },
+          {
+            "id": "M5-4",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/40158212/",
+            "role": "extension",
+            "groups": [
+              "EVOLUT"
+            ],
+            "locator": "Evolut five years",
+            "finding": "Death or disabling stroke 15.5% vs 16.4%, p=0.47.",
+            "doc": "PMID:40158212",
+            "prior": []
+          },
+          {
+            "id": "M5-5",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/38321820/",
+            "role": "trial",
+            "groups": [
+              "NOTION"
+            ],
+            "locator": "NOTION ten years",
+            "finding": "280 randomised. Death, stroke or myocardial infarction 65.5% in each arm, HR 1.0 (0.7–1.3).",
+            "doc": "PMID:38321820",
+            "prior": []
+          }
+        ],
+        "hash": "0f763662d7e0c36ff506522871b293e22eadb69f2d39b0b39b841689dc469c3c",
+        "families": [
+          "EVOLUT",
+          "NOTION",
+          "PARTNER3"
+        ],
+        "documentCount": 5,
+        "pooled": 0,
+        "evidenceRows": 5,
+        "context": 0
+      },
+      {
+        "id": "M6",
+        "question": "Can DanGer-Shock overturn neutral mechanical support trials in infarct shock? Compare IABP-SHOCK II and long follow-up, ECLS-SHOCK, DanGer-Shock, IMPRESS. Include harm and exclusions.",
+        "decision": "DanGer-Shock supports a device-specific survival difference in selected STEMI shock, accompanied by substantial harm. It cannot overturn results for balloon counterpulsation or extracorporeal support. The small IMPRESS comparison used an active comparator.",
+        "rival": "Shock severity, neurologic injury after arrest, timing, different devices and a longer mortality horizon can separate trial effects. Chance remains plausible at the confidence limit.",
+        "test": "Restrict to intersecting eligibility at the same decision time, then compare 30- and 180-day assigned-arm mortality and component harms. Require replication before applying the mortality estimate to excluded patients.",
+        "records": [
+          {
+            "id": "M6-1",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/22920912/",
+            "role": "trial",
+            "groups": [
+              "IABP-II"
+            ],
+            "locator": "IABP-SHOCK II results",
+            "finding": "30-day mortality 39.7% vs 41.3%.",
+            "doc": "PMID:22920912",
+            "prior": []
+          },
+          {
+            "id": "M6-2",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/30586721/",
+            "role": "extension",
+            "groups": [
+              "IABP-II"
+            ],
+            "locator": "IABP-SHOCK II six years",
+            "finding": "Same trial, mortality 66.3% vs 67.0%.",
+            "doc": "PMID:30586721",
+            "prior": []
+          },
+          {
+            "id": "M6-3",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/37634145/",
+            "role": "trial",
+            "groups": [
+              "ECLS"
+            ],
+            "locator": "ECLS-SHOCK results",
+            "finding": "30-day mortality 47.8% vs 49.0%, moderate or severe bleeding 23.4% vs 9.6%.",
+            "doc": "PMID:37634145",
+            "prior": []
+          },
+          {
+            "id": "M6-4",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/38587239/",
+            "role": "trial",
+            "groups": [
+              "DANGER"
+            ],
+            "locator": "DanGer-Shock results",
+            "finding": "180-day mortality 82/179 vs 103/176, HR 0.74 (0.55–0.99). Safety composite 24.0% vs 6.2%.",
+            "doc": "PMID:38587239",
+            "prior": []
+          },
+          {
+            "id": "M6-5",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/27810347/",
+            "role": "trial",
+            "groups": [
+              "IMPRESS"
+            ],
+            "locator": "IMPRESS methods and results",
+            "finding": "Required ventilation. Pump vs balloon mortality 46% vs 50% at 30 days.",
+            "doc": "PMID:27810347",
+            "prior": []
+          },
+          {
+            "id": "M6-6",
+            "url": "https://www.acc.org/latest-in-cardiology/clinical-trials/2024/04/05/04/44/danger-shock",
+            "role": "document",
+            "groups": [],
+            "locator": "ACC trial summary, exclusions",
+            "finding": "Out-of-hospital arrest with persistent severe impairment of consciousness after resuscitation excluded.",
+            "doc": "https://www.acc.org/latest-in-cardiology/clinical-trials/2024/04/05/04/44/danger-shock",
+            "prior": []
+          }
+        ],
+        "hash": "3831ce8536a6604b2eb5ddef94850fc42c5951e8d7e5e1cc0a8e311255dfab57",
+        "families": [
+          "DANGER",
+          "ECLS",
+          "IABP-II",
+          "IMPRESS"
+        ],
+        "documentCount": 6,
+        "pooled": 0,
+        "evidenceRows": 6,
+        "context": 1
+      },
+      {
+        "id": "M7",
+        "question": "When does complete revascularisation help after STEMI? Reconcile PRAMI, CvLPRIT, COMPLETE, FLOWER-MI and CULPRIT-SHOCK. Identify the strategy contrast that changes in shock.",
+        "decision": "Evidence after successful culprit PCI supports a complete strategy in selected multivessel STEMI. It does not establish immediate treatment of every lesion during shock. FLOWER-MI tested how to guide completeness, so it cannot overturn COMPLETE.",
+        "rival": "A procedure-sensitive endpoint and unblinded retreatment decisions could inflate early benefits. In shock excess procedural burden might shift short-term death or renal outcomes. COMPLETE’s harder endpoint challenges a pure retreatment explanation.",
+        "test": "Align baseline shock status, timing of intended staged PCI and death/infarction definitions. Test mortality and renal replacement separately, accounting for deaths before staged procedures by assignment.",
+        "records": [
+          {
+            "id": "M7-1",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/23991625/",
+            "role": "trial",
+            "groups": [
+              "PRAMI"
+            ],
+            "locator": "PRAMI results",
+            "finding": "Preventive PCI HR 0.35 for cardiac death, nonfatal MI or refractory angina.",
+            "doc": "PMID:23991625",
+            "prior": []
+          },
+          {
+            "id": "M7-2",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/25766941/",
+            "role": "trial",
+            "groups": [
+              "CVLPRIT"
+            ],
+            "locator": "CvLPRIT methods and results",
+            "finding": "12-month composite including heart failure and repeat revascularisation 10.0% vs 21.2%.",
+            "doc": "PMID:25766941",
+            "prior": []
+          },
+          {
+            "id": "M7-3",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/31475795/",
+            "role": "trial",
+            "groups": [
+              "COMPLETE"
+            ],
+            "locator": "COMPLETE first co-primary",
+            "finding": "CV death or MI 7.8% vs 10.5% at median three years.",
+            "doc": "PMID:31475795",
+            "prior": []
+          },
+          {
+            "id": "M7-4",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/33999545/",
+            "role": "trial",
+            "groups": [
+              "FLOWER"
+            ],
+            "locator": "FLOWER-MI results",
+            "finding": "Fractional flow reserve vs angiography guidance, one-year composite 5.5% vs 4.2%.",
+            "doc": "PMID:33999545",
+            "prior": []
+          },
+          {
+            "id": "M7-5",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/29083953/",
+            "role": "trial",
+            "groups": [
+              "CULPRIT"
+            ],
+            "locator": "CULPRIT-SHOCK results",
+            "finding": "Shock complicating MI. Culprit-only initially vs immediate multivessel PCI. Death or renal replacement at 30 days 45.9% vs 55.4%.",
+            "doc": "PMID:29083953",
+            "prior": []
+          }
+        ],
+        "hash": "da40d48b8458a2d4a96dc06627186215b4d3abf79d9c6d4d9ea331b87613d108",
+        "families": [
+          "COMPLETE",
+          "CULPRIT",
+          "CVLPRIT",
+          "FLOWER",
+          "PRAMI"
+        ],
+        "documentCount": 5,
+        "pooled": 0,
+        "evidenceRows": 5,
+        "context": 0
+      },
+      {
+        "id": "M8",
+        "question": "Is restrictive transfusion noninferior in myocardial infarction? Reconcile REALITY, MINT, their follow-up and individual-patient synthesis. Separate margins, endpoints and reused patients.",
+        "decision": "Restrictive transfusion met REALITY’s 30-day margin for its composite. Extending that conclusion to one year or MINT’s different endpoint is unsupported. A nonsignificant superiority comparison does not establish noninferiority.",
+        "rival": "The trial estimates can vary with infarct type, transfusion separation, endpoint mix and chance. A possible mortality cost is compatible with the main interval, as is little difference.",
+        "test": "Apply a clinically justified margin fixed before comparison to the same 30-day death or MI endpoint. Check absolute effects, adherence and a leave-MINT-out synthesis. Use one record per randomisation.",
+        "records": [
+          {
+            "id": "M8-1",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/33560322/",
+            "role": "trial",
+            "groups": [
+              "REALITY"
+            ],
+            "locator": "REALITY noninferiority analysis",
+            "finding": "Restrictive vs liberal major events 11% vs 14%. RR 0.79, upper one-sided 97.5% limit 1.19 below 1.25.",
+            "doc": "PMID:33560322",
+            "prior": []
+          },
+          {
+            "id": "M8-2",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/35612990/",
+            "role": "extension",
+            "groups": [
+              "REALITY"
+            ],
+            "locator": "REALITY economic evaluation, one year",
+            "finding": "Clinical noninferiority no longer maintained at one year.",
+            "doc": "PMID:35612990",
+            "prior": []
+          },
+          {
+            "id": "M8-3",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/37952133/",
+            "role": "trial",
+            "groups": [
+              "MINT"
+            ],
+            "locator": "MINT results",
+            "finding": "Death or MI at 30 days 16.9% vs 14.5%, RR 1.15 (0.99–1.34).",
+            "doc": "PMID:37952133",
+            "prior": []
+          },
+          {
+            "id": "M8-4",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/39221566/",
+            "role": "extension",
+            "groups": [
+              "MINT"
+            ],
+            "locator": "MINT six months, mortality",
+            "finding": "21.7% vs 20.5% all deaths, HR 1.07 (0.93–1.24).",
+            "doc": "PMID:39221566",
+            "prior": []
+          },
+          {
+            "id": "M8-5",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/39714935/",
+            "role": "pool",
+            "groups": [
+              "MINT",
+              "REALITY",
+              "CRIT",
+              "MINT-PILOT"
+            ],
+            "locator": "Individual data, Table 1 and outcomes",
+            "finding": "4,311 in four trials including both parent trials. 30-day death or infarction 15.4% vs 13.8%, RR 1.13 (0.97–1.30).",
+            "doc": "PMID:39714935",
+            "prior": []
+          }
+        ],
+        "hash": "d8680a9ff55f58e2b5916945a7c2047b1215faf2b67413714ef2874f49928a95",
+        "families": [
+          "CRIT",
+          "MINT",
+          "MINT-PILOT",
+          "REALITY"
+        ],
+        "documentCount": 5,
+        "pooled": 1,
+        "evidenceRows": 5,
+        "context": 0
+      },
+      {
+        "id": "R5",
+        "question": "Can vosoritide growth velocity establish adult height or functional benefit in achondroplasia? Link phase 2, phase 3, extensions, younger children and any natural-history comparator.",
+        "decision": "There is a randomised one-year growth velocity effect. Three-year height differences and reported physical or social improvements warrant follow-up but cannot establish final height or durable functional benefit. The extension papers share a trial family.",
+        "rival": "Puberty timing, selection of continuers, growth reference and expectations could explain some of the uncontrolled differences. The infant dose-finding population is a separate question.",
+        "test": "Compare attained height at skeletal maturity and prespecified everyday function with untreated age-, sex- and maturity-aligned controls. Track both original arms, including discontinuers, and test sensitivity to unmeasured maturity imbalance.",
+        "records": [
+          {
+            "id": "R5-1",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/31269546/",
+            "role": "trial",
+            "groups": [
+              "VOX-P2"
+            ],
+            "locator": "Dose-finding methods",
+            "finding": "35 children in four sequential cohorts.",
+            "doc": "PMID:31269546",
+            "prior": []
+          },
+          {
+            "id": "R5-2",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/32891212/",
+            "role": "trial",
+            "groups": [
+              "VOX-P3"
+            ],
+            "locator": "Phase 3 findings",
+            "finding": "121 randomised, 119 completed. Adjusted 52-week velocity difference +1.57 cm/year (95% CI 1.22–1.93).",
+            "doc": "PMID:32891212",
+            "prior": []
+          },
+          {
+            "id": "R5-3",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/34341520/",
+            "role": "extension",
+            "groups": [
+              "VOX-P3"
+            ],
+            "locator": "Open-label extension results",
+            "finding": "Continuous treatment 5.52 cm/year at week 104. Original placebo participants crossed over.",
+            "doc": "PMID:34341520",
+            "prior": []
+          },
+          {
+            "id": "R5-4",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/37984383/",
+            "role": "trial",
+            "groups": [
+              "VOX-INF"
+            ],
+            "locator": "3–59 month trial findings",
+            "finding": "75 enrolled, 11 sentinels and 64 randomised. Height Z-score change contrast 0.25 (−0.02 to 0.53).",
+            "doc": "PMID:37984383",
+            "prior": []
+          },
+          {
+            "id": "R5-5",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/39740666/",
+            "role": "extension",
+            "groups": [
+              "VOX-P3",
+              "CLARITY"
+            ],
+            "locator": "Growth extension and CLARITY reference",
+            "finding": "119 in extension analysis. Three-year height contrast 5.75 cm against untreated external comparison.",
+            "doc": "PMID:39740666",
+            "prior": []
+          },
+          {
+            "id": "R5-6",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/39305160/",
+            "role": "analysis",
+            "groups": [
+              "VOX-P3"
+            ],
+            "locator": "Quality-of-life study methods and findings",
+            "finding": "Physical and social findings in the phase 3 extension.",
+            "doc": "PMID:39305160",
+            "prior": []
+          }
+        ],
+        "hash": "1bc70b13b9b17aa8caca788ba7897789ca1f9cc3d1edb1d2f19e9e37aeec4b94",
+        "families": [
+          "CLARITY",
+          "VOX-INF",
+          "VOX-P2",
+          "VOX-P3"
+        ],
+        "documentCount": 6,
+        "pooled": 0,
+        "evidenceRows": 6,
+        "context": 0
+      },
+      {
+        "id": "R6",
+        "question": "How robust is the estimated cerliponase alfa benefit in CLN2? Trace pivotal enrolment, analysed sample, matched natural-history controls, long-term and real-world follow-up.",
+        "decision": "There is consistent evidence of slower motor-language decline against historical controls. The extension follows the same children. The motor-only regulatory subset differs from the journal comparison. The independent size of the external comparison base remains uncertain.",
+        "rival": "Matching on age and baseline score can leave genotype, disease phase, visit density and calendar-era bias. Six early discontinuations could also distort longer-term outcomes.",
+        "test": "Audit comparator identities and prior trial participation. Re-score by common motor definitions at 96 weeks, align pre-index decline and account for loss and death. Replication against an independent contemporary comparator would strengthen inference.",
+        "records": [
+          {
+            "id": "R6-1",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/29688815/",
+            "role": "trial",
+            "groups": [
+              "CLN2-201"
+            ],
+            "locator": "Pivotal results",
+            "finding": "24 enrolled, 23 efficacy, 42 historical controls. Mean motor-language decline per 48 weeks 0.27 vs 2.12.",
+            "doc": "PMID:29688815",
+            "prior": []
+          },
+          {
+            "id": "R6-2",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/38101904/",
+            "role": "extension",
+            "groups": [
+              "CLN2-201"
+            ],
+            "locator": "Extension findings",
+            "finding": "23 entered from the 24, 17 completed. HR 0.14 (0.06–0.33) for sustained two-point loss or zero.",
+            "doc": "PMID:38101904",
+            "prior": []
+          },
+          {
+            "id": "R6-3",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/40162009/",
+            "role": "observational",
+            "groups": [
+              "CLN2-RW"
+            ],
+            "locator": "Real-world study results",
+            "finding": "24 treated eligible, 21 matched. Motor-language decline 0.46 vs 1.88 points per 48 weeks.",
+            "doc": "PMID:40162009",
+            "prior": []
+          },
+          {
+            "id": "R6-4",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/30119717/",
+            "role": "observational",
+            "groups": [
+              "DEM-CHILD",
+              "WCMC"
+            ],
+            "locator": "Natural history findings",
+            "finding": "74 in DEM-CHILD, 41 with whole-course assessments. Decline 1.81 units per year in that subset.",
+            "doc": "PMID:30119717",
+            "prior": []
+          },
+          {
+            "id": "R6-5",
+            "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2024/761052s016lbl.pdf#page=16",
+            "role": "document",
+            "groups": [],
+            "locator": "FDA label, clinical studies",
+            "finding": "96-week analysis of 17 matched pairs based on the motor domain. This 17 is a matching count.",
+            "doc": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2024/761052s016lbl.pdf",
+            "prior": []
+          }
+        ],
+        "hash": "508a14203956d05079bfcca32c150349d61d43f56cd2799652f3cd75e695d27e",
+        "families": [
+          "CLN2-201",
+          "CLN2-RW",
+          "DEM-CHILD",
+          "WCMC"
+        ],
+        "documentCount": 5,
+        "pooled": 0,
+        "evidenceRows": 5,
+        "context": 1
+      },
+      {
+        "id": "R7",
+        "question": "Do fenfluramine trials in Dravet syndrome replicate across background stiripentol? Resolve independent trial populations, seizure contrasts, extension overlap and safety selection.",
+        "decision": "Seizure reductions replicate in three randomised sets, including one with stiripentol. The first and third are separate enrolment blocks across overlapping protocols. The extension contains trial continuers plus new adults. Do not add safety denominators or rank doses across backgrounds.",
+        "rival": "Regimen interactions, different dose limits, seizure diary behaviour and enrichment of extension participants by response or tolerance can mimic effect modification or unusually good safety.",
+        "test": "Reconcile randomisation blocks and extension IDs. Compare placebo-adjusted rates under a common observation window, separately track discontinuations, and require longer representative cardiac follow-up with ascertainment after withdrawal.",
+        "records": [
+          {
+            "id": "R7-1",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/31862249/",
+            "role": "trial",
+            "groups": [
+              "FFA-1"
+            ],
+            "locator": "Study 1 results",
+            "finding": "119 participants. Mean monthly convulsive seizure frequency reduction 62.3% greater than placebo in higher-dose group.",
+            "doc": "PMID:31862249",
+            "prior": []
+          },
+          {
+            "id": "R7-2",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/31790543/",
+            "role": "trial",
+            "groups": [
+              "FFA-2"
+            ],
+            "locator": "Stiripentol-inclusive results",
+            "finding": "87 randomised, relative reduction vs placebo 54.0%.",
+            "doc": "PMID:31790543",
+            "prior": []
+          },
+          {
+            "id": "R7-3",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/37543865/",
+            "role": "trial",
+            "groups": [
+              "FFA-3"
+            ],
+            "locator": "Study 3 results",
+            "finding": "143 randomised without stiripentol. Higher-dose placebo-adjusted reduction 64.8%.",
+            "doc": "PMID:37543865",
+            "prior": []
+          },
+          {
+            "id": "R7-4",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/40072476/",
+            "role": "extension",
+            "groups": [
+              "FFA-1",
+              "FFA-2",
+              "FFA-3",
+              "FFA-ADULT"
+            ],
+            "locator": "Extension, design and safety population",
+            "finding": "374 dosed including 45 adults. Includes new adult entrants and returning participants.",
+            "doc": "PMID:40072476",
+            "prior": []
+          },
+          {
+            "id": "R7-5",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/35640431/",
+            "role": "analysis",
+            "groups": [
+              "FFA-1",
+              "FFA-2",
+              "FFA-3"
+            ],
+            "locator": "Serial echo results",
+            "finding": "327 extension participants, no observed valvular disease or pulmonary arterial hypertension during observation.",
+            "doc": "PMID:35640431",
+            "prior": []
+          },
+          {
+            "id": "R7-6",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10310619/",
+            "role": "document",
+            "groups": [],
+            "locator": "Review, trial design",
+            "finding": "First 119 and last 143 in combined enrolment streams explain registry overlap.",
+            "doc": "PMC10310619",
+            "prior": []
+          }
+        ],
+        "hash": "885814afd625804995d279ce84aac00d42b0f588ea6c01ae5836ee8d05653ca4",
+        "families": [
+          "FFA-1",
+          "FFA-2",
+          "FFA-3",
+          "FFA-ADULT"
+        ],
+        "documentCount": 6,
+        "pooled": 0,
+        "evidenceRows": 6,
+        "context": 1
+      },
+      {
+        "id": "R8",
+        "question": "Does givosiran produce durable benefit beyond the blinded ENVISION period in acute hepatic porphyria? Reconcile porphyria types, phase 1, extensions, crossover and safety.",
+        "decision": "The six-month randomised contrast supports fewer attacks in acute intermittent porphyria. Low rates persisted on treatment. Once placebo participants crossed over there was no concurrent untreated group. Do not assign the subgroup effect to every subtype.",
+        "rival": "Regression after high pre-entry attack frequency, changing hemin use and selective continuation could sustain low observed rates. Crossover improvement supports a treatment effect without identifying a long-term untreated trajectory.",
+        "test": "Use original randomisation for a delayed-start contrast, harmonise attack definitions and person-time, and bound outcomes in losses. Independently assess other subtypes and longer-term hepatic and renal safety.",
+        "records": [
+          {
+            "id": "R8-1",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/30726693/",
+            "role": "trial",
+            "groups": [
+              "GIVO-P1"
+            ],
+            "locator": "Phase 1 results",
+            "finding": "23 randomised across A/B and 17 in part C.",
+            "doc": "PMID:30726693",
+            "prior": []
+          },
+          {
+            "id": "R8-2",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/39363243/",
+            "role": "extension",
+            "groups": [
+              "GIVO-P1"
+            ],
+            "locator": "Early-phase extension",
+            "finding": "16 participants, up to 48 months. This extension cannot stand in for a new concurrent control.",
+            "doc": "PMID:39363243",
+            "prior": []
+          },
+          {
+            "id": "R8-3",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/32521132/",
+            "role": "trial",
+            "groups": [
+              "ENVISION"
+            ],
+            "locator": "Phase 3 results",
+            "finding": "94 randomised. In 89 with acute intermittent porphyria, mean annualised attack rate 3.2 vs 12.5, 74% lower. More liver enzyme, renal and injection-site events.",
+            "doc": "PMID:32521132",
+            "prior": []
+          },
+          {
+            "id": "R8-4",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/34717041/",
+            "role": "extension",
+            "groups": [
+              "ENVISION"
+            ],
+            "locator": "24-month interim extension",
+            "finding": "47/48 continued and 46/46 crossed from placebo. Crossover median attack rates 10.7 to 1.4.",
+            "doc": "PMID:34717041",
+            "prior": []
+          },
+          {
+            "id": "R8-5",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/37479139/",
+            "role": "extension",
+            "groups": [
+              "ENVISION"
+            ],
+            "locator": "Final 36-month report",
+            "finding": "Median annualised attack rate on treatment 0.4. End-of-extension attack freedom is a different summary.",
+            "doc": "PMID:37479139",
+            "prior": []
+          }
+        ],
+        "hash": "75422142f504838a2b8f75bebbdee96ecbdff8d221d6f42380ce977841f7f58b",
+        "families": [
+          "ENVISION",
+          "GIVO-P1"
+        ],
+        "documentCount": 5,
+        "pooled": 0,
+        "evidenceRows": 5,
+        "context": 0
+      }
+    ],
+    "caution": "Memberships are curated trial or cohort labels. An analysis can reuse people from more than one group. Unmapped original reports and unknown links are retained. Different document identifiers need not represent independent publications."
+  },
+  "actions": [
+    {
+      "id": "A5-US-1",
+      "question": "A5",
+      "jurisdiction": "US",
+      "indication": "Olaratumab + doxorubicin in specified adult soft tissue sarcoma",
+      "events": [
+        {
+          "date": "2016-10-19",
+          "kind": "grant",
+          "source": "A5-3",
+          "meaning": "Accelerated approval",
+          "url": "https://www.fda.gov/media/196973/download?attachment=#page=12",
+          "locator": "FDA accelerated approvals, BLA 761038"
+        },
+        {
+          "date": "2020-02-25",
+          "kind": "revocation",
+          "source": "A5-4",
+          "meaning": "Effective BLA revocation",
+          "url": "https://public-inspection.federalregister.gov/2020-15516.pdf",
+          "locator": "Revocation notice, dates"
+        }
+      ]
+    },
+    {
+      "id": "A5-EU-2",
+      "question": "A5",
+      "jurisdiction": "EU",
+      "indication": "Olaratumab + doxorubicin in advanced soft tissue sarcoma",
+      "events": [
+        {
+          "date": "2016-11-09",
+          "kind": "grant",
+          "source": "A5-6",
+          "meaning": "Conditional marketing authorisation",
+          "url": "https://www.ema.europa.eu/en/medicines/human/EPAR/lartruvo",
+          "locator": "EPAR product dates"
+        },
+        {
+          "date": "2019-07-19",
+          "kind": "decision",
+          "source": "A5-5",
+          "meaning": "Binding Commission decision in Article 20 referral",
+          "url": "https://www.ema.europa.eu/en/medicines/human/referrals/lartruvo",
+          "locator": "Article 20 review"
+        },
+        {
+          "date": "2019-07-22",
+          "kind": "revocation",
+          "source": "A5-6",
+          "meaning": "Revocation field in the EPAR",
+          "url": "https://www.ema.europa.eu/en/medicines/human/EPAR/lartruvo",
+          "locator": "EPAR product dates"
+        }
+      ]
+    },
+    {
+      "id": "A6-US-3",
+      "question": "A6",
+      "jurisdiction": "US",
+      "indication": "Rucaparib, BRCA-mutated advanced ovarian cancer treatment after at least two chemotherapies",
+      "events": [
+        {
+          "date": "2016-12-19",
+          "kind": "grant",
+          "source": "A6-3",
+          "meaning": "Accelerated approval",
+          "url": "https://www.fda.gov/drugs/cancer-approvals/verified-clinical-benefit-cancer-accelerated-approvals",
+          "locator": "Rucaparib ovarian row and footnote"
+        },
+        {
+          "date": "2018-04-06",
+          "kind": "conversion",
+          "source": "A6-3",
+          "meaning": "Traditional approval",
+          "url": "https://www.fda.gov/drugs/cancer-approvals/verified-clinical-benefit-cancer-accelerated-approvals",
+          "locator": "Rucaparib ovarian row and footnote"
+        },
+        {
+          "date": "2022-06-01",
+          "kind": "request",
+          "source": "A6-4",
+          "meaning": "Sponsor requested withdrawal",
+          "url": "https://www.govinfo.gov/content/pkg/FR-2024-03-26/html/2024-06299.htm",
+          "locator": "89 FR notice, Rubraca paragraph"
+        },
+        {
+          "date": "2024-03-26",
+          "kind": "withdrawal",
+          "source": "A6-4",
+          "meaning": "Withdrawal of the treatment indication",
+          "url": "https://www.govinfo.gov/content/pkg/FR-2024-03-26/html/2024-06299.htm",
+          "locator": "89 FR notice, Rubraca paragraph"
+        }
+      ]
+    },
+    {
+      "id": "A6-EU-4",
+      "question": "A6",
+      "jurisdiction": "EU",
+      "indication": "Rucaparib, later-line BRCA-mutated ovarian cancer treatment",
+      "events": [
+        {
+          "date": "2022-05-04",
+          "kind": "interim",
+          "source": "A6-5",
+          "meaning": "Interim Commission action",
+          "url": "https://www.ema.europa.eu/en/medicines/human/referrals/rubraca",
+          "locator": "Article 20 procedure"
+        },
+        {
+          "date": "2022-09-21",
+          "kind": "decision",
+          "source": "A6-5",
+          "meaning": "Final Commission restriction of treatment use, maintenance outside this action",
+          "url": "https://www.ema.europa.eu/en/medicines/human/referrals/rubraca",
+          "locator": "Article 20 procedure"
+        }
+      ]
+    },
+    {
+      "id": "A7-US-5",
+      "question": "A7",
+      "jurisdiction": "US",
+      "indication": "Belantamab mafodotin monotherapy for relapsed or refractory myeloma",
+      "events": [
+        {
+          "date": "2020-08-05",
+          "kind": "grant",
+          "source": "A7-5",
+          "meaning": "Accelerated approval",
+          "url": "https://www.fda.gov/drugs/cancer-approvals/withdrawn-cancer-accelerated-approvals",
+          "locator": "Blenrep row"
+        },
+        {
+          "date": "2023-02-06",
+          "kind": "withdrawal",
+          "source": "A7-5",
+          "meaning": "Original monotherapy withdrawal in FDA table",
+          "url": "https://www.fda.gov/drugs/cancer-approvals/withdrawn-cancer-accelerated-approvals",
+          "locator": "Blenrep row"
+        }
+      ]
+    },
+    {
+      "id": "A7-EU-6",
+      "question": "A7",
+      "jurisdiction": "EU",
+      "indication": "Belantamab mafodotin monotherapy for relapsed or refractory myeloma",
+      "events": [
+        {
+          "date": "2020-08-25",
+          "kind": "grant",
+          "source": "A7-6",
+          "meaning": "Conditional authorisation",
+          "url": "https://www.ema.europa.eu/en/medicines/human/EPAR/blenrep1",
+          "locator": "Original EPAR"
+        },
+        {
+          "date": "2024-02-23",
+          "kind": "nonrenewal",
+          "source": "A7-6",
+          "meaning": "Nonrenewal of the original conditional authorisation",
+          "url": "https://www.ema.europa.eu/en/medicines/human/EPAR/blenrep1",
+          "locator": "Original EPAR"
+        }
+      ]
+    },
+    {
+      "id": "A7-EU-7",
+      "question": "A7",
+      "jurisdiction": "EU",
+      "indication": "Belantamab mafodotin with bortezomib and dexamethasone after at least one prior therapy",
+      "events": [
+        {
+          "date": "2025-07-23",
+          "kind": "grant",
+          "source": "A7-7",
+          "meaning": "New combination authorisation, bortezomib regimen",
+          "url": "https://www.ema.europa.eu/en/medicines/human/EPAR/blenrep",
+          "locator": "New EPAR, indication"
+        }
+      ]
+    },
+    {
+      "id": "A7-EU-8",
+      "question": "A7",
+      "jurisdiction": "EU",
+      "indication": "Belantamab mafodotin with pomalidomide and dexamethasone after at least one prior therapy including lenalidomide",
+      "events": [
+        {
+          "date": "2025-07-23",
+          "kind": "grant",
+          "source": "A7-7",
+          "meaning": "Same combination authorisation, pomalidomide regimen",
+          "url": "https://www.ema.europa.eu/en/medicines/human/EPAR/blenrep",
+          "locator": "New EPAR, indication"
+        }
+      ]
+    },
+    {
+      "id": "A7-US-9",
+      "question": "A7",
+      "jurisdiction": "US",
+      "indication": "Belantamab mafodotin with bortezomib and dexamethasone after at least two prior lines including a proteasome inhibitor and immunomodulatory agent",
+      "events": [
+        {
+          "date": "2025-10-23",
+          "kind": "grant",
+          "source": "A7-8",
+          "meaning": "New US combination approval",
+          "url": "https://www.fda.gov/drugs/cancer-approvals/fda-approves-belantamab-mafodotin-blmf-relapsed-or-refractory-multiple-myeloma",
+          "locator": "US approval"
+        }
+      ]
+    },
+    {
+      "id": "A8-US-10",
+      "question": "A8",
+      "jurisdiction": "US",
+      "indication": "Atezolizumab with nab-paclitaxel for specified PD-L1-positive advanced triple-negative breast cancer",
+      "events": [
+        {
+          "date": "2019-03-08",
+          "kind": "grant",
+          "source": "A8-4",
+          "meaning": "Accelerated approval",
+          "url": "https://www.fda.gov/drugs/cancer-approvals/withdrawn-cancer-accelerated-approvals",
+          "locator": "Tecentriq TNBC row"
+        },
+        {
+          "date": "2021-08-27",
+          "kind": "announcement",
+          "source": "A8-5",
+          "meaning": "Sponsor announcement of voluntary withdrawal",
+          "url": "https://www.gene.com/media/press-releases/14927/2021-08-27/genentech-provides-update-on-tecentriq-u",
+          "locator": "Genentech announcement"
+        },
+        {
+          "date": "2021-10-06",
+          "kind": "withdrawal",
+          "source": "A8-4",
+          "meaning": "FDA table withdrawal date",
+          "url": "https://www.fda.gov/drugs/cancer-approvals/withdrawn-cancer-accelerated-approvals",
+          "locator": "Tecentriq TNBC row"
+        }
+      ]
+    }
+  ],
+  "intervals": {
+    "checks": [
+      {
+        "id": "CI-M5-2",
+        "source": "M5-2",
+        "family": "PARTNER3",
+        "population": "Low-risk aortic stenosis, PARTNER 3",
+        "contrast": "Balloon-expandable TAVR vs surgery",
+        "outcome": "Death, stroke or rehospitalisation",
+        "horizon": "5 years",
+        "measure": "percentage points",
+        "estimate": -4.3,
+        "lower": -9.9,
+        "upper": 1.3,
+        "interval": "two-sided 95%",
+        "margin": null,
+        "marginBasis": "none",
+        "nullValue": 0,
+        "relation": "includes null",
+        "boundary": null
+      },
+      {
+        "id": "CI-M5-3",
+        "source": "M5-3",
+        "family": "EVOLUT",
+        "population": "Low-risk aortic stenosis",
+        "contrast": "Self-expanding TAVR vs surgery",
+        "outcome": "Death or disabling stroke",
+        "horizon": "2 years",
+        "measure": "percentage points",
+        "estimate": -1.4,
+        "lower": -4.9,
+        "upper": 2.1,
+        "interval": "Bayesian 95%",
+        "margin": null,
+        "marginBasis": "none",
+        "nullValue": 0,
+        "relation": "posterior, use study rule",
+        "boundary": null
+      },
+      {
+        "id": "CI-M5-5",
+        "source": "M5-5",
+        "family": "NOTION",
+        "population": "NOTION surgical candidates",
+        "contrast": "TAVI vs surgery",
+        "outcome": "Death, stroke or infarction",
+        "horizon": "10 years",
+        "measure": "hazard ratio",
+        "estimate": 1,
+        "lower": 0.7,
+        "upper": 1.3,
+        "interval": "two-sided 95%",
+        "margin": null,
+        "marginBasis": "none",
+        "nullValue": 1,
+        "relation": "includes null",
+        "boundary": null
+      },
+      {
+        "id": "CI-M6-4",
+        "source": "M6-4",
+        "family": "DANGER",
+        "population": "Selected STEMI shock",
+        "contrast": "Pump vs standard care",
+        "outcome": "Death",
+        "horizon": "180 days",
+        "measure": "hazard ratio",
+        "estimate": 0.74,
+        "lower": 0.55,
+        "upper": 0.99,
+        "interval": "two-sided 95%",
+        "margin": null,
+        "marginBasis": "none",
+        "nullValue": 1,
+        "relation": "below null",
+        "boundary": null
+      },
+      {
+        "id": "CI-M8-1",
+        "source": "M8-1",
+        "family": "REALITY",
+        "population": "MI with anaemia, REALITY",
+        "contrast": "Restrictive vs liberal",
+        "outcome": "Major cardiovascular events",
+        "horizon": "30 days",
+        "measure": "risk ratio",
+        "estimate": 0.79,
+        "lower": null,
+        "upper": 1.19,
+        "interval": "upper 97.5%",
+        "margin": 1.25,
+        "marginBasis": "prespecified",
+        "nullValue": 1,
+        "relation": "one-sided only",
+        "boundary": {
+          "margin": 1.25,
+          "basis": "prespecified",
+          "headroom": 0.06000000000000005,
+          "intervalBelowMargin": true,
+          "permitted": "strict upper-bound rule met"
+        }
+      },
+      {
+        "id": "CI-M8-3",
+        "source": "M8-3",
+        "family": "MINT",
+        "population": "MI with anaemia, MINT",
+        "contrast": "Restrictive vs liberal",
+        "outcome": "Death or MI",
+        "horizon": "30 days",
+        "measure": "risk ratio",
+        "estimate": 1.15,
+        "lower": 0.99,
+        "upper": 1.34,
+        "interval": "two-sided 95%",
+        "margin": 1.25,
+        "marginBasis": "illustrative",
+        "nullValue": 1,
+        "relation": "includes null",
+        "boundary": {
+          "margin": 1.25,
+          "basis": "illustrative",
+          "headroom": -0.09000000000000008,
+          "intervalBelowMargin": false,
+          "permitted": "sensitivity only"
+        }
+      },
+      {
+        "id": "CI-M8-4",
+        "source": "M8-4",
+        "family": "MINT",
+        "population": "MI with anaemia, MINT",
+        "contrast": "Restrictive vs liberal",
+        "outcome": "Death",
+        "horizon": "6 months",
+        "measure": "hazard ratio",
+        "estimate": 1.07,
+        "lower": 0.93,
+        "upper": 1.24,
+        "interval": "two-sided 95%",
+        "margin": null,
+        "marginBasis": "none",
+        "nullValue": 1,
+        "relation": "includes null",
+        "boundary": null
+      },
+      {
+        "id": "CI-A5-2",
+        "source": "A5-2",
+        "family": "ANNOUNCE",
+        "population": "Advanced soft tissue sarcoma",
+        "contrast": "Olaratumab vs placebo added to doxorubicin",
+        "outcome": "Death",
+        "horizon": "Trial follow-up",
+        "measure": "hazard ratio",
+        "estimate": 1.05,
+        "lower": 0.84,
+        "upper": 1.3,
+        "interval": "two-sided 95%",
+        "margin": null,
+        "marginBasis": "none",
+        "nullValue": 1,
+        "relation": "includes null",
+        "boundary": null
+      },
+      {
+        "id": "CI-A7-2",
+        "source": "A7-2",
+        "family": "DREAMM3",
+        "population": "Relapsed or refractory myeloma",
+        "contrast": "Belantamab vs pomalidomide plus dexamethasone",
+        "outcome": "Progression or death",
+        "horizon": "Trial follow-up",
+        "measure": "hazard ratio",
+        "estimate": 1.03,
+        "lower": 0.72,
+        "upper": 1.47,
+        "interval": "two-sided 95%",
+        "margin": null,
+        "marginBasis": "none",
+        "nullValue": 1,
+        "relation": "includes null",
+        "boundary": null
+      },
+      {
+        "id": "CI-A8-3",
+        "source": "A8-3",
+        "family": "IM131",
+        "population": "PD-L1-positive advanced TNBC",
+        "contrast": "Atezolizumab vs placebo with paclitaxel",
+        "outcome": "Progression or death",
+        "horizon": "Trial follow-up",
+        "measure": "hazard ratio",
+        "estimate": 0.82,
+        "lower": 0.6,
+        "upper": 1.12,
+        "interval": "two-sided 95%",
+        "margin": null,
+        "marginBasis": "none",
+        "nullValue": 1,
+        "relation": "includes null",
+        "boundary": null
+      }
+    ],
+    "comparisons": [
+      {
+        "left": "CI-M5-2",
+        "right": "CI-M5-3",
+        "shared": false,
+        "different": [
+          "population",
+          "contrast",
+          "outcome",
+          "horizon",
+          "interval"
+        ],
+        "eligible": false,
+        "note": "Matching metadata permits further review. It does not establish exchangeability or independent samples."
+      },
+      {
+        "left": "CI-M5-2",
+        "right": "CI-M5-5",
+        "shared": false,
+        "different": [
+          "population",
+          "contrast",
+          "outcome",
+          "horizon",
+          "measure"
+        ],
+        "eligible": false,
+        "note": "Matching metadata permits further review. It does not establish exchangeability or independent samples."
+      },
+      {
+        "left": "CI-M5-2",
+        "right": "CI-M6-4",
+        "shared": false,
+        "different": [
+          "population",
+          "contrast",
+          "outcome",
+          "horizon",
+          "measure"
+        ],
+        "eligible": false,
+        "note": "Matching metadata permits further review. It does not establish exchangeability or independent samples."
+      },
+      {
+        "left": "CI-M5-2",
+        "right": "CI-M8-1",
+        "shared": false,
+        "different": [
+          "population",
+          "contrast",
+          "outcome",
+          "horizon",
+          "measure",
+          "interval"
+        ],
+        "eligible": false,
+        "note": "Matching metadata permits further review. It does not establish exchangeability or independent samples."
+      },
+      {
+        "left": "CI-M5-2",
+        "right": "CI-M8-3",
+        "shared": false,
+        "different": [
+          "population",
+          "contrast",
+          "outcome",
+          "horizon",
+          "measure"
+        ],
+        "eligible": false,
+        "note": "Matching metadata permits further review. It does not establish exchangeability or independent samples."
+      },
+      {
+        "left": "CI-M5-2",
+        "right": "CI-M8-4",
+        "shared": false,
+        "different": [
+          "population",
+          "contrast",
+          "outcome",
+          "horizon",
+          "measure"
+        ],
+        "eligible": false,
+        "note": "Matching metadata permits further review. It does not establish exchangeability or independent samples."
+      },
+      {
+        "left": "CI-M5-2",
+        "right": "CI-A5-2",
+        "shared": false,
+        "different": [
+          "population",
+          "contrast",
+          "outcome",
+          "horizon",
+          "measure"
+        ],
+        "eligible": false,
+        "note": "Matching metadata permits further review. It does not establish exchangeability or independent samples."
+      },
+      {
+        "left": "CI-M5-2",
+        "right": "CI-A7-2",
+        "shared": false,
+        "different": [
+          "population",
+          "contrast",
+          "outcome",
+          "horizon",
+          "measure"
+        ],
+        "eligible": false,
+        "note": "Matching metadata permits further review. It does not establish exchangeability or independent samples."
+      },
+      {
+        "left": "CI-M5-2",
+        "right": "CI-A8-3",
+        "shared": false,
+        "different": [
+          "population",
+          "contrast",
+          "outcome",
+          "horizon",
+          "measure"
+        ],
+        "eligible": false,
+        "note": "Matching metadata permits further review. It does not establish exchangeability or independent samples."
+      },
+      {
+        "left": "CI-M5-3",
+        "right": "CI-M5-5",
+        "shared": false,
+        "different": [
+          "population",
+          "contrast",
+          "outcome",
+          "horizon",
+          "measure",
+          "interval"
+        ],
+        "eligible": false,
+        "note": "Matching metadata permits further review. It does not establish exchangeability or independent samples."
+      },
+      {
+        "left": "CI-M5-3",
+        "right": "CI-M6-4",
+        "shared": false,
+        "different": [
+          "population",
+          "contrast",
+          "outcome",
+          "horizon",
+          "measure",
+          "interval"
+        ],
+        "eligible": false,
+        "note": "Matching metadata permits further review. It does not establish exchangeability or independent samples."
+      },
+      {
+        "left": "CI-M5-3",
+        "right": "CI-M8-1",
+        "shared": false,
+        "different": [
+          "population",
+          "contrast",
+          "outcome",
+          "horizon",
+          "measure",
+          "interval"
+        ],
+        "eligible": false,
+        "note": "Matching metadata permits further review. It does not establish exchangeability or independent samples."
+      },
+      {
+        "left": "CI-M5-3",
+        "right": "CI-M8-3",
+        "shared": false,
+        "different": [
+          "population",
+          "contrast",
+          "outcome",
+          "horizon",
+          "measure",
+          "interval"
+        ],
+        "eligible": false,
+        "note": "Matching metadata permits further review. It does not establish exchangeability or independent samples."
+      },
+      {
+        "left": "CI-M5-3",
+        "right": "CI-M8-4",
+        "shared": false,
+        "different": [
+          "population",
+          "contrast",
+          "outcome",
+          "horizon",
+          "measure",
+          "interval"
+        ],
+        "eligible": false,
+        "note": "Matching metadata permits further review. It does not establish exchangeability or independent samples."
+      },
+      {
+        "left": "CI-M5-3",
+        "right": "CI-A5-2",
+        "shared": false,
+        "different": [
+          "population",
+          "contrast",
+          "outcome",
+          "horizon",
+          "measure",
+          "interval"
+        ],
+        "eligible": false,
+        "note": "Matching metadata permits further review. It does not establish exchangeability or independent samples."
+      },
+      {
+        "left": "CI-M5-3",
+        "right": "CI-A7-2",
+        "shared": false,
+        "different": [
+          "population",
+          "contrast",
+          "outcome",
+          "horizon",
+          "measure",
+          "interval"
+        ],
+        "eligible": false,
+        "note": "Matching metadata permits further review. It does not establish exchangeability or independent samples."
+      },
+      {
+        "left": "CI-M5-3",
+        "right": "CI-A8-3",
+        "shared": false,
+        "different": [
+          "population",
+          "contrast",
+          "outcome",
+          "horizon",
+          "measure",
+          "interval"
+        ],
+        "eligible": false,
+        "note": "Matching metadata permits further review. It does not establish exchangeability or independent samples."
+      },
+      {
+        "left": "CI-M5-5",
+        "right": "CI-M6-4",
+        "shared": false,
+        "different": [
+          "population",
+          "contrast",
+          "outcome",
+          "horizon"
+        ],
+        "eligible": false,
+        "note": "Matching metadata permits further review. It does not establish exchangeability or independent samples."
+      },
+      {
+        "left": "CI-M5-5",
+        "right": "CI-M8-1",
+        "shared": false,
+        "different": [
+          "population",
+          "contrast",
+          "outcome",
+          "horizon",
+          "measure",
+          "interval"
+        ],
+        "eligible": false,
+        "note": "Matching metadata permits further review. It does not establish exchangeability or independent samples."
+      },
+      {
+        "left": "CI-M5-5",
+        "right": "CI-M8-3",
+        "shared": false,
+        "different": [
+          "population",
+          "contrast",
+          "outcome",
+          "horizon",
+          "measure"
+        ],
+        "eligible": false,
+        "note": "Matching metadata permits further review. It does not establish exchangeability or independent samples."
+      },
+      {
+        "left": "CI-M5-5",
+        "right": "CI-M8-4",
+        "shared": false,
+        "different": [
+          "population",
+          "contrast",
+          "outcome",
+          "horizon"
+        ],
+        "eligible": false,
+        "note": "Matching metadata permits further review. It does not establish exchangeability or independent samples."
+      },
+      {
+        "left": "CI-M5-5",
+        "right": "CI-A5-2",
+        "shared": false,
+        "different": [
+          "population",
+          "contrast",
+          "outcome",
+          "horizon"
+        ],
+        "eligible": false,
+        "note": "Matching metadata permits further review. It does not establish exchangeability or independent samples."
+      },
+      {
+        "left": "CI-M5-5",
+        "right": "CI-A7-2",
+        "shared": false,
+        "different": [
+          "population",
+          "contrast",
+          "outcome",
+          "horizon"
+        ],
+        "eligible": false,
+        "note": "Matching metadata permits further review. It does not establish exchangeability or independent samples."
+      },
+      {
+        "left": "CI-M5-5",
+        "right": "CI-A8-3",
+        "shared": false,
+        "different": [
+          "population",
+          "contrast",
+          "outcome",
+          "horizon"
+        ],
+        "eligible": false,
+        "note": "Matching metadata permits further review. It does not establish exchangeability or independent samples."
+      },
+      {
+        "left": "CI-M6-4",
+        "right": "CI-M8-1",
+        "shared": false,
+        "different": [
+          "population",
+          "contrast",
+          "outcome",
+          "horizon",
+          "measure",
+          "interval"
+        ],
+        "eligible": false,
+        "note": "Matching metadata permits further review. It does not establish exchangeability or independent samples."
+      },
+      {
+        "left": "CI-M6-4",
+        "right": "CI-M8-3",
+        "shared": false,
+        "different": [
+          "population",
+          "contrast",
+          "outcome",
+          "horizon",
+          "measure"
+        ],
+        "eligible": false,
+        "note": "Matching metadata permits further review. It does not establish exchangeability or independent samples."
+      },
+      {
+        "left": "CI-M6-4",
+        "right": "CI-M8-4",
+        "shared": false,
+        "different": [
+          "population",
+          "contrast",
+          "horizon"
+        ],
+        "eligible": false,
+        "note": "Matching metadata permits further review. It does not establish exchangeability or independent samples."
+      },
+      {
+        "left": "CI-M6-4",
+        "right": "CI-A5-2",
+        "shared": false,
+        "different": [
+          "population",
+          "contrast",
+          "horizon"
+        ],
+        "eligible": false,
+        "note": "Matching metadata permits further review. It does not establish exchangeability or independent samples."
+      },
+      {
+        "left": "CI-M6-4",
+        "right": "CI-A7-2",
+        "shared": false,
+        "different": [
+          "population",
+          "contrast",
+          "outcome",
+          "horizon"
+        ],
+        "eligible": false,
+        "note": "Matching metadata permits further review. It does not establish exchangeability or independent samples."
+      },
+      {
+        "left": "CI-M6-4",
+        "right": "CI-A8-3",
+        "shared": false,
+        "different": [
+          "population",
+          "contrast",
+          "outcome",
+          "horizon"
+        ],
+        "eligible": false,
+        "note": "Matching metadata permits further review. It does not establish exchangeability or independent samples."
+      },
+      {
+        "left": "CI-M8-1",
+        "right": "CI-M8-3",
+        "shared": false,
+        "different": [
+          "population",
+          "outcome",
+          "interval"
+        ],
+        "eligible": false,
+        "note": "Matching metadata permits further review. It does not establish exchangeability or independent samples."
+      },
+      {
+        "left": "CI-M8-1",
+        "right": "CI-M8-4",
+        "shared": false,
+        "different": [
+          "population",
+          "outcome",
+          "horizon",
+          "measure",
+          "interval"
+        ],
+        "eligible": false,
+        "note": "Matching metadata permits further review. It does not establish exchangeability or independent samples."
+      },
+      {
+        "left": "CI-M8-1",
+        "right": "CI-A5-2",
+        "shared": false,
+        "different": [
+          "population",
+          "contrast",
+          "outcome",
+          "horizon",
+          "measure",
+          "interval"
+        ],
+        "eligible": false,
+        "note": "Matching metadata permits further review. It does not establish exchangeability or independent samples."
+      },
+      {
+        "left": "CI-M8-1",
+        "right": "CI-A7-2",
+        "shared": false,
+        "different": [
+          "population",
+          "contrast",
+          "outcome",
+          "horizon",
+          "measure",
+          "interval"
+        ],
+        "eligible": false,
+        "note": "Matching metadata permits further review. It does not establish exchangeability or independent samples."
+      },
+      {
+        "left": "CI-M8-1",
+        "right": "CI-A8-3",
+        "shared": false,
+        "different": [
+          "population",
+          "contrast",
+          "outcome",
+          "horizon",
+          "measure",
+          "interval"
+        ],
+        "eligible": false,
+        "note": "Matching metadata permits further review. It does not establish exchangeability or independent samples."
+      },
+      {
+        "left": "CI-M8-3",
+        "right": "CI-M8-4",
+        "shared": true,
+        "different": [
+          "outcome",
+          "horizon",
+          "measure"
+        ],
+        "eligible": false,
+        "note": "Matching metadata permits further review. It does not establish exchangeability or independent samples."
+      },
+      {
+        "left": "CI-M8-3",
+        "right": "CI-A5-2",
+        "shared": false,
+        "different": [
+          "population",
+          "contrast",
+          "outcome",
+          "horizon",
+          "measure"
+        ],
+        "eligible": false,
+        "note": "Matching metadata permits further review. It does not establish exchangeability or independent samples."
+      },
+      {
+        "left": "CI-M8-3",
+        "right": "CI-A7-2",
+        "shared": false,
+        "different": [
+          "population",
+          "contrast",
+          "outcome",
+          "horizon",
+          "measure"
+        ],
+        "eligible": false,
+        "note": "Matching metadata permits further review. It does not establish exchangeability or independent samples."
+      },
+      {
+        "left": "CI-M8-3",
+        "right": "CI-A8-3",
+        "shared": false,
+        "different": [
+          "population",
+          "contrast",
+          "outcome",
+          "horizon",
+          "measure"
+        ],
+        "eligible": false,
+        "note": "Matching metadata permits further review. It does not establish exchangeability or independent samples."
+      },
+      {
+        "left": "CI-M8-4",
+        "right": "CI-A5-2",
+        "shared": false,
+        "different": [
+          "population",
+          "contrast",
+          "horizon"
+        ],
+        "eligible": false,
+        "note": "Matching metadata permits further review. It does not establish exchangeability or independent samples."
+      },
+      {
+        "left": "CI-M8-4",
+        "right": "CI-A7-2",
+        "shared": false,
+        "different": [
+          "population",
+          "contrast",
+          "outcome",
+          "horizon"
+        ],
+        "eligible": false,
+        "note": "Matching metadata permits further review. It does not establish exchangeability or independent samples."
+      },
+      {
+        "left": "CI-M8-4",
+        "right": "CI-A8-3",
+        "shared": false,
+        "different": [
+          "population",
+          "contrast",
+          "outcome",
+          "horizon"
+        ],
+        "eligible": false,
+        "note": "Matching metadata permits further review. It does not establish exchangeability or independent samples."
+      },
+      {
+        "left": "CI-A5-2",
+        "right": "CI-A7-2",
+        "shared": false,
+        "different": [
+          "population",
+          "contrast",
+          "outcome"
+        ],
+        "eligible": false,
+        "note": "Matching metadata permits further review. It does not establish exchangeability or independent samples."
+      },
+      {
+        "left": "CI-A5-2",
+        "right": "CI-A8-3",
+        "shared": false,
+        "different": [
+          "population",
+          "contrast",
+          "outcome"
+        ],
+        "eligible": false,
+        "note": "Matching metadata permits further review. It does not establish exchangeability or independent samples."
+      },
+      {
+        "left": "CI-A7-2",
+        "right": "CI-A8-3",
+        "shared": false,
+        "different": [
+          "population",
+          "contrast"
+        ],
+        "eligible": false,
+        "note": "Matching metadata permits further review. It does not establish exchangeability or independent samples."
+      }
+    ]
+  },
+  "applications": [
+    {
+      "input": {
+        "id": "CLN2 efficacy and extension",
+        "parent": 24,
+        "left": {
+          "label": "Pivotal efficacy",
+          "n": 23,
+          "source": "R6-1"
+        },
+        "right": {
+          "label": "Extension entrants",
+          "n": 23,
+          "source": "R6-2"
+        },
+        "assumption": "unknown",
+        "note": "Separate enrolment margins. A documented exclusion or eligibility rule could narrow this range."
+      },
+      "computed": {
+        "id": "CLN2 efficacy and extension",
+        "base": [
+          22,
+          23
+        ],
+        "overlap": [
+          22,
+          23
+        ],
+        "symmetricDifference": [
+          0,
+          2
+        ],
+        "union": [
+          23,
+          24
+        ],
+        "sameMembership": "possible",
+        "witnesses": {
+          "leastOverlap": {
+            "both": 22,
+            "leftOnly": 1,
+            "rightOnly": 1,
+            "neither": 0
+          },
+          "mostOverlap": {
+            "both": 23,
+            "leftOnly": 0,
+            "rightOnly": 0,
+            "neither": 1
+          }
+        }
+      }
+    },
+    {
+      "input": {
+        "id": "CLN2 two different counts of 17",
+        "parent": 24,
+        "left": {
+          "label": "FDA matched treated children",
+          "n": 17,
+          "source": "R6-5"
+        },
+        "right": {
+          "label": "Extension completers",
+          "n": 17,
+          "source": "R6-2"
+        },
+        "assumption": "unknown",
+        "note": "Conditional on both being subsets of the same 24 pivotal participants. The number of historical controls is outside this calculation."
+      },
+      "computed": {
+        "id": "CLN2 two different counts of 17",
+        "base": [
+          10,
+          17
+        ],
+        "overlap": [
+          10,
+          17
+        ],
+        "symmetricDifference": [
+          0,
+          14
+        ],
+        "union": [
+          17,
+          24
+        ],
+        "sameMembership": "possible",
+        "witnesses": {
+          "leastOverlap": {
+            "both": 10,
+            "leftOnly": 7,
+            "rightOnly": 7,
+            "neither": 0
+          },
+          "mostOverlap": {
+            "both": 17,
+            "leftOnly": 0,
+            "rightOnly": 0,
+            "neither": 7
+          }
+        }
+      }
+    },
+    {
+      "input": {
+        "id": "ENVISION crossover",
+        "parent": 94,
+        "left": {
+          "label": "Originally assigned placebo",
+          "n": 46,
+          "source": "R8-3"
+        },
+        "right": {
+          "label": "Entered the extension from either arm",
+          "n": 93,
+          "source": "R8-4"
+        },
+        "assumption": "left-within-right",
+        "evidence": "R8-4 reports 46 of 46 switched.",
+        "note": "The reported crossover accounts for all 46 placebo recipients."
+      },
+      "computed": {
+        "id": "ENVISION crossover",
+        "base": [
+          45,
+          46
+        ],
+        "overlap": [
+          46,
+          46
+        ],
+        "symmetricDifference": [
+          47,
+          47
+        ],
+        "union": [
+          93,
+          93
+        ],
+        "sameMembership": "excluded",
+        "witnesses": {
+          "leastOverlap": {
+            "both": 46,
+            "leftOnly": 0,
+            "rightOnly": 47,
+            "neither": 1
+          },
+          "mostOverlap": {
+            "both": 46,
+            "leftOnly": 0,
+            "rightOnly": 47,
+            "neither": 1
+          }
+        }
+      }
+    },
+    {
+      "input": {
+        "id": "Vosoritide follow-up",
+        "parent": 121,
+        "left": {
+          "label": "Phase 3 completers",
+          "n": 119,
+          "source": "R5-2"
+        },
+        "right": {
+          "label": "Longer-term extension population",
+          "n": 119,
+          "source": "R5-5"
+        },
+        "assumption": "unknown",
+        "note": "Count-only stress test. Check eligibility rules and linkage to establish the actual intersection."
+      },
+      "computed": {
+        "id": "Vosoritide follow-up",
+        "base": [
+          117,
+          119
+        ],
+        "overlap": [
+          117,
+          119
+        ],
+        "symmetricDifference": [
+          0,
+          4
+        ],
+        "union": [
+          119,
+          121
+        ],
+        "sameMembership": "possible",
+        "witnesses": {
+          "leastOverlap": {
+            "both": 117,
+            "leftOnly": 2,
+            "rightOnly": 2,
+            "neither": 0
+          },
+          "mostOverlap": {
+            "both": 119,
+            "leftOnly": 0,
+            "rightOnly": 0,
+            "neither": 2
+          }
+        }
+      }
+    }
+  ],
+  "spans": [
+    {
+      "id": "A5-EU-2",
+      "first": {
+        "date": "2019-07-19",
+        "kind": "decision",
+        "source": "A5-5",
+        "meaning": "Binding Commission decision in Article 20 referral",
+        "url": "https://www.ema.europa.eu/en/medicines/human/referrals/lartruvo",
+        "locator": "Article 20 review"
+      },
+      "second": {
+        "date": "2019-07-22",
+        "kind": "revocation",
+        "source": "A5-6",
+        "meaning": "Revocation field in the EPAR",
+        "url": "https://www.ema.europa.eu/en/medicines/human/EPAR/lartruvo",
+        "locator": "EPAR product dates"
+      },
+      "days": 3,
+      "scope": "Calendar interval only. Supply, reimbursement and clinical use are not measured."
+    },
+    {
+      "id": "A6-US-3",
+      "first": {
+        "date": "2022-06-01",
+        "kind": "request",
+        "source": "A6-4",
+        "meaning": "Sponsor requested withdrawal",
+        "url": "https://www.govinfo.gov/content/pkg/FR-2024-03-26/html/2024-06299.htm",
+        "locator": "89 FR notice, Rubraca paragraph"
+      },
+      "second": {
+        "date": "2024-03-26",
+        "kind": "withdrawal",
+        "source": "A6-4",
+        "meaning": "Withdrawal of the treatment indication",
+        "url": "https://www.govinfo.gov/content/pkg/FR-2024-03-26/html/2024-06299.htm",
+        "locator": "89 FR notice, Rubraca paragraph"
+      },
+      "days": 664,
+      "scope": "Calendar interval only. Supply, reimbursement and clinical use are not measured."
+    },
+    {
+      "id": "A8-US-10",
+      "first": {
+        "date": "2021-08-27",
+        "kind": "announcement",
+        "source": "A8-5",
+        "meaning": "Sponsor announcement of voluntary withdrawal",
+        "url": "https://www.gene.com/media/press-releases/14927/2021-08-27/genentech-provides-update-on-tecentriq-u",
+        "locator": "Genentech announcement"
+      },
+      "second": {
+        "date": "2021-10-06",
+        "kind": "withdrawal",
+        "source": "A8-4",
+        "meaning": "FDA table withdrawal date",
+        "url": "https://www.fda.gov/drugs/cancer-approvals/withdrawn-cancer-accelerated-approvals",
+        "locator": "Tecentriq TNBC row"
+      },
+      "days": 40,
+      "scope": "Calendar interval only. Supply, reimbursement and clinical use are not measured."
+    }
+  ]
+}

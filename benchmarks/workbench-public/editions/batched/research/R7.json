@@ -1,0 +1,72 @@
+{
+  "id": "R7",
+  "question": "Do fenfluramine trials in Dravet syndrome replicate across background stiripentol? Resolve independent trial populations, seizure contrasts, extension overlap and safety selection.",
+  "decision": "Seizure reductions replicate in three randomised sets, including one with stiripentol. The first and third are separate enrolment blocks across overlapping protocols. The extension contains trial continuers plus new adults. Do not add safety denominators or rank doses across backgrounds.",
+  "rival": "Regimen interactions, different dose limits, seizure diary behaviour and enrichment of extension participants by response or tolerance can mimic effect modification or unusually good safety.",
+  "test": "Reconcile randomisation blocks and extension IDs. Compare placebo-adjusted rates under a common observation window, separately track discontinuations, and require longer representative cardiac follow-up with ascertainment after withdrawal.",
+  "records": [
+    {
+      "id": "R7-1",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/31862249/",
+      "role": "trial",
+      "groups": [
+        "FFA-1"
+      ],
+      "locator": "Study 1 results",
+      "finding": "119 participants. Mean monthly convulsive seizure frequency reduction 62.3% greater than placebo in higher-dose group."
+    },
+    {
+      "id": "R7-2",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/31790543/",
+      "role": "trial",
+      "groups": [
+        "FFA-2"
+      ],
+      "locator": "Stiripentol-inclusive results",
+      "finding": "87 randomised, relative reduction vs placebo 54.0%."
+    },
+    {
+      "id": "R7-3",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/37543865/",
+      "role": "trial",
+      "groups": [
+        "FFA-3"
+      ],
+      "locator": "Study 3 results",
+      "finding": "143 randomised without stiripentol. Higher-dose placebo-adjusted reduction 64.8%."
+    },
+    {
+      "id": "R7-4",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/40072476/",
+      "role": "extension",
+      "groups": [
+        "FFA-1",
+        "FFA-2",
+        "FFA-3",
+        "FFA-ADULT"
+      ],
+      "locator": "Extension, design and safety population",
+      "finding": "374 dosed including 45 adults. Includes new adult entrants and returning participants."
+    },
+    {
+      "id": "R7-5",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/35640431/",
+      "role": "analysis",
+      "groups": [
+        "FFA-1",
+        "FFA-2",
+        "FFA-3"
+      ],
+      "locator": "Serial echo results",
+      "finding": "327 extension participants, no observed valvular disease or pulmonary arterial hypertension during observation."
+    },
+    {
+      "id": "R7-6",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10310619/",
+      "role": "document",
+      "groups": [],
+      "locator": "Review, trial design",
+      "finding": "First 119 and last 143 in combined enrolment streams explain registry overlap."
+    }
+  ]
+}

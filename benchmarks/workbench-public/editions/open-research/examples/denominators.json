@@ -1,0 +1,108 @@
+[
+  {
+    "id": "Meis",
+    "linked": "A1-1",
+    "source": "https://www.nejm.org/doi/pdf/10.1056/NEJMoa035140#page=5",
+    "locator": "Table 2, rows for overall delivery before each threshold",
+    "rows": [
+      {
+        "week": 32,
+        "treatment": {
+          "assigned": 310,
+          "known": 306,
+          "events": 35,
+          "percent": "11.4"
+        },
+        "control": {
+          "assigned": 153,
+          "known": 153,
+          "events": 30,
+          "percent": "19.6"
+        }
+      },
+      {
+        "week": 35,
+        "treatment": {
+          "assigned": 310,
+          "known": 306,
+          "events": 63,
+          "percent": "20.6"
+        },
+        "control": {
+          "assigned": 153,
+          "known": 153,
+          "events": 47,
+          "percent": "30.7"
+        }
+      },
+      {
+        "week": 37,
+        "treatment": {
+          "assigned": 310,
+          "known": 306,
+          "events": 111,
+          "percent": "36.3"
+        },
+        "control": {
+          "assigned": 153,
+          "known": 153,
+          "events": 84,
+          "percent": "54.9"
+        }
+      }
+    ]
+  },
+  {
+    "id": "PROLONG",
+    "linked": "A1-2",
+    "source": "https://www.fda.gov/media/162305/download#page=20",
+    "locator": "Trial 003, Table 7, PTB rows. Use raw counts separately from stratified differences.",
+    "rows": [
+      {
+        "week": 32,
+        "treatment": {
+          "assigned": 1130,
+          "known": 1116,
+          "events": 54,
+          "percent": "4.8"
+        },
+        "control": {
+          "assigned": 578,
+          "known": 574,
+          "events": 30,
+          "percent": "5.2"
+        }
+      },
+      {
+        "week": 35,
+        "treatment": {
+          "assigned": 1130,
+          "known": 1113,
+          "events": 122,
+          "percent": "11.0"
+        },
+        "control": {
+          "assigned": 578,
+          "known": 574,
+          "events": 66,
+          "percent": "11.5"
+        }
+      },
+      {
+        "week": 37,
+        "treatment": {
+          "assigned": 1130,
+          "known": 1112,
+          "events": 257,
+          "percent": "23.1"
+        },
+        "control": {
+          "assigned": 578,
+          "known": 572,
+          "events": 125,
+          "percent": "21.9"
+        }
+      }
+    ]
+  }
+]

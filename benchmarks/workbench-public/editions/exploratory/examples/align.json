@@ -1,0 +1,180 @@
+{
+  "label": "Published contrasts coded for comparability screening. Some visit details and common cohort names are deliberately broad. A clinical or statistical synthesis requires further information.",
+  "rows": [
+    {
+      "id": "threshold",
+      "source": "M2",
+      "cohorts": [
+        "VAPOUR"
+      ],
+      "population": "VAPOUR",
+      "comparison": "superficial sham",
+      "endpoint": "NRS below 4, percentage points",
+      "time": "14 days",
+      "analysis": "observed randomised groups",
+      "metric": "difference",
+      "direction": "higher favours treatment",
+      "value": 23,
+      "interval": [
+        6,
+        39
+      ]
+    },
+    {
+      "id": "change",
+      "source": "M2",
+      "cohorts": [
+        "VAPOUR"
+      ],
+      "population": "VAPOUR",
+      "comparison": "superficial sham",
+      "endpoint": "NRS reduction",
+      "time": "14 days",
+      "analysis": "observed randomised groups",
+      "metric": "difference",
+      "direction": "higher favours treatment",
+      "value": 1.2,
+      "interval": [
+        0.1,
+        2.3
+      ]
+    },
+    {
+      "id": "visit",
+      "source": "M3",
+      "cohorts": [
+        "VERTOS IV"
+      ],
+      "population": "VERTOS IV",
+      "comparison": "periosteal sham",
+      "endpoint": "VAS score",
+      "time": "1 week",
+      "analysis": "repeated measures",
+      "metric": "difference",
+      "direction": "lower favours treatment",
+      "value": -0.11,
+      "interval": [
+        -0.85,
+        0.63
+      ]
+    },
+    {
+      "id": "pain40",
+      "source": "R4",
+      "cohorts": [
+        "CL301"
+      ],
+      "population": "CL301 PROMIS subset",
+      "comparison": "continued conventional therapy",
+      "endpoint": "pain interference change",
+      "time": "40 weeks",
+      "analysis": "modelled arm difference",
+      "metric": "difference",
+      "direction": "lower favours treatment",
+      "value": -5.02,
+      "interval": [
+        -9.29,
+        -0.75
+      ]
+    },
+    {
+      "id": "pain64",
+      "source": "R4",
+      "cohorts": [
+        "CL301"
+      ],
+      "population": "CL301 PROMIS subset",
+      "comparison": "continued conventional therapy",
+      "endpoint": "pain interference change",
+      "time": "64 weeks",
+      "analysis": "modelled arm difference",
+      "metric": "difference",
+      "direction": "lower favours treatment",
+      "value": -2.26,
+      "interval": [
+        -6.61,
+        2.09
+      ]
+    },
+    {
+      "id": "random",
+      "source": "A2",
+      "cohorts": [
+        "COBALT"
+      ],
+      "population": "COBALT randomised",
+      "comparison": "concurrent placebo",
+      "endpoint": "clinical composite including MELD ≥15",
+      "time": "event follow-up",
+      "analysis": "intention to treat",
+      "metric": "HR",
+      "direction": "lower favours treatment",
+      "value": 1.01,
+      "interval": [
+        0.68,
+        1.51
+      ]
+    },
+    {
+      "id": "external",
+      "source": "A9",
+      "cohorts": [
+        "COBALT",
+        "Komodo"
+      ],
+      "population": "COBALT and external comparator",
+      "comparison": "weighted claims",
+      "endpoint": "clinical composite excluding MELD",
+      "time": "event follow-up",
+      "analysis": "weighted external",
+      "metric": "HR",
+      "direction": "lower favours treatment",
+      "value": 0.39,
+      "interval": [
+        0.22,
+        0.69
+      ]
+    },
+    {
+      "id": "subset",
+      "source": "A5",
+      "cohorts": [
+        "COBALT"
+      ],
+      "population": "US label subset",
+      "comparison": "concurrent placebo",
+      "endpoint": "transplant or death",
+      "time": null,
+      "analysis": "regulatory subset analysis",
+      "metric": "HR",
+      "direction": "lower favours treatment",
+      "value": 4.77,
+      "interval": [
+        1.03,
+        22.09
+      ]
+    }
+  ],
+  "pairs": [
+    [
+      "threshold",
+      "change"
+    ],
+    [
+      "change",
+      "visit"
+    ],
+    [
+      "pain40",
+      "pain64"
+    ],
+    [
+      "random",
+      "external"
+    ],
+    [
+      "random",
+      "subset"
+    ]
+  ]
+}

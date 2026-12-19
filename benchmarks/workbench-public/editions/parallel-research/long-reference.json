@@ -1,0 +1,108 @@
+{
+  "methods": {
+    "pmids": [
+      40162642,
+      41380027
+    ],
+    "trial": "NCT03914326",
+    "independent": 1,
+    "n": 9650,
+    "arms": [
+      4825,
+      4825
+    ],
+    "columns": [
+      "active",
+      "placebo",
+      "HR",
+      "lo95",
+      "hi95",
+      "includes_cv_death"
+    ],
+    "mace": [
+      579,
+      668,
+      0.86,
+      0.77,
+      0.96,
+      true
+    ],
+    "kidney5": [
+      403,
+      435,
+      0.91,
+      0.8,
+      1.05,
+      true
+    ],
+    "kidney4": [
+      112,
+      129,
+      0.86,
+      0.66,
+      1.1,
+      false
+    ],
+    "slope_proves_event_reduction": false,
+    "reason": "Different estimands. Both kidney event intervals span one. PubMed Methods and Results.",
+    "sources": [
+      "https://pubmed.ncbi.nlm.nih.gov/40162642/",
+      "https://pubmed.ncbi.nlm.nih.gov/41380027/"
+    ]
+  },
+  "rare": {
+    "pmid": 39292923,
+    "type": "Letter",
+    "abstract": false,
+    "period": null,
+    "screened": null,
+    "stages": null,
+    "confirmed": null,
+    "subtypes": null,
+    "per100000": null,
+    "reason": "PubMed bibliographic record lacks an abstract. Cannot infer representativeness or national prevalence from a screening yield.",
+    "source": "https://pubmed.ncbi.nlm.nih.gov/39292923/"
+  },
+  "atlas": {
+    "columns": [
+      "substance",
+      "US",
+      "EU",
+      "US_approval",
+      "EU_authorisation",
+      "US_age",
+      "indication",
+      "conditional_EU",
+      "FDA",
+      "EMA"
+    ],
+    "rows": [
+      [
+        "sepiapterin",
+        "Sephience",
+        "Sephience",
+        "2025-07-28",
+        "2025-06-19",
+        "at least 1 month",
+        "hyperphenylalaninaemia in responsive PKU with restricted phenylalanine diet",
+        false,
+        "https://www.fda.gov/drugs/drug-approvals-and-databases/drug-trials-snapshots-sephience",
+        "https://www.ema.europa.eu/en/medicines/human/EPAR/sephience"
+      ],
+      [
+        "mirdametinib",
+        "Gomekli",
+        "Ezmekly",
+        "2025-02-11",
+        "2025-07-17",
+        "at least 2 years",
+        "NF1 with symptomatic plexiform neurofibromas not amenable to complete resection",
+        true,
+        "https://www.accessdata.fda.gov/scripts/opdlisting/oopd/detailedIndex.cfm?cfgridkey=655618",
+        "https://www.ema.europa.eu/en/medicines/human/EPAR/ezmekly"
+      ]
+    ],
+    "coverage": null,
+    "locators": "FDA approval date and use or approved indication. EMA overview authorisation."
+  }
+}

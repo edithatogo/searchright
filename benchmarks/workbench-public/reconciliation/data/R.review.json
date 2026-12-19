@@ -1,0 +1,96 @@
+{
+  "project": "R",
+  "index": "3757f0a3aa2ccab13bfc9b803eb6508310ce36b724bb70c5362b85899d89e577",
+  "direct": "1fe033333b1eccf5b38296bf0495d88bff485363901e27392794a5ffb251bd30",
+  "reply": "a9933b12adfbceda9598a9259cdec3591868ace8b7c55267cd8ba2e6034d428f",
+  "additional": [
+    [
+      "summary",
+      "https://www.accessdata.fda.gov/drugsatfda_docs/nda/2023/217026Orig1s000SumR.pdf",
+      "LAVENDER",
+      "2023-12-31",
+      "FDA Summary Review, PDF page 18 before Table 6"
+    ],
+    [
+      "long",
+      "39025065",
+      "LAVENDER",
+      "2024-12-31",
+      "LILAC-2 findings, original and extension baselines"
+    ]
+  ],
+  "decisions": [
+    {
+      "id": "R1",
+      "status": "added",
+      "repair": true,
+      "reason": "Add a masking sensitivity check. The study authors examined functional unblinding and reported no evidence of favourable bias. A symptom imbalance raises a question but cannot establish bias. Comparing raw standard errors across different scales cannot explain the difference in standardised effects.",
+      "refs": [
+        "trial"
+      ],
+      "checks": [
+        [
+          "rsbq",
+          "d",
+          0.37,
+          null
+        ],
+        [
+          "cgi",
+          "d",
+          0.47,
+          null
+        ]
+      ]
+    },
+    {
+      "id": "R2",
+      "status": "added",
+      "repair": true,
+      "reason": "Restrict interpretation to a score difference. The FDA reviewer questioned responsiveness in this population. The relevant discussion is on PDF page 18 before Table 6, correcting the proposed locator.",
+      "refs": [
+        "trial",
+        "summary"
+      ],
+      "checks": [
+        [
+          "treated",
+          "points",
+          -0.1,
+          null
+        ],
+        [
+          "placebo",
+          "points",
+          -1.1,
+          null
+        ]
+      ]
+    },
+    {
+      "id": "R3",
+      "status": "added",
+      "repair": false,
+      "reason": "Preserve the two baseline clocks. RSBQ uses the original trial baseline, CGI-I the LILAC baseline. The 77 enrolled in LILAC-2 are not the week-40 analysis denominator. The risk of selection bias remains unquantified.",
+      "refs": [
+        "extension",
+        "trial",
+        "long"
+      ],
+      "checks": [
+        [
+          "continued",
+          "points",
+          -7.3,
+          null
+        ],
+        [
+          "switched",
+          "points",
+          -7,
+          null
+        ]
+      ]
+    }
+  ]
+}
