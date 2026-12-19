@@ -67,10 +67,31 @@ fn taxonomy_ids(value: &Value) -> Result<Vec<String>, ProviderError> {
         .ok_or_else(|| malformed(PROVIDER, "organisms must be an array"))?;
     let mut ids = Vec::new();
     for organism in organisms {
-        let acc = identity(organism, "acc", PROVIDER)
-            .map_err(|_| malformed(PROVIDER, "invalid organism accession"))?;
-        if acc.len() > 16 || !acc.bytes().all(|byte| byte.is_ascii_digit()) {
-            return Err(malformed(PROVIDER, "invalid organism accession"));
+        if !organism.is_object() {
+            return Err(malformed(PROVIDER, "organism must be an object"));
+        }
+        let acc = organism
+            .get("acc")
+            .filter(|field| !field.is_null())
+            .ok_or_else(|| malformed(PROVIDER, "missing organism accession"))?;
+        let acc = acc.as_str().ok_or_else(|| {
+            malformed(
+                PROVIDER,
+                if acc.is_number() {
+                    "organism accession is a JSON number"
+                } else {
+                    "organism accession is not text"
+                },
+            )
+        })?;
+        if acc.trim().is_empty() {
+            return Err(malformed(PROVIDER, "empty organism accession"));
+        }
+        if acc.len() > 16 {
+            return Err(malformed(PROVIDER, "organism accession exceeds metadata budget"));
+        }
+        if !acc.bytes().all(|byte| byte.is_ascii_digit()) {
+            return Err(malformed(PROVIDER, "organism accession is not decimal text"));
         }
         ids.push(acc.to_owned());
     }
