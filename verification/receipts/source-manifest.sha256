@@ -2,8 +2,8 @@
 566da27cea124bd6cb62fbb44e94a1e44488f2e75635f800ef05ce79ee4f4f44  ./.editorconfig
 17bea21e8f20c124f5b9df336fbbdd87e5ffc937ed3530533370abd03f8aa74d  ./.env.example
 2e68d1df2a5868571ef2c42f8567b1b74510c8bfe363faeb8f0dbadcb25ad23d  ./.gitattributes
-35f870b9710cd89e3ad4706b611e7c2ae80e4d2337d90dbb85d64cd4eb9553f5  ./.github/ISSUE_TEMPLATE/bug.yml
-ed52073385e93f7d864e262070366de5c2d7b0496fda20541ba4819fa92d074b  ./.github/ISSUE_TEMPLATE/feature.yml
+0db1781806bc11d3099b7fb10ef4aaa69051899dbd1d2eff2b735556c0bfb4b9  ./.github/ISSUE_TEMPLATE/bug.yml
+3eedc04fd4f80ab545bab8d5eb1088310684436402cd4f9d302ff316fb781866  ./.github/ISSUE_TEMPLATE/feature.yml
 4d7959b2ccfbfd01e913e1d10db9dd52b243c3d257ffd2e301eb4c023ea5ce82  ./.github/copilot-instructions.md
 5f2586e3fc3c921c49a1870f8e2d3d73879ff9de9215231c3bd65f2358f60b67  ./.github/dependabot.yml
 981a0e128be8e3b7c190935d1680264e9a854d1ee1339627287d7cd57eb9f350  ./.github/pull_request_template.md
@@ -18,7 +18,7 @@ cce714669169df331306081360d5d495e972a1278bb5afdd4b4056bf74fa249a  ./.github/work
 3eecaf638e0d04618c3931fdd0ed68f25eee1af352963a3c0481f990059e45d8  ./.github/workflows/integration-release-train.yml
 49502be90d24abcf52e8a6b8891bb1532fc7786c48f9a422cd9e197bfc45776a  ./.github/workflows/issue-sync.yml
 52c55e6f2a76b9b485470512d19e2699fc503f67fa88c3aa65a789b60a51c10d  ./.github/workflows/nightly.yml
-dea68dd145c940a303cc5b9c503c641010e8287a88360011e08036ba64b68c62  ./.github/workflows/omicsdi-focused.yml
+db2ae4c7fe4ab2749d425fe617678241c71962b8948ef94a696addbf7b099026  ./.github/workflows/omicsdi-focused.yml
 73318e5deed92dbb0e10eb9a76327b25b138a949e74d3cd39fccfbf78b502111  ./.github/workflows/pr-delivery.yml
 f4485513368b250cdaf37c2083603d9179e409413a93f36e3ef27831580ab688  ./.github/workflows/privacy-secrets.yml
 5995257bccc044979cf2147ab57eb9b1e2165c41ba0af201dcf0668a061601de  ./.github/workflows/public-api.yml
@@ -28,6 +28,7 @@ f4485513368b250cdaf37c2083603d9179e409413a93f36e3ef27831580ab688  ./.github/work
 767f9b8a7eb702bd3a27109cc7cc095a13fe05955691e9d958e9465b5aed2814  ./.github/workflows/security.yml
 8a6c385c390a2316e0aeaf69a300e2656a05e6247881f12e6201a4bd114a7318  ./.gitignore
 ed5f8c3a259fbdfb99d06d519b5dd72f7838bcc0fb0e810545683725d6b6b0b7  ./.gitleaks.toml
+79ffd48ba04a6dd0c4fc80393a3d64736b17d223429e087862514d77b624fa19  ./.gitleaksignore
 6594d7d20dad9cb44f9393d5da8163a12170b357a9a77bbfa3ec131b1bd0bdb1  ./.markdownlint-cli2.jsonc
 9ed9cb84a6594f41b50938a3fccfa8e6b0c470927a8143978443e564393f8ba6  ./.vale.ini
 8a5376570af4908c830d7aadfd5a4466d3630712377cd1a9a28249af754a254c  ./.vale/config/vocabularies/Searchright/accept.txt
@@ -72,6 +73,7 @@ db6e5881a3fca95b3d239f6a455de4223a75542acc716acec8c54432eb6548ef  ./benchmarks/s
 7d0a693f91144b1c23b0da7126ed1cb024f1fd362ceb15d95e5a63254bc245cd  ./codecov.yml
 daada8d2ffd7cf4154a04e29db29ce457410d01750bbd24528df73fdec82d7eb  ./compose.yaml
 1cf888df82b42dc75a048d2bcec654c9226c038b2f82ea9d0d9e9d14de426897  ./conductor/code_styleguides/rust.md
+e34a811f80e1ee32991ffc526c3cf63877914c290a02525cd20dc10087e62c5e  ./conductor/dependency-rationalisation-20261113.md
 cfd257985d77b8ef86d4e1c5890a92d22c376b8e6f1fa6f75bdae6b111250c4f  ./conductor/design.md
 2c89da92273f8898d009057377366d668e73ff30db29457331b7a03d7923ed71  ./conductor/frontier-plan.md
 0735e60ae7509844102d89832e43f76241aca28c80f308887f64246ad5ae4633  ./conductor/github/README.md
@@ -880,6 +882,7 @@ fe9be537cf9c30f813a5ec937416d41c3e94fec19882df955ba4407877d8e1d8  ./conductor/tr
 fb1d37194fd6d897718e228e5a6e1b952629d99b7e1797d54fabacd0180238db  ./conductor/tracks/16-quality-security-harness/evidence.json
 0ffd70788543f2238d0b4aa0b87d06284bd8e374102c956127f147a4cecc2ff4  ./conductor/tracks/16-quality-security-harness/metadata.json
 792280bddfcabf92f2cb5dfdaf3d6092cdd721a3474c7515d3870df39299dad8  ./conductor/tracks/16-quality-security-harness/plan.md
+79d5ba6bd03c4d1981a7c44e77d94a1ca59b66bd7d1e8d2e550c6c7a6620988a  ./conductor/tracks/16-quality-security-harness/privacy-ci-repair-20261217.md
 6d7700d8f2da36e675eefb742bf03f7a4bad6bd2d85c2d7eb6c0c2f57292a5c7  ./conductor/tracks/16-quality-security-harness/spec.md
 5b2ceca94827c8a00a571a9d6773f58c9e4825e081c2366ad45c1a2fa98c0117  ./conductor/tracks/16-quality-security-harness/traceability.json
 7dd4d6f17690fcae6897b24320e2881a3a7b8069c1d35416dc454ef7e00e6d9e  ./conductor/tracks/17-benchmarks-calibration/evidence.json
@@ -897,7 +900,7 @@ ce54b8e9cf387d136a9229056431de0a7086a35d353cafc615908631f5e8112f  ./conductor/tr
 39d6dc1026431c7ef72756c515a6ab3e9b5dfcb154e94c690a8e1b6235cfa638  ./conductor/tracks/19-registries-publication/plan.md
 af180e208a77ca003564805768a79bf49485d19ea4d2282afcc4cab72ed88aae  ./conductor/tracks/19-registries-publication/spec.md
 ef086f3dd0cd9b46fc94a31f9a96853794dead57ce7272a4cda08c85d45bdcc6  ./conductor/tracks/19-registries-publication/traceability.json
-ee0d4319fe811b38b8657f25f4a9336cfd2e2425f36976757ae2c98499bf660b  ./conductor/tracks/20-broader-discovery/dataset-collection-20261218.md
+a9265495d709209ea8ad34cd8d6fe4f6b95cbe2a1c6ccfa850bb5af487d611fb  ./conductor/tracks/20-broader-discovery/dataset-collection-20261218.md
 fb02fc4c37f9aa255bc82fa94089eefabe9188b86dbe9cede7db06f543952dce  ./conductor/tracks/20-broader-discovery/evidence.json
 9c230be779f7de647fa1493515800c1c1e779a705aa04483ff581e726449c311  ./conductor/tracks/20-broader-discovery/metadata.json
 afabc1641255a52e0c578fc3023b381ab154dd0aa56ba7c852f00e9f6ad8b035  ./conductor/tracks/20-broader-discovery/plan.md
@@ -992,7 +995,7 @@ aa44616c5195bf4906cd93c3e6de7c3f8dd2c29eab2f8972e70aa644db1c076f  ./conductor/tr
 8f0cae008a21195a362127faf8969591fd7de1becc66e4455afe178c2d1e977c  ./conductor/tracks/38-zktls-verifiable-live-execution/evidence.json
 6492dda9107d1057086ea4d8c1f22988ed814252ea7ac39652c7541bb9b937fd  ./conductor/tracks/38-zktls-verifiable-live-execution/metadata.json
 1997db998c3254a93f0bf098ceaab580a93b1df39a3b2ace4f20bfef0418c414  ./conductor/tracks/38-zktls-verifiable-live-execution/plan.md
-6d03e928797b98cfa1ba6886853a82a30d75394a4891b69adfe5c07dd08b92ed  ./conductor/tracks/38-zktls-verifiable-live-execution/spec.md
+a333f1532061691f157f299363d025160f2cac84ae9f38fd774c7f0f6d587ec3  ./conductor/tracks/38-zktls-verifiable-live-execution/spec.md
 9b5b5af8191c72ec39a58ef6f5d128418b3d45b4ee05c6f0ade13d8cff8b365b  ./conductor/tracks/38-zktls-verifiable-live-execution/traceability.json
 e3cac20b1417e2e67712e5751fd3eee3546b41ad863fca9d8a9954325df65e24  ./conductor/tracks/39-smt-query-equivalence-calculus/evidence.json
 1ea480a7d915687ba7118ee391435200089dd3315496857b58e6721ca84fc2a0  ./conductor/tracks/39-smt-query-equivalence-calculus/metadata.json
@@ -1002,7 +1005,7 @@ a71485e5897bb021358047c10c34dfcc95fb7050fa24802a77d74428a4b19efc  ./conductor/tr
 5615f52a5c5f8b88ed171423679a4e45e89ca79865adbaa763a51276c54df39e  ./conductor/tracks/40-martingale-conformal-stopping/evidence.json
 b42fb41ffd13f4598f03a661335da52fe31d2d4a50514a4f282f1d740bb685d3  ./conductor/tracks/40-martingale-conformal-stopping/metadata.json
 0c004fd638d6803e17c59ee1100450150a43a75a99408d46a7fb67de8ced6e29  ./conductor/tracks/40-martingale-conformal-stopping/plan.md
-b3d2af720d539db503977837ae6bae6607b714061eaeca6afb3b9116612b951d  ./conductor/tracks/40-martingale-conformal-stopping/spec.md
+4897bcfe92aa6e2b19ac1aadc1bc4ca614ffa638a2b60ad557fd4c9a9963ff21  ./conductor/tracks/40-martingale-conformal-stopping/spec.md
 bbc4b7520a1cbe1b33527f0eb88ff91367c90c880c6e82207c190a0217892556  ./conductor/tracks/40-martingale-conformal-stopping/traceability.json
 538b98598b641f53e35e0583f5b5e606c1316578e5d889ba1c6bee339da1f4ea  ./conductor/tracks/41-salsa-incremental-living-reviews/evidence.json
 6bec4482b13c40a7c2725f2de3e137fec65488f52f6e52407ee28c79265f0c51  ./conductor/tracks/41-salsa-incremental-living-reviews/metadata.json
@@ -1012,12 +1015,12 @@ a15b3d4a0553aa457ad14c4580581620f9151850d34427dab60ac38552caeac5  ./conductor/tr
 26eec20e714cb8bb7103a3cdffbd02dca6c72196c3f7ce3e195d1de0b62e3b1b  ./conductor/tracks/42-subdocument-entailment-retraction/evidence.json
 b4adc4a180baf60bd5b2fb7930a6baf6279b2e53a711dbe1557ada47e877808a  ./conductor/tracks/42-subdocument-entailment-retraction/metadata.json
 3ca0d2682142beca3211152992e41d6a51c8f53cdc2fc7a18e4b2135634d03dc  ./conductor/tracks/42-subdocument-entailment-retraction/plan.md
-7f9847d68bebcfe2c68e588eef739be1d31f258e323521ec94001061b8dca5bb  ./conductor/tracks/42-subdocument-entailment-retraction/spec.md
+8573231014c6b18e98fe7e4b09a52ab52ff2989e359786bc11fcb76bfca49e7d  ./conductor/tracks/42-subdocument-entailment-retraction/spec.md
 739d6c8a5c864d62ca6d5cf798cb27d832cacc849d6e540f75d4c2e6d9068006  ./conductor/tracks/42-subdocument-entailment-retraction/traceability.json
 284aaf567b2905eed88c70ba831616d9b04c796f233bfd548ad53cb7dc564963  ./conductor/tracks/43-adversarial-multi-agent-deliberation/evidence.json
 0c1600152f542e0fa8c3b8b766625417794c3e2cbcd2e5ab25a3e24521d71ee1  ./conductor/tracks/43-adversarial-multi-agent-deliberation/metadata.json
 f80f6eba5603c7dcd663eefd1dea3976ed1a119244d80a90dc88e98cc88ad576  ./conductor/tracks/43-adversarial-multi-agent-deliberation/plan.md
-0b962d2d6463261e0a5bbd7674d8cc52f40571579988eafc30802a3d2fc358ed  ./conductor/tracks/43-adversarial-multi-agent-deliberation/spec.md
+3bb87878d6f3ce794188f4b2addd112ca07ee4650ef8594321b8de18c5185f09  ./conductor/tracks/43-adversarial-multi-agent-deliberation/spec.md
 606c852c85551223976a823c1ed0165d1eb2bf216d7040d513863b3d656676b0  ./conductor/tracks/43-adversarial-multi-agent-deliberation/traceability.json
 fab99b682ca79fb0a8524e22e58ba9d895eea31b4695d22f5cf9c71f2d32c9de  ./conductor/tracks/44-tobac-living-evidence-transport/evidence.json
 0fb73f7be38932e55fe184ec54147f1d26777b02c0d4f3c0b5cf01a79d81a36f  ./conductor/tracks/44-tobac-living-evidence-transport/metadata.json
@@ -1288,12 +1291,12 @@ ba8d10541b25dbf09e2b6b1a6d49b9bcb811bfd7baebac6844fa594581309160  ./crates/searc
 ce23fcb1de921c16a75e7c7dae232d41435e847a81a416cf317b3358f1ab86cb  ./crates/searchright-cli/tests/snapshots/init.json
 d4fce610b9b698c766ab0060c778b208f03759a2d466cf321360e03a05e18825  ./crates/searchright-cli/tests/snapshots/usage-error.json
 7aa3bb62274ac7a124db022e8b2dd4e1a572680c2f0359a8f2e4e2b2f4ea4736  ./crates/searchright-connectors/Cargo.toml
-0aaa9cc05b7ffa084e02786f2f53c9b9e4020aa1c2b77e342e6f1faa3bf2c3ff  ./crates/searchright-connectors/src/dataset_live.rs
+0b78da468b54a7f71f89a588c8f7c58173cbc94a0a94ba244e15e47fe622085c  ./crates/searchright-connectors/src/dataset_live.rs
 8a06bf3183d87333c7c37fec8d6d57e9e822f5e5b37c91f1b54bdc8e882f43dc  ./crates/searchright-connectors/src/dataset_orchestration_tests.rs
-0629d075330b63c64ff19efc3a89ba4a770a9160045896a24b97682da5622500  ./crates/searchright-connectors/src/datasets.rs
+e4895b7fd7c8f26d3211570738e24a497c506f3b61ad24192c8ef90766cad2bd  ./crates/searchright-connectors/src/datasets.rs
 4ea5396c6c7270456b312a20e71f5218b15239aad401d2a2868b3fa4e6c4e948  ./crates/searchright-connectors/src/efetch.rs
-54595c9e88c3fce641337e41dfbe3f3fc0d66d466810979a46077d709d2d3df7  ./crates/searchright-connectors/src/lib.rs
-365e72ff8532636a15665130adf4c570ab826ddec32a48b674610efc20b4de84  ./crates/searchright-connectors/src/omicsdi.rs
+16aadcda918a2e2f3e0420a72092567460dfccf6bc1e89f1bc22930e53271a94  ./crates/searchright-connectors/src/lib.rs
+fcf549711d2e1ca29c4154ecf58bf5f6c7b79fd902af238f35386c32b860d29d  ./crates/searchright-connectors/src/omicsdi.rs
 8e948953f42474daa4ad4802ae7fcf37e6a2f1994a5906f599c28b948acb52af  ./crates/searchright-connectors/src/pubmed_orchestration_tests.rs
 99e2d16bbed40c933990fd056d33e8755bf50b39499899660254f84b923bba9b  ./crates/searchright-connectors/src/regulatory.rs
 7d53e35a1a1f40ed55fa9d81447736e11f0ae9d2fc16c120b00a8cbcf58a98aa  ./crates/searchright-connectors/tests/cache_parser_version.rs
@@ -1309,9 +1312,9 @@ c68fcd2c6cdec1093c64597b0b5078f651784045d88b4fd78462bacdffb00a29  ./crates/searc
 d02f5cd062196d7544f6b09d88dbc1eb7234b4893be507f5456ab55c0220bdd3  ./crates/searchright-connectors/tests/fixtures/pubmed-efetch.xml
 81b1e0e0883fbad8dc67a2eb9d973995261ecb19e5fbd57a7ab712d79aeff563  ./crates/searchright-connectors/tests/fixtures/pubmed-summary-page.json
 d04ca8e71b9035569e631cdd9670d1a008e65c5e6b16dbaa67554be18c52dd20  ./crates/searchright-connectors/tests/omicsdi_live.rs
-7343bee1b135b1c815126626330f3c3515c2f722f5e2b1695e411b4acb18e2e5  ./crates/searchright-connectors/tests/omicsdi_parser.rs
+3d80cd237271a05b1592fca63974d28048a5e31303a54cbe5b624b9c47b7e1da  ./crates/searchright-connectors/tests/omicsdi_parser.rs
 9036de025b0d3b61bd888270fc33780a8fc276d3267ea1a982ac83394eba2bba  ./crates/searchright-connectors/tests/parser_integrity.rs
-f05b2c77d8e826fca2ccb6081dfe313a3fc48ab906ab03e88fd34cf83ee7a5ce  ./crates/searchright-connectors/tests/runtime_receipts.rs
+2d3dd0a2ada250906bf9625ae2cf8900ca9dd238360ddbd83c7396aa4a60988b  ./crates/searchright-connectors/tests/runtime_receipts.rs
 89c0decabd36a7c1eb31b8d0c30b91978a9d56b7117655d81f536d0d25dd7e26  ./crates/searchright-contracts/Cargo.toml
 43dae39179286f90f83ebfc4771d5195d592d8f14ddca24fc1c152c5dee66059  ./crates/searchright-contracts/src/access.rs
 3e1692c3d9ebd3233cbc08f18376440218fc403e5b7f0689fad44c3225808a5e  ./crates/searchright-contracts/src/amendment.rs
@@ -1427,7 +1430,7 @@ ef486c84fbb779cfe250d25ce7c0b70d83c9fdf13cddbd3032fbeae4e3ace101  ./crates/searc
 3ceda4ebe0180c192ca550bca9346a55af7fb75af1673d950b6204b8f25dc1a6  ./crates/searchright-validation/tests/assessment_gates.rs
 0835d72d1e2edf1b0673b504a3cd00907e07f8356be18a31663aadd0a5e3c8df  ./crates/searchright/Cargo.toml
 d594d6f38cfe7dca9b4fb86768f18ea5a909e89437149ec6f2e9b654e6928b33  ./crates/searchright/src/authority.rs
-765d65af2b985baa2f0ed2c5b0434c04d2f91d99383d19a96421263302aebde8  ./crates/searchright/src/collection.rs
+b50f5c29688c049d52ee952b9beb46a8a7f08654259c4c9544a56805132b2cfe  ./crates/searchright/src/collection.rs
 819899e7e8302b578b75deb0d70a92b47b8181ed836be989080bd351e1584458  ./crates/searchright/src/engine.rs
 0b00ed9c91e996ddd57d58c04f716f3539267104504210ebde7d2e660a4ee183  ./crates/searchright/src/lib.rs
 61671dcfb3e4000c5f948e27c7c980b1fcfa7db98074039095080cdf490f5def  ./crates/searchright/tests/dataset_collection.rs
@@ -1463,7 +1466,7 @@ ddb66e132fc3e30574df2083df00ea0636c04e729af0b0c65f50af4d6bad1b28  ./docs/contrac
 fd7d4170d5077bf4168884c7932044687050e6d4d8e2e61f654f2ae91bac03c4  ./docs/contracts/schema-evolution.md
 8d0dbfca5c69eb1c05674b9d5d25a13fb6e02bfc965d8a885abb3a6ed091ad78  ./docs/csv-dependency-decision.md
 8df42ca40e886d3218efdac0470cb5e0533d404a40ee9299b2d9cf41579ce566  ./docs/data-lifecycle-policy.md
-53ac79197ffc5ebeac74d5bac876870a23f26416d517a542a6f10b8d70d5c71f  ./docs/dataset-collection.md
+97b125cc44156e3136679f90f2f53e93250b4223e0c2949cca109bb88ca2fc2a  ./docs/dataset-collection.md
 ccc5172549f76b0da1b3535f8890460f9d0ce5abb37defb6003c10dca5144c53  ./docs/efetch-orchestration-design.md
 1d9c26ed2a9750878408b05652ebd62c2d09b1d248f68ee8163fe4d09be4bbe4  ./docs/estate-integration.md
 9d5b2afcda6599546b277f7e0a19d6894f52147d320ee0a93cf232457fd5248c  ./docs/evaluation/benchmark-and-calibration-protocol.md
@@ -1818,7 +1821,7 @@ e4c6048b261082661cd7f94445fff7695bf731273ca884155e297daec4441f5d  ./tests/test_t
 3d40e75bcbbe700ef0de82282ae37d55ff8b6169d0249c7d566e93e689144074  ./tests/test_wasi_http_scale_governance.py
 4aadcb49a899ade93825544e752212623674c8af567e0c4559cefb5333a5b96e  ./third_party/noyalib/.cargo_vcs_info.json
 1467017dc3de3cd755ddabe1350e917fe7177deb5922243376d801129cf143e9  ./third_party/noyalib/Cargo.lock
-14b118e8e26ebcce0f80c6ea5410a59a423714e9fb10ae232eba4bd2bfa91f26  ./third_party/noyalib/Cargo.toml
+0005352f80b2f513d185483a3c95ec93efaa4b3d829fde2419fd2bd9abc3e97b  ./third_party/noyalib/Cargo.toml
 cf97e32f397694a54ffbc4a5a213d34d005311ba2310452524e733bc1f5bf2cd  ./third_party/noyalib/Cargo.toml.orig
 96bd8666cb191d86e4108d674120391148d050afaaed373dbcca29d41af310e4  ./third_party/noyalib/LICENSE-APACHE
 0bbbd45c3890a3dbdc4614f1dac05de29053165039aedf71ffc7adb85e2ad810  ./third_party/noyalib/LICENSE-MIT

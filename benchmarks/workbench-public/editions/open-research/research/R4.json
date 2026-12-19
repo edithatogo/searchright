@@ -1,0 +1,51 @@
+{
+  "id": "R4",
+  "title": "Can presymptomatic SMA milestone reports support a ranking across products?",
+  "decision": "No. NURTURE contributes 25 people once, two distinct SPR1NT strata contribute 14 and 15 under one protocol and RAINBOWFISH contributes 26. The nominal sum of 80 is conditional on no cross-study reuse. Different entry tests, copy numbers, milestone durations and age versus time on therapy prevent a direct ranking.",
+  "rival": "Selection on residual motor function, age at dosing, assessment frequency and exclusion of symptomatic infants could explain apparent between-study differences even if early intervention matters.",
+  "test": "Require participant-level birth dates and fixed age landmarks, common copy-number strata, paired-nerve calibration and prespecified sitting duration. Compare death or permanent ventilation with a common rule. Bound withdrawals at 24 months in RAINBOWFISH at 23–26 of 26 meeting the composite success definition.",
+  "sources": [
+    {
+      "id": "R4-1",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/31704158/",
+      "kind": "trial",
+      "locator": "NURTURE interim",
+      "finding": "15 two-copy and 10 three-copy. 22/25 walking independently at interim."
+    },
+    {
+      "id": "R4-2",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/37409780/",
+      "kind": "follow-up",
+      "locator": "NURTURE five-year data",
+      "finding": "Same cohort. 13/15 two-copy children walking alone."
+    },
+    {
+      "id": "R4-3",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/35715566/",
+      "kind": "trial",
+      "locator": "SPR1NT two-copy",
+      "finding": "14/14 sat for at least 30 seconds by age 18 months."
+    },
+    {
+      "id": "R4-4",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/35715567/",
+      "kind": "trial",
+      "locator": "SPR1NT three-copy",
+      "finding": "15/15 stood by 24 months, 14 walked independently."
+    },
+    {
+      "id": "R4-5",
+      "url": "https://www.nature.com/articles/s41591-022-01867-3",
+      "kind": "analysis",
+      "locator": "SPR1NT three-copy discussion, same publication",
+      "finding": "SPR1NT peroneal CMAP ≥2 mV versus NURTURE ulnar ≥1 mV."
+    },
+    {
+      "id": "R4-6",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/40802943/",
+      "kind": "trial",
+      "locator": "RAINBOWFISH results",
+      "finding": "At treatment month 12, 4/5 selected two-copy infants with ulnar CMAP ≥1.5 mV sat for ≥5 seconds. 21/26 overall sat 30 seconds. Three withdrew after month 12. All 23 completers alive without permanent ventilation or feeding support at 24 months."
+    }
+  ]
+}

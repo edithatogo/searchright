@@ -1,0 +1,58 @@
+{
+  "horizon": 60,
+  "arms": {
+    "A": {
+      "type": "synthetic",
+      "trajectories": [
+        {
+          "n": 20,
+          "visits": [],
+          "until": 10,
+          "reason": "death"
+        },
+        {
+          "n": 10,
+          "visits": [
+            15,
+            22,
+            30,
+            45
+          ],
+          "until": 60,
+          "reason": "administrative"
+        },
+        {
+          "n": 70,
+          "visits": [],
+          "until": 60,
+          "reason": "administrative"
+        }
+      ]
+    },
+    "B": {
+      "type": "synthetic",
+      "trajectories": [
+        {
+          "n": 5,
+          "visits": [],
+          "until": 10,
+          "reason": "death"
+        },
+        {
+          "n": 20,
+          "visits": [
+            15
+          ],
+          "until": 60,
+          "reason": "administrative"
+        },
+        {
+          "n": 75,
+          "visits": [],
+          "until": 60,
+          "reason": "administrative"
+        }
+      ]
+    }
+  }
+}

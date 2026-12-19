@@ -1,0 +1,123 @@
+[
+  {
+    "pmid": "pmid:32877582",
+    "doi": "doi:10.1056/nejmoa1916945",
+    "title": "Trial of Sodium Phenylbutyrate-Taurursodiol for Amyotrophic Lateral Sclerosis.",
+    "date": "2020 Sep 03",
+    "accessed": "2026-12-18",
+    "abstractSHA256": "6a56ecf9ddb3985aafcb7eb3763d9d8aff49675a693bf93613cebac65e3bcca4",
+    "anchors": [
+      {
+        "row": "slope",
+        "value": 0.42,
+        "measure": "points/month",
+        "n": null,
+        "occurrences": [
+          1551
+        ],
+        "denominatorOccurrences": null
+      },
+      {
+        "row": "early",
+        "value": 0.03,
+        "measure": "p",
+        "n": null,
+        "occurrences": [
+          1599,
+          1617
+        ],
+        "denominatorOccurrences": null
+      }
+    ]
+  },
+  {
+    "pmid": "pmid:33063909",
+    "doi": "doi:10.1002/mus.27091",
+    "title": "Long-term survival of participants in the CENTAUR trial of sodium phenylbutyrate-taurursodiol in amyotrophic lateral sclerosis.",
+    "date": "2021 Jan",
+    "accessed": "2026-12-18",
+    "abstractSHA256": "08a084f00b1395ebad229fee615bc24dccccae9b4fb9fe15b14d5d207988cc56",
+    "anchors": [
+      {
+        "row": "surv0",
+        "value": 0.56,
+        "measure": "HR",
+        "n": 137,
+        "occurrences": [
+          996
+        ],
+        "denominatorOccurrences": 1
+      }
+    ]
+  },
+  {
+    "pmid": "pmid:35508892",
+    "doi": "doi:10.1002/mus.27569",
+    "title": "Survival analyses from the CENTAUR trial in amyotrophic lateral sclerosis: Evaluating the impact of treatment crossover on outcomes.",
+    "date": "2022 Aug",
+    "accessed": "2026-12-18",
+    "abstractSHA256": "f3bc78616b2f92482124773fdbbcfdab249caaf4c3084d7548309ea88888a76a",
+    "anchors": [
+      {
+        "row": "surv1",
+        "value": 0.57,
+        "measure": "HR",
+        "n": null,
+        "occurrences": [
+          870
+        ],
+        "denominatorOccurrences": null
+      },
+      {
+        "row": "surv2",
+        "value": 0.39,
+        "measure": "HR",
+        "n": null,
+        "occurrences": [
+          907
+        ],
+        "denominatorOccurrences": null
+      }
+    ]
+  },
+  {
+    "pmid": "pmid:37807839",
+    "doi": "doi:10.1002/acn3.51915",
+    "title": "Analysis of sodium phenylbutyrate and taurursodiol survival effect in ALS using external controls.",
+    "date": "2023 Dec",
+    "accessed": "2026-12-18",
+    "abstractSHA256": "6fb5228c153cad14634024b57da9b3e9599847dce5f7b7ec8936241a18fa25ea",
+    "anchors": [
+      {
+        "row": "ext",
+        "value": 0.48,
+        "measure": "HR",
+        "n": null,
+        "occurrences": [
+          1443
+        ],
+        "denominatorOccurrences": null
+      },
+      {
+        "row": "t",
+        "value": 23.54,
+        "measure": "months",
+        "n": 89,
+        "occurrences": [
+          1248
+        ],
+        "denominatorOccurrences": 1
+      },
+      {
+        "row": "c",
+        "value": 13.15,
+        "measure": "months",
+        "n": 85,
+        "occurrences": [
+          1313
+        ],
+        "denominatorOccurrences": 1
+      }
+    ]
+  }
+]

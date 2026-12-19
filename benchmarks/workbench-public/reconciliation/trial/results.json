@@ -1,0 +1,164 @@
+{
+  "inclusive": {
+    "additionalVerification": 32.297,
+    "verification": 190.956,
+    "assisted": 374.42,
+    "net": -264.922,
+    "netIncludingTimedImplementation": -653.913,
+    "withoutMonitoring": -148.946,
+    "secondsPerAddition": 53.489,
+    "elapsedThroughCitationReview": 1123.805
+  },
+  "unit": "seconds",
+  "elapsed": 936.432,
+  "excludingWaits": 855.001,
+  "toolWait": 81.431,
+  "estimatedInterruption": 0,
+  "phases": {
+    "D": {
+      "wall": 126.493,
+      "active": 109.498,
+      "excluded": 16.995
+    },
+    "W": {
+      "wall": 200.796,
+      "active": 183.464,
+      "excluded": 17.332
+    },
+    "V": {
+      "wall": 191.717,
+      "active": 158.659,
+      "excluded": 33.058
+    },
+    "I": {
+      "wall": 402.984,
+      "active": 388.991,
+      "excluded": 13.993
+    },
+    "S": {
+      "wall": 14.442,
+      "active": 14.389,
+      "excluded": 0.053
+    },
+    "E": {
+      "wall": 0,
+      "active": 0,
+      "excluded": 0
+    }
+  },
+  "access": 11.514,
+  "briefAndSend": 55.974,
+  "controlChecks": 115.976,
+  "direct": 109.498,
+  "workbenchWithChecks": 342.123,
+  "substitutionNet": -232.625,
+  "netIncludingImplementation": -621.616,
+  "ifMonitoringFree": -116.649,
+  "ifAllSetupFree": -49.161,
+  "chargingFullDirectVerification": -342.123,
+  "ifRecoveryCountedAsDirect": -232.625,
+  "added": 7,
+  "secondsPerAddition": 48.875,
+  "activeImplementation": 388.991,
+  "implementationDuringOneOrMore": [
+    282.089,
+    362.91
+  ],
+  "implementationDuringAllThree": [
+    130.124,
+    209.778
+  ],
+  "batchElapsedBracket": [
+    737.219,
+    783.158
+  ],
+  "observedFinishBrackets": [
+    {
+      "id": "M",
+      "sinceSubmission": [
+        420.11,
+        466.992
+      ]
+    },
+    {
+      "id": "R",
+      "sinceSubmission": [
+        737.217,
+        783.156
+      ]
+    },
+    {
+      "id": "A",
+      "sinceSubmission": [
+        609.024,
+        616.971
+      ]
+    }
+  ],
+  "interpretation": "Brackets use sampled UI indicators with continuous busy status assumed between samples. Separate busy intervals preserve the work before an extension offer. Known pauses are removed from the overlap estimate. Server activity and exact response timestamps were not measured. Active time is a phase-based proxy. Equal slot counts do not imply equal research value.",
+  "strict": 3,
+  "strictCostSeconds": 114.041,
+  "totalCostAsAddition": 342.123,
+  "allActiveIncludingCommonDesign": 855.001,
+  "sensitivity": {
+    "lookupAllImplementation": -199.062,
+    "lookupAllVerification": -263.428
+  },
+  "assistedWithoutObservation": 226.147,
+  "counts": {
+    "count": 9,
+    "added": 7,
+    "strict": 3,
+    "overlap": 2,
+    "repairs": 5,
+    "held": 0
+  },
+  "screening": {
+    "slotsWithKnownReferences": 8,
+    "anchorsFound": 20,
+    "suggestions": 19,
+    "suggestionsUsed": 19,
+    "reviewedChecks": 22,
+    "unverifiedDenominators": 14,
+    "fullyAligned": 8,
+    "directPairs": 23,
+    "noncomparable": 23,
+    "withinFamily": 20,
+    "possibleConflicts": 0
+  },
+  "projects": [
+    {
+      "project": "M",
+      "count": 3,
+      "added": 2,
+      "strict": 1,
+      "overlap": 1,
+      "held": 0,
+      "repairs": 1
+    },
+    {
+      "project": "R",
+      "count": 3,
+      "added": 3,
+      "strict": 1,
+      "overlap": 0,
+      "held": 0,
+      "repairs": 2
+    },
+    {
+      "project": "A",
+      "count": 3,
+      "added": 2,
+      "strict": 1,
+      "overlap": 1,
+      "held": 0,
+      "repairs": 2
+    }
+  ],
+  "limits": [
+    "Direct work includes preparing structured independent data. Verification includes reading, manually normalising the proposals, checking sources and deciding credit.",
+    "Implementation time includes coding and testing against public metadata. The overlapping part is a range based on sampled job activity, not additional savings.",
+    "The rate parser and scope safeguards were added during implementation. Final replay suggestions are not evidence of effort avoided during this run.",
+    "Unknown exact finish times, estimated phase boundaries and changing subjects preclude causal comparisons of runs. Packaging and GitHub delivery follow the experiment."
+  ]
+}

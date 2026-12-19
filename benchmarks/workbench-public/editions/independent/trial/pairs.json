@@ -1,0 +1,110 @@
+[
+  [
+    "M",
+    "Septic shock",
+    "ADRENAL, APROCCHSS",
+    "Can discordant 90-day mortality results isolate a fludrocortisone effect?",
+    "Fluid restriction",
+    "CLASSIC, CLOVERS",
+    "Do two null trials establish interchangeability from presentation through ICU care?"
+  ],
+  [
+    "M",
+    "ARDS rescue",
+    "PROSEVA, EOLIA",
+    "Can separate trials rank prone positioning and ECMO for severe ARDS?",
+    "Arterial pressure",
+    "SEPSISPAM, 65 trial (Lamontagne)",
+    "Can a benefit of higher pressure in chronic hypertension be inferred across these trials?"
+  ],
+  [
+    "M",
+    "Dialysis timing",
+    "AKIKI, STARRT-AKI",
+    "Do the effects on mortality and subsequent dialysis support automatic accelerated treatment?",
+    "Shock resuscitation",
+    "ANDROMEDA-SHOCK original, CENSER",
+    "Do the trials prove an early perfusion signal translates to better survival?"
+  ],
+  [
+    "M",
+    "Temperature after arrest",
+    "TTM2, HYPERION",
+    "Can results after cardiac arrest be transported to nonshockable rhythms? Address location and endpoint.",
+    "Fluid composition",
+    "SMART ICU, PLUS (Finfer)",
+    "Do kidney outcomes and mortality support one universal fluid preference?"
+  ],
+  [
+    "R",
+    "Complement inhibition",
+    "PREVENT eculizumab, N-MOmentum inebilizumab",
+    "Can NMOSD relapse prevention be ranked across antibody groups and background therapy?",
+    "Myasthenia",
+    "REGAIN eculizumab, ADAPT efgartigimod",
+    "Can the primary analyses support ranking benefit in antibody-positive generalised myasthenia?"
+  ],
+  [
+    "R",
+    "Pulmonary hypertension",
+    "SERAPHIN macitentan, GRIPHON selexipag",
+    "Do morbidity composites establish a survival advantage in pulmonary arterial hypertension?",
+    "Pulmonary vascular disease",
+    "STELLAR sotatercept, ZENITH sotatercept",
+    "Does a functional endpoint predict serious events across risk strata?"
+  ],
+  [
+    "R",
+    "Haemophilia",
+    "HAVEN 1, HAVEN 3",
+    "Do emicizumab bleed-rate reductions establish comparative benefit against factor prophylaxis across inhibitor status?",
+    "Inherited angioedema",
+    "HELP lanadelumab, APeX-2 berotralstat",
+    "Can hereditary angioedema prophylaxis be ranked by absolute attacks across regimens and placebo groups?"
+  ],
+  [
+    "R",
+    "Progressive ataxia",
+    "MOXIe part 2 omaveloxolone, phase 3 IONIA idebenone (Lynch)",
+    "Do different scales and analysis sets permit a comparative disease-modification claim in Friedreich ataxia?",
+    "Tuberous sclerosis",
+    "EXIST-1, EXIST-2 everolimus",
+    "Can distinct lesion-response trials establish neurological or renal function benefit?"
+  ],
+  [
+    "A",
+    "Lung cancer",
+    "KEYNOTE-671, CheckMate 816",
+    "Does perioperative evidence isolate the postoperative contribution?",
+    "Lung cancer",
+    "ADAURA primary, ALINA primary",
+    "Can one transport adjuvant benefit across molecular drivers and comparators?"
+  ],
+  [
+    "A",
+    "Breast cancer",
+    "monarchE primary, NATALEE primary",
+    "Can results justify swapping adjuvant CDK4/6 inhibitors across risk groups?",
+    "Melanoma",
+    "KEYNOTE-716, CheckMate 76K",
+    "Can adjuvant recurrence outcomes support drug ranking in stage II?"
+  ],
+  [
+    "A",
+    "Renal cancer",
+    "KEYNOTE-564 original, IMmotion010",
+    "Does postoperative pembrolizumab success establish a checkpoint class effect?",
+    "Urothelial cancer",
+    "CheckMate 274 original, IMvigor010",
+    "Can the positive postoperative result generalise to another checkpoint inhibitor?"
+  ],
+  [
+    "A",
+    "Endometrial cancer",
+    "NRG-GY018 original, RUBY part 1 original",
+    "Do the MMR strata justify ordering first-line chemoimmunotherapy options?",
+    "Ovarian cancer",
+    "SOLO1 original, PAOLA-1 original",
+    "Can one infer bevacizumab's incremental effect on olaparib maintenance across biomarker populations?"
+  ]
+]

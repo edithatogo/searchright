@@ -1,0 +1,100 @@
+{
+  "synthetic": true,
+  "mutations": 13,
+  "detected": 13,
+  "unseededFlags": 0,
+  "affectedComponents": 13,
+  "detection": [
+    {
+      "id": "families:3",
+      "key": "scope",
+      "error": "Pooled report treated as a new trial",
+      "detected": true,
+      "reason": "disagreement"
+    },
+    {
+      "id": "trials:1",
+      "key": "pmid",
+      "error": "Swapped publications",
+      "detected": true,
+      "reason": "disagreement"
+    },
+    {
+      "id": "renal:3",
+      "key": "hr",
+      "error": "Reused the primary estimand",
+      "detected": true,
+      "reason": "disagreement"
+    },
+    {
+      "id": "sma:1",
+      "key": "cases",
+      "error": "Treated referrals as confirmed in the abstract",
+      "detected": true,
+      "reason": "outside recorded scope"
+    },
+    {
+      "id": "sma:4",
+      "key": "cases",
+      "error": "Included one false positive",
+      "detected": true,
+      "reason": "disagreement"
+    },
+    {
+      "id": "cohorts:7",
+      "key": "denominator",
+      "error": "Abstract used instead of reconciled results",
+      "detected": true,
+      "reason": "disagreement"
+    },
+    {
+      "id": "cohorts:8",
+      "key": "denominator",
+      "error": "Male denominator for a full cohort rate",
+      "detected": true,
+      "reason": "disagreement"
+    },
+    {
+      "id": "cohorts:12",
+      "key": "cases",
+      "error": "Converted unreported count to zero",
+      "detected": true,
+      "reason": "outside recorded scope"
+    },
+    {
+      "id": "mld:1",
+      "key": "denominator",
+      "error": "Substituted publisher count for PubMed-only result",
+      "detected": true,
+      "reason": "outside recorded scope"
+    },
+    {
+      "id": "products:4",
+      "key": "eu_day",
+      "error": "Used conflicting overview field",
+      "detected": true,
+      "reason": "disagreement"
+    },
+    {
+      "id": "products:9",
+      "key": "us_day",
+      "error": "Substituted replacement letter date",
+      "detected": true,
+      "reason": "disagreement"
+    },
+    {
+      "id": "decisions:2",
+      "key": "eu_day",
+      "error": "Substituted conversion for initial decision",
+      "detected": true,
+      "reason": "disagreement"
+    },
+    {
+      "id": "decisions:1",
+      "key": "reimbursement",
+      "error": "Inferred reimbursement from approval",
+      "detected": true,
+      "reason": "disagreement"
+    }
+  ]
+}

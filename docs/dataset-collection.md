@@ -90,7 +90,12 @@ cursor have no known prefix count and cannot use this whole-run check.
 provider exhaustion contradicted a reported total.
 `failed` means that source did not produce a trustworthy complete sequence for
 export. A failed source has a stable error code, no receipt and no records;
-successful independent sources remain in the export. A network or parsing
+successful independent sources remain in the export. Known parser failures
+use fixed redacted rule codes (for example,
+`invalid_response.omicsdi.page_count` or `invalid_response.datacite.cursor`).
+Unknown failures retain `invalid_response`; runtime record-contract failures use
+`invalid_response.record_contract`. No raw provider message is exported.
+These categories do not relax any validation rule. A network or parsing
 failure after earlier pages does not turn those pages into a complete snapshot.
 
 The process returns a valid export even when one or every source failed, so its
@@ -141,3 +146,19 @@ The generic review execution and hosted MCP authority guards are unchanged.
 This operation does not persist to a review store, admit candidates, publish to
 Hugging Face, or provide hosted MCP networking. Workflows invoke this same CLI
 and the existing archive owner; they do not contain another adapter runtime.
+
+For the previously held Rare Venomics requests, the existing dataset collection
+qualification workflow can run the reviewed eight-request subset at the original
+per-source budgets. On main, explicitly select the `replay_held_queries`
+workflow-dispatch input. The diagnostic report preserves each source status,
+redacted error code and available receipt evidence. Producing the report does
+not qualify a failed or partial source, and the report is not an archive release.
+
+OmicsDI's logical cursor is a zero-based row offset. The adapter's page-index
+candidate translates an aligned offset to the wire start parameter using the
+fixed request page size. The published interface paper describes page numbers,
+while the help page describes offsets; live two-page qualification is required
+before treating this translation as accepted. Unaligned resume offsets fail
+rather than round down. Page counts and uniqueness checks remain unchanged.
+Specific redacted source, accession, title, taxonomy and relationship-budget
+failures distinguish metadata limitations from malformed response shapes.

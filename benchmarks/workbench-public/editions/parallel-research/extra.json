@@ -1,0 +1,27 @@
+{
+  "NY": [
+    34,
+    "approximately 650000",
+    5.23,
+    "PMC9576300 Results, October 2018 to September 2021. Confirmatory follow-up supports 34. Rate approximate."
+  ],
+  "MA": [
+    9,
+    179467,
+    5.01,
+    "PMC8162354 Results Table 1, 2018-01-27 to 2021-01-31. One false positive plus nine confirmed."
+  ],
+  "renal": [
+    [
+      0.95,
+      0.73,
+      1.24
+    ],
+    [
+      0.78,
+      0.54,
+      1.13
+    ],
+    "PMC9291539 Figure 1 overall in EMPEROR-Preserved. Changing sustained eGFR decline from at least 40% to at least 50% and adding renal death changes the estimate. Both CIs include 1. Same participants."
+  ]
+}
