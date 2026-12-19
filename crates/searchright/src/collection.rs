@@ -249,7 +249,6 @@ fn malformed_failure_code(provider: &str, message: &str) -> &'static str {
             "invalid_response.omicsdi.taxonomy_number"
         }
         ("omicsdi", "organism accession is not text") => "invalid_response.omicsdi.taxonomy_type",
-        ("omicsdi", "empty organism accession") => "invalid_response.omicsdi.taxonomy_empty",
         ("omicsdi", "organism accession exceeds metadata budget") => {
             "invalid_response.omicsdi.taxonomy_budget"
         }
@@ -497,7 +496,10 @@ mod failure_tests {
         let error = parse_omicsdi_page(&omics, 0, 1)
             .err()
             .ok_or("invalid taxonomy must fail")?;
-        assert_eq!(failure_code(&error), "invalid_response.omicsdi.taxonomy_format");
+        assert_eq!(
+            failure_code(&error),
+            "invalid_response.omicsdi.taxonomy_format"
+        );
 
         let request = DataCiteRequest {
             query: "Fabry".to_owned(),
@@ -599,8 +601,6 @@ mod failure_tests {
             (json!([{"acc": null}]), "taxonomy_missing"),
             (json!([{"acc": 9606}]), "taxonomy_number"),
             (json!([{"acc": true}]), "taxonomy_type"),
-            (json!([{"acc": ""}]), "taxonomy_empty"),
-            (json!([{"acc": " \t"}]), "taxonomy_empty"),
             (json!([{"acc": "1".repeat(17)}]), "taxonomy_budget"),
             (json!([{"acc": "secret-marker"}]), "taxonomy_format"),
         ] {
@@ -614,7 +614,10 @@ mod failure_tests {
             )
             .err()
             .ok_or("malformed taxonomy was accepted")?;
-            assert_eq!(failure_code(&error), format!("invalid_response.omicsdi.{code}"));
+            assert_eq!(
+                failure_code(&error),
+                format!("invalid_response.omicsdi.{code}")
+            );
             assert!(!error.to_string().contains("secret-marker"));
         }
         Ok(())

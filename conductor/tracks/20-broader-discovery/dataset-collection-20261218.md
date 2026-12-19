@@ -124,3 +124,27 @@ Keep PR 865 in its existing draft owner lane until the strict live gate passes.
 Follow the observed specific category before any contract repair. A diagnostic
 pass proves neither source completeness nor scientific admission; the consumer
 pin remains unchanged until producer and receiving evidence qualify it.
+
+### Evidence-supported unknown-taxonomy normalization
+
+The next exact candidate, `f3300cedf67cc431acc0456846fd1e4a6ca1d78f`,
+passed connector and facade regressions in job 155637391368. Its strict live
+job 155638249563 retained the count-7/offset-2/size-2/returned-1 failure.
+Diagnostic artifact 17290773021 was independently checked at 1,196 bytes and
+SHA-256 `4544179e06dbadf9500e45a94932cb85f0ff66ba129f41fe5ab90d272438dab6`.
+Five OmicsDI queries reported an explicitly empty taxonomy accession; ADNP
+timed out. Both DataCite relationship-budget holds remained.
+
+Normalize only explicitly blank optional accessions to unknown. When an
+organism list mixes known and blank accessions, emit an empty taxonomy list
+after validating every entry. Never infer species from a name or title.
+Missing or null organism fields already produce an empty list; missing/null
+accession fields and nonblank malformed values still fail. The Rare Venomics
+receiver at `47969442d67cce94f3c332eeb828d7d7c15c46dd` holds this normalized
+unknown state as `taxonomy_unreported`, independently of title matches.
+
+Regressions cover blank and whitespace text, both mixed-list orders, absent
+and null organism fields, multiple valid taxa, and malformed entries before
+or after a blank. The observed four formatter differences are repaired in
+the same candidate. Preserve the failed attempt and requalify the exact new
+head; pagination, identity and the 128-relationship budget are unchanged.

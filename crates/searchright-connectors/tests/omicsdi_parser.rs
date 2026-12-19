@@ -323,11 +323,86 @@ fn taxonomy_is_allowlisted_sorted_and_deduplicated() -> TestResult {
 }
 
 #[test]
+fn blank_taxonomy_stays_unknown_without_label_or_title_inference() -> TestResult {
+    for organisms in [
+        json!([{"acc": "", "name": "Homo sapiens"}]),
+        json!([{"acc": " \t", "name": "Homo sapiens"}]),
+        json!([{"acc": "9606"}, {"acc": ""}]),
+        json!([{"acc": ""}, {"acc": "9606"}]),
+    ] {
+        let page = parse_omicsdi_page(
+            &json!({"count": 1, "datasets": [{
+                "source": "geo", "id": "SYNTH", "title": "Human DNA methylation",
+                "organisms": organisms
+            }]}),
+            0,
+            1,
+        )?;
+        page.validate()?;
+        let record = page.records.first().ok_or("missing record")?;
+        assert_eq!(
+            record.provider_metadata.get("taxonomy_ids"),
+            Some(&json!([]))
+        );
+        assert!(record.provider_metadata.get("organism_label").is_none());
+        assert!(!record.provider_metadata.to_string().contains("Homo sapiens"));
+        assert_eq!(
+            record.provider_metadata.get("rights_status"),
+            Some(&json!("unverified"))
+        );
+    }
+    Ok(())
+}
+
+#[test]
+fn missing_or_null_organism_field_remains_unknown() -> TestResult {
+    for row in [
+        json!({"source": "geo", "id": "SYNTH", "title": "Human methylation"}),
+        json!({"source": "geo", "id": "SYNTH", "title": "Human methylation",
+               "organisms": null}),
+    ] {
+        let page = parse_omicsdi_page(&json!({"count": 1, "datasets": [row]}), 0, 1)?;
+        let record = page.records.first().ok_or("missing record")?;
+        assert_eq!(
+            record.provider_metadata.get("taxonomy_ids"),
+            Some(&json!([]))
+        );
+        assert!(record.provider_metadata.get("organism_label").is_none());
+    }
+    Ok(())
+}
+
+#[test]
+fn blank_accession_never_hides_a_malformed_other_organism() {
+    for invalid in [
+        json!({}),
+        json!({"acc": null}),
+        json!({"acc": 9606}),
+        json!({"acc": "human"}),
+        json!({"acc": "9606;10090"}),
+        json!({"acc": "1".repeat(17)}),
+    ] {
+        for organisms in [
+            json!([{"acc": ""}, invalid]),
+            json!([invalid, {"acc": ""}]),
+        ] {
+            let payload = json!({"count": 1, "datasets": [{
+                "source": "geo", "id": "SYNTH", "title": "Synthetic",
+                "organisms": organisms
+            }]});
+            assert!(matches!(
+                parse_omicsdi_page(&payload, 0, 1),
+                Err(ProviderError::MalformedResponse { .. })
+            ));
+        }
+    }
+}
+
+#[test]
 fn malformed_taxonomy_cannot_be_normalized_into_valid_records() {
     for organisms in [
         json!({}),
         json!([{}]),
-        json!([{"acc": ""}]),
         json!([{"acc": 9606}]),
         json!([{"acc": "human"}]),
         json!([{"acc": "1".repeat(17)}]),
