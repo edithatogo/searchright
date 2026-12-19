@@ -1706,7 +1706,7 @@ mod live {
     impl SearchProvider for OmicsDiProvider {
         fn manifest(&self) -> ProviderManifest {
             let mut manifest = open_manifest("omicsdi", "OmicsDI", &["www.omicsdi.org"], 1_000);
-            concat!(env!("CARGO_PKG_VERSION"), ".omicsdi.parser.3")
+            concat!(env!("CARGO_PKG_VERSION"), ".omicsdi.parser.6")
                 .clone_into(&mut manifest.version);
             manifest.support_level = ProviderSupportLevel::Planned;
             manifest.policy_notes.push(
