@@ -101,3 +101,26 @@ Use the next exact-revision live replay to determine those remaining causes.
 - [ ] Verify the page-index candidate against the unchanged strict live test.
 - [ ] Record refined source outcomes and resolve demonstrated remaining holds.
 - [ ] Verify receiving-main publication and only then receive a new producer pin.
+
+### Refined taxonomy diagnostic continuation — 19 December
+
+The latest diagnostic from run
+[50307473395](https://github.com/edithatogo/searchright/actions/runs/50307473395)
+was received independently: artifact 17232506659, 1,181 bytes, SHA-256
+`8703264f5b24dbcb92fb7f04c3b910a98970b0caa7ca8f862e81fe4e08a7f251`.
+All six OmicsDI queries failed taxonomy validation; both DataCite queries
+exceeded the unchanged 128-related-identifier metadata budget. The strict
+two-page OmicsDI check separately returned one row where two were required.
+
+The existing parser and redacted collection error field now distinguish absent,
+empty, non-text, numeric, non-decimal and oversized taxonomy accessions, and
+invalid array/object shape. The existing eight-query replay supplies the next
+observation without extra requests or a second HTTP implementation. The
+[provider example](https://omicsdi.readthedocs.io/en/latest/ws.html)
+declares a decimal string accession. No coercion, guessed organism, skipped
+record, larger relationship allowance or relaxed pagination is introduced.
+
+Keep PR 865 in its existing draft owner lane until the strict live gate passes.
+Follow the observed specific category before any contract repair. A diagnostic
+pass proves neither source completeness nor scientific admission; the consumer
+pin remains unchanged until producer and receiving evidence qualify it.

@@ -242,8 +242,19 @@ fn malformed_failure_code(provider: &str, message: &str) -> &'static str {
             | "duplicate record identity in page"
             | "invalid source-qualified dataset identity",
         ) => "invalid_response.omicsdi.identity",
-        ("omicsdi", "organisms must be an array" | "invalid organism accession") => {
-            "invalid_response.omicsdi.taxonomy"
+        ("omicsdi", "organisms must be an array") => "invalid_response.omicsdi.taxonomy_shape",
+        ("omicsdi", "organism must be an object") => "invalid_response.omicsdi.taxonomy_object",
+        ("omicsdi", "missing organism accession") => "invalid_response.omicsdi.taxonomy_missing",
+        ("omicsdi", "organism accession is a JSON number") => {
+            "invalid_response.omicsdi.taxonomy_number"
+        }
+        ("omicsdi", "organism accession is not text") => "invalid_response.omicsdi.taxonomy_type",
+        ("omicsdi", "empty organism accession") => "invalid_response.omicsdi.taxonomy_empty",
+        ("omicsdi", "organism accession exceeds metadata budget") => {
+            "invalid_response.omicsdi.taxonomy_budget"
+        }
+        ("omicsdi", "organism accession is not decimal text") => {
+            "invalid_response.omicsdi.taxonomy_format"
         }
         ("omicsdi", "invalid declared omics labels" | "invalid declared omics label") => {
             "invalid_response.omicsdi.assay"
@@ -486,7 +497,7 @@ mod failure_tests {
         let error = parse_omicsdi_page(&omics, 0, 1)
             .err()
             .ok_or("invalid taxonomy must fail")?;
-        assert_eq!(failure_code(&error), "invalid_response.omicsdi.taxonomy");
+        assert_eq!(failure_code(&error), "invalid_response.omicsdi.taxonomy_format");
 
         let request = DataCiteRequest {
             query: "Fabry".to_owned(),
@@ -537,7 +548,7 @@ mod failure_tests {
             (
                 json!({"source":"geo","id":"SYNTH","title":"Synthetic",
                        "organisms":[{}]}),
-                "invalid_response.omicsdi.taxonomy",
+                "invalid_response.omicsdi.taxonomy_missing",
             ),
             (
                 json!({"source":"","id":"SYNTH","title":"Synthetic"}),
@@ -576,6 +587,36 @@ mod failure_tests {
             failure_code(&error),
             "invalid_response.datacite.related_identifier_budget"
         );
+        Ok(())
+    }
+
+    #[test]
+    fn taxonomy_shape_codes_remain_fixed_and_redacted() -> Result<(), Box<dyn std::error::Error>> {
+        for (organisms, code) in [
+            (json!({}), "taxonomy_shape"),
+            (json!([null]), "taxonomy_object"),
+            (json!([{}]), "taxonomy_missing"),
+            (json!([{"acc": null}]), "taxonomy_missing"),
+            (json!([{"acc": 9606}]), "taxonomy_number"),
+            (json!([{"acc": true}]), "taxonomy_type"),
+            (json!([{"acc": ""}]), "taxonomy_empty"),
+            (json!([{"acc": " \t"}]), "taxonomy_empty"),
+            (json!([{"acc": "1".repeat(17)}]), "taxonomy_budget"),
+            (json!([{"acc": "secret-marker"}]), "taxonomy_format"),
+        ] {
+            let error = parse_omicsdi_page(
+                &json!({"count": 1, "datasets": [{
+                    "source": "geo", "id": "SYNTH", "title": "Synthetic",
+                    "organisms": organisms
+                }]}),
+                0,
+                1,
+            )
+            .err()
+            .ok_or("malformed taxonomy was accepted")?;
+            assert_eq!(failure_code(&error), format!("invalid_response.omicsdi.{code}"));
+            assert!(!error.to_string().contains("secret-marker"));
+        }
         Ok(())
     }
 
