@@ -168,8 +168,13 @@ fn related_identifiers(attributes: &Value) -> Result<Vec<Value>, ProviderError> 
     };
     let relations = relations
         .as_array()
-        .filter(|rows| rows.len() <= 128)
         .ok_or_else(|| malformed("datacite", "invalid related identifier collection"))?;
+    if relations.len() > 128 {
+        return Err(malformed(
+            "datacite",
+            "related identifier collection exceeds metadata budget",
+        ));
+    }
     relations
         .iter()
         .map(|relation| {

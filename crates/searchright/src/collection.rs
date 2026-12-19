@@ -219,6 +219,104 @@ fn public_metadata(record: &BibliographicRecord, provider: &str) -> bool {
     })
 }
 
+fn malformed_failure_code(provider: &str, message: &str) -> &'static str {
+    // Export fixed rule identifiers, never diagnostic messages or response text.
+    match (provider, message) {
+        ("omicsdi" | "datacite" | "geo", "invalid JSON response; body redacted") => {
+            "invalid_response.json_decode"
+        }
+        ("omicsdi", message)
+            if message.starts_with("OmicsDI count and requested page are inconsistent ") =>
+        {
+            "invalid_response.omicsdi.page_count"
+        }
+        (
+            "omicsdi",
+            "OmicsDI reports an error"
+            | "missing or malformed OmicsDI count"
+            | "missing or malformed OmicsDI datasets",
+        ) => "invalid_response.omicsdi.envelope",
+        (
+            "omicsdi",
+            "record identity is missing or malformed"
+            | "duplicate record identity in page"
+            | "invalid source-qualified dataset identity",
+        ) => "invalid_response.omicsdi.identity",
+        ("omicsdi", "organisms must be an array") => "invalid_response.omicsdi.taxonomy_shape",
+        ("omicsdi", "organism must be an object") => "invalid_response.omicsdi.taxonomy_object",
+        ("omicsdi", "missing organism accession") => "invalid_response.omicsdi.taxonomy_missing",
+        ("omicsdi", "organism accession is a JSON number") => {
+            "invalid_response.omicsdi.taxonomy_number"
+        }
+        ("omicsdi", "organism accession is not text") => "invalid_response.omicsdi.taxonomy_type",
+        ("omicsdi", "organism accession exceeds metadata budget") => {
+            "invalid_response.omicsdi.taxonomy_budget"
+        }
+        ("omicsdi", "organism accession is not decimal text") => {
+            "invalid_response.omicsdi.taxonomy_format"
+        }
+        ("omicsdi", "invalid declared omics labels" | "invalid declared omics label") => {
+            "invalid_response.omicsdi.assay"
+        }
+        ("omicsdi", "missing or malformed OmicsDI source") => {
+            "invalid_response.omicsdi.source_missing"
+        }
+        ("omicsdi", "missing or malformed OmicsDI accession") => {
+            "invalid_response.omicsdi.accession_missing"
+        }
+        ("omicsdi", "invalid OmicsDI source format") => "invalid_response.omicsdi.source_format",
+        ("omicsdi", "invalid OmicsDI accession format") => {
+            "invalid_response.omicsdi.accession_format"
+        }
+        ("omicsdi", "record is not an object or reports an error") => {
+            "invalid_response.omicsdi.row"
+        }
+        (
+            "omicsdi",
+            "dataset title exceeds metadata budget" | "missing or malformed OmicsDI title",
+        ) => "invalid_response.omicsdi.title",
+        (
+            "datacite",
+            "missing cursor links"
+            | "invalid next cursor link"
+            | "next cursor link changed the fixed endpoint"
+            | "next cursor link changed query or filters"
+            | "missing next cursor"
+            | "DataCite cursor did not advance",
+        ) => "invalid_response.datacite.cursor",
+        (
+            "datacite",
+            "DataCite reports an error" | "missing DataCite total" | "missing DataCite records",
+        ) => "invalid_response.datacite.envelope",
+        (
+            "datacite",
+            "DataCite page exceeds declared count or budget"
+            | "first DataCite page ended before its reported total"
+            | "empty DataCite page before exhaustion",
+        ) => "invalid_response.datacite.page_count",
+        (
+            "datacite",
+            "missing DOI attributes"
+            | "invalid, duplicate or non-Findable dataset DOI"
+            | "record identity is missing or malformed",
+        ) => "invalid_response.datacite.identity",
+        ("datacite", "missing dataset title") => "invalid_response.datacite.title",
+        ("datacite", "invalid related identifier collection") => {
+            "invalid_response.datacite.related_identifier"
+        }
+        ("datacite", "related identifier collection exceeds metadata budget") => {
+            "invalid_response.datacite.related_identifier_budget"
+        }
+        ("datacite", "metadata text exceeds allowed shape or budget") => {
+            "invalid_response.datacite.metadata_text"
+        }
+        ("datacite", "invalid version or metadata timestamp") => {
+            "invalid_response.datacite.version_timestamp"
+        }
+        _ => "invalid_response",
+    }
+}
+
 fn failure_code(error: &ProviderError) -> String {
     match error {
         ProviderError::HttpStatus { status, .. } => format!("http_status_{status}"),
@@ -227,9 +325,10 @@ fn failure_code(error: &ProviderError) -> String {
         ProviderError::BudgetExceeded { .. } => "budget_exceeded".to_owned(),
         ProviderError::LiveDisabled(_) => "live_disabled".to_owned(),
         ProviderError::NotRegistered(_) => "not_registered".to_owned(),
-        ProviderError::MalformedResponse { .. } | ProviderError::InvalidRecord { .. } => {
-            "invalid_response".to_owned()
-        }
+        ProviderError::MalformedResponse {
+            provider, message, ..
+        } => malformed_failure_code(provider, message).to_owned(),
+        ProviderError::InvalidRecord { .. } => "invalid_response.record_contract".to_owned(),
         ProviderError::PolicyViolation { .. } => "policy_violation".to_owned(),
         _ => "provider_failed".to_owned(),
     }
@@ -372,5 +471,171 @@ pub async fn collect_live_dataset_metadata(
         Err(invalid(
             "live collection requires the compiled searchright/live feature",
         ))
+    }
+}
+
+#[cfg(test)]
+mod failure_tests {
+    use super::{ProviderError, failure_code};
+    use searchright_connectors::{DataCiteRequest, parse_datacite_page, parse_omicsdi_page};
+    use serde_json::json;
+
+    #[test]
+    fn dataset_parser_failures_have_distinct_redacted_codes()
+    -> Result<(), Box<dyn std::error::Error>> {
+        let omics = json!({"count": 7, "datasets": []});
+        let error = parse_omicsdi_page(&omics, 2, 2)
+            .err()
+            .ok_or("short page must fail")?;
+        assert_eq!(failure_code(&error), "invalid_response.omicsdi.page_count");
+
+        let omics = json!({"count": 1, "datasets": [{
+            "source": "geo", "id": "GSE1", "title": "Example",
+            "organisms": [{"acc": "unknown"}]
+        }]});
+        let error = parse_omicsdi_page(&omics, 0, 1)
+            .err()
+            .ok_or("invalid taxonomy must fail")?;
+        assert_eq!(
+            failure_code(&error),
+            "invalid_response.omicsdi.taxonomy_format"
+        );
+
+        let request = DataCiteRequest {
+            query: "Fabry".to_owned(),
+            cursor: None,
+            page_size: 50,
+        };
+        let payload = json!({
+            "meta": {"total": 1},
+            "data": [],
+            "links": {"next": "https://example.invalid/dois"}
+        });
+        let error = parse_datacite_page(&payload, &request)
+            .err()
+            .ok_or("changed endpoint must fail")?;
+        assert_eq!(failure_code(&error), "invalid_response.datacite.cursor");
+
+        let payload = json!({
+            "meta": {"total": 1},
+            "data": [{"id": "10.1234/example", "type": "dois", "attributes": {
+                "doi": "10.1234/example", "state": "findable",
+                "types": {"resourceTypeGeneral": "Dataset"},
+                "titles": [{"title": "Example"}], "relatedIdentifiers": "invalid"
+            }}],
+            "links": {"next": null}
+        });
+        let error = parse_datacite_page(&payload, &request)
+            .err()
+            .ok_or("bad relations must fail")?;
+        assert_eq!(
+            failure_code(&error),
+            "invalid_response.datacite.related_identifier"
+        );
+        Ok(())
+    }
+
+    #[test]
+    fn field_and_relationship_budget_failures_are_distinguishable()
+    -> Result<(), Box<dyn std::error::Error>> {
+        for (row, expected) in [
+            (
+                json!({"source":"geo","id":"SYNTH","title":""}),
+                "invalid_response.omicsdi.title",
+            ),
+            (
+                json!({"source":"geo","id":"10.1234/example","title":"Synthetic"}),
+                "invalid_response.omicsdi.accession_format",
+            ),
+            (
+                json!({"source":"geo","id":"SYNTH","title":"Synthetic",
+                       "organisms":[{}]}),
+                "invalid_response.omicsdi.taxonomy_missing",
+            ),
+            (
+                json!({"source":"","id":"SYNTH","title":"Synthetic"}),
+                "invalid_response.omicsdi.source_missing",
+            ),
+        ] {
+            let error = parse_omicsdi_page(&json!({"count":1,"datasets":[row]}), 0, 1)
+                .err()
+                .ok_or("invalid field was accepted")?;
+            assert_eq!(failure_code(&error), expected);
+        }
+        let request = DataCiteRequest {
+            query: "synthetic".to_owned(),
+            cursor: None,
+            page_size: 1,
+        };
+        let relation = json!({
+            "relationType":"HasPart",
+            "relatedIdentifierType":"DOI",
+            "relatedIdentifier":"10.1234/example"
+        });
+        let payload = json!({
+            "meta":{"total":1},
+            "data":[{"id":"10.1234/dataset","type":"dois","attributes":{
+                "doi":"10.1234/dataset","state":"findable",
+                "types":{"resourceTypeGeneral":"Dataset"},
+                "titles":[{"title":"Synthetic"}],
+                "relatedIdentifiers":vec![relation;129]
+            }}],
+            "links":{"next":null}
+        });
+        let error = parse_datacite_page(&payload, &request)
+            .err()
+            .ok_or("oversized related identifier array was accepted")?;
+        assert_eq!(
+            failure_code(&error),
+            "invalid_response.datacite.related_identifier_budget"
+        );
+        Ok(())
+    }
+
+    #[test]
+    fn taxonomy_shape_codes_remain_fixed_and_redacted() -> Result<(), Box<dyn std::error::Error>> {
+        for (organisms, code) in [
+            (json!({}), "taxonomy_shape"),
+            (json!([null]), "taxonomy_object"),
+            (json!([{}]), "taxonomy_missing"),
+            (json!([{"acc": null}]), "taxonomy_missing"),
+            (json!([{"acc": 9606}]), "taxonomy_number"),
+            (json!([{"acc": true}]), "taxonomy_type"),
+            (json!([{"acc": "1".repeat(17)}]), "taxonomy_budget"),
+            (json!([{"acc": "secret-marker"}]), "taxonomy_format"),
+        ] {
+            let error = parse_omicsdi_page(
+                &json!({"count": 1, "datasets": [{
+                    "source": "geo", "id": "SYNTH", "title": "Synthetic",
+                    "organisms": organisms
+                }]}),
+                0,
+                1,
+            )
+            .err()
+            .ok_or("malformed taxonomy was accepted")?;
+            assert_eq!(
+                failure_code(&error),
+                format!("invalid_response.omicsdi.{code}")
+            );
+            assert!(!error.to_string().contains("secret-marker"));
+        }
+        Ok(())
+    }
+
+    #[test]
+    fn arbitrary_error_text_and_record_identity_never_enter_codes() {
+        let error = ProviderError::MalformedResponse {
+            provider: "datacite".to_owned(),
+            format: "JSON",
+            message: "unrecognized response containing contact@example.invalid".to_owned(),
+        };
+        assert_eq!(failure_code(&error), "invalid_response");
+        let error = ProviderError::InvalidRecord {
+            provider: "omicsdi".to_owned(),
+            record_id: "private-identity".to_owned(),
+            message: "untrusted provider message".to_owned(),
+        };
+        assert_eq!(failure_code(&error), "invalid_response.record_contract");
     }
 }
