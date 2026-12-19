@@ -66,6 +66,7 @@ fn taxonomy_ids(value: &Value) -> Result<Vec<String>, ProviderError> {
         .as_array()
         .ok_or_else(|| malformed(PROVIDER, "organisms must be an array"))?;
     let mut ids = Vec::new();
+    let mut unreported = false;
     for organism in organisms {
         if !organism.is_object() {
             return Err(malformed(PROVIDER, "organism must be an object"));
@@ -85,15 +86,28 @@ fn taxonomy_ids(value: &Value) -> Result<Vec<String>, ProviderError> {
             )
         })?;
         if acc.trim().is_empty() {
-            return Err(malformed(PROVIDER, "empty organism accession"));
+            unreported = true;
+            continue;
         }
         if acc.len() > 16 {
-            return Err(malformed(PROVIDER, "organism accession exceeds metadata budget"));
+            return Err(malformed(
+                PROVIDER,
+                "organism accession exceeds metadata budget",
+            ));
         }
         if !acc.bytes().all(|byte| byte.is_ascii_digit()) {
-            return Err(malformed(PROVIDER, "organism accession is not decimal text"));
+            return Err(malformed(
+                PROVIDER,
+                "organism accession is not decimal text",
+            ));
         }
         ids.push(acc.to_owned());
+    }
+    // A blank optional accession is unknown, not an organism-name assertion.
+    // Validate every other entry before suppressing positive taxonomy for a
+    // mixed known/unknown list; an invalid nonblank entry must still fail.
+    if unreported {
+        ids.clear();
     }
     ids.sort_unstable();
     ids.dedup();

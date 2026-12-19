@@ -897,7 +897,7 @@ ce54b8e9cf387d136a9229056431de0a7086a35d353cafc615908631f5e8112f  ./conductor/tr
 39d6dc1026431c7ef72756c515a6ab3e9b5dfcb154e94c690a8e1b6235cfa638  ./conductor/tracks/19-registries-publication/plan.md
 af180e208a77ca003564805768a79bf49485d19ea4d2282afcc4cab72ed88aae  ./conductor/tracks/19-registries-publication/spec.md
 ef086f3dd0cd9b46fc94a31f9a96853794dead57ce7272a4cda08c85d45bdcc6  ./conductor/tracks/19-registries-publication/traceability.json
-815868ad27bd0144cbee53938482d7ebf12435f8855ce5ef556c40878479e35b  ./conductor/tracks/20-broader-discovery/dataset-collection-20261218.md
+a9265495d709209ea8ad34cd8d6fe4f6b95cbe2a1c6ccfa850bb5af487d611fb  ./conductor/tracks/20-broader-discovery/dataset-collection-20261218.md
 fb02fc4c37f9aa255bc82fa94089eefabe9188b86dbe9cede7db06f543952dce  ./conductor/tracks/20-broader-discovery/evidence.json
 9c230be779f7de647fa1493515800c1c1e779a705aa04483ff581e726449c311  ./conductor/tracks/20-broader-discovery/metadata.json
 afabc1641255a52e0c578fc3023b381ab154dd0aa56ba7c852f00e9f6ad8b035  ./conductor/tracks/20-broader-discovery/plan.md
@@ -1292,8 +1292,8 @@ d4fce610b9b698c766ab0060c778b208f03759a2d466cf321360e03a05e18825  ./crates/searc
 8a06bf3183d87333c7c37fec8d6d57e9e822f5e5b37c91f1b54bdc8e882f43dc  ./crates/searchright-connectors/src/dataset_orchestration_tests.rs
 e4895b7fd7c8f26d3211570738e24a497c506f3b61ad24192c8ef90766cad2bd  ./crates/searchright-connectors/src/datasets.rs
 4ea5396c6c7270456b312a20e71f5218b15239aad401d2a2868b3fa4e6c4e948  ./crates/searchright-connectors/src/efetch.rs
-e9c08fc67ff2b72efe4de4dddf73db9e6c2076a46ff31d5cad55614fee964828  ./crates/searchright-connectors/src/lib.rs
-03d8b774aa632f0c73eb42dafb21741d260b9b5b2931917c9365d3f9009982ef  ./crates/searchright-connectors/src/omicsdi.rs
+16aadcda918a2e2f3e0420a72092567460dfccf6bc1e89f1bc22930e53271a94  ./crates/searchright-connectors/src/lib.rs
+fcf549711d2e1ca29c4154ecf58bf5f6c7b79fd902af238f35386c32b860d29d  ./crates/searchright-connectors/src/omicsdi.rs
 8e948953f42474daa4ad4802ae7fcf37e6a2f1994a5906f599c28b948acb52af  ./crates/searchright-connectors/src/pubmed_orchestration_tests.rs
 99e2d16bbed40c933990fd056d33e8755bf50b39499899660254f84b923bba9b  ./crates/searchright-connectors/src/regulatory.rs
 7d53e35a1a1f40ed55fa9d81447736e11f0ae9d2fc16c120b00a8cbcf58a98aa  ./crates/searchright-connectors/tests/cache_parser_version.rs
@@ -1309,7 +1309,7 @@ c68fcd2c6cdec1093c64597b0b5078f651784045d88b4fd78462bacdffb00a29  ./crates/searc
 d02f5cd062196d7544f6b09d88dbc1eb7234b4893be507f5456ab55c0220bdd3  ./crates/searchright-connectors/tests/fixtures/pubmed-efetch.xml
 81b1e0e0883fbad8dc67a2eb9d973995261ecb19e5fbd57a7ab712d79aeff563  ./crates/searchright-connectors/tests/fixtures/pubmed-summary-page.json
 d04ca8e71b9035569e631cdd9670d1a008e65c5e6b16dbaa67554be18c52dd20  ./crates/searchright-connectors/tests/omicsdi_live.rs
-691fc753588f4f4d6689439f1f43e0dbc5376233912ce8af4aaebde917335cb3  ./crates/searchright-connectors/tests/omicsdi_parser.rs
+650b2ed3f6ef2c9cf494d1e954af40345f2f4262a356221375a5665f3b288ca4  ./crates/searchright-connectors/tests/omicsdi_parser.rs
 9036de025b0d3b61bd888270fc33780a8fc276d3267ea1a982ac83394eba2bba  ./crates/searchright-connectors/tests/parser_integrity.rs
 f05b2c77d8e826fca2ccb6081dfe313a3fc48ab906ab03e88fd34cf83ee7a5ce  ./crates/searchright-connectors/tests/runtime_receipts.rs
 89c0decabd36a7c1eb31b8d0c30b91978a9d56b7117655d81f536d0d25dd7e26  ./crates/searchright-contracts/Cargo.toml
@@ -1427,7 +1427,7 @@ ef486c84fbb779cfe250d25ce7c0b70d83c9fdf13cddbd3032fbeae4e3ace101  ./crates/searc
 3ceda4ebe0180c192ca550bca9346a55af7fb75af1673d950b6204b8f25dc1a6  ./crates/searchright-validation/tests/assessment_gates.rs
 0835d72d1e2edf1b0673b504a3cd00907e07f8356be18a31663aadd0a5e3c8df  ./crates/searchright/Cargo.toml
 d594d6f38cfe7dca9b4fb86768f18ea5a909e89437149ec6f2e9b654e6928b33  ./crates/searchright/src/authority.rs
-d2f5bec4665b3047f129030a63666dec4872d54453bd65b1c976a59da5a2bc44  ./crates/searchright/src/collection.rs
+b50f5c29688c049d52ee952b9beb46a8a7f08654259c4c9544a56805132b2cfe  ./crates/searchright/src/collection.rs
 819899e7e8302b578b75deb0d70a92b47b8181ed836be989080bd351e1584458  ./crates/searchright/src/engine.rs
 0b00ed9c91e996ddd57d58c04f716f3539267104504210ebde7d2e660a4ee183  ./crates/searchright/src/lib.rs
 61671dcfb3e4000c5f948e27c7c980b1fcfa7db98074039095080cdf490f5def  ./crates/searchright/tests/dataset_collection.rs
