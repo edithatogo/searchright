@@ -1,0 +1,58 @@
+{
+  "id": "M3",
+  "title": "Is a durable cardiovascular legacy of intensive glucose lowering reproducible?",
+  "decision": "No general persistent cardiovascular or survival benefit in these high-risk populations. Separate glucose assignment from blood pressure assignment. VADT’s intermediate signal weakened, and ADVANCE’s nephropathy result cannot substitute for macrovascular evidence. Six follow-ups and trials would not represent six independent groups.",
+  "rival": "The intervention strategies differed in baseline disease, treatment intensity, hypoglycaemia and duration of glucose separation. Survivor selection, crossovers, changed endpoints and later convergence can both dilute a real signal and mimic a delayed one.",
+  "test": "Harmonise myocardial infarction, stroke and cardiovascular death from original randomisation. Compare absolute cumulative risks and restricted mean event-free time through common windows. Prespecify glucose convergence dates and attrition bounds. A replicated sustained separation after convergence, robust to death and loss, would change this judgement.",
+  "sources": [
+    {
+      "id": "M3-1",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/18539917/",
+      "kind": "trial",
+      "locator": "ACCORD results",
+      "finding": "Stopped early after 3.5 years. Primary HR 0.90 (0.78–1.04), all deaths 257 vs 203, HR 1.22."
+    },
+    {
+      "id": "M3-2",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/26822326/",
+      "kind": "follow-up",
+      "locator": "ACCORDION cumulative results",
+      "finding": "Around 9 years. Overall mortality neutral but cardiovascular mortality HR 1.20 (1.03–1.39)."
+    },
+    {
+      "id": "M3-3",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/18539916/",
+      "kind": "trial",
+      "locator": "ADVANCE glucose assignment",
+      "finding": "11,140. Nephropathy HR 0.79, major macrovascular HR 0.94 (0.84–1.06)."
+    },
+    {
+      "id": "M3-4",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/25234206/",
+      "kind": "follow-up",
+      "locator": "ADVANCE-ON glucose findings",
+      "finding": "Mortality and major macrovascular HR each 1.00 (0.92–1.08)."
+    },
+    {
+      "id": "M3-5",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/19092145/",
+      "kind": "trial",
+      "locator": "VADT initial composite",
+      "finding": "1,791. Primary HR 0.88 (0.74–1.05)."
+    },
+    {
+      "id": "M3-6",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/26039600/",
+      "kind": "follow-up",
+      "locator": "VADT intermediate analysis",
+      "finding": "Major cardiovascular events HR 0.83, difference 8.6 fewer per 1,000 person-years."
+    },
+    {
+      "id": "M3-7",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/31167051/",
+      "kind": "follow-up",
+      "locator": "VADT 15-year report",
+      "finding": "Broader cardiovascular outcome HR 0.91 (0.78–1.06). All deaths HR 1.02."
+    }
+  ]
+}

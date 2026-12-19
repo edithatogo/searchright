@@ -1,0 +1,115 @@
+{
+  "sources": [
+    {
+      "id": "R1",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/29947083/",
+      "title": "Adult phase 3 trial",
+      "locator": "Week 24 results, hierarchy and baseline fracture healing",
+      "family": "NCT02526160"
+    },
+    {
+      "id": "R2",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/34548383/",
+      "title": "Adult follow-up to week 96",
+      "locator": "Methods, treatment switch after week 24 and longitudinal findings",
+      "family": "NCT02526160"
+    },
+    {
+      "id": "R3",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/31104833/",
+      "title": "Paediatric open-label randomised trial",
+      "locator": "Primary radiographic comparison at week 40, 61 randomised",
+      "family": "NCT02915705"
+    },
+    {
+      "id": "R4",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8064984/",
+      "title": "Paediatric patient-reported outcomes",
+      "locator": "PROMIS pain interference, figure 2a and baseline distribution",
+      "family": "NCT02915705"
+    },
+    {
+      "id": "R5",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/35533340/",
+      "title": "Age and dental events in children",
+      "locator": "Results for children below five and aged five to twelve",
+      "family": "NCT02915705"
+    },
+    {
+      "id": "R6",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/31369697/",
+      "title": "Adult single-arm histomorphometry study",
+      "locator": "Week 48 paired biopsy results",
+      "family": "UX023-CL304, distinct protocol"
+    },
+    {
+      "id": "R7",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/35927518/",
+      "title": "Post hoc adult subgroup analysis",
+      "locator": "Fourteen subgroup definitions and interaction results",
+      "family": "NCT02526160"
+    }
+  ],
+  "leads": [
+    {
+      "id": "RH1",
+      "title": "Healing may precede pain relief",
+      "basis": "If focal skeletal lesions mediate pain, earlier healing should precede larger late relief among people with baseline lesions. Chronic joint symptoms or expectations could instead explain changes. The 24-week subgroup analysis detected no interaction.",
+      "decision": "Test lagged person-level pain by baseline lesion status and treatment with independent long-term controls. Precise absence of either temporal ordering or extra relief would weaken this mechanism.",
+      "refs": [
+        "R1",
+        "R2",
+        "R7"
+      ]
+    },
+    {
+      "id": "RH2",
+      "title": "Limited room to improve may mask durable relief",
+      "basis": "Only 8 of 35 children had interference at least one standard deviation above the reference mean. If baseline burden limits the observed response, children with high initial pain should retain a larger week-64 advantage. Early expectancy in an open trial is a rival.",
+      "decision": "Estimate the continuous baseline-by-treatment interaction with repeated baselines and objective mobility. A precise flat gradient with similar attenuation at high burden would refute this explanation.",
+      "refs": [
+        "R3",
+        "R4"
+      ]
+    },
+    {
+      "id": "RC1",
+      "title": "Mineral response and symptom hierarchy diverge",
+      "basis": "At 24 weeks, 94.1% versus 7.6% attained the phosphate criterion and 43.1% versus 7.7% of active fractures healed. Stiffness improved by 8.1 points relative to placebo. Function and worst pain missed adjusted significance.",
+      "decision": "Separate lesion from person denominators. By week 96 both arms had received active therapy after week 24. Continued improvement cannot validate a durable placebo contrast.",
+      "refs": [
+        "R1",
+        "R2"
+      ]
+    },
+    {
+      "id": "RC2",
+      "title": "Radiographs and pain give different signals over time",
+      "basis": "At week 40 radiographic improvement differed by 1.1 points (95% CI 0.8 to 1.5). In the older subset, pain interference favoured treatment by 5.02 points then by 2.26 at week 64 (difference −2.26, CI −6.61 to 2.09).",
+      "decision": "Test the difference across visits directly. A change in statistical significance cannot establish waning. Separate paediatric active controls from adult placebo.",
+      "refs": [
+        "R3",
+        "R4"
+      ]
+    },
+    {
+      "id": "RE1",
+      "title": "Dental morbidity escapes the skeletal summary",
+      "basis": "On burosumab the age analysis reported dental abscesses in 53% of older children and none below age five. Age groups were not randomised.",
+      "decision": "Keep dental follow-up separate, with age, prior care and observation time. Count this once with the paediatric trial and avoid causal attribution.",
+      "refs": [
+        "R3",
+        "R5"
+      ]
+    },
+    {
+      "id": "RE2",
+      "title": "A tissue endpoint offers a limited bridge",
+      "basis": "In a separate 14-person study, 11 had paired biopsies. Mean osteoid volume relative to bone volume fell 54% at 48 weeks.",
+      "decision": "Use as mechanistic evidence. Examine missing pairs and require a controlled symptom comparison before treating tissue change as patient benefit.",
+      "refs": [
+        "R6"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,117 @@
+{
+  "sources": [
+    {
+      "id": "M1",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/27544377/",
+      "title": "VAPOUR, Clark et al.",
+      "locator": "Randomised arms and day-14 response",
+      "family": "VAPOUR"
+    },
+    {
+      "id": "M2",
+      "url": "https://broomedocs.com/wp-content/uploads/2017/01/VAPOUR.pdf",
+      "title": "VAPOUR full report, public PDF",
+      "locator": "Table 2, observed denominators at day 14",
+      "family": "VAPOUR"
+    },
+    {
+      "id": "M3",
+      "url": "https://www.bmj.com/content/361/bmj.k1551",
+      "title": "VERTOS IV",
+      "locator": "Results, analgesic use and discussion of the two sham techniques",
+      "family": "VERTOS IV"
+    },
+    {
+      "id": "M4",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/32170438/",
+      "title": "Early VAPOUR subgroup",
+      "locator": "Questionnaires at day 14 for fractures at most three weeks old",
+      "family": "VAPOUR"
+    },
+    {
+      "id": "M5",
+      "url": "https://www.bmj.com/content/343/bmj.d3952",
+      "title": "Individual participant analysis of two earlier trials",
+      "locator": "Recent and severe subsets, table 5 opioid analysis",
+      "family": "INVEST and Australian 2009 trial"
+    },
+    {
+      "id": "M6",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7964994/",
+      "title": "LABEL comparison with INVEST",
+      "locator": "Results, pain at days 1 and 3",
+      "family": "LABEL and INVEST controls"
+    },
+    {
+      "id": "M7",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/37462495",
+      "title": "VERTOS V",
+      "locator": "12-month pain and disability results",
+      "family": "VERTOS V"
+    }
+  ],
+  "leads": [
+    {
+      "id": "MH1",
+      "title": "Mechanical instability may concentrate early benefit",
+      "basis": "If stabilisation is most useful before consolidation, the effect on pain below 4 should fall with fracture age in comparably severe patients. Care setting and spontaneous recovery are rivals.",
+      "decision": "Model treatment by continuous age within each trial with common severity and a 14-day endpoint where available. A precise flat interaction across early weeks would weaken the timing mechanism.",
+      "refs": [
+        "M1",
+        "M3",
+        "M4",
+        "M5"
+      ]
+    },
+    {
+      "id": "MH2",
+      "title": "Sham depth and expectations may move the control arm",
+      "basis": "Periosteal anaesthesia could improve early pain in controls more than superficial infiltration, narrowing the contrast. A credible ritual alone could do the same.",
+      "decision": "Separate anaesthetic depth from expectations with balanced procedural cues and blinded day-1 and day-14 measures. Equivalent early control responses across depths with adequate precision would undermine the block explanation.",
+      "refs": [
+        "M3",
+        "M6"
+      ]
+    },
+    {
+      "id": "MC1",
+      "title": "Threshold response and mean change address different questions",
+      "basis": "VAPOUR randomised 120 and observed day-14 pain below 4 in 24/55 vs 12/57, a reported 23-point difference. VERTOS IV randomised 180 and reported a one-week VAS difference of −0.11 (−0.85 to 0.63) and one-month difference 0.41 (−0.33 to 1.15).",
+      "decision": "Do not substitute one week or one month for day 14. Estimate mean and threshold results at common visits, retaining rescue medication use and separating missing scores.",
+      "refs": [
+        "M1",
+        "M2",
+        "M3"
+      ]
+    },
+    {
+      "id": "MC2",
+      "title": "Early subgroup versus pooled negative subgroup",
+      "basis": "The VAPOUR subset at ≤3 weeks had 21/41 vs 9/45 responses. The earlier pooled analysis found a one-month difference of 0.1 (−1.4 to 1.6) in 57 recent cases defined by ≤6 weeks.",
+      "decision": "The windows, outcomes and eligibility differ. The first subset reuses VAPOUR. Require a treatment interaction before promoting a timing rule. The pooled trials also found higher one-month opioid use with the procedure, RR 1.25.",
+      "refs": [
+        "M4",
+        "M5"
+      ]
+    },
+    {
+      "id": "ME1",
+      "title": "The anaesthetic-only comparison constrains the sham story",
+      "basis": "Unblinded LABEL participants improved less on pain than blinded INVEST controls at days 1 and 3 (P=0.03 and 0.04). Control observations were reused.",
+      "decision": "Keep expectations as a competing explanation. This nonrandomised comparison cannot isolate the effect of anaesthetic depth.",
+      "refs": [
+        "M6",
+        "M5"
+      ]
+    },
+    {
+      "id": "ME2",
+      "title": "Persistent MRI oedema challenges a calendar-only rule",
+      "basis": "VERTOS V selected 80 chronic cases beyond three months with oedema. The 12-month VAS change contrast was 1.3 (0.1–2.6) while the disability contrast included zero.",
+      "decision": "Consider ongoing structural activity separately from fracture age. This is a separate chronic trial with active control and cannot replicate the acute comparison.",
+      "refs": [
+        "M7"
+      ]
+    }
+  ]
+}

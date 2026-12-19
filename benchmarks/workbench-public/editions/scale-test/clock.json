@@ -1,0 +1,305 @@
+{
+  "utc_day": "2026-12-17",
+  "routes": {
+    "B": "Workbench-specific operations",
+    "C": "Shared question planning and reconciliation",
+    "D": "Direct retrieval and review",
+    "F": "Other useful work, credited once in each route"
+  },
+  "phases": [
+    {
+      "wave": 1,
+      "at": "01:34:20.000",
+      "until": "01:35:24.389",
+      "phase": "Workbench setup",
+      "route": "B",
+      "tool": "Setup and access",
+      "call_seconds": [
+        5.3,
+        1.1,
+        3.1674,
+        0.199,
+        3.1364,
+        0.1841
+      ],
+      "retrievals": []
+    },
+    {
+      "wave": 1,
+      "at": "01:35:24.389",
+      "until": "01:36:32.695",
+      "phase": "Shared briefs",
+      "route": "C",
+      "tool": "",
+      "call_seconds": [],
+      "retrievals": []
+    },
+    {
+      "wave": 1,
+      "at": "01:36:32.695",
+      "until": "01:39:37.972",
+      "phase": "Direct retrieval and verification",
+      "route": "D",
+      "tool": "",
+      "call_seconds": [],
+      "retrievals": [
+        [
+          "01:36:45.627",
+          "01:36:53.114",
+          "PubMed research"
+        ],
+        [
+          "01:36:59.840",
+          "01:37:10.887",
+          "Publication resolution"
+        ],
+        [
+          "01:37:22.653",
+          "01:37:34.252",
+          "Primary decision searches"
+        ],
+        [
+          "01:38:06.436",
+          "01:38:15.380",
+          "Regulatory and cohort records"
+        ],
+        [
+          "01:38:33.633",
+          "01:38:36.162",
+          "Conflict checks"
+        ],
+        [
+          "01:38:42.712",
+          "01:38:44.477",
+          "Full report matching"
+        ],
+        [
+          "01:38:52.084",
+          "01:38:54.179",
+          "Programme and authorisation status"
+        ]
+      ]
+    },
+    {
+      "wave": 1,
+      "at": "01:39:37.972",
+      "until": "01:40:42.421",
+      "phase": "Workbench dispatch",
+      "route": "B",
+      "tool": "Browser dispatch",
+      "call_seconds": [
+        5.9516,
+        1.2181,
+        3.3287,
+        1.0056
+      ],
+      "retrievals": []
+    },
+    {
+      "wave": 1,
+      "at": "01:40:42.421",
+      "until": "01:41:21.363",
+      "phase": "Foreground validator",
+      "route": "F",
+      "tool": "CLI",
+      "call_seconds": [
+        0.2,
+        0.2
+      ],
+      "retrievals": []
+    },
+    {
+      "wave": 1,
+      "at": "01:41:21.363",
+      "until": "01:41:36.162",
+      "phase": "Workbench status",
+      "route": "B",
+      "tool": "Browser status",
+      "call_seconds": [
+        0.6475,
+        0.5724
+      ],
+      "retrievals": []
+    },
+    {
+      "wave": 1,
+      "at": "01:41:36.162",
+      "until": "01:42:20.390",
+      "phase": "Foreground validation and testing",
+      "route": "F",
+      "tool": "CLI",
+      "call_seconds": [
+        0.4,
+        0.6
+      ],
+      "retrievals": []
+    },
+    {
+      "wave": 1,
+      "at": "01:42:20.390",
+      "until": "01:42:52.209",
+      "phase": "Workbench return check",
+      "route": "B",
+      "tool": "Browser return and review",
+      "call_seconds": [
+        0.5832,
+        0.3765,
+        0.6179,
+        0.3561
+      ],
+      "retrievals": []
+    },
+    {
+      "wave": 1,
+      "at": "01:42:52.209",
+      "until": "01:44:49.976",
+      "phase": "Workbench checks",
+      "route": "B",
+      "tool": "Browser readback and naming",
+      "call_seconds": [
+        0.4715,
+        0.3531,
+        0.3482,
+        6.7114,
+        1.5491
+      ],
+      "retrievals": [
+        [
+          "01:42:52.210",
+          "01:42:54.210",
+          "Resolve discrepancies"
+        ],
+        [
+          "01:43:02.433",
+          "01:43:04.466",
+          "EC Union Register"
+        ],
+        [
+          "01:43:10.140",
+          "01:43:14.534",
+          "EC decisions visible data"
+        ],
+        [
+          "01:44:22.153",
+          "01:44:24.017",
+          "US letter and screening checks"
+        ],
+        [
+          "01:44:30.461",
+          "01:44:32.539",
+          "FDA original approval text"
+        ]
+      ]
+    },
+    {
+      "wave": 2,
+      "at": "01:44:49.976",
+      "until": "01:45:52.003",
+      "phase": "Reconcile first results and plan larger batch",
+      "route": "C",
+      "tool": "",
+      "call_seconds": [],
+      "retrievals": []
+    },
+    {
+      "wave": 2,
+      "at": "01:45:52.003",
+      "until": "01:45:52.093",
+      "phase": "Shared second briefs",
+      "route": "C",
+      "tool": "",
+      "call_seconds": [],
+      "retrievals": []
+    },
+    {
+      "wave": 2,
+      "at": "01:45:52.093",
+      "until": "01:47:17.073",
+      "phase": "Direct second retrieval and verification",
+      "route": "D",
+      "tool": "",
+      "call_seconds": [],
+      "retrievals": [
+        [
+          "01:45:58.328",
+          "01:46:21.365",
+          "Paired trial searches"
+        ],
+        [
+          "01:46:35.293",
+          "01:46:37.427",
+          "LOTS primary"
+        ]
+      ]
+    },
+    {
+      "wave": 2,
+      "at": "01:47:17.073",
+      "until": "01:48:36.885",
+      "phase": "Workbench second setup",
+      "route": "B",
+      "tool": "Browser staging and dispatch",
+      "call_seconds": [
+        7.0802,
+        2.0496,
+        25.4173
+      ],
+      "retrievals": []
+    },
+    {
+      "wave": 2,
+      "at": "01:48:36.885",
+      "until": "01:49:19.595",
+      "phase": "Foreground partner analysis",
+      "route": "F",
+      "tool": "CLI",
+      "call_seconds": [
+        2.1,
+        1.3
+      ],
+      "retrievals": []
+    },
+    {
+      "wave": 2,
+      "at": "01:49:19.595",
+      "until": "01:51:26.498",
+      "phase": "Workbench second collection",
+      "route": "B",
+      "tool": "Browser return, review and wait",
+      "call_seconds": [
+        27.5811,
+        0.5,
+        0.5117,
+        3.5815,
+        15.412,
+        15.4684,
+        15.3506
+      ],
+      "retrievals": []
+    },
+    {
+      "wave": 2,
+      "at": "01:51:26.498",
+      "until": "01:51:45.691",
+      "phase": "Record thread IDs and observations during final wait",
+      "route": "B",
+      "tool": "",
+      "call_seconds": [],
+      "retrievals": []
+    },
+    {
+      "wave": 2,
+      "at": "01:51:45.691",
+      "until": "01:52:04.508",
+      "phase": "Workbench final verification",
+      "route": "B",
+      "tool": "Browser verification",
+      "call_seconds": [
+        1.5373,
+        0.2344
+      ],
+      "retrievals": []
+    }
+  ],
+  "measurement": "Start at the first clocked CLI preflight. Stop after final source and thread review. Session time minus synchronous blocked intervals estimates active time. For source calls use instrumented start and end, taking the whole parallel group once. For browser operations use tool-call wall seconds including transport and completion waits. Short calls without separate timing stay active. No time appears twice in the same route. The reporting and archive step is outside both routes."
+}

@@ -1,0 +1,30 @@
+{
+  "labels": [
+    "C",
+    "S",
+    "U",
+    "C",
+    "S",
+    "S",
+    "C",
+    "U",
+    "S",
+    "U",
+    "C",
+    "U"
+  ],
+  "reasons": [
+    "One shared ACCORD trial",
+    "4733 minus 3099",
+    "No arm count in abstract",
+    "Heart failure differs",
+    "393 plus 492",
+    "Nested severity",
+    "Live male births",
+    "Attendance not supplied",
+    "Days 12 to 16",
+    "No matching observation",
+    "Only CFTR or SMN1 triggers",
+    "No linked denominator"
+  ]
+}

@@ -1,0 +1,62 @@
+{
+  "id": "M8",
+  "question": "Is restrictive transfusion noninferior in myocardial infarction? Reconcile REALITY, MINT, their follow-up and individual-patient synthesis. Separate margins, endpoints and reused patients.",
+  "decision": "Restrictive transfusion met REALITY’s 30-day margin for its composite. Extending that conclusion to one year or MINT’s different endpoint is unsupported. A nonsignificant superiority comparison does not establish noninferiority.",
+  "rival": "The trial estimates can vary with infarct type, transfusion separation, endpoint mix and chance. A possible mortality cost is compatible with the main interval, as is little difference.",
+  "test": "Apply a clinically justified margin fixed before comparison to the same 30-day death or MI endpoint. Check absolute effects, adherence and a leave-MINT-out synthesis. Use one record per randomisation.",
+  "records": [
+    {
+      "id": "M8-1",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/33560322/",
+      "role": "trial",
+      "groups": [
+        "REALITY"
+      ],
+      "locator": "REALITY noninferiority analysis",
+      "finding": "Restrictive vs liberal major events 11% vs 14%. RR 0.79, upper one-sided 97.5% limit 1.19 below 1.25."
+    },
+    {
+      "id": "M8-2",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/35612990/",
+      "role": "extension",
+      "groups": [
+        "REALITY"
+      ],
+      "locator": "REALITY economic evaluation, one year",
+      "finding": "Clinical noninferiority no longer maintained at one year."
+    },
+    {
+      "id": "M8-3",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/37952133/",
+      "role": "trial",
+      "groups": [
+        "MINT"
+      ],
+      "locator": "MINT results",
+      "finding": "Death or MI at 30 days 16.9% vs 14.5%, RR 1.15 (0.99–1.34)."
+    },
+    {
+      "id": "M8-4",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/39221566/",
+      "role": "extension",
+      "groups": [
+        "MINT"
+      ],
+      "locator": "MINT six months, mortality",
+      "finding": "21.7% vs 20.5% all deaths, HR 1.07 (0.93–1.24)."
+    },
+    {
+      "id": "M8-5",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/39714935/",
+      "role": "pool",
+      "groups": [
+        "MINT",
+        "REALITY",
+        "CRIT",
+        "MINT-PILOT"
+      ],
+      "locator": "Individual data, Table 1 and outcomes",
+      "finding": "4,311 in four trials including both parent trials. 30-day death or infarction 15.4% vs 13.8%, RR 1.13 (0.97–1.30)."
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+[
+  {
+    "id": "A1D",
+    "first": "KEYNOTE-671 assigned 797. Perioperative pembrolizumab vs placebo with neoadjuvant chemotherapy gave 24-month event-free survival of 62.4% vs 40.6%, HR 0.58 (0.46–0.72). Overall survival missed its interim criterion.",
+    "second": "CheckMate 816 had 358 in the randomised comparison. Preoperative nivolumab plus chemotherapy vs chemotherapy yielded median event-free survival of 31.6 vs 20.8 months, HR 0.63 (97.38% CI 0.43–0.91).",
+    "decision": "The FDA decision concerns both phases. Neither trial randomised continuation after identical preoperative treatment.",
+    "rival": "Preoperative response alone could account for much of the observed difference.",
+    "test": "Rerandomise after surgery to continuation or observation following the same preoperative regimen, stratified by pathological response."
+  },
+  {
+    "id": "A2D",
+    "first": "monarchE randomised 5,637 high-risk patients. Adding abemaciclib to endocrine therapy gave two-year invasive disease-free survival 92.2% vs 88.7%, HR 0.75 (0.60–0.93).",
+    "second": "NATALEE randomised 5,101 with stage II–III disease. Ribociclib plus nonsteroidal aromatase inhibition vs inhibition alone gave three-year invasive disease-free survival 90.4% vs 87.1%, HR 0.75 (0.62–0.91).",
+    "decision": "The same hazard ratio does not establish interchangeability. Preserve the initial US Ki-67 restriction separately from its removal.",
+    "rival": "Risk selection and different backbones can yield similar relative effects with different absolute benefits.",
+    "test": "Randomise overlapping eligible patients with common endocrine therapy and evaluate recurrence and discontinuation at equal follow-up."
+  },
+  {
+    "id": "A3D",
+    "first": "CheckMate 274 assigned 709. Median disease-free survival was 20.8 months with nivolumab vs 10.8 with placebo, HR 0.70 (98.22% CI 0.55–0.90) overall. The co-primary PD-L1 ≥1% subset had HR 0.55.",
+    "second": "IMvigor010 assigned 809. Atezolizumab vs observation gave median disease-free survival of 19.4 vs 16.6 months, HR 0.89 (0.74–1.08).",
+    "decision": "The nivolumab decision is agent specific. The results cannot establish a class effect or prove a difference between agents.",
+    "rival": "Variation in residual disease, surveillance and comparator masking could explain the apparent contrast.",
+    "test": "Estimate a treatment-by-trial contrast using harmonised risk strata and follow-up, then test in a common-control platform."
+  },
+  {
+    "id": "A4D",
+    "first": "SOLO1 randomised 391 with BRCA-mutated disease. Maintenance olaparib vs placebo gave estimated three-year progression-free survival of 60% vs 27%, HR 0.30 (0.23–0.41).",
+    "second": "PAOLA-1 randomised 806. Added olaparib vs placebo on bevacizumab gave median progression-free survival 22.1 vs 16.6 months, HR 0.59 (0.49–0.72).",
+    "decision": "Both contrasts vary olaparib. Neither isolates bevacizumab added to olaparib. The first approval covers selected platinum responders.",
+    "rival": "HRD enrichment, prior bevacizumab selection and baseline hazard differences may account for the discrepancy.",
+    "test": "Randomise bevacizumab continuation on a fixed olaparib backbone by prior exposure, BRCA and non-BRCA HRD."
+  }
+]

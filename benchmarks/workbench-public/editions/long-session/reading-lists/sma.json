@@ -1,0 +1,293 @@
+{
+  "topic": "sma",
+  "question": "Which counts are referrals or confirmed cases? Keep age groups and motor assessment instruments separate.",
+  "links": [
+    {
+      "report": "pairs:15",
+      "product": "decisions:1",
+      "substance": "nusinersen"
+    },
+    {
+      "report": "pairs:16",
+      "product": "decisions:1",
+      "substance": "nusinersen"
+    }
+  ],
+  "overlap": [
+    {
+      "left_id": "sma:1",
+      "right_id": "sma:3",
+      "reason": "alternate evidence scope for same cohort"
+    },
+    {
+      "left_id": "sma:2",
+      "right_id": "sma:4",
+      "reason": "alternate evidence scope for same cohort"
+    }
+  ],
+  "scope": "Curated topical links for reading only. No inference of common participants, treatment eligibility, approval evidence, reimbursement or effects across populations.",
+  "sources": [
+    {
+      "id": "pairs:15",
+      "project": "methods",
+      "name": "ENDEAR nusinersen",
+      "data": {
+        "id": "pairs:15",
+        "pmid": "29091570",
+        "label": "ENDEAR nusinersen",
+        "collection": "pair-8",
+        "participants": null,
+        "basis": "randomised",
+        "scope": "primary",
+        "outcome": null,
+        "measure": null,
+        "unit": "text",
+        "active": null,
+        "control": null,
+        "estimate": null,
+        "low": null,
+        "high": null,
+        "note": "Motor response 37/73 vs 0/37 sham final, total randomised unstated | Different ages and motor scales"
+      },
+      "sources": [
+        {
+          "role": "source",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/29091570/"
+        }
+      ]
+    },
+    {
+      "id": "decisions:1",
+      "project": "atlas",
+      "name": "Spinraza / nusinersen",
+      "data": {
+        "id": "decisions:1",
+        "us": "Spinraza",
+        "eu": "Spinraza",
+        "substance": "nusinersen",
+        "us_day": "2016-12-23",
+        "eu_day": "2017-05-30",
+        "conversion": null,
+        "population": "SMA paediatric and adult",
+        "original_status": "Standard EU",
+        "later_event": null,
+        "date_note": null,
+        "reimbursement": "unknown",
+        "eu_minus_us_days": 158,
+        "to_conversion_days": null,
+        "earlier": "US"
+      },
+      "sources": [
+        {
+          "role": "EMA_overview",
+          "url": "https://www.ema.europa.eu/en/medicines/human/EPAR/spinraza"
+        },
+        {
+          "role": "FDA",
+          "url": "https://www.accessdata.fda.gov/drugsatfda_docs/nda/2016/209531Orig1s000Approv.pdf"
+        },
+        {
+          "role": "FDA_crosscheck_or_locator",
+          "url": "https://www.accessdata.fda.gov/drugsatfda_docs/nda/2016/209531Orig1s000Approv.pdf#page=1"
+        }
+      ]
+    },
+    {
+      "id": "pairs:16",
+      "project": "methods",
+      "name": "CHERISH nusinersen",
+      "data": {
+        "id": "pairs:16",
+        "pmid": "29443664",
+        "label": "CHERISH nusinersen",
+        "collection": "pair-8",
+        "participants": 126,
+        "basis": "randomised",
+        "scope": "primary",
+        "outcome": null,
+        "measure": null,
+        "unit": "text",
+        "active": null,
+        "control": null,
+        "estimate": null,
+        "low": null,
+        "high": null,
+        "note": "HFMSE difference 5.9 points at interim vs sham | Different ages and motor scales"
+      },
+      "sources": [
+        {
+          "role": "source",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/29443664/"
+        }
+      ]
+    },
+    {
+      "id": "sma:1",
+      "project": "rare",
+      "name": "SMA / New York",
+      "data": {
+        "id": "sma:1",
+        "condition": "SMA",
+        "site": "New York",
+        "scope": "abstract",
+        "unit": "newborns screened",
+        "outcome": "confirmed or identified",
+        "denominator": 650000,
+        "positive": 34,
+        "cases": null,
+        "scale": 100000,
+        "rate": null,
+        "precision": "unknown",
+        "wilson_low": null,
+        "wilson_high": null,
+        "caveat": "Results. Nearly 650000. Screen-positive referrals only."
+      },
+      "sources": [
+        {
+          "role": "source",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/35835557/"
+        }
+      ]
+    },
+    {
+      "id": "sma:2",
+      "project": "rare",
+      "name": "SMA / Massachusetts",
+      "data": {
+        "id": "sma:2",
+        "condition": "SMA",
+        "site": "Massachusetts",
+        "scope": "abstract",
+        "unit": "newborns screened",
+        "outcome": "confirmed or identified",
+        "denominator": 179467,
+        "positive": null,
+        "cases": 9,
+        "scale": 100000,
+        "rate": 5.01,
+        "precision": "rounded",
+        "wilson_low": 2.638430995779374,
+        "wilson_high": 9.531489556861269,
+        "caveat": "Nine referred and confirmed. All initial positives unknown."
+      },
+      "sources": [
+        {
+          "role": "source",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/34071063/"
+        }
+      ]
+    },
+    {
+      "id": "sma:3",
+      "project": "rare",
+      "name": "SMA / New York",
+      "data": {
+        "id": "sma:3",
+        "condition": "SMA",
+        "site": "New York",
+        "scope": "full text",
+        "unit": "newborns screened",
+        "outcome": "confirmed or identified",
+        "denominator": 650000,
+        "positive": 34,
+        "cases": 34,
+        "scale": 100000,
+        "rate": 5.23,
+        "precision": "approximate",
+        "wilson_low": null,
+        "wilson_high": null,
+        "caveat": "Results. Same sample as abstract. Rate uses rounded denominator."
+      },
+      "sources": [
+        {
+          "role": "source",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9576300/"
+        }
+      ]
+    },
+    {
+      "id": "sma:4",
+      "project": "rare",
+      "name": "SMA / Massachusetts",
+      "data": {
+        "id": "sma:4",
+        "condition": "SMA",
+        "site": "Massachusetts",
+        "scope": "full text",
+        "unit": "newborns screened",
+        "outcome": "confirmed or identified",
+        "denominator": 179467,
+        "positive": 10,
+        "cases": 9,
+        "scale": 100000,
+        "rate": 5.01,
+        "precision": "rounded",
+        "wilson_low": 2.638430995779374,
+        "wilson_high": 9.531489556861269,
+        "caveat": "Table 1. One false positive. Exclude ten unrelated in-range hybrid results."
+      },
+      "sources": [
+        {
+          "role": "source",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8162354/#IJNS-07-00026-t001"
+        }
+      ]
+    },
+    {
+      "id": "sma:5",
+      "project": "rare",
+      "name": "SMA / Australia",
+      "data": {
+        "id": "sma:5",
+        "condition": "SMA",
+        "site": "Australia",
+        "scope": "abstract",
+        "unit": "newborns screened",
+        "outcome": "confirmed or identified",
+        "denominator": 252081,
+        "positive": null,
+        "cases": 21,
+        "scale": 100000,
+        "rate": 8.33,
+        "precision": "rounded",
+        "wilson_low": 5.449091690676399,
+        "wilson_high": 12.735841030945643,
+        "caveat": "Results. PMID 36669516 is an outcomes subset, with no extra screening denominator."
+      },
+      "sources": [
+        {
+          "role": "source",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/34839535/"
+        }
+      ]
+    },
+    {
+      "id": "sma:6",
+      "project": "rare",
+      "name": "SMA / Germany",
+      "data": {
+        "id": "sma:6",
+        "condition": "SMA",
+        "site": "Germany",
+        "scope": "pilot report",
+        "unit": "newborns screened",
+        "outcome": "confirmed or identified",
+        "denominator": 297163,
+        "positive": null,
+        "cases": 43,
+        "scale": 100000,
+        "rate": 14.47,
+        "precision": "rounded",
+        "wilson_low": 10.743653506135713,
+        "wilson_high": 19.489012554335147,
+        "caveat": "PMC8011100 Results. Selected areas and 87% participation."
+      },
+      "sources": [
+        {
+          "role": "source",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/33789695/"
+        }
+      ]
+    }
+  ]
+}

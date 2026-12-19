@@ -1,0 +1,14 @@
+{
+  "label": "Synthetic example only. Early marker and later pain responses in one arm.",
+  "unit": "person",
+  "cohort": 100,
+  "paired": 70,
+  "marker": {
+    "n": 90,
+    "yes": 80
+  },
+  "symptom": {
+    "n": 75,
+    "yes": 35
+  }
+}

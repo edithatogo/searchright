@@ -1,0 +1,59 @@
+[
+  {
+    "topic": "pompe",
+    "question": "Do screening definitions distinguish later-onset disease? Compare comparator and follow-up before interpreting lung function.",
+    "links": 2,
+    "records": 7,
+    "projects": [
+      "methods",
+      "atlas",
+      "rare"
+    ],
+    "overlapWarnings": 0
+  },
+  {
+    "topic": "sma",
+    "question": "Which counts are referrals or confirmed cases? Keep age groups and motor assessment instruments separate.",
+    "links": 2,
+    "records": 9,
+    "projects": [
+      "methods",
+      "atlas",
+      "rare"
+    ],
+    "overlapWarnings": 2
+  },
+  {
+    "topic": "cf",
+    "question": "Which genotype, age group, background therapy and time point define the lung function comparison?",
+    "links": 4,
+    "records": 6,
+    "projects": [
+      "methods",
+      "atlas"
+    ],
+    "overlapWarnings": 0
+  },
+  {
+    "topic": "haemophilia",
+    "question": "Which evidence measures bleeds and which measures factor activity? Check historical status and safety follow-up separately.",
+    "links": 2,
+    "records": 4,
+    "projects": [
+      "methods",
+      "atlas"
+    ],
+    "overlapWarnings": 0
+  },
+  {
+    "topic": "exa-cel",
+    "question": "Which original decisions covered which disease? Do not assign a first product date to every later indication.",
+    "links": 2,
+    "records": 3,
+    "projects": [
+      "methods",
+      "atlas"
+    ],
+    "overlapWarnings": 0
+  }
+]
