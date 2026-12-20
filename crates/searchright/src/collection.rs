@@ -631,7 +631,9 @@ mod failure_tests {
             Some(&json!(129))
         );
         assert_eq!(
-            record.provider_metadata.get("related_identifiers_truncated"),
+            record
+                .provider_metadata
+                .get("related_identifiers_truncated"),
             Some(&json!(true))
         );
         for (key, value) in [

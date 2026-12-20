@@ -223,3 +223,61 @@ and `insert`. Keep the existing lint policy unchanged. These are test repairs;
 the producer/parser behavior and reviewed source boundaries are unchanged.
 The earlier formatting failure and this lint failure remain retained, and the
 repaired candidate requires fresh native and source execution.
+
+### Executed source outcomes and bounded page-size comparison — 21 December
+
+At `efc702feb615a727a7217d090969e9709c4fd272`,
+[qualification run 50578614424](https://github.com/edithatogo/searchright/actions/runs/50578614424)
+passed 105 connector tests (one separate live test ignored) and 26 facade
+library/integration tests. The coverage run passed 983 tests with one ignored;
+workspace line coverage was 88.32%, above the 61% admission floor but below the
+91% maturity target. The sole failing required context was native formatting:
+[job 156066521382](https://github.com/edithatogo/searchright/actions/runs/50578614549/job/156066521382)
+requested one multiline getter chain in a facade test. Apply that exact
+whitespace repair without changing behavior or lint policy.
+
+The live diagnostic tested merge `71a998b57fbb1b587d877f4c628b9c4f639398be`,
+whose tree matched the authored head. All six OmicsDI requests failed
+`invalid_response.omicsdi.page_count`; both DataCite requests timed out.
+Artifact 17349059646 (1,168 bytes) was independently verified at SHA-256
+`054ff8527f45cc6889b0b6ec838d7bbe58719eab72487b9d35f770eec5734978`.
+Its failed outcomes have no record or relationship counts. They are not
+zero-result successes. The separate strict OmicsDI test retained the
+count-7/offset-2/requested-2/returned-0 failure.
+
+The existing one-record three-source canary passed with partial outcomes.
+Artifact 17349148657 was independently verified at SHA-256
+`f4c348cc03147ba1c25c5e8ba37c24239ce0d969e9ba966c635dd2914bbba850`.
+DataCite Fabry returned parser version 3, one retained/reported relationship
+and a false truncation marker. This proves a real response carries the new
+pair; it does not qualify the page-size-50 queries or a live list over 128.
+
+The same qualification workflow now appends two explicitly identified
+DataCite comparisons at page size 10. Preserve the original eight requests
+unchanged, including page size 50 and their separate DataCite assertion.
+The comparison retains each original native query and every per-request
+record/page/time/retry/response-size ceiling. Its ten-page ceiling permits at
+most 100 returned records; exhaustion remains partial. Report each request's
+page size and retain all outcomes before either DataCite assertion. A separate
+comparison assertion runs even if the original profile fails. The strict
+OmicsDI check remains unchanged. This experiment does not itself change the
+consumer profile or establish page size as the timeout cause.
+
+Rare Venomics [PR450](https://github.com/edithatogo/rare-venomics/pull/450)
+received the paired-marker receiver at `f5193d0a3946ede63641c7973b5aa521bca53e5e`.
+The five receiver/test/documentation paths remained byte-identical from the
+reviewed candidate through current main
+`682c55dec6a9929eed90ffb8bf2cc15cf0313836`.
+Current-main Strict CI passed all 44 native checks. Its existing publisher
+[50632713944](https://github.com/edithatogo/rare-venomics/actions/runs/50632713944)
+verified nine immutable objects at Hub revision
+`76acee9120d853a578c9feed5422211181270e2d`.
+That archive still pins producer `9869bb68fd37c573727ab80e8790bd5556e41f37`.
+It qualifies the received receiver and existing publication path, not adoption
+of this producer continuation. Immediate receiving runs cancelled after main
+advanced remain recorded as cancellations, not passes.
+
+- [ ] Execute the exact repaired candidate's required checks and bounded replay.
+- [ ] Record original and smaller-page DataCite outcomes separately.
+- [ ] Adopt only the accepted producer/profile in the existing consumer package.
+- [ ] Verify the resulting exact-revision archive and retain unresolved holds.
