@@ -1,0 +1,7 @@
+source_family,period,catchment,population,group,cases,population_n,per_10000,basis,locator,source
+MD STARnet,2007-01-01,Arizona,Male 5–24,Definite or probable DBMD,114,911235,1.3,Reported,"MMWR 2009 Table 1, total",https://www.cdc.gov/mmwr/PDF/wk/mm5840.pdf#page=3
+MD STARnet,2007-01-01,Colorado,Male 5–24,Definite or probable DBMD,105,674090,1.6,Reported,"MMWR 2009 Table 1, total",https://www.cdc.gov/mmwr/PDF/wk/mm5840.pdf#page=3
+MD STARnet,2007-01-01,Iowa,Male 5–24,Definite or probable DBMD,66,420455,1.6,Reported,"MMWR 2009 Table 1, total",https://www.cdc.gov/mmwr/PDF/wk/mm5840.pdf#page=3
+MD STARnet,2007-01-01,12 western New York counties,Male 5–24,Definite or probable DBMD,64,359847,1.8,Reported,"MMWR 2009 Table 1, total",https://www.cdc.gov/mmwr/PDF/wk/mm5840.pdf#page=3
+MD STARnet,2007-01-01,Four sites combined,Male 5–24,Definite or probable DBMD,349,2365627,1.48,Derived denominator and crude rate. Total cases reported.,MMWR 2009 Table 1 and text,https://www.cdc.gov/mmwr/PDF/wk/mm5840.pdf#page=3
+MD STARnet,2010,Same four plus Georgia and Hawaii,Male 5–24,Definite or probable DBMD,530,3827532,1.38,Reported. Overall 95% CI 1.27–1.51.,"Pediatrics 2015 Table 3, All",https://pmc.ncbi.nlm.nih.gov/articles/PMC4477633/#T3

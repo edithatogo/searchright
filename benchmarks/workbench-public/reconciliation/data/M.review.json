@@ -1,0 +1,111 @@
+{
+  "project": "M",
+  "index": "fb66f9624c13af823cf1bf792de573a01cebed5280eb62fa2a4a5d3015e872d5",
+  "direct": "551eaecbcdd410510ff2ad05f092aeb9029c8116429f56295daaddecd1c5fdb1",
+  "reply": "cfd0361888980970571c8197ffc8983195af8710fd0508df95500e6cf81eaa67",
+  "additional": [
+    [
+      "mid",
+      "34882430",
+      "DANISH",
+      "2022-02-08",
+      "Results and Figure 3, 9.5-year follow-up"
+    ]
+  ],
+  "decisions": [
+    {
+      "id": "M1",
+      "status": "overlap",
+      "repair": false,
+      "reason": "The endpoint distinction was already in the independent assessment. CRT prevalence does not establish dilution or a treatment interaction.",
+      "refs": [
+        "initial"
+      ],
+      "checks": [
+        [
+          "ac",
+          "HR",
+          0.87,
+          null
+        ],
+        [
+          "sc",
+          "HR",
+          0.5,
+          null
+        ]
+      ]
+    },
+    {
+      "id": "M2",
+      "status": "added",
+      "repair": false,
+      "reason": "Separate the original age-tertile interaction from the continuous age analysis and optimised split. The P values answer different questions.",
+      "refs": [
+        "age",
+        "initial"
+      ],
+      "checks": [
+        [
+          "young",
+          "HR",
+          0.7,
+          null
+        ],
+        [
+          "older",
+          "HR",
+          1.05,
+          null
+        ],
+        [
+          "slope",
+          "p",
+          0.03,
+          null
+        ]
+      ]
+    },
+    {
+      "id": "M3",
+      "status": "added",
+      "repair": true,
+      "reason": "The 9.5-year analysis adds a useful distinction between the subgroup result and its interaction test. Its fitted curve crossed one near 77. It was not the longest follow-up and this crossing is not a validated threshold. Use 13.2 years for the final comparison.",
+      "refs": [
+        "late",
+        "mid"
+      ],
+      "checks": [
+        [
+          "lateall",
+          "HR",
+          0.89,
+          null
+        ],
+        [
+          "allp",
+          "p",
+          0.29,
+          null
+        ],
+        [
+          "scp",
+          "p",
+          0.02,
+          null
+        ]
+      ],
+      "scope": {
+        "lateall": {
+          "time": "9.5y"
+        },
+        "allp": {
+          "time": "9.5y"
+        },
+        "scp": {
+          "time": "9.5y"
+        }
+      }
+    }
+  ]
+}

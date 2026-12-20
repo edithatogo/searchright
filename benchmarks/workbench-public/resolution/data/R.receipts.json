@@ -1,0 +1,20 @@
+[
+  {
+    "source": "https://www.accessdata.fda.gov/drugsatfda_docs/nda/2022/216660Orig1s000SumR.pdf",
+    "date": "2022-12-31",
+    "basis": "review year upper bound",
+    "retrieved": "2026-12-18",
+    "fields": "PDF",
+    "locator": "FDA summary, mean-by-visit and joint rank analyses, external controls and switching",
+    "sha256": "b48af6f6f4d22cd85a5cf83e1c09ada84f49652d300c01d2b72edf1feeb08311"
+  },
+  {
+    "source": "https://www.amylyx.com/document/ENCALS-AMX0035.pdf",
+    "date": "2025-06-05",
+    "basis": "PDF metadata creation date",
+    "retrieved": "2026-12-18",
+    "fields": "PDF",
+    "locator": "PHOENIX conference presentation, slides 3–6. Date from PDF metadata",
+    "sha256": "84c4dc0a39a731d2cddeae12389b3dea79ce6e88c03031736320e0e921748cde"
+  }
+]
