@@ -37,3 +37,20 @@ historical answers and review records must remain unavailable to a system being
 evaluated; the local research instructions continue prohibiting reuse of old
 answers to construct a new baseline. No benchmark, scientific, clinical,
 screening, release or publication acceptance is inferred from this CI repair.
+
+## Shared Rust documentation receiving — 20 December 2026
+
+This candidate receives the shared documentation repair in
+[PR 872](https://github.com/edithatogo/searchright/pull/872), published at
+`6fd5371d308094ba70dc08118702a5748e9d79af`, through an ordinary merge.
+The imported helper, regression tests, CI command and complete verifier command
+retain the shared parent's bytes and preserve both workspace and CLI rustdoc
+outputs. All 669 public Workbench archive paths, modes and bytes are preserved;
+the exact historical-text validator, its eight regressions and existing privacy
+scanner pin remain unchanged.
+
+Only the source manifest is regenerated for the combined tree. Existing
+evidence remains tied to its original revision; native documentation, the
+complete verifier and required receiving checks remain pending for the new
+candidate. This merge does not adopt a new shared privacy producer or qualify
+the outstanding Workbench findings.
