@@ -18,4 +18,6 @@
 - `quality/architecture-fitness.md` — executable layering and capability rules.
 - `operations/recovery-reference-rehearsal.md` — bounded local restore mechanics
   and their claim boundary.
+- `operations/retained-source-evidence.md` — local request/response/record and
+  review-bundle verification, with transport-authentication limits.
 - `adrs/` — architectural decision records.

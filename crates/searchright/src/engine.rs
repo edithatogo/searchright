@@ -580,6 +580,17 @@ impl SearchrightEngine {
         )?)
     }
 
+    /// Verify the local derivation of retained Europe PMC source evidence.
+    ///
+    /// This read-only operation performs no network I/O and authenticates no
+    /// TLS session or notary. The submitted request and parsed pages must
+    /// reproduce the receipt's complete ordered record sequence.
+    pub async fn verify_retained_europe_pmc_source(
+        evidence: &crate::RetainedSourceEvidence,
+    ) -> Result<(), EngineError> {
+        crate::source_evidence::verify(evidence).await
+    }
+
     /// Rank records transparently for prioritisation only.
     pub fn rank_records(
         records: &[BibliographicRecord],

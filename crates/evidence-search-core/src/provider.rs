@@ -702,15 +702,7 @@ impl ProviderRegistry {
             .policy
             .min_interval_ms
             .max(manifest.default_min_interval_ms);
-        let request_fingerprint = canonical_json(&serde_json::json!({
-            "provider_id": provider_id,
-            "provider_version": &manifest.version,
-            "runtime_version": env!("CARGO_PKG_VERSION"),
-            "strategy": &request.strategy,
-            "initial_cursor": &request.cursor,
-            "page_size": request.page_size,
-            "policy": &request.policy,
-        }));
+        let query_hash = source_request_digest(provider_id, &manifest.version, &request)?;
 
         let mut records = Vec::new();
         let mut visited_cursors = BTreeSet::new();
@@ -813,10 +805,6 @@ impl ProviderRegistry {
         }
 
         let executed_at = OffsetDateTime::now_utc().format(&Rfc3339)?;
-        let query_hash = {
-            let bytes = serde_json::to_vec(&request_fingerprint)?;
-            blake3::hash(&bytes).to_hex().to_string()
-        };
         let receipt_id = uuid::Uuid::now_v7().to_string();
         for record in &mut records {
             record.source_receipt_id.clone_from(&receipt_id);
@@ -1153,6 +1141,76 @@ fn canonical_digest<T: serde::Serialize>(value: &T) -> Result<String, ProviderEr
 /// Compute the canonical BLAKE3 digest used to bind a source receipt to its records.
 pub fn canonical_record_digest(records: &[BibliographicRecord]) -> Result<String, ProviderError> {
     canonical_digest(&records)
+}
+
+/// Recompute the exact request fingerprint used in a source receipt.
+///
+/// The caller supplies the original request (including its initial cursor)
+/// and the independently selected provider/version. This is a local digest,
+/// not authentication of the transport or approval of the search protocol.
+pub fn source_request_digest(
+    provider_id: &str,
+    provider_version: &str,
+    request: &SearchRequest,
+) -> Result<String, ProviderError> {
+    let fingerprint = canonical_json(&serde_json::json!({
+        "provider_id": provider_id,
+        "provider_version": provider_version,
+        "runtime_version": env!("CARGO_PKG_VERSION"),
+        "strategy": &request.strategy,
+        "initial_cursor": &request.cursor,
+        "page_size": request.page_size,
+        "policy": &request.policy,
+    }));
+    let bytes = serde_json::to_vec(&fingerprint)?;
+    Ok(blake3::hash(&bytes).to_hex().to_string())
+}
+
+/// Verify a source receipt against independently retained execution inputs
+/// and the complete, ordered normalized record sequence.
+///
+/// The digest is meaningful only for the same runtime version. This checks
+/// local consistency, not provider authenticity, recall or source rights.
+pub fn verify_source_receipt_inputs(
+    receipt: &SourceReceipt,
+    request: &SearchRequest,
+    provider_id: &str,
+    provider_version: &str,
+    records: &[BibliographicRecord],
+) -> Result<(), ProviderError> {
+    validate_request(request, &receipt.source_label)?;
+    receipt
+        .validate()
+        .map_err(|_| ProviderError::InvalidRequest("invalid source receipt".to_owned()))?;
+    if receipt.provider_id != provider_id
+        || receipt.provider_version != provider_version
+        || receipt.review_id != request.review_id
+        || receipt.run_id != request.run_id
+        || receipt.strategy_id != request.strategy.strategy_id
+        || receipt.compiler_version != request.strategy.compiler_version
+        || receipt.policy != request.policy
+        || receipt.query_hash != source_request_digest(provider_id, provider_version, request)?
+        || receipt.records_retrieved != usize_to_u64(records.len())
+        || receipt.records_retrieved > request.policy.max_records
+        || receipt.pages_retrieved > request.policy.max_pages
+        || receipt.result_digest != canonical_record_digest(records)?
+    {
+        return Err(ProviderError::InvalidRequest(
+            "retained request or record sequence does not match source receipt".to_owned(),
+        ));
+    }
+    let mut identities = BTreeSet::new();
+    for record in records {
+        if record.source_receipt_id != receipt.receipt_id
+            || record.validate().is_err()
+            || !identities.insert(&record.record_id)
+        {
+            return Err(ProviderError::InvalidRequest(
+                "retained record identity or receipt linkage is invalid".to_owned(),
+            ));
+        }
+    }
+    Ok(())
 }
 
 fn validate_cache_namespace(namespace: String) -> Result<String, ProviderError> {
@@ -1929,6 +1987,40 @@ mod tests {
             assert_eq!(replay.receipt.cache_hits, 1);
             assert_eq!(replay.receipt.execution_mode, "replay");
         }
+    }
+
+    #[tokio::test]
+    async fn receipt_inputs_bind_original_request_and_ordered_records() -> Result<(), ProviderError>
+    {
+        let mut registry = ProviderRegistry::new();
+        registry.register(Arc::new(RecordFixture))?;
+        let original = request();
+        let result = registry
+            .execute("empty", original.clone(), "fixture")
+            .await?;
+        verify_source_receipt_inputs(&result.receipt, &original, "empty", "1", &result.records)?;
+        let mut changed = original.clone();
+        changed.strategy.query.push_str(" changed");
+        assert!(
+            verify_source_receipt_inputs(&result.receipt, &changed, "empty", "1", &result.records)
+                .is_err()
+        );
+        assert!(
+            verify_source_receipt_inputs(&result.receipt, &original, "empty", "2", &result.records)
+                .is_err()
+        );
+        let mut records = result.records.clone();
+        if let Some(record) = records.first_mut() {
+            record.title.push_str(" changed");
+        }
+        assert!(
+            verify_source_receipt_inputs(&result.receipt, &original, "empty", "1", &records)
+                .is_err()
+        );
+        assert!(
+            verify_source_receipt_inputs(&result.receipt, &original, "empty", "1", &[]).is_err()
+        );
+        Ok(())
     }
 
     #[tokio::test]

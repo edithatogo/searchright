@@ -64,19 +64,30 @@ screening authority, execution receipts or methodological certification.
 The advertised output schemas are generated at server construction from
 `contracts/interface-catalog.json`. Object outputs carry properties and
 required fields; array outputs carry item schemas; shared wire contracts embed
-their canonical JSON Schema files. A unit test fails if any of the 35 current-era tools
+their canonical JSON Schema files. A unit test fails if any of the 36 current-era tools
 regresses to a root-only schema. The smoke harness validates invoked tools'
 `structuredContent` against the advertised `outputSchema`; its
 `--strict-schemas` flag is the transcript gate for rejecting trivial schemas.
 The Track 10 official-client harness launches the actual `searchright-mcp`
-binary over child-process stdio for both supported eras. It invokes all 35
-current-era tools and the 31 backwards-compatible previous-era tools with
-deterministic valid arguments, exercises all seven `generate_prisma`
+binary over child-process stdio for both supported eras. It checks all 36
+current-era tools and the 32 backwards-compatible previous-era tools, invokes
+the tools admitted by each authority profile with deterministic valid arguments,
+exercises all seven `generate_prisma`
 success variants, and independently validates every observed
 `structuredContent` value against the `outputSchema` received through
 `tools/list`. Governed failures remain `isError` responses without successful
 structured content. The receipt records official `rmcp` 3.1.2 evidence; it
 does not claim interoperability with unrelated third-party client libraries.
+
+The read-only `verify_source_evidence` tool accepts retained Europe PMC evidence
+as JSON in its `document` argument, with a 64 MiB limit before parsing. It calls
+the same facade as `report verify-source-evidence`, including the 64-page and
+16 MiB retained-byte limits and original request policy. Its closed output
+contract always reports `transport_authenticated: false` and
+`verification_scope: local_request_response_record_binding`. Both client eras
+exercise a successful synthetic input and reject changed normalized records
+even when the separate receipt digest has been recomputed. These are local
+derivation checks, not live capture, certificate or notary authentication.
 
 Run and record the official-client evidence only from a clean tracked tree:
 
@@ -113,7 +124,7 @@ python scripts/mcp_smoke.py --protocol-version 2025-11-25 --receipt verification
 The current `2026-07-28` transcript asserts:
 
 - `server/discover` handshake support;
-- interface-catalogue parity for all 35 current-era tools;
+- interface-catalogue parity for all 36 current-era tools;
 - deterministic tool ordering;
 - input and output schema advertisement;
 - catalogue-derived effect and authority annotations;
@@ -126,7 +137,7 @@ The current `2026-07-28` transcript asserts:
 The previous `2025-11-25` transcript asserts:
 
 - `initialize` plus `notifications/initialized` handshake support;
-- interface-catalogue parity for all 31 backwards-compatible tools;
+- interface-catalogue parity for all 32 backwards-compatible tools;
 - deterministic tool ordering;
 - input and output schema advertisement;
 - governed annotations for the backwards-compatible surface;
