@@ -1302,7 +1302,7 @@
       "version": "29eef336d9b2848a0b548edc03f92a220660cdb8"
     },
     {
-      "bom-ref": "github-action:edithatogo/repository-standards/.github/actions/privacy-secrets@17e441519f221e5458395edf72473092dd42c6c0",
+      "bom-ref": "github-action:edithatogo/repository-standards/.github/actions/privacy-secrets@15ec5996e45710bc0d22649b492fb1f7870cff93",
       "name": "edithatogo/repository-standards/.github/actions/privacy-secrets",
       "properties": [
         {
@@ -1311,7 +1311,7 @@
         }
       ],
       "type": "application",
-      "version": "17e441519f221e5458395edf72473092dd42c6c0"
+      "version": "15ec5996e45710bc0d22649b492fb1f7870cff93"
     },
     {
       "bom-ref": "github-action:fair-software/howfairis-github-action@4c11146488125aa6e1531184eed51d781bcd5871",
@@ -1804,7 +1804,7 @@
       }
     ]
   },
-  "serialNumber": "urn:uuid:3e13270c-d9e7-532a-a04b-1ececb9b738f",
+  "serialNumber": "urn:uuid:6e7a49da-31bd-5379-b9a2-ef6ae044799e",
   "specVersion": "1.6",
   "version": 1
 }
