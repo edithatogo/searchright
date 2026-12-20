@@ -194,3 +194,8 @@ Focused independent reviews covered source semantics, bounded projection and
 receiving compatibility. They are agent reviews, not independent institutions.
 Native Rust is unavailable in the local session; the actual hosted commands and
 results will be linked in the candidate PR before code acceptance.
+
+The active receiving candidate is [PR868](https://github.com/edithatogo/searchright/pull/868).
+Its initial source commit is `ffe778da93ec9030f816265c50740384c95ec517`;
+subsequent review repairs remain in that same candidate. The exact current-head
+CI and live replay, rather than this source note, determine acceptance.
