@@ -46,7 +46,7 @@
       "passport": "integration/passports/standards-check-reporting-packs.json"
     },
     {
-      "repository": "edithatogo/synergy-dataset",
+      "repository": "asreview/synergy-dataset",
       "revision": "dc2dadfdbb98eb1b4259604789abd640aa3b693e",
       "default_branch": "master",
       "passport": "integration/passports/synergy-screening-benchmark.json"
