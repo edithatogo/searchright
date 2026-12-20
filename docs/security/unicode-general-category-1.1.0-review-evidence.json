@@ -1,0 +1,225 @@
+{
+  "schema_version": 1,
+  "review_date": "2026-12-16",
+  "reviewer": "OpenAI ChatGPT coding agent",
+  "review_kind": "AI-assisted full exact source review; not independent human certification",
+  "receiving_base_commit": "3709e7b03f5485bc0d49b5fccd908b6a85c46f3d",
+  "cargo_lock_sha256": "8bbb29a9386fc2bbd13a96197271e85552bb814b3e8f9da89ead7a6448387e85",
+  "crate": "unicode-general-category",
+  "version": "1.1.0",
+  "proposed_criterion": "safe-to-deploy",
+  "feature_scope": "No declared feature table, dependencies, build-dependencies or target-specific dependencies; complete published build script and library reviewed.",
+  "target_scope": "Runtime usize-index argument applies to targets with at least 32-bit usize; 16-bit portability is outside this deployment review.",
+  "upstream_commit": "cb2d8a62f035c33d6971b99322aae65f3cea7c88",
+  "preservation_note": "Temporary files were lost in an execution-environment reset. This receipt was reconstructed from observed tool output; the archive and two Unicode references were fetched again with identical hashes and the preserved checker rerun successfully.",
+  "source_and_reference_downloads": {
+    "reverified_utc": "2026-12-16T13:30:32.892571+00:00",
+    "downloads": [
+      {
+        "name": "unicode-general-category-1.1.0.crate",
+        "url": "https://static.crates.io/crates/unicode-general-category/unicode-general-category-1.1.0.crate",
+        "sha256": "0b993bddc193ae5bd0d623b49ec06ac3e9312875fdae725a975c51db1cc1677f",
+        "bytes": 36486
+      },
+      {
+        "name": "Unicode-16.0.0-DerivedGeneralCategory.txt",
+        "url": "https://www.unicode.org/Public/16.0.0/ucd/extracted/DerivedGeneralCategory.txt",
+        "sha256": "7676ab755a41ef82108460238569e60ad65c191ddafe61b36c6765ec1353f293",
+        "bytes": 274423
+      },
+      {
+        "name": "Unicode-16.0.0-PropertyValueAliases.txt",
+        "url": "https://www.unicode.org/Public/16.0.0/ucd/PropertyValueAliases.txt",
+        "sha256": "440fd3e5460b9bfe31da67b6f923992e1989d31fe2ed91e091c4b8f8e2620bf9",
+        "bytes": 80773
+      }
+    ]
+  },
+  "approved_peer_snapshots": {
+    "retrieved_utc": "2026-12-16T13:20:38.134504+00:00",
+    "imports_changed": false,
+    "snapshots": [
+      {
+        "peer": "bytecode-alliance",
+        "url": "https://raw.githubusercontent.com/bytecodealliance/wasmtime/main/supply-chain/audits.toml",
+        "sha256": "b4291a08f1c445ceca1e049157d6c1ab469db8784f03194d1d030336834522d2",
+        "bytes": 247249,
+        "exact_crate_audit_entries": 0
+      },
+      {
+        "peer": "embark-studios",
+        "url": "https://raw.githubusercontent.com/EmbarkStudios/rust-ecosystem/main/audits.toml",
+        "sha256": "c8d3cd352b3b8528e131054be3701357ec26495b1db7148896503a1c42ab9418",
+        "bytes": 51762,
+        "exact_crate_audit_entries": 0
+      },
+      {
+        "peer": "mozilla",
+        "url": "https://raw.githubusercontent.com/mozilla/supply-chain/main/audits.toml",
+        "sha256": "4640ff1cd3b16d6ddabbca0d8478a7a1c173a7a3b46ebda1877248e8a1339f77",
+        "bytes": 529363,
+        "exact_crate_audit_entries": 0
+      },
+      {
+        "peer": "zcash",
+        "url": "https://raw.githubusercontent.com/zcash/rust-ecosystem/main/supply-chain/audits.toml",
+        "sha256": "5bfd14f56029f30a8d4d8e0e9ea3c266eb75c4f805951562e0e66d238f0fe48f",
+        "bytes": 325712,
+        "exact_crate_audit_entries": 0
+      }
+    ]
+  },
+  "archive_inventory": [
+    {
+      "path": "unicode-general-category-1.1.0/.cargo_vcs_info.json",
+      "bytes": 94,
+      "lines": 6,
+      "sha256": "e68dfe117ea1f9afebe3d02abb164c502f5dbdbab2db88d4d706f8bf49d16c85"
+    },
+    {
+      "path": "unicode-general-category-1.1.0/.github/workflows/ci.yml",
+      "bytes": 604,
+      "lines": 27,
+      "sha256": "d8425046917d2da8262124056fa918c848288524fa534509dfc4a98c68291355"
+    },
+    {
+      "path": "unicode-general-category-1.1.0/.gitignore",
+      "bytes": 30,
+      "lines": 3,
+      "sha256": "6b937008e0a58a438c32574627db6961a4d2aff4bf5c703d4e45cb56ef3b168a"
+    },
+    {
+      "path": "unicode-general-category-1.1.0/Cargo.lock",
+      "bytes": 168,
+      "lines": 7,
+      "sha256": "1b1c39a1e3084a55e795f5b3dd7ee770808e3367a74491a03a1393a6fe9929b6"
+    },
+    {
+      "path": "unicode-general-category-1.1.0/Cargo.toml",
+      "bytes": 1210,
+      "lines": 41,
+      "sha256": "e1c3cf7b47f6ecd29d83ed6dd6f2953df059603fb91e564619076ccad08f5331"
+    },
+    {
+      "path": "unicode-general-category-1.1.0/Cargo.toml.orig",
+      "bytes": 555,
+      "lines": 18,
+      "sha256": "1a6929e005e17736774751c6e93e937ad4c784c49f5bbff7869cb2aa2bdd29ab"
+    },
+    {
+      "path": "unicode-general-category-1.1.0/LICENSE",
+      "bytes": 11357,
+      "lines": 201,
+      "sha256": "b40930bbcf80744c86c46a12bc9da056641d722716c378f5659b9e555ef833e1"
+    },
+    {
+      "path": "unicode-general-category-1.1.0/Makefile",
+      "bytes": 145,
+      "lines": 9,
+      "sha256": "5da891dfc50798f687d4fd7548468e206717641200170298d2a11f184b3cb957"
+    },
+    {
+      "path": "unicode-general-category-1.1.0/README.md",
+      "bytes": 2133,
+      "lines": 51,
+      "sha256": "e128f341c11f06b8b070219a357545e1fcc23b575f26ec6603dd25659a4d3231"
+    },
+    {
+      "path": "unicode-general-category-1.1.0/build.rs",
+      "bytes": 5861,
+      "lines": 201,
+      "sha256": "a877183b60fdc9846063f7ed5a1dc23f8ef26e1ff4994bc4cfc7418ddb4ec48e"
+    },
+    {
+      "path": "unicode-general-category-1.1.0/src/category.rs",
+      "bytes": 664,
+      "lines": 23,
+      "sha256": "36c97a1ecb03cd0ed6652c5b98e815b7b89c1c00b738dd8396c19ff7dad0cd2d"
+    },
+    {
+      "path": "unicode-general-category-1.1.0/src/lib.rs",
+      "bytes": 3030,
+      "lines": 79,
+      "sha256": "453b676d79102ac764a4a5115d80702203a4641fed9d2572fe30c82a64d265cc"
+    },
+    {
+      "path": "unicode-general-category-1.1.0/src/tables.rs",
+      "bytes": 210035,
+      "lines": 4145,
+      "sha256": "9a06bcac89a552d169aec1411438ab948391a218cbfef8c71bf186cd39ec5268"
+    }
+  ],
+  "upstream_file_matches": [
+    {
+      "packaged_path": "build.rs",
+      "upstream_url": "https://raw.githubusercontent.com/yeslogic/unicode-general-category/cb2d8a62f035c33d6971b99322aae65f3cea7c88/build.rs",
+      "sha256": "a877183b60fdc9846063f7ed5a1dc23f8ef26e1ff4994bc4cfc7418ddb4ec48e",
+      "bytes": 5861,
+      "byte_for_byte_match": true
+    },
+    {
+      "packaged_path": "src/category.rs",
+      "upstream_url": "https://raw.githubusercontent.com/yeslogic/unicode-general-category/cb2d8a62f035c33d6971b99322aae65f3cea7c88/src/category.rs",
+      "sha256": "36c97a1ecb03cd0ed6652c5b98e815b7b89c1c00b738dd8396c19ff7dad0cd2d",
+      "bytes": 664,
+      "byte_for_byte_match": true
+    },
+    {
+      "packaged_path": "src/lib.rs",
+      "upstream_url": "https://raw.githubusercontent.com/yeslogic/unicode-general-category/cb2d8a62f035c33d6971b99322aae65f3cea7c88/src/lib.rs",
+      "sha256": "453b676d79102ac764a4a5115d80702203a4641fed9d2572fe30c82a64d265cc",
+      "bytes": 3030,
+      "byte_for_byte_match": true
+    },
+    {
+      "packaged_path": "src/tables.rs",
+      "upstream_url": "https://raw.githubusercontent.com/yeslogic/unicode-general-category/cb2d8a62f035c33d6971b99322aae65f3cea7c88/src/tables.rs",
+      "sha256": "9a06bcac89a552d169aec1411438ab948391a218cbfef8c71bf186cd39ec5268",
+      "bytes": 210035,
+      "byte_for_byte_match": true
+    },
+    {
+      "packaged_path": "Cargo.toml.orig",
+      "upstream_url": "https://raw.githubusercontent.com/yeslogic/unicode-general-category/cb2d8a62f035c33d6971b99322aae65f3cea7c88/Cargo.toml",
+      "sha256": "1a6929e005e17736774751c6e93e937ad4c784c49f5bbff7869cb2aa2bdd29ab",
+      "bytes": 555,
+      "byte_for_byte_match": true
+    }
+  ],
+  "licence_identities": {
+    "package_declaration": "Apache-2.0",
+    "package_licence_sha256": "b40930bbcf80744c86c46a12bc9da056641d722716c378f5659b9e555ef833e1",
+    "unicode_reference_licence": {
+      "url": "https://www.unicode.org/license.txt",
+      "observed_title": "UNICODE LICENSE V3",
+      "sha256": "e7a93b009565cfce55919a381437ac4db883e9da2126fa28b91d12732bc53d96",
+      "bytes": 1995
+    },
+    "legal_clearance_claimed": false
+  },
+  "data_and_model_check": {
+    "checker": "docs/security/unicode-general-category-1.1.0-review-check.py",
+    "checker_sha256": "4c261d196a86efbb355af578a71e1d4c5b7421537e57cfd6069988bf907dbe9b",
+    "command": "python docs/security/unicode-general-category-1.1.0-review-check.py /path/to/downloaded-artifacts",
+    "reverified_utc": "2026-12-16T13:30:32.892571+00:00",
+    "exit_code": 0,
+    "result": {
+      "archive_members": 13,
+      "categories": 30,
+      "crate_ranges": 4099,
+      "reference_ranges": 4099,
+      "codepoints_checked": 1114112,
+      "valid_scalars_checked": 1112064,
+      "block_size": 256,
+      "block_offset_count": 4352,
+      "unique_blocks": 163,
+      "category_entries": 41728,
+      "maximum_block_offset": 41472,
+      "maximum_category_index": 41727,
+      "status": "all data and model bounds checks passed",
+      "native_rust_execution": false
+    }
+  },
+  "native_cargo_vet_validation": "Pending receiving repository check; no native command executed in this source-review batch.",
+  "scope_limit": "Only this exact crate. No import, publisher trust, exemption, historical root, lockfile or dependency change."
+}
