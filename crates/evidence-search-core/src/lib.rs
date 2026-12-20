@@ -3,12 +3,15 @@
 #![forbid(unsafe_code)]
 
 mod audit;
+mod bdd;
 mod compiler;
+mod equivalence;
 mod native;
 mod provider;
 
 pub use audit::{AuditError, AuditLedger, AuditVerification, verify_event_integrity};
 pub use compiler::{COMPILER_VERSION, CompileError, QueryCompiler};
+pub use equivalence::{QueryEquivalenceBudget, QueryEquivalenceError, analyze_query_equivalence};
 pub use native::{NATIVE_PARSER_VERSION, parse_native_semantic_strategy, parse_native_strategy};
 pub use provider::{
     CachedProviderPage, ExecutionResult, MemoryPageCache, PageCache, PageExecutionContext,
