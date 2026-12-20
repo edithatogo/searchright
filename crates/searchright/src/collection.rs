@@ -772,7 +772,11 @@ mod failure_tests {
                 json!("Text"),
                 "identity.resource_type",
             ),
-            ("/data/0/attributes/state", json!("registered"), "identity.state"),
+            (
+                "/data/0/attributes/state",
+                json!("registered"),
+                "identity.state",
+            ),
             ("/data/0/attributes/titles/0/title", json!(null), "title"),
             ("/data/0/attributes/titles/0/title", json!(" "), "title"),
             (
@@ -807,13 +811,17 @@ mod failure_tests {
             ),
         ] {
             let mut invalid = payload.clone();
-            *invalid.pointer_mut(pointer).ok_or("missing fixture field")? = value;
+            *invalid
+                .pointer_mut(pointer)
+                .ok_or("missing fixture field")? = value;
             check(&invalid, expected)?;
         }
 
         let mut invalid = payload.clone();
         for pointer in ["/data/0/id", "/data/0/attributes/doi"] {
-            *invalid.pointer_mut(pointer).ok_or("missing fixture field")? = json!("private-marker");
+            *invalid
+                .pointer_mut(pointer)
+                .ok_or("missing fixture field")? = json!("private-marker");
         }
         check(&invalid, "identity.doi_format")?;
 
@@ -824,7 +832,9 @@ mod failure_tests {
             .and_then(serde_json::Value::as_array_mut)
             .ok_or("missing rows")?
             .push(row);
-        *duplicate.pointer_mut("/meta/total").ok_or("missing total")? = json!(2);
+        *duplicate
+            .pointer_mut("/meta/total")
+            .ok_or("missing total")? = json!(2);
         check(&duplicate, "identity.duplicate")?;
 
         let mut beyond_limit = payload.clone();

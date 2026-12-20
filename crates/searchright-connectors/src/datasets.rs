@@ -246,7 +246,10 @@ pub fn parse_datacite_page(
             return Err(malformed("datacite", "invalid DataCite row type"));
         }
         if attributes.get("doi").and_then(Value::as_str) != Some(id) {
-            return Err(malformed("datacite", "DataCite DOI does not match record ID"));
+            return Err(malformed(
+                "datacite",
+                "DataCite DOI does not match record ID",
+            ));
         }
         if !id.starts_with("10.") || !id.contains('/') {
             return Err(malformed("datacite", "invalid DataCite DOI shape"));

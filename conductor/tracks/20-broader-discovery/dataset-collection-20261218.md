@@ -312,3 +312,40 @@ never export source identifiers or text. Regressions exercise each category,
 unchanged optional-null acceptance, text limits and malformed relationship
 entries beyond the retained prefix. Replay the original manifest again before
 inferring a source cause or making a semantic repair.
+
+### Native diagnostic execution and retained operational hold
+
+At `6ff3147612fd0f7605726679316986dc5c921386`,
+[qualification 50655195135](https://github.com/edithatogo/searchright/actions/runs/50655195135)
+passed 105 connector tests (one opt-in live test ignored) and 27 facade
+library/integration tests, including the field-specific diagnostic controls.
+The source-manifest/static check passed. Native
+[formatter job 156305432180](https://github.com/edithatogo/searchright/actions/runs/50655195111/job/156305432180)
+requested five whitespace hunks across the facade tests and one parser return;
+apply its exact output and requalify. No validation predicate changes.
+
+The live job tested merge `fd0292628b9262b481f4e8dc65b2721972c4e386`,
+with the same tree as the authored head. The original DataCite assertion
+reported `invalid_response.datacite.related_identifier.identifier`.
+This establishes the failing field category, not its value, record position
+or per-query attribution: that assertion did not print the request ID.
+Both smaller-page queries again passed the positive complete-or-partial
+assertion; exact counts were not printed and are not inferred from a prior
+run. The strict OmicsDI count-7/offset-2/requested-2/returned-0 failure remains.
+
+Diagnostic artifact 17378395486 reports 1,413 bytes and SHA-256
+`cf8dd6a67a297c84252830f041d35ebf30f79459659d6d3a22e2926f28716f2b`.
+The API and upload log agree; the offline workspace prevented independent
+ZIP inspection, so this is reported-digest corroboration only. The workflow
+now also prints its already validated, fixed redacted diagnostic projection
+to the job log. The same artifact is retained. No raw response, dataset row,
+source identifier, contact or arbitrary error text is added to logging.
+
+The existing Security workflow, ID 332018446, reports
+`disabled_manually`. Required Rust supply-chain and Workflow policy checks
+therefore did not start for the new heads. Existing owner PR876 touches that
+workflow; this continuation does not change its code, ownership, protection
+rules or selected merge method. Operational re-enablement and fresh current-
+candidate checks remain required before protected receiving. Old-head passes
+cannot substitute for the absent new-head checks. The consumer producer pin
+and the original collection manifest remain unchanged.

@@ -326,6 +326,8 @@ jobs:
           Path(os.environ["RUNNER_TEMP"], "held-query-diagnostics.json").write_text(
               json.dumps(report, indent=2) + "\n"
           )
+          # The same fixed, redacted projection is readable through job-log APIs.
+          print(json.dumps(report, sort_keys=True))
           PY
       - name: Retain redacted held-query outcomes and exact input manifest
         if: >-
