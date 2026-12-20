@@ -204,10 +204,22 @@ CI and live replay, rather than this source note, determine acceptance.
 
 The first native macOS execution at candidate
 `a23f03b7164dedee191cef63ee20d32c0c8845d7`,
-[CI50575666289 job156057375424](https://github.com/edithatogo/searchright/actions/runs/50575666289/job/156057375424),
+[CI 50575666289 job 156057375424](https://github.com/edithatogo/searchright/actions/runs/50575666289/job/156057375424),
 failed `cargo fmt --all -- --check`. Its pinned formatter requested four diff
 hunks across the facade tests and DataCite parser. Apply those exact whitespace
 changes and regenerate the corresponding source-manifest entries; no parser,
 budget or source-query behavior changes. This failed attempt remains retained.
 The earlier privacy workflow passed; fresh native and source qualification are
 required for the repaired candidate.
+
+### Native lint finding and repair
+
+At `f496a7482ccd0265487ac5d0b59e23b89e36f047`,
+[native macOS job 156061282331](https://github.com/edithatogo/searchright/actions/runs/50576922766/job/156061282331)
+passed formatting, then `cargo clippy --workspace --all-targets --all-features -- -D warnings`
+rejected six unchecked JSON accesses in the new facade unit tests.
+Replace those reads with `get` and those mutations with checked object access
+and `insert`. Keep the existing lint policy unchanged. These are test repairs;
+the producer/parser behavior and reviewed source boundaries are unchanged.
+The earlier formatting failure and this lint failure remain retained, and the
+repaired candidate requires fresh native and source execution.

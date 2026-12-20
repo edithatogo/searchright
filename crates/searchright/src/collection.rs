@@ -626,10 +626,13 @@ mod failure_tests {
         let page = parse_datacite_page(&payload, &request)?;
         let record = page.records.first().ok_or("missing projected dataset")?;
         assert!(public_metadata(record, "datacite"));
-        assert_eq!(record.provider_metadata["related_identifiers_total"], 129);
         assert_eq!(
-            record.provider_metadata["related_identifiers_truncated"],
-            true
+            record.provider_metadata.get("related_identifiers_total"),
+            Some(&json!(129))
+        );
+        assert_eq!(
+            record.provider_metadata.get("related_identifiers_truncated"),
+            Some(&json!(true))
         );
         for (key, value) in [
             ("related_identifiers_total", json!(true)),
@@ -641,7 +644,11 @@ mod failure_tests {
             ("related_identifiers", json!([])),
         ] {
             let mut invalid = record.clone();
-            invalid.provider_metadata[key] = value;
+            let metadata = invalid
+                .provider_metadata
+                .as_object_mut()
+                .ok_or("metadata is not an object")?;
+            metadata.insert(key.to_owned(), value);
             assert!(!public_metadata(&invalid, "datacite"));
         }
         for field in ["related_identifiers_total", "related_identifiers_truncated"] {
@@ -672,9 +679,13 @@ mod failure_tests {
         .records
         .pop()
         .ok_or("missing OmicsDI record")?;
-        omics.provider_metadata["related_identifiers"] = json!([]);
-        omics.provider_metadata["related_identifiers_total"] = json!(0);
-        omics.provider_metadata["related_identifiers_truncated"] = json!(false);
+        let metadata = omics
+            .provider_metadata
+            .as_object_mut()
+            .ok_or("metadata is not an object")?;
+        metadata.insert("related_identifiers".to_owned(), json!([]));
+        metadata.insert("related_identifiers_total".to_owned(), json!(0));
+        metadata.insert("related_identifiers_truncated".to_owned(), json!(false));
         assert!(!public_metadata(&omics, "omicsdi"));
         Ok(())
     }

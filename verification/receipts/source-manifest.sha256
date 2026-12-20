@@ -897,7 +897,7 @@ ce54b8e9cf387d136a9229056431de0a7086a35d353cafc615908631f5e8112f  ./conductor/tr
 39d6dc1026431c7ef72756c515a6ab3e9b5dfcb154e94c690a8e1b6235cfa638  ./conductor/tracks/19-registries-publication/plan.md
 af180e208a77ca003564805768a79bf49485d19ea4d2282afcc4cab72ed88aae  ./conductor/tracks/19-registries-publication/spec.md
 ef086f3dd0cd9b46fc94a31f9a96853794dead57ce7272a4cda08c85d45bdcc6  ./conductor/tracks/19-registries-publication/traceability.json
-e57b0b3107714763dba605b9f9886a54583c3d00251f755767658d40af2cf7f6  ./conductor/tracks/20-broader-discovery/dataset-collection-20261218.md
+debd1042ac9af409fddffbe1830a7bc14748ecf784d1e2cfb1bf51f32adb64ed  ./conductor/tracks/20-broader-discovery/dataset-collection-20261218.md
 fb02fc4c37f9aa255bc82fa94089eefabe9188b86dbe9cede7db06f543952dce  ./conductor/tracks/20-broader-discovery/evidence.json
 9c230be779f7de647fa1493515800c1c1e779a705aa04483ff581e726449c311  ./conductor/tracks/20-broader-discovery/metadata.json
 afabc1641255a52e0c578fc3023b381ab154dd0aa56ba7c852f00e9f6ad8b035  ./conductor/tracks/20-broader-discovery/plan.md
@@ -1427,7 +1427,7 @@ ef486c84fbb779cfe250d25ce7c0b70d83c9fdf13cddbd3032fbeae4e3ace101  ./crates/searc
 3ceda4ebe0180c192ca550bca9346a55af7fb75af1673d950b6204b8f25dc1a6  ./crates/searchright-validation/tests/assessment_gates.rs
 0835d72d1e2edf1b0673b504a3cd00907e07f8356be18a31663aadd0a5e3c8df  ./crates/searchright/Cargo.toml
 d594d6f38cfe7dca9b4fb86768f18ea5a909e89437149ec6f2e9b654e6928b33  ./crates/searchright/src/authority.rs
-9ed03564c5a89280e6ff1aaf73dbb277f54f96b9888ee3c35c6db572ada5c3c7  ./crates/searchright/src/collection.rs
+8809fed03e7374798eb29726efa90f70afec73d2b3ded268837c574dc0b55918  ./crates/searchright/src/collection.rs
 819899e7e8302b578b75deb0d70a92b47b8181ed836be989080bd351e1584458  ./crates/searchright/src/engine.rs
 0b00ed9c91e996ddd57d58c04f716f3539267104504210ebde7d2e660a4ee183  ./crates/searchright/src/lib.rs
 53c9f603eab9134c8a41f06d3ae0f97119625f29788fe53e15f84fa68f1df0c0  ./crates/searchright/tests/dataset_collection.rs
