@@ -57,3 +57,19 @@ generated source inventories are checked separately during candidate admission.
 Full candidate verification and required hosted checks remain necessary. Static
 source qualification does not establish GitHub runner execution, producer
 services, reconciliation results, rollout, or merge success.
+
+## Rustdoc prerequisite integration
+
+An ordinary merge receives [PR 872](https://github.com/edithatogo/searchright/pull/872)
+at `6fd5371d308094ba70dc08118702a5748e9d79af`, qualified source tree
+`6e47c755b1c61e2ff8e0381b895cf60da7441399`, onto PR 869's reviewed reusable-policy
+tree `9237edc5c210154cc9bc851cef78e705ac75373f`. Both ancestries are retained.
+The only conflict was the generated source manifest, resolved by regeneration.
+
+The checker, its 24 regressions, the exact callee snapshot and qualification
+catalogue remain byte-identical. PR 869 receives the docs branch as its base so
+its reviewable diff remains the reusable-policy delivery unit. The inherited
+[rustdoc repair](rustdoc-output-collision-20261220.md) changes the complete
+verifier's documentation step; an earlier full-verifier result cannot qualify
+this merged candidate. Native rustdoc, complete verification and exact-head
+required hosted checks remain receiving gates.
