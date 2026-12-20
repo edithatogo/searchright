@@ -172,6 +172,26 @@
       "evidence_level": "static_verified"
     },
     {
+      "id": "dataset-collection",
+      "schema": "contracts/json-schema/dataset-collection.v1.schema.json",
+      "example": "contracts/examples/dataset-collection.v1.json",
+      "schema_id": "https://schemas.searchright.dev/dataset-collection.v1.schema.json",
+      "rust_type": "DatasetCollection",
+      "owner_track": "20",
+      "stability": "alpha",
+      "evidence_level": "static_verified"
+    },
+    {
+      "id": "dataset-collection-manifest",
+      "schema": "contracts/json-schema/dataset-collection-manifest.v1.schema.json",
+      "example": "contracts/examples/dataset-collection-manifest.v1.json",
+      "schema_id": "https://schemas.searchright.dev/dataset-collection-manifest.v1.schema.json",
+      "rust_type": "DatasetCollectionManifest",
+      "owner_track": "20",
+      "stability": "alpha",
+      "evidence_level": "static_verified"
+    },
+    {
       "id": "diagnostic",
       "schema": "contracts/json-schema/diagnostic.v1.schema.json",
       "example": "contracts/examples/diagnostic.yaml",

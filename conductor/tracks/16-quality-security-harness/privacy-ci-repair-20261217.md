@@ -33,9 +33,9 @@ Reports were temporary and access restricted; only safe finding identities and
 exit results were retained. This is source/scanner evidence, not a claim that
 the consumer's required hosted checks or dependency audit policy have passed.
 
-## Shared scanner follow-up
+## Shared scanner follow-up — 17 December checkpoint
 
-The independent shared Privacy workflow still pins
+The independent shared Privacy workflow then pinned
 `985503bc8eae58e7d6ef36a6e5427d0077e0193c`. Its full scan reported four
 nonsecret identities and 31 complete decimal fields from an intrinsically
 synthetic benchmark. Their exact source identities were independently reviewed
@@ -46,3 +46,32 @@ scan. The local fingerprints do not alter that trusted shared scanner.
 The outstanding dependency advisory and Cargo Vet governance gates remain in
 force. This repair does not claim a complete personal-data audit or resolve
 binary artifact inspection limitations.
+
+## Protected producer receiving — 20 December 2026
+
+The exact producer review is now received through
+[repository-standards PR 557](https://github.com/edithatogo/repository-standards/pull/557)
+at `17e441519f221e5458395edf72473092dd42c6c0`. The final producer head
+`047bf0a4da50747604ca283a1f922c388c077e34` and receiving revision have
+the same source tree. The receiving
+[policy gate](https://github.com/edithatogo/repository-standards/actions/runs/50273683346/job/155062125119)
+passed 264 modules and 3,345 tests with zero failures or errors and 75 explicit
+skips. The actual [native behavioral job](https://github.com/edithatogo/repository-standards/actions/runs/50273683134/job/155062124744)
+passed all 82 privacy and 47 secret
+regressions; its seven SearchRight cases ran without skips. The composite
+action canary and both CodeQL analyses also passed.
+
+This consumer now pins that immutable receiving revision. Its existing action
+inputs remain compatible; the producer installs its own isolated Python 3.15.2
+runtime. Exactly four historical nonsecret identities and 31 synthetic numeric
+spans are reviewed. Earlier registry entries, scanner rules, severity, current
+content and staged-mode enforcement remain intact.
+
+The consumer branch receives current main
+`b3a0435d45fcb8d0268bf3a2c4b71e0c5fd7e593` through an ordinary merge.
+That includes the separately qualified dependency repair in PR 846. The source
+SBOM and source hash inventory are regenerated for the changed action pin.
+Current receiving qualification remains required: the historical local full scan
+is not a scan of this new source. The workflow-dispatch path performs a complete
+history and tracked-text scan; its actual result, exact source and any advisory
+or binary-coverage limits must be retained before claiming receiving success.
