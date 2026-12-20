@@ -33,7 +33,7 @@ else
   cargo test --workspace --all-features --locked
 fi
 cargo test --workspace --all-features --doc --locked
-cargo doc --workspace --all-features --no-deps --locked
+python3 scripts/build_rust_docs.py
 cargo deny check
 if cargo machete --version >/dev/null 2>&1; then
   cargo machete

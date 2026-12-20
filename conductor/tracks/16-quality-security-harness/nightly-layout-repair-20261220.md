@@ -60,3 +60,19 @@ spelling change, retaining 24-byte whole-type sizes. Earlier failure and review
 evidence remains above; the fork review binds the new source hash. New-head
 pinned/native, full Nightly, complete verification and receiving checks remain
 required. No mutation run was cancelled, restarted or treated as a pass.
+
+## Rustdoc prerequisite reception
+
+An ordinary merge receives [PR 872](https://github.com/edithatogo/searchright/pull/872)
+at `6fd5371d308094ba70dc08118702a5748e9d79af`, source tree
+`6e47c755b1c61e2ff8e0381b895cf60da7441399`, onto the corrected Nightly tree
+`3d8a8c2df7b42a9fec2669e9bcdb272b1daec18c`. Both ancestries are retained.
+The merge applied without conflicts; the source manifest is regenerated natively.
+
+The Nightly workflow, mutation validator and its tests, corrected CST source and
+fork review remain byte-identical. The inherited rustdoc repair changes the
+shared CI and complete-verifier documentation step. Its docs branch becomes
+PR 864's base so the reviewable diff retains this Nightly delivery unit. Earlier
+full-verifier and native results remain historical; complete verification,
+pinned native rustdoc, exact-head required checks and complete mutation evidence
+remain receiving gates for the merged candidate.
