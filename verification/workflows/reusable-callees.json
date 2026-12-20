@@ -1,0 +1,18 @@
+{
+  "schema_version": "org.searchright.reusable-workflow-qualifications.v1",
+  "qualifications": [
+    {
+      "uses": "edithatogo/repository-standards/.github/workflows/reusable-merge-conflict-reconcile.yml@3723466f0686592669a08f1d5f0df8f0b5e0cfa0",
+      "source_snapshot": "verification/workflows/reusable-merge-conflict-reconcile-3723466.yml.txt",
+      "source_sha256": "742ec8df3eca6ccb9685eab3995240d61cd003f0597d277c05e56e9ebff90653",
+      "source_git_blob_sha1": "d63877df190fcf1fc0ab3e91d91c70144d552582",
+      "maximum_timeout_minutes": 12,
+      "expected_job_timeouts": {
+        "reconcile": 12
+      },
+      "fixed_inputs": {
+        "standards_revision": "3723466f0686592669a08f1d5f0df8f0b5e0cfa0"
+      }
+    }
+  ]
+}
