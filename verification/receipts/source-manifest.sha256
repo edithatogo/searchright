@@ -1290,7 +1290,7 @@ d4fce610b9b698c766ab0060c778b208f03759a2d466cf321360e03a05e18825  ./crates/searc
 7aa3bb62274ac7a124db022e8b2dd4e1a572680c2f0359a8f2e4e2b2f4ea4736  ./crates/searchright-connectors/Cargo.toml
 b503f92bf185ad03e8a0d3144ccb3e64e31eb82e29f8e1ce31970a1a7237143a  ./crates/searchright-connectors/src/dataset_live.rs
 8a06bf3183d87333c7c37fec8d6d57e9e822f5e5b37c91f1b54bdc8e882f43dc  ./crates/searchright-connectors/src/dataset_orchestration_tests.rs
-ea59e58492590dee7e69d272aa04519b730e8db32884c58236e51359ee396f01  ./crates/searchright-connectors/src/datasets.rs
+f93e8d5ead2da3b0d7d6777287a6738824f616a1eb68c14977d8cd97b37f1d63  ./crates/searchright-connectors/src/datasets.rs
 4ea5396c6c7270456b312a20e71f5218b15239aad401d2a2868b3fa4e6c4e948  ./crates/searchright-connectors/src/efetch.rs
 a68e357e1cba7f4f370a11d6b182711ddba4e27eeaea180de1a8747c2cbf23da  ./crates/searchright-connectors/src/lib.rs
 950d07dd59b7ab5ed9103134655bc8ad55e527e348ad4359136a657d5b3f2308  ./crates/searchright-connectors/src/omicsdi.rs
@@ -1427,7 +1427,7 @@ ef486c84fbb779cfe250d25ce7c0b70d83c9fdf13cddbd3032fbeae4e3ace101  ./crates/searc
 3ceda4ebe0180c192ca550bca9346a55af7fb75af1673d950b6204b8f25dc1a6  ./crates/searchright-validation/tests/assessment_gates.rs
 0835d72d1e2edf1b0673b504a3cd00907e07f8356be18a31663aadd0a5e3c8df  ./crates/searchright/Cargo.toml
 d594d6f38cfe7dca9b4fb86768f18ea5a909e89437149ec6f2e9b654e6928b33  ./crates/searchright/src/authority.rs
-a3315584923b1203ca03f929dcf0399261159db00ad4091c3424cd04db27b1e5  ./crates/searchright/src/collection.rs
+ce93b6dcfde3c866d47c096e2bf7cc1100c4625096b49555b4a81989ab69fa07  ./crates/searchright/src/collection.rs
 819899e7e8302b578b75deb0d70a92b47b8181ed836be989080bd351e1584458  ./crates/searchright/src/engine.rs
 0b00ed9c91e996ddd57d58c04f716f3539267104504210ebde7d2e660a4ee183  ./crates/searchright/src/lib.rs
 53c9f603eab9134c8a41f06d3ae0f97119625f29788fe53e15f84fa68f1df0c0  ./crates/searchright/tests/dataset_collection.rs

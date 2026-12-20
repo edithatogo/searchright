@@ -157,9 +157,7 @@ fn string_field<'a>(
             ("datacite", "relatedIdentifierType") => {
                 "missing or malformed DataCite related identifier type"
             }
-            ("datacite", "relatedIdentifier") => {
-                "missing or malformed DataCite related identifier"
-            }
+            ("datacite", "relatedIdentifier") => "missing or malformed DataCite related identifier",
             _ => return error,
         };
         malformed(provider, message)

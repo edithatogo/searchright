@@ -326,14 +326,18 @@ fn malformed_failure_code(provider: &str, message: &str) -> &'static str {
         ("datacite", "DataCite DOI does not match record ID") => {
             "invalid_response.datacite.identity.doi_binding"
         }
-        ("datacite", "invalid DataCite DOI shape") => "invalid_response.datacite.identity.doi_format",
+        ("datacite", "invalid DataCite DOI shape") => {
+            "invalid_response.datacite.identity.doi_format"
+        }
         ("datacite", "duplicate DataCite DOI within page") => {
             "invalid_response.datacite.identity.duplicate"
         }
         ("datacite", "DataCite resource is not a Dataset") => {
             "invalid_response.datacite.identity.resource_type"
         }
-        ("datacite", "DataCite record is not Findable") => "invalid_response.datacite.identity.state",
+        ("datacite", "DataCite record is not Findable") => {
+            "invalid_response.datacite.identity.state"
+        }
         (
             "datacite",
             "invalid, duplicate or non-Findable dataset DOI"
@@ -739,20 +743,19 @@ mod failure_tests {
             }}],
             "links": {"next": null}
         });
-        let check = |value: &serde_json::Value,
-                     expected: &str|
-         -> Result<(), Box<dyn std::error::Error>> {
-            let error = parse_datacite_page(value, &request)
-                .err()
-                .ok_or("malformed synthetic source was accepted")?;
-            assert_eq!(
-                failure_code(&error),
-                format!("invalid_response.datacite.{expected}")
-            );
-            assert!(!error.to_string().contains("private-marker"));
-            assert!(!failure_code(&error).contains("private-marker"));
-            Ok(())
-        };
+        let check =
+            |value: &serde_json::Value, expected: &str| -> Result<(), Box<dyn std::error::Error>> {
+                let error = parse_datacite_page(value, &request)
+                    .err()
+                    .ok_or("malformed synthetic source was accepted")?;
+                assert_eq!(
+                    failure_code(&error),
+                    format!("invalid_response.datacite.{expected}")
+                );
+                assert!(!error.to_string().contains("private-marker"));
+                assert!(!failure_code(&error).contains("private-marker"));
+                Ok(())
+            };
         for (pointer, value, expected) in [
             ("/data/0/id", json!(null), "identity.id"),
             ("/data/0/id", json!(true), "identity.id"),
@@ -810,8 +813,7 @@ mod failure_tests {
 
         let mut invalid = payload.clone();
         for pointer in ["/data/0/id", "/data/0/attributes/doi"] {
-            *invalid.pointer_mut(pointer).ok_or("missing fixture field")? =
-                json!("private-marker");
+            *invalid.pointer_mut(pointer).ok_or("missing fixture field")? = json!("private-marker");
         }
         check(&invalid, "identity.doi_format")?;
 
