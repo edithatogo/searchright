@@ -75,3 +75,17 @@ Current receiving qualification remains required: the historical local full scan
 is not a scan of this new source. The workflow-dispatch path performs a complete
 history and tracked-text scan; its actual result, exact source and any advisory
 or binary-coverage limits must be retained before claiming receiving success.
+
+## Shared Rust documentation receiving — 20 December 2026
+
+This candidate receives the shared documentation repair in
+[PR 872](https://github.com/edithatogo/searchright/pull/872), published at
+`6fd5371d308094ba70dc08118702a5748e9d79af`, through an ordinary merge.
+The imported helper, regression tests, CI command and complete verifier command
+retain the shared parent's bytes and preserve both workspace and CLI rustdoc
+outputs. This integration keeps the qualified privacy producer pin and all three
+exact historical Gitleaks fingerprints unchanged.
+
+The source manifest is regenerated for the combined tree. Existing evidence
+remains tied to its original revision; native documentation, the complete
+verifier and required receiving checks remain pending for the new candidate.
