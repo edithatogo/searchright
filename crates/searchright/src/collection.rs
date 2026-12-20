@@ -318,13 +318,39 @@ fn malformed_failure_code(provider: &str, message: &str) -> &'static str {
             | "first DataCite page ended before its reported total"
             | "empty DataCite page before exhaustion",
         ) => "invalid_response.datacite.page_count",
+        ("datacite", "missing or malformed DataCite record ID") => {
+            "invalid_response.datacite.identity.id"
+        }
+        ("datacite", "missing DOI attributes") => "invalid_response.datacite.identity.attributes",
+        ("datacite", "invalid DataCite row type") => "invalid_response.datacite.identity.row_type",
+        ("datacite", "DataCite DOI does not match record ID") => {
+            "invalid_response.datacite.identity.doi_binding"
+        }
+        ("datacite", "invalid DataCite DOI shape") => "invalid_response.datacite.identity.doi_format",
+        ("datacite", "duplicate DataCite DOI within page") => {
+            "invalid_response.datacite.identity.duplicate"
+        }
+        ("datacite", "DataCite resource is not a Dataset") => {
+            "invalid_response.datacite.identity.resource_type"
+        }
+        ("datacite", "DataCite record is not Findable") => "invalid_response.datacite.identity.state",
         (
             "datacite",
-            "missing DOI attributes"
-            | "invalid, duplicate or non-Findable dataset DOI"
+            "invalid, duplicate or non-Findable dataset DOI"
             | "record identity is missing or malformed",
         ) => "invalid_response.datacite.identity",
-        ("datacite", "missing dataset title") => "invalid_response.datacite.title",
+        ("datacite", "missing dataset title" | "missing or malformed DataCite title") => {
+            "invalid_response.datacite.title"
+        }
+        ("datacite", "missing or malformed DataCite relation type") => {
+            "invalid_response.datacite.related_identifier.relation_type"
+        }
+        ("datacite", "missing or malformed DataCite related identifier type") => {
+            "invalid_response.datacite.related_identifier.identifier_type"
+        }
+        ("datacite", "missing or malformed DataCite related identifier") => {
+            "invalid_response.datacite.related_identifier.identifier"
+        }
         ("datacite", "invalid related identifier collection") => {
             "invalid_response.datacite.related_identifier"
         }
@@ -689,6 +715,140 @@ mod failure_tests {
         metadata.insert("related_identifiers_total".to_owned(), json!(0));
         metadata.insert("related_identifiers_truncated".to_owned(), json!(false));
         assert!(!public_metadata(&omics, "omicsdi"));
+        Ok(())
+    }
+
+    #[test]
+    fn datacite_identity_diagnostics_are_field_specific_and_redacted()
+    -> Result<(), Box<dyn std::error::Error>> {
+        let request = DataCiteRequest {
+            query: "synthetic".to_owned(),
+            cursor: None,
+            page_size: 2,
+        };
+        let payload = json!({
+            "meta": {"total": 1},
+            "data": [{"id": "10.1234/private-marker", "type": "dois", "attributes": {
+                "doi": "10.1234/private-marker", "state": "findable",
+                "types": {"resourceTypeGeneral": "Dataset"},
+                "titles": [{"title": "private-marker"}],
+                "relatedIdentifiers": [{
+                    "relationType": "HasPart", "relatedIdentifierType": "DOI",
+                    "relatedIdentifier": "10.1234/private-marker-part"
+                }]
+            }}],
+            "links": {"next": null}
+        });
+        let check = |value: &serde_json::Value,
+                     expected: &str|
+         -> Result<(), Box<dyn std::error::Error>> {
+            let error = parse_datacite_page(value, &request)
+                .err()
+                .ok_or("malformed synthetic source was accepted")?;
+            assert_eq!(
+                failure_code(&error),
+                format!("invalid_response.datacite.{expected}")
+            );
+            assert!(!error.to_string().contains("private-marker"));
+            assert!(!failure_code(&error).contains("private-marker"));
+            Ok(())
+        };
+        for (pointer, value, expected) in [
+            ("/data/0/id", json!(null), "identity.id"),
+            ("/data/0/id", json!(true), "identity.id"),
+            ("/data/0/id", json!(" "), "identity.id"),
+            ("/data/0/attributes", json!(null), "identity.attributes"),
+            ("/data/0/type", json!("unexpected"), "identity.row_type"),
+            (
+                "/data/0/attributes/doi",
+                json!("10.1234/other"),
+                "identity.doi_binding",
+            ),
+            (
+                "/data/0/attributes/types/resourceTypeGeneral",
+                json!("Text"),
+                "identity.resource_type",
+            ),
+            ("/data/0/attributes/state", json!("registered"), "identity.state"),
+            ("/data/0/attributes/titles/0/title", json!(null), "title"),
+            ("/data/0/attributes/titles/0/title", json!(" "), "title"),
+            (
+                "/data/0/attributes/relatedIdentifiers/0/relationType",
+                json!(null),
+                "related_identifier.relation_type",
+            ),
+            (
+                "/data/0/attributes/relatedIdentifiers/0/relatedIdentifierType",
+                json!(true),
+                "related_identifier.identifier_type",
+            ),
+            (
+                "/data/0/attributes/relatedIdentifiers/0/relatedIdentifier",
+                json!(true),
+                "related_identifier.identifier",
+            ),
+            (
+                "/data/0/attributes/relatedIdentifiers/0/relatedIdentifier",
+                json!(" "),
+                "related_identifier.identifier",
+            ),
+            (
+                "/data/0/attributes/titles/0/title",
+                json!("x".repeat(16_385)),
+                "metadata_text",
+            ),
+            (
+                "/data/0/attributes/titles/0/title",
+                json!("private-marker\u{0000}"),
+                "metadata_text",
+            ),
+        ] {
+            let mut invalid = payload.clone();
+            *invalid.pointer_mut(pointer).ok_or("missing fixture field")? = value;
+            check(&invalid, expected)?;
+        }
+
+        let mut invalid = payload.clone();
+        for pointer in ["/data/0/id", "/data/0/attributes/doi"] {
+            *invalid.pointer_mut(pointer).ok_or("missing fixture field")? =
+                json!("private-marker");
+        }
+        check(&invalid, "identity.doi_format")?;
+
+        let mut duplicate = payload.clone();
+        let row = duplicate.pointer("/data/0").ok_or("missing row")?.clone();
+        duplicate
+            .get_mut("data")
+            .and_then(serde_json::Value::as_array_mut)
+            .ok_or("missing rows")?
+            .push(row);
+        *duplicate.pointer_mut("/meta/total").ok_or("missing total")? = json!(2);
+        check(&duplicate, "identity.duplicate")?;
+
+        let mut beyond_limit = payload.clone();
+        let relation = payload
+            .pointer("/data/0/attributes/relatedIdentifiers/0")
+            .ok_or("missing relation")?
+            .clone();
+        let mut relations = vec![relation; 128];
+        relations.push(json!({
+            "relationType": "HasPart", "relatedIdentifierType": "DOI",
+            "relatedIdentifier": true
+        }));
+        *beyond_limit
+            .pointer_mut("/data/0/attributes/relatedIdentifiers")
+            .ok_or("missing relations")? = json!(relations);
+        check(&beyond_limit, "related_identifier.identifier")?;
+
+        let mut optional = payload;
+        let attributes = optional
+            .pointer_mut("/data/0/attributes")
+            .and_then(serde_json::Value::as_object_mut)
+            .ok_or("missing attributes")?;
+        for field in ["relatedIdentifiers", "version", "created", "updated"] {
+            attributes.insert(field.to_owned(), json!(null));
+        }
+        assert!(parse_datacite_page(&optional, &request).is_ok());
         Ok(())
     }
 

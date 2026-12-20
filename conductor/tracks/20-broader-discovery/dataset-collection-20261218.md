@@ -281,3 +281,34 @@ advanced remain recorded as cancellations, not passes.
 - [ ] Record original and smaller-page DataCite outcomes separately.
 - [ ] Adopt only the accepted producer/profile in the existing consumer package.
 - [ ] Verify the resulting exact-revision archive and retain unresolved holds.
+
+### Diagnostic comparison received; preserve original source holds
+
+Run [50653524265](https://github.com/edithatogo/searchright/actions/runs/50653524265)
+tested merge `50eb31c1d33b78c54b43c8bb7c9af49640fae835`, with the same tree
+as authored candidate `b1d36b2a16d7b7b5fc5de15a029744bf6f545b6e`.
+The regression job passed. The live job retained the strict OmicsDI failure
+and the failed original-profile DataCite assertion. Its separate smaller-page
+assertion passed: both DataCite comparisons returned 100 records as partial
+outcomes, with no reported relationship truncation. Fabry reported/retained
+104 relationships and Gaucher 213; these are query observations, not counts
+of unique datasets or participants. Artifact 17376823195 (1,414 bytes) was
+independently verified at SHA-256
+`6adf1ff7af42a4405260a7eea1e74f2cc7992327f26257e393ea7df56a1b0487`.
+
+All eight original requests failed: six OmicsDI page-count failures,
+DataCite Fabry `invalid_response.datacite.identity`, and DataCite Gaucher
+`budget_exceeded.response_bytes`. Failed counts remain absent. The original
+profile is not qualified by retrieving only the first 100 comparison records.
+No consumer query, page size, source ceiling or filtering decision changes.
+
+The Fabry code does not identify the failing source field: the shared text
+validator previously mapped missing/malformed record IDs, title text and
+three relationship fields to the same identity category. The combined row
+guard also collapsed row type, DOI binding/shape, duplicate, resource type and
+Findable state. Refine only fixed literal diagnostics, preserving the exact
+accepted/rejected values and guard order. Keep arbitrary messages generic and
+never export source identifiers or text. Regressions exercise each category,
+unchanged optional-null acceptance, text limits and malformed relationship
+entries beyond the retained prefix. Replay the original manifest again before
+inferring a source cause or making a semantic repair.

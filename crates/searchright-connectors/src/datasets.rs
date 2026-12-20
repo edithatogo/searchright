@@ -149,7 +149,21 @@ fn string_field<'a>(
     provider: &str,
     maximum: usize,
 ) -> Result<&'a str, ProviderError> {
-    let text = identity(value, field, provider)?;
+    let text = identity(value, field, provider).map_err(|error| {
+        let message = match (provider, field) {
+            ("datacite", "id") => "missing or malformed DataCite record ID",
+            ("datacite", "title") => "missing or malformed DataCite title",
+            ("datacite", "relationType") => "missing or malformed DataCite relation type",
+            ("datacite", "relatedIdentifierType") => {
+                "missing or malformed DataCite related identifier type"
+            }
+            ("datacite", "relatedIdentifier") => {
+                "missing or malformed DataCite related identifier"
+            }
+            _ => return error,
+        };
+        malformed(provider, message)
+    })?;
     if !bounded(text, maximum) {
         return Err(malformed(
             provider,
@@ -230,21 +244,27 @@ pub fn parse_datacite_page(
             .get("attributes")
             .filter(|value| value.is_object())
             .ok_or_else(|| malformed("datacite", "missing DOI attributes"))?;
-        if row.get("type").and_then(Value::as_str) != Some("dois")
-            || attributes.get("doi").and_then(Value::as_str) != Some(id)
-            || !id.starts_with("10.")
-            || !id.contains('/')
-            || !seen.insert(id)
-            || attributes
-                .pointer("/types/resourceTypeGeneral")
-                .and_then(Value::as_str)
-                != Some("Dataset")
-            || attributes.get("state").and_then(Value::as_str) != Some("findable")
+        if row.get("type").and_then(Value::as_str) != Some("dois") {
+            return Err(malformed("datacite", "invalid DataCite row type"));
+        }
+        if attributes.get("doi").and_then(Value::as_str) != Some(id) {
+            return Err(malformed("datacite", "DataCite DOI does not match record ID"));
+        }
+        if !id.starts_with("10.") || !id.contains('/') {
+            return Err(malformed("datacite", "invalid DataCite DOI shape"));
+        }
+        if !seen.insert(id) {
+            return Err(malformed("datacite", "duplicate DataCite DOI within page"));
+        }
+        if attributes
+            .pointer("/types/resourceTypeGeneral")
+            .and_then(Value::as_str)
+            != Some("Dataset")
         {
-            return Err(malformed(
-                "datacite",
-                "invalid, duplicate or non-Findable dataset DOI",
-            ));
+            return Err(malformed("datacite", "DataCite resource is not a Dataset"));
+        }
+        if attributes.get("state").and_then(Value::as_str) != Some("findable") {
+            return Err(malformed("datacite", "DataCite record is not Findable"));
         }
         let title_row = attributes
             .get("titles")
