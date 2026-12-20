@@ -1,12 +1,18 @@
-//! Stable, lossless CSL-JSON bibliography normalisation for downstream consumers.
+//! Stable CSL-JSON bibliography identity with explicit, non-lossy admission rules.
 //!
 //! This is a Searchright-scoped content identity, not RFC 8785/JCS and not a
 //! digest of source observations, rights or provenance sidecars. Those have
 //! separate immutable revisions in the search-run evidence manifest.
+//! Numeric values must be exact signed/unsigned 64-bit integer tokens. Fractional,
+//! exponent, negative-zero and out-of-range numeric tokens are refused instead
+//! of being rounded before hashing. Bibliographic string values are preserved.
 
 use std::collections::BTreeMap;
+use std::fmt;
 
-use serde_json::Value;
+use serde::de::{MapAccess, SeqAccess, Visitor};
+use serde::{Deserialize, Deserializer};
+use serde_json::{Map, Value};
 
 /// A canonically ordered CSL-JSON bibliography and its BLAKE3 content revision.
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -20,7 +26,7 @@ pub struct CslBibliography {
 /// Failure to construct an unambiguous canonical bibliography.
 #[derive(Debug, thiserror::Error)]
 pub enum CslCorpusError {
-    /// Malformed JSON.
+    /// Malformed JSON or input outside the unambiguous identity profile.
     #[error(transparent)]
     Json(#[from] serde_json::Error),
     /// Root must be an array.
@@ -43,11 +49,13 @@ pub enum CslCorpusError {
 /// Construct a stable, non-destructive bibliography projection from CSL-JSON.
 ///
 /// The output is independent of JSON object key order and record order. This
-/// function checks the reference identity boundary; full CSL schema conformance
+/// function rejects duplicate JSON members at every nesting level before any
+/// field can be overwritten, and refuses numbers outside the exact integer
+/// profile. It checks the reference identity boundary; full CSL schema conformance
 /// is deliberately delegated to a pinned upstream CSL schema validator.
 /// It does not create source identifiers, merge records or discard extra fields.
 pub fn canonical_csl_bibliography(input: &str) -> Result<CslBibliography, CslCorpusError> {
-    let mut document: Value = serde_json::from_str(input)?;
+    let StrictJson(mut document) = serde_json::from_str(input)?;
     document.sort_all_objects();
     let Value::Array(items) = document else {
         return Err(CslCorpusError::NotArray);
@@ -85,6 +93,79 @@ pub fn canonical_csl_bibliography(input: &str) -> Result<CslBibliography, CslCor
         references,
         revision,
     })
+}
+
+/// Refuse ambiguous members and numeric conversions before constructing values.
+struct StrictJson(Value);
+
+impl<'de> Deserialize<'de> for StrictJson {
+    fn deserialize<D: Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        struct StrictVisitor;
+
+        impl<'de> Visitor<'de> for StrictVisitor {
+            type Value = StrictJson;
+
+            fn expecting(&self, formatter: &mut fmt::Formatter<'_>) -> fmt::Result {
+                formatter.write_str("a JSON value with unique object members")
+            }
+
+            fn visit_bool<E: serde::de::Error>(self, value: bool) -> Result<Self::Value, E> {
+                Ok(StrictJson(Value::Bool(value)))
+            }
+
+            fn visit_i64<E: serde::de::Error>(self, value: i64) -> Result<Self::Value, E> {
+                Ok(StrictJson(Value::Number(value.into())))
+            }
+
+            fn visit_u64<E: serde::de::Error>(self, value: u64) -> Result<Self::Value, E> {
+                Ok(StrictJson(Value::Number(value.into())))
+            }
+
+            fn visit_f64<E: serde::de::Error>(self, _value: f64) -> Result<Self::Value, E> {
+                Err(E::custom(
+                    "CSL identity requires exact 64-bit integer JSON numbers",
+                ))
+            }
+
+            fn visit_str<E: serde::de::Error>(self, value: &str) -> Result<Self::Value, E> {
+                Ok(StrictJson(Value::String(value.to_owned())))
+            }
+
+            fn visit_string<E: serde::de::Error>(self, value: String) -> Result<Self::Value, E> {
+                Ok(StrictJson(Value::String(value)))
+            }
+
+            fn visit_unit<E: serde::de::Error>(self) -> Result<Self::Value, E> {
+                Ok(StrictJson(Value::Null))
+            }
+
+            fn visit_seq<A: SeqAccess<'de>>(
+                self,
+                mut sequence: A,
+            ) -> Result<Self::Value, A::Error> {
+                let mut items = Vec::new();
+                while let Some(StrictJson(value)) = sequence.next_element()? {
+                    items.push(value);
+                }
+                Ok(StrictJson(Value::Array(items)))
+            }
+
+            fn visit_map<A: MapAccess<'de>>(self, mut object: A) -> Result<Self::Value, A::Error> {
+                let mut fields = Map::new();
+                while let Some(key) = object.next_key::<String>()? {
+                    if fields.contains_key(&key) {
+                        // Object keys can contain sensitive metadata; keep the error redacted.
+                        return Err(serde::de::Error::custom("duplicate JSON member"));
+                    }
+                    let StrictJson(value) = object.next_value()?;
+                    fields.insert(key, value);
+                }
+                Ok(StrictJson(Value::Object(fields)))
+            }
+        }
+
+        deserializer.deserialize_any(StrictVisitor)
+    }
 }
 
 #[cfg(test)]
