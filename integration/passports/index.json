@@ -28,7 +28,7 @@
     },
     {
       "integration_id": "prisma-jl-flow-interop",
-      "repository": "edithatogo/PRISMA.jl",
+      "repository": "cecoeco/PRISMA.jl",
       "revision": "95d5aa46c6cda6fb2d014391209d666349b577dc",
       "path": "integration/passports/prisma-jl-flow-interop.json"
     },
@@ -46,7 +46,7 @@
     },
     {
       "integration_id": "synergy-screening-benchmark",
-      "repository": "edithatogo/synergy-dataset",
+      "repository": "asreview/synergy-dataset",
       "revision": "dc2dadfdbb98eb1b4259604789abd640aa3b693e",
       "path": "integration/passports/synergy-screening-benchmark.json"
     }

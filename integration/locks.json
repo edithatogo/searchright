@@ -28,7 +28,7 @@
       "passport": "integration/passports/api-standards-conformance.json"
     },
     {
-      "repository": "edithatogo/PRISMA.jl",
+      "repository": "cecoeco/PRISMA.jl",
       "revision": "95d5aa46c6cda6fb2d014391209d666349b577dc",
       "default_branch": "main",
       "passport": "integration/passports/prisma-jl-flow-interop.json"
@@ -46,7 +46,7 @@
       "passport": "integration/passports/standards-check-reporting-packs.json"
     },
     {
-      "repository": "edithatogo/synergy-dataset",
+      "repository": "asreview/synergy-dataset",
       "revision": "dc2dadfdbb98eb1b4259604789abd640aa3b693e",
       "default_branch": "master",
       "passport": "integration/passports/synergy-screening-benchmark.json"

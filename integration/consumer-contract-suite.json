@@ -114,11 +114,11 @@
     {
       "id": "prisma-jl-to-searchright-flow-interop",
       "integration_id": "prisma-jl-flow-interop",
-      "producer": "edithatogo/PRISMA.jl",
+      "producer": "cecoeco/PRISMA.jl",
       "consumer": "edithatogo/searchright",
       "contract_version": "org.searchright.prisma-flow.v1",
       "producer_contracts": [
-        "external://edithatogo/PRISMA.jl/README.md@95d5aa46c6cda6fb2d014391209d666349b577dc"
+        "external://cecoeco/PRISMA.jl/README.md@95d5aa46c6cda6fb2d014391209d666349b577dc"
       ],
       "consumer_contracts": [
         "contracts/json-schema/prisma-flow.v1.schema.json",
@@ -225,11 +225,11 @@
     {
       "id": "synergy-to-searchright-calibration",
       "integration_id": "synergy-screening-benchmark",
-      "producer": "edithatogo/synergy-dataset",
+      "producer": "asreview/synergy-dataset",
       "consumer": "edithatogo/searchright",
       "contract_version": "org.searchright.benchmark-report.v1",
       "producer_contracts": [
-        "external://edithatogo/synergy-dataset/README.md@dc2dadfdbb98eb1b4259604789abd640aa3b693e"
+        "external://asreview/synergy-dataset/README.md@dc2dadfdbb98eb1b4259604789abd640aa3b693e"
       ],
       "consumer_contracts": [
         "contracts/json-schema/benchmark-report.v1.schema.json",
