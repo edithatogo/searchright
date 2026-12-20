@@ -1326,42 +1326,6 @@
       "version": "4c11146488125aa6e1531184eed51d781bcd5871"
     },
     {
-      "bom-ref": "github-action:github/codeql-action/analyze@5595ccaf912efad79be6eef63a5619ff05969be3",
-      "name": "github/codeql-action/analyze",
-      "properties": [
-        {
-          "name": "searchright:component-kind",
-          "value": "github-action"
-        }
-      ],
-      "type": "application",
-      "version": "5595ccaf912efad79be6eef63a5619ff05969be3"
-    },
-    {
-      "bom-ref": "github-action:github/codeql-action/autobuild@5595ccaf912efad79be6eef63a5619ff05969be3",
-      "name": "github/codeql-action/autobuild",
-      "properties": [
-        {
-          "name": "searchright:component-kind",
-          "value": "github-action"
-        }
-      ],
-      "type": "application",
-      "version": "5595ccaf912efad79be6eef63a5619ff05969be3"
-    },
-    {
-      "bom-ref": "github-action:github/codeql-action/init@5595ccaf912efad79be6eef63a5619ff05969be3",
-      "name": "github/codeql-action/init",
-      "properties": [
-        {
-          "name": "searchright:component-kind",
-          "value": "github-action"
-        }
-      ],
-      "type": "application",
-      "version": "5595ccaf912efad79be6eef63a5619ff05969be3"
-    },
-    {
       "bom-ref": "github-action:github/codeql-action/upload-sarif@5595ccaf912efad79be6eef63a5619ff05969be3",
       "name": "github/codeql-action/upload-sarif",
       "properties": [
@@ -1804,7 +1768,7 @@
       }
     ]
   },
-  "serialNumber": "urn:uuid:6e7a49da-31bd-5379-b9a2-ef6ae044799e",
+  "serialNumber": "urn:uuid:cf9177ea-19f4-51f2-b451-245cc3590d3c",
   "specVersion": "1.6",
   "version": 1
 }
