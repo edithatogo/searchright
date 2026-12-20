@@ -1,0 +1,46 @@
+{
+  "questions": 12,
+  "sourceRows": 70,
+  "distinctDocumentIds": 69,
+  "previousMatches": [
+    {
+      "id": "A7-5",
+      "prior": [
+        "last/A3"
+      ]
+    },
+    {
+      "id": "A8-4",
+      "prior": [
+        "last/A3"
+      ]
+    }
+  ],
+  "familyLabels": 40,
+  "repeatedFamilies": 13,
+  "missingOriginal": [
+    "CLARITY",
+    "CRIT",
+    "FFA-ADULT",
+    "MINT-PILOT"
+  ],
+  "actions": 21,
+  "series": 10,
+  "intervals": 10,
+  "subsets": 4,
+  "days": [
+    [
+      "A5-EU-2",
+      3
+    ],
+    [
+      "A6-US-3",
+      664
+    ],
+    [
+      "A8-US-10",
+      40
+    ]
+  ],
+  "caution": "Memberships are curated trial or cohort labels. An analysis can reuse people from more than one group. Unmapped original reports and unknown links are retained. Different document identifiers need not represent independent publications."
+}

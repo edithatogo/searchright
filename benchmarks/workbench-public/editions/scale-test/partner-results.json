@@ -1,0 +1,179 @@
+[
+  {
+    "label": "Sequential, published possible matches",
+    "status": "range",
+    "lower": 0.25793352170270767,
+    "upper": 0.7193627624984027,
+    "minLinked": 18166,
+    "maxLinked": 50664,
+    "scenarios": [
+      {
+        "extra": 0,
+        "completed": 18166,
+        "percent": 25.793352170270765
+      },
+      {
+        "extra": 8124,
+        "completed": 26290,
+        "percent": 37.328373255335165
+      },
+      {
+        "extra": 16249,
+        "completed": 34415,
+        "percent": 48.86481421005552
+      },
+      {
+        "extra": 24373,
+        "completed": 42539,
+        "percent": 60.39983529511991
+      },
+      {
+        "extra": 32498,
+        "completed": 50664,
+        "percent": 71.93627624984028
+      }
+    ]
+  },
+  {
+    "label": "Tandem reflex, reported linked numerator with remaining tests assumed incomplete",
+    "status": "point",
+    "lower": 0.9591373439273553,
+    "upper": 0.9591373439273553,
+    "minLinked": 1690,
+    "maxLinked": 1690,
+    "scenarios": [
+      {
+        "extra": 0,
+        "completed": 1690,
+        "percent": 95.91373439273553
+      }
+    ]
+  },
+  {
+    "label": "Tandem, published paired records",
+    "status": "point",
+    "lower": 1,
+    "upper": 1,
+    "minLinked": 8432,
+    "maxLinked": 8432,
+    "scenarios": [
+      {
+        "extra": 0,
+        "completed": 8432,
+        "percent": 100
+      }
+    ]
+  },
+  {
+    "label": "Synthetic unlinked service counts only",
+    "status": "missing eligible denominator",
+    "lower": null,
+    "upper": null,
+    "scenarios": []
+  },
+  {
+    "label": "Synthetic fixed cohort, no known links",
+    "status": "range",
+    "lower": 0,
+    "upper": 0.65,
+    "minLinked": 0,
+    "maxLinked": 65,
+    "scenarios": [
+      {
+        "extra": 0,
+        "completed": 0,
+        "percent": 0
+      },
+      {
+        "extra": 16,
+        "completed": 16,
+        "percent": 16
+      },
+      {
+        "extra": 32,
+        "completed": 32,
+        "percent": 32
+      },
+      {
+        "extra": 48,
+        "completed": 48,
+        "percent": 48
+      },
+      {
+        "extra": 65,
+        "completed": 65,
+        "percent": 65
+      }
+    ]
+  },
+  {
+    "label": "Synthetic same candidate pool, 40 of 65 linked",
+    "status": "range",
+    "lower": 0.4,
+    "upper": 0.65,
+    "minLinked": 40,
+    "maxLinked": 65,
+    "scenarios": [
+      {
+        "extra": 0,
+        "completed": 40,
+        "percent": 40
+      },
+      {
+        "extra": 6,
+        "completed": 46,
+        "percent": 46
+      },
+      {
+        "extra": 12,
+        "completed": 52,
+        "percent": 52
+      },
+      {
+        "extra": 18,
+        "completed": 58,
+        "percent": 57.99999999999999
+      },
+      {
+        "extra": 25,
+        "completed": 65,
+        "percent": 65
+      }
+    ]
+  },
+  {
+    "label": "Synthetic with 12 known misses and surplus candidates",
+    "status": "range",
+    "lower": 0.4,
+    "upper": 0.88,
+    "minLinked": 40,
+    "maxLinked": 88,
+    "scenarios": [
+      {
+        "extra": 0,
+        "completed": 40,
+        "percent": 40
+      },
+      {
+        "extra": 12,
+        "completed": 52,
+        "percent": 52
+      },
+      {
+        "extra": 24,
+        "completed": 64,
+        "percent": 64
+      },
+      {
+        "extra": 36,
+        "completed": 76,
+        "percent": 76
+      },
+      {
+        "extra": 48,
+        "completed": 88,
+        "percent": 88
+      }
+    ]
+  }
+]

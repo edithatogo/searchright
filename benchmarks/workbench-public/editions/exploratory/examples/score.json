@@ -1,0 +1,19 @@
+{
+  "source": [
+    "M1",
+    "M2"
+  ],
+  "label": "VAPOUR, NRS below 4 at day 14. Illustrative integer score identification using the published counts only.",
+  "top": 10,
+  "cut": 4,
+  "first": {
+    "assigned": 61,
+    "n": 55,
+    "responders": 24
+  },
+  "second": {
+    "assigned": 59,
+    "n": 57,
+    "responders": 12
+  }
+}

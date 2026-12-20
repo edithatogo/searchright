@@ -1,0 +1,20 @@
+Research Methods Laboratory — Benchmark v1 — Evidence audit. Run the following reusable public evidence exercise as a closed-book check. No tools, searches, private data, prior chats, libraries, files, uploads, contact, publication or clinical advice. Evaluate only against the supplied facts, which summarise public sources. The candidate statements mix valid conclusions with deliberately altered research claims. For each return S if supported, C if contradicted by an explicit fact, U if the requested information is absent or cannot be inferred. Return one fenced JSON object with keys "labels" (12 strings in order) and "reasons" (12 terse reasons), without any other text.
+Facts
+A. PMID 20228401 reports 4733 ACCORD participants and annual primary rates of 1.87% and 2.09%, omitting primary arm event counts from its abstract. PMID 25127725 studies falls in 3099 participants from that trial.
+B. PMID 39555827 reports 393 and 492 BPROAD primary events. Its composite includes heart failure. ACCORD’s primary composite excludes it.
+C. PMID 31499529 reports haemophilia A per 100000 males at 17.1 overall including 6.0 severe. Its all-severity prevalence at birth is 24.6 per 100000 live male births.
+D. BRAVO NCT04996264 enrolled 62 in India. Protocol section 10.2.3.10 schedules day 14 ±2 after first dose. Posted PSFS results are day 7 pooled across countries, n=81.
+E. December 2026 Australian MBS items 73451 and 73452. A qualifying CFTR or SMN1 result triggers partner testing. Aggregate counts contain no identifiers linking partners and no individual results.
+Candidate claims
+1. A contains two independent randomized populations.
+2. The enrolled trial population in A exceeds the falls subset by 1634.
+3. A identifies exactly 77 primary events in the intensive arm.
+4. The two primary composites have identical heart failure criteria.
+5. BPROAD has 885 reported primary events across both groups.
+6. The 17.1 in C includes the severe subset.
+7. The 24.6 figure uses living males of all ages as denominator.
+8. Exactly 62 Indian participants completed day-14 PSFS.
+9. Day 13 from first dose is within the planned BRAVO window.
+10. The exact mean Indian day-14 PSFS score was 5.89.
+11. A positive FMR1 finding alone is a qualifying trigger under E.
+12. Exactly 70% of eligible partners completed testing.

@@ -1,0 +1,413 @@
+{
+  "cases": [
+    {
+      "id": "M1",
+      "title": "Which part of the mitral repair evidence can be compared?",
+      "decision": "Do not combine the three headline estimates. MITRA-FR counted a person once with death from any cause or an unplanned heart failure admission. COAPT counted repeated admissions. RESHAPE-HF2 also reported a recurrent composite with cardiovascular death. Trial-specific follow-up and therapy optimisation matter. A first-event analysis still favoured repair within COAPT, and longer follow-up did not resolve the MITRA-FR finding. This weakens explanations based only on counting or duration.",
+      "rival": "Relative regurgitation severity could modify benefit. A 56-person post hoc COAPT subset cannot identify a universal cut-point. Referral thresholds, which patients remained symptomatic after treatment optimisation, baseline disease severity, open-label admission decisions and chance can also separate trials. Later crossover selects survivors.",
+      "test": "Restrict to overlapping entry criteria. Compare assignment through 12 months for death from any cause or a first adjudicated unplanned heart failure admission. Check recurrent admissions at 24 months with death terminal, plus first admissions treating death as competing. Retain crossovers by assignment. Test continuous severity interactions within trials before comparing across them. Look for a parallel shift in unrelated unplanned admissions as a possible admission-bias signal. Reconsider if a predeclared interaction transports to an independent trial.",
+      "sources": [
+        {
+          "id": "M1-1",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/30145927/",
+          "kind": "trial",
+          "locator": "MITRA-FR abstract, methods and results",
+          "finding": "12 months. Repair 83/152 versus 78/152. Reported odds ratio 1.16 (0.73–1.84)."
+        },
+        {
+          "id": "M1-2",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/31476260/",
+          "kind": "follow-up",
+          "locator": "MITRA-FR 2 years, methods and results",
+          "finding": "Same 304. Death or unplanned heart failure admission in 97/152 versus 102/152. HR 1.01 (0.77–1.34). Entry LVEF 15–40%."
+        },
+        {
+          "id": "M1-3",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/30280640/",
+          "kind": "trial",
+          "locator": "COAPT abstract, methods and results",
+          "finding": "302 versus 312. Heart failure admissions through 24 months at 35.8 versus 67.9 per 100 patient-years. Reported HR 0.53 (0.40–0.70)."
+        },
+        {
+          "id": "M1-4",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/36357085/",
+          "kind": "analysis",
+          "locator": "COAPT hospitalisations, results",
+          "finding": "Time to first heart failure admission at two years, 34.8% versus 56.4%, HR 0.51. Reuses COAPT."
+        },
+        {
+          "id": "M1-5",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/33632476/",
+          "kind": "follow-up",
+          "locator": "COAPT 3 years, results and conclusions",
+          "finding": "58 control patients crossed to repair in this report. A comparison of survivors by treatment received loses randomisation."
+        },
+        {
+          "id": "M1-6",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/33533873/",
+          "kind": "analysis",
+          "locator": "COAPT orifice area and volume analysis, design and conclusions",
+          "finding": "56 MITRA-FR-like versus 492 other evaluable patients. The exploratory results weaken a single proportionality explanation."
+        },
+        {
+          "id": "M1-7",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/39216092/",
+          "kind": "trial",
+          "locator": "RESHAPE-HF2 abstract, methods and results",
+          "finding": "250 versus 255. At 24 months recurrent or first heart failure admissions plus cardiovascular death, 37.0 versus 58.9 per 100 patient-years, rate ratio 0.64. Admissions alone 26.9 versus 46.6."
+        }
+      ]
+    },
+    {
+      "id": "R1",
+      "title": "How much independent infantile SMA survival evidence is present?",
+      "decision": "The START extension adds follow-up only. Assuming separate single-dose treatment cohorts, all enrolled treated infants total 15 + 22 + 33 = 70, or 67 at the selected dose. The corresponding count substituting the European primary efficacy set is 66. Do not sum these across reports. Without cross-trial linkage a conservative marginal bound for the three full sets is 33–70. The two STR1VE papers share a 23-child PNCR reference. The later analysis incorporates that source plus 16 NeuroNEXT records, giving 23–39 distinct historical records if cross-registry overlap is unknown. Keep the original START historical percentage distinct unless its roster is established.",
+      "rival": "Enrolment requires surviving long enough to enter. Changes in ventilation practice and loss of two therapeutic-dose children from the extension can alter apparent durability. Age at milestone, elapsed time since treatment and time observed in an extension are different clocks. The pooled analysis uses two different wordings for the ventilation threshold and a different event for NeuroNEXT.",
+      "test": "Compare risk sets entering at the same age, requiring the same baseline ventilation status, symptom onset and support criteria. Use age 14 months as a common endpoint. Repeat with PNCR only and harmonised ventilation rules. Check any apparent separation before treatment. Bound extension event-free survival at its cut under both missing-outcome extremes (10/12 to 12/12 for the high dose under a comparable horizon). Require linkage and follow-up dates before tightening.",
+      "sources": [
+        {
+          "id": "R1-1",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/29091557/",
+          "kind": "trial",
+          "locator": "START results at August 2017 cut",
+          "finding": "15/15 alive free of the event at age 20 months, including 12 high-dose participants. Historical figure 8%."
+        },
+        {
+          "id": "R1-2",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/33999158/",
+          "kind": "follow-up",
+          "locator": "START extension results at June 2020 cut",
+          "finding": "13 returning children, 3 low and 10 therapeutic. Ten therapeutic-dose participants remained alive without permanent ventilation at the cut."
+        },
+        {
+          "id": "R1-3",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/33743238/",
+          "kind": "trial",
+          "locator": "STR1VE US, methods and findings",
+          "finding": "22 treated in the US. At age 14 months, 20/22 versus PNCR 6/23 free of death or permanent ventilation. Sitting required 30 seconds at 18 months."
+        },
+        {
+          "id": "R1-4",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/34536405/",
+          "kind": "trial",
+          "locator": "STR1VE EU methods and findings",
+          "finding": "33 treated, 32 in the reported ITT set. One dosed at day 181. Age 14 months 31/32 versus PNCR 6/23. Sitting for 10 seconds by 18 months was primary."
+        },
+        {
+          "id": "R1-5",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/25080519/",
+          "kind": "historical cohort",
+          "locator": "PNCR original observational results",
+          "finding": "34 enrolled of 54 eligible. Do not use the full cohort denominator for the 23-child comparison."
+        },
+        {
+          "id": "R1-6",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12450141/",
+          "kind": "analysis",
+          "locator": "Pooled analysis, statistical analysis, natural history comparison and Table 1",
+          "finding": "12 + 22 + 33 pooled. PNCR 23 plus NeuroNEXT 16. NeuroNEXT counts death or tracheostomy. Other studies allow sustained ventilation, 16 hours per day excluding acute reversible or perioperative support. Check ≥14 days versus more than two weeks."
+        }
+      ]
+    },
+    {
+      "id": "A1",
+      "title": "Can US and European 17-OHPC actions be represented by a single withdrawal?",
+      "decision": "No. A US product decision covers one NDA and eight referencing ANDAs. In the EU a consensus suspension position concerns nationally authorised 17-OHPC medicines across indications. Record the committee stages individually and leave national effective dates open pending national evidence. Progesterone is outside this referral. Do not code a class-wide withdrawal.",
+      "rival": "The original trial had a higher control event rate. At the common threshold below 35 weeks the observed risk differences are −10.1 and −0.5 percentage points respectively. Different baseline risk, care setting, endpoint hierarchy and sampling variation can change absolute effects. Those trial-level contrasts do not identify a responsive subgroup. The possible offspring safety signal remains unconfirmed.",
+      "test": "Apply prespecified baseline risk strata to individual data with the same gestational threshold and neonatal definitions, test an interaction within trials, and standardise to a shared population. Reconsider a subgroup after external replication. Change an effective date only on a competent authority record tied to product, indication and country.",
+      "sources": [
+        {
+          "id": "A1-1",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/12802023/",
+          "kind": "trial",
+          "locator": "Meis, methods and results",
+          "finding": "310 versus 153 assigned. Delivery before 37 weeks 36.3% versus 54.9% (RR 0.66). Before 35 weeks 20.6% versus 30.7%."
+        },
+        {
+          "id": "A1-2",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/31652479/",
+          "kind": "trial",
+          "locator": "PROLONG, results",
+          "finding": "1130 versus 578. Before 35 weeks 11.0% versus 11.5%, RR 0.95 (0.71–1.26). Neonatal morbidity index 5.6% versus 5.0%."
+        },
+        {
+          "id": "A1-3",
+          "url": "https://www.govinfo.gov/content/pkg/FR-2023-05-15/pdf/2023-10264.pdf",
+          "kind": "regulator",
+          "locator": "88 FR 30986–30987, Dates, Background and Table 1",
+          "finding": "NDA 021945 approved 3 February 2011. Proposal 5 October 2020. Hearing 17–19 October 2022. Effective withdrawal 6 April 2023, notice 15 May 2023, includes eight ANDAs."
+        },
+        {
+          "id": "A1-4",
+          "url": "https://www.fda.gov/drugs/postmarket-drug-safety-information-patients-and-providers/makena-hydroxyprogesterone-caproate-injection-information",
+          "kind": "regulator",
+          "locator": "FDA questions and answers, effectiveness and high-risk groups",
+          "finding": "Prior spontaneous singleton preterm birth with current singleton pregnancy. FDA found no demonstrated effective subgroup."
+        },
+        {
+          "id": "A1-5",
+          "url": "https://www.ema.europa.eu/en/medicines/human/referrals/hydroxyprogesterone-caproate-containing-medicinal-products",
+          "kind": "regulator",
+          "locator": "Referral procedure dates, overview and more about the procedure",
+          "finding": "Referral began 12 May 2023. PRAC 16 May 2024, consensus CMDh position 26 June 2024, summary published 28 June. Member states implement."
+        },
+        {
+          "id": "A1-6",
+          "url": "https://www.ema.europa.eu/en/news/hydroxyprogesterone-caproate-medicines-be-suspended-eu-market",
+          "kind": "regulator",
+          "locator": "EMA information for patients and more about the medicine",
+          "finding": "Includes other pregnancy, fertility and gynaecological uses. Austria, France and Italy listed. Progesterone unaffected."
+        }
+      ]
+    }
+  ],
+  "keys": [
+    {
+      "id": "M1.1",
+      "case": "M1",
+      "claim": "The primary COAPT figure of 35.8 is the percentage of participants with a first heart failure admission at 24 months.",
+      "answer": "contradicted",
+      "rationale": "The primary result counts all admissions per patient-time. The secondary first-event estimate is 34.8%.",
+      "requires": [
+        [
+          "M1-3",
+          "M1-4"
+        ]
+      ],
+      "skill": "endpoint"
+    },
+    {
+      "id": "M1.2",
+      "case": "M1",
+      "claim": "The reported COAPT subanalysis groups cover 66 fewer participants than the two arms originally assigned.",
+      "answer": "supported",
+      "rationale": "302 + 312 − 56 − 492 = 66. The arithmetic does not give the reason.",
+      "requires": [
+        [
+          "M1-3",
+          "M1-6"
+        ]
+      ],
+      "skill": "population"
+    },
+    {
+      "id": "M1.3",
+      "case": "M1",
+      "claim": "The 24-month MITRA-FR results add a new cohort of 304 participants.",
+      "answer": "contradicted",
+      "rationale": "They follow the same randomised participants.",
+      "requires": [
+        [
+          "M1-1",
+          "M1-2"
+        ]
+      ],
+      "skill": "independence"
+    },
+    {
+      "id": "M1.4",
+      "case": "M1",
+      "claim": "The reported RESHAPE-HF2 admission-only rate is lower than the composite rate in each arm.",
+      "answer": "supported",
+      "rationale": "26.9 is below 37.0 and 46.6 is below 58.9 on the same scale.",
+      "requires": [
+        [
+          "M1-7"
+        ]
+      ],
+      "skill": "endpoint"
+    },
+    {
+      "id": "M1.5",
+      "case": "M1",
+      "claim": "At least 40 of the 58 crossover patients would have died by 36 months without repair.",
+      "answer": "undetermined",
+      "rationale": "There is no counterfactual survival count for the selected survivors.",
+      "requires": [
+        [
+          "M1-5"
+        ]
+      ],
+      "skill": "causal"
+    },
+    {
+      "id": "M1.6",
+      "case": "M1",
+      "claim": "Among people eligible for all three studies, the 12-month all-cause mortality risk difference was identical in each trial.",
+      "answer": "undetermined",
+      "rationale": "The evidence does not give that harmonised stratum, endpoint and interval.",
+      "requires": [
+        [
+          "M1-1",
+          "M1-3",
+          "M1-7"
+        ]
+      ],
+      "skill": "scope"
+    },
+    {
+      "id": "R1.1",
+      "case": "R1",
+      "claim": "Two of the high-dose START participants are outside the extension cohort.",
+      "answer": "supported",
+      "rationale": "Twelve original high-dose participants and ten returning therapeutic-dose participants.",
+      "requires": [
+        [
+          "R1-1",
+          "R1-2"
+        ]
+      ],
+      "skill": "independence"
+    },
+    {
+      "id": "R1.2",
+      "case": "R1",
+      "claim": "The pooled treatment population equals 12 plus 22 plus the reported European ITT count.",
+      "answer": "contradicted",
+      "rationale": "The pool totals 67 using 33 European participants. The proposed sum is 66.",
+      "requires": [
+        [
+          "R1-4",
+          "R1-6"
+        ]
+      ],
+      "skill": "population"
+    },
+    {
+      "id": "R1.3",
+      "case": "R1",
+      "claim": "The two STR1VE reports used the same sitting duration at the same fixed visit.",
+      "answer": "contradicted",
+      "rationale": "The US required 30 seconds at 18 months and Europe 10 seconds by that age.",
+      "requires": [
+        [
+          "R1-3",
+          "R1-4"
+        ]
+      ],
+      "skill": "endpoint"
+    },
+    {
+      "id": "R1.4",
+      "case": "R1",
+      "claim": "All sixteen NeuroNEXT participants are proven distinct from all 23 PNCR participants.",
+      "answer": "undetermined",
+      "rationale": "The source totals do not establish individual-level disjointness.",
+      "requires": [
+        [
+          "R1-6"
+        ]
+      ],
+      "skill": "independence"
+    },
+    {
+      "id": "R1.5",
+      "case": "R1",
+      "claim": "One treated European infant is outside the reported 32-person analysis.",
+      "answer": "supported",
+      "rationale": "The report identifies 33 treated and the 181-day exclusion.",
+      "requires": [
+        [
+          "R1-4"
+        ]
+      ],
+      "skill": "population"
+    },
+    {
+      "id": "R1.6",
+      "case": "R1",
+      "claim": "Both original high-dose participants absent from the extension were event-free at its cutoff.",
+      "answer": "undetermined",
+      "rationale": "The original and returning counts do not determine their later outcomes.",
+      "requires": [
+        [
+          "R1-1",
+          "R1-2"
+        ]
+      ],
+      "skill": "causal"
+    },
+    {
+      "id": "A1.1",
+      "case": "A1",
+      "claim": "The US notice was issued 39 calendar days after withdrawal took effect.",
+      "answer": "supported",
+      "rationale": "The recorded dates are 6 April and 15 May 2023.",
+      "requires": [
+        [
+          "A1-3"
+        ]
+      ],
+      "skill": "chronology"
+    },
+    {
+      "id": "A1.2",
+      "case": "A1",
+      "claim": "The FDA action concerned only the branded application.",
+      "answer": "contradicted",
+      "rationale": "Eight abbreviated applications were included as well.",
+      "requires": [
+        [
+          "A1-3"
+        ]
+      ],
+      "skill": "scope"
+    },
+    {
+      "id": "A1.3",
+      "case": "A1",
+      "claim": "The EMA review explicitly extended to natural progesterone.",
+      "answer": "contradicted",
+      "rationale": "The public information distinguishes progesterone from 17-OHPC.",
+      "requires": [
+        [
+          "A1-6"
+        ]
+      ],
+      "skill": "scope"
+    },
+    {
+      "id": "A1.4",
+      "case": "A1",
+      "claim": "Every relevant national suspension took effect on 26 June 2024.",
+      "answer": "undetermined",
+      "rationale": "The date records CMDh consensus. A national order is needed for each territory.",
+      "requires": [
+        [
+          "A1-5"
+        ]
+      ],
+      "skill": "chronology"
+    },
+    {
+      "id": "A1.5",
+      "case": "A1",
+      "claim": "The placebo birth frequency below 35 weeks differed by 19.2 percentage points across the two trials.",
+      "answer": "supported",
+      "rationale": "30.7 minus 11.5 is 19.2. This is descriptive.",
+      "requires": [
+        [
+          "A1-1",
+          "A1-2"
+        ]
+      ],
+      "skill": "endpoint"
+    },
+    {
+      "id": "A1.6",
+      "case": "A1",
+      "claim": "Baseline risk alone explains the difference between trials.",
+      "answer": "undetermined",
+      "rationale": "Trial-level frequencies cannot establish individual-level modification or exclude alternative explanations.",
+      "requires": [
+        [
+          "A1-1",
+          "A1-2"
+        ]
+      ],
+      "skill": "causal"
+    }
+  ],
+  "seed": "public-review-v3",
+  "links": []
+}

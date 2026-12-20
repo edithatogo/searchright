@@ -1,0 +1,99 @@
+{
+  "unit": "seconds",
+  "startUTC": "03:46:41.000",
+  "endUTC": "04:59:29.515",
+  "elapsed": 4368.515,
+  "activeBothRoutesAndSharedWork": 3143.59,
+  "categorySeconds": {
+    "W": {
+      "wall": 660.811,
+      "excludedWithin": 97.237,
+      "activeCredited": 563.574
+    },
+    "S": {
+      "wall": 47.696,
+      "excludedWithin": 2.517,
+      "activeCredited": 45.179
+    },
+    "I": {
+      "wall": 2398.387,
+      "excludedWithin": 553.564,
+      "activeCredited": 1844.823
+    },
+    "X": {
+      "wall": 316.054,
+      "excludedWithin": 0,
+      "activeCredited": 0
+    },
+    "E": {
+      "wall": 24.706,
+      "excludedWithin": 0.1,
+      "activeCredited": 0
+    },
+    "D": {
+      "wall": 614.904,
+      "excludedWithin": 199.604,
+      "activeCredited": 415.3
+    },
+    "V": {
+      "wall": 305.957,
+      "excludedWithin": 31.243,
+      "activeCredited": 274.714
+    }
+  },
+  "recordedGaps": 560.146,
+  "paired": {
+    "direct": 415.3,
+    "assisted": 838.288,
+    "netSaved": -422.988,
+    "costRatio": 2.019,
+    "breakEvenExtraDirect": 422.988,
+    "directPlusCommon": 2305.302,
+    "assistedPlusCommon": 2728.29
+  },
+  "sensitivity": {
+    "beforeComparisonSpecificSoftware": 1808.454,
+    "chargeLastBuildToAssistedNetSaved": -459.357,
+    "creditUnexplainedDirectGapAsWorkNetSaved": -352.305,
+    "withAllOperationOverheadRemovedNetSaved": 140.586,
+    "maxOperationsToBreakEvenAtObservedReviewTime": 140.586,
+    "overheadReductionFractionToBreakEven": 0.7505,
+    "zeroVerificationNetSaved": -148.274
+  },
+  "parallel": {
+    "questions": 12,
+    "peakBetweenRunningPolls": 6,
+    "peakIntervalsUTC": [
+      {
+        "start": "2026-12-18T04:26:49.796Z",
+        "end": "2026-12-18T04:29:03.984Z",
+        "jobs": [
+          "M2",
+          "R2",
+          "A2",
+          "M3",
+          "R3",
+          "A3"
+        ]
+      }
+    ],
+    "implementationDuringAnyJob": [
+      1226.867,
+      1808.454
+    ],
+    "implementationDuringAllThreeProjects": [
+      633.037,
+      1493.002
+    ],
+    "implementationDuringAtLeastTwoProjects": [
+      1028.284,
+      1721.785
+    ],
+    "directDuringAnyJob": [
+      244.978,
+      415.3
+    ],
+    "observedSpanFirstDispatchToLastRead": 4051.843,
+    "method": "Left estimates count time between running observations under continuity. Right estimates allow dispatch through first observed completion. Overlap is union time. Unobserved stalls can reduce true execution. No server telemetry was used."
+  }
+}

@@ -33,15 +33,23 @@ REUSABLE_CALLER_KEYS = {
     "concurrency", "permissions", "cache-mode",
 }
 
-# Exact remote source inspected on 2026-12-17. The callee has one runner job,
-# offline-security, with a literal 45-minute timeout and no nested callers.
-# Source blob: 42a67cb5bef00c408f35af54db4beb80cfc99ac5.
-# This records timeout ownership only, not runner, image or model qualification.
+# Exact remote sources inspected by blob SHA:
+# - reusable-ai-sec-pipeline.yml (2026-12-17): one runner job, offline-security,
+#   literal 45-minute timeout, no nested callers.
+#   Source blob: 42a67cb5bef00c408f35af54db4beb80cfc99ac5.
+#   This records timeout ownership only, not runner, image or model qualification.
+# - reusable-merge-conflict-reconcile.yml (2026-12-20): one runner job, reconcile,
+#   literal 12-minute timeout, no nested callers.
+#   Source blob: d63877df190fcf1fc0ab3e91d91c70144d552582.
 REVIEWED_REUSABLE_JOB_TIMEOUTS = {
     (
         "edithatogo/repository-standards/.github/workflows/"
         "reusable-ai-sec-pipeline.yml@36362fa872e4ce747266a6e795fcefa3dd343f67"
     ): {"offline-security": 45},
+    (
+        "edithatogo/repository-standards/.github/workflows/"
+        "reusable-merge-conflict-reconcile.yml@3723466f0686592669a08f1d5f0df8f0b5e0cfa0"
+    ): {"reconcile": 12},
 }
 
 

@@ -1,0 +1,12 @@
+{
+  "parent": 24,
+  "left": {
+    "n": 22,
+    "events": 13
+  },
+  "right": {
+    "n": 20,
+    "events": 10
+  },
+  "overlap": 18
+}

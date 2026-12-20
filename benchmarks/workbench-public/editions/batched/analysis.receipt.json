@@ -1,0 +1,15 @@
+{
+  "files": 10,
+  "sums": {
+    "decisions.csv": "92c5340a9b1ee68da334b14b7923ba40d37a7e12faafc46fdeedfd1a2c039df3",
+    "evidence.csv": "3191509577448fb52f2764267c52a94ef757cfbb1727804d1026493fcd05fc7f",
+    "families.csv": "0077bb40f9491a9faec9f2c9ec6d13fe5ec1ae2cca0fa16e79cc6f9303b16b18",
+    "actions.csv": "a7b2fb7733d9b015db8fe494fc71956f59ebe98dd18d84fc2b92097c84d2b845",
+    "durations.csv": "123cff685dae420b0d23dcfc10ecff094f2b86396c3819a23b398ad62e9e4d00",
+    "intervals.csv": "3ee3dc3fc20644da6568097fa234157ac126460e6ae7f08e3425488fbd49ed1e",
+    "pair-checks.csv": "1129436cbddd554025c98bf22910cbc05c724712e0bbe5651d8acf8419b8b2f2",
+    "subsets.csv": "79526882d24dfc53202e45d7a7537d4477e53af1e6993a508a981866c0d19695",
+    "analysis.json": "906efc252c465744af81bc0cce6a882989133af83f92eb1f5ae722c620c57f54",
+    "summary.json": "bc924b6997bdc78609560341f104b5b91d5ac1ccb7db03c41119705a2043485f"
+  }
+}
