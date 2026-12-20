@@ -52,12 +52,13 @@ jobs:
           import json
           import os
           from pathlib import Path
+          import re
           import subprocess
           import sys
 
           candidates = [
               (863, '985734dcacda962af059e36a059839c05b31c3a0'),
-              (864, '1507b28dab3bb05743e6bb4eb7090c5bb8c88114'),
+              (864, '258a5eb34d068b1ad81ad30c7ea70522f3e29ea1'),
               (866, 'df23bc82035325b1676175f0607ade41986bcae6'),
               (869, '76a682ea1712330deab4b56c17d5001178c9977f'),
           ]
@@ -69,6 +70,28 @@ jobs:
           ]
           summaries = []
           for number, commit in candidates:
+              candidate_commands = [{'argv': command} for command in commands]
+              if number == 864:
+                  candidate_commands.extend([
+                      {'argv': ['cargo', '+1.97.1', 'test', '--manifest-path',
+                                'verification/noyalib-fork/Cargo.toml', '--locked', '--tests']},
+                      {'argv': ['cargo', '+1.97.1', 'test', '--manifest-path',
+                                'third_party/noyalib/Cargo.toml', '--locked', '--test', 'cst',
+                                '--', '--exact',
+                                'cases::cst_document_final_push::final_cst_document_clone_then_independent_edits',
+                                'cases::cst_document_final_push::final_cst_clone_preserves_anchors',
+                                'cases::cst_round_trip::round_trip_basic_cases'],
+                       'expected_selected_tests': 3},
+                      {'argv': ['cargo', '+1.97.1', 'test', '--manifest-path',
+                                'third_party/noyalib/Cargo.toml', '--locked', '--test', 'coverage',
+                                '--', '--exact',
+                                'cases::coverage_cst_green::green_child_token_text_covers_both_arms'],
+                       'expected_selected_tests': 1},
+                      {'argv': ['rustup', 'toolchain', 'install', 'nightly', '--profile', 'minimal']},
+                      {'argv': ['rustc', '+nightly', '--version', '--verbose'],
+                       'capture_compiler': True},
+                      {'argv': ['cargo', '+nightly', 'check', '--workspace', '--all-targets', '--all-features']},
+                  ])
               if subprocess.check_output(['git', 'status', '--porcelain'], text=True).strip():
                   raise SystemExit('dirty checkout before candidate transition')
               subprocess.run(['git', 'checkout', '--detach', commit], check=True)
@@ -84,28 +107,52 @@ jobs:
                   'run_attempt': os.environ['GITHUB_RUN_ATTEMPT'],
                   'cargo_lock_sha256': hashlib.sha256(Path('Cargo.lock').read_bytes()).hexdigest(),
                   'verifier_sha256': hashlib.sha256(Path('scripts/verify.sh').read_bytes()).hexdigest(),
+                  'pinned_compiler': subprocess.check_output(
+                      ['rustc', '+1.97.1', '--version', '--verbose'], text=True).strip(),
                   'commands': [],
                   'status': 'failed',
               }
               log_path = output / f'pr-{number}.log'
               with log_path.open('w', encoding='utf-8') as log:
-                  for command in commands:
+                  for command_spec in candidate_commands:
+                      command = command_spec['argv']
                       print(f'PR {number}: {command}', flush=True)
+                      selected_test_results = []
+                      compiler_output = []
                       process = subprocess.Popen(command, stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
                                                  text=True, bufsize=1)
                       for line in process.stdout:
                           print(line, end='', flush=True)
                           log.write(line)
+                          normalized = re.sub(r'\x1b\[[0-9;]*m', '', line)
+                          result = re.search(
+                              r'test result: ok\. ([0-9]+) passed; ([0-9]+) failed; ([0-9]+) ignored;',
+                              normalized)
+                          if result:
+                              selected_test_results.append([int(value) for value in result.groups()])
+                          if command_spec.get('capture_compiler'):
+                              compiler_output.append(line.rstrip('\n'))
                       exit_code = process.wait()
-                      receipt['commands'].append({'argv': command, 'exit_code': exit_code})
+                      command_receipt = {'argv': command, 'exit_code': exit_code}
+                      expected_selected = command_spec.get('expected_selected_tests')
+                      if expected_selected is not None:
+                          command_receipt.update({
+                              'expected_selected_tests': expected_selected,
+                              'observed_test_results': selected_test_results,
+                              'selection_complete': selected_test_results == [[expected_selected, 0, 0]],
+                          })
+                      if command_spec.get('capture_compiler'):
+                          command_receipt['compiler_output'] = compiler_output
+                      receipt['commands'].append(command_receipt)
                       log.flush()
-                      if exit_code:
+                      if exit_code or not command_receipt.get('selection_complete', True):
                           break
               receipt['working_tree_clean'] = not subprocess.check_output(
                   ['git', 'status', '--porcelain'], text=True).strip()
               receipt['log_sha256'] = hashlib.sha256(log_path.read_bytes()).hexdigest()
-              if (len(receipt['commands']) == len(commands)
+              if (len(receipt['commands']) == len(candidate_commands)
                       and all(item['exit_code'] == 0 for item in receipt['commands'])
+                      and all(item.get('selection_complete', True) for item in receipt['commands'])
                       and receipt['working_tree_clean']):
                   receipt['status'] = 'passed'
               (output / f'pr-{number}.json').write_text(
