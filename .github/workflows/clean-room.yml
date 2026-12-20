@@ -20,9 +20,11 @@ jobs:
     env:
       RUSTUP_TOOLCHAIN: '1.97.1'
       CARGO_BUILD_JOBS: '2'
-      CARGO_TARGET_DIR: ${{ runner.temp }}/searchright-candidate-target
-      SEARCHRIGHT_VERIFICATION_ROOT: ${{ runner.temp }}/searchright-candidate-verification
     steps:
+      - name: Initialize isolated verification directories
+        run: |
+          printf 'CARGO_TARGET_DIR=%s/searchright-candidate-target\n' "$RUNNER_TEMP" >> "$GITHUB_ENV"
+          printf 'SEARCHRIGHT_VERIFICATION_ROOT=%s/searchright-candidate-verification\n' "$RUNNER_TEMP" >> "$GITHUB_ENV"
       - name: Check out exact first candidate and complete history
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
