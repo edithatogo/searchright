@@ -17,7 +17,7 @@ d621b202cac6771726ea2b77313c2e820d2e9a93a910f021a91aa470a7b7d7f4  ./.github/work
 cce714669169df331306081360d5d495e972a1278bb5afdd4b4056bf74fa249a  ./.github/workflows/integration-drift.yml
 3eecaf638e0d04618c3931fdd0ed68f25eee1af352963a3c0481f990059e45d8  ./.github/workflows/integration-release-train.yml
 49502be90d24abcf52e8a6b8891bb1532fc7786c48f9a422cd9e197bfc45776a  ./.github/workflows/issue-sync.yml
-52c55e6f2a76b9b485470512d19e2699fc503f67fa88c3aa65a789b60a51c10d  ./.github/workflows/nightly.yml
+a568e0bbcfbce5a848f154e0485453981054e051a315a1b4359f952bd686f943  ./.github/workflows/nightly.yml
 db2ae4c7fe4ab2749d425fe617678241c71962b8948ef94a696addbf7b099026  ./.github/workflows/omicsdi-focused.yml
 73318e5deed92dbb0e10eb9a76327b25b138a949e74d3cd39fccfbf78b502111  ./.github/workflows/pr-delivery.yml
 f4485513368b250cdaf37c2083603d9179e409413a93f36e3ef27831580ab688  ./.github/workflows/privacy-secrets.yml
@@ -879,6 +879,8 @@ e1726b02d79af51ad2b112793ed8f3e2843659617f9fc409679d7fcb7220a86a  ./conductor/tr
 fe9be537cf9c30f813a5ec937416d41c3e94fec19882df955ba4407877d8e1d8  ./conductor/tracks/15-estate-migration/traceability.json
 fb1d37194fd6d897718e228e5a6e1b952629d99b7e1797d54fabacd0180238db  ./conductor/tracks/16-quality-security-harness/evidence.json
 0ffd70788543f2238d0b4aa0b87d06284bd8e374102c956127f147a4cecc2ff4  ./conductor/tracks/16-quality-security-harness/metadata.json
+b169439598c97baf697f3a71d144eb4843ec65fe510e1fd516fa8f682f6a327d  ./conductor/tracks/16-quality-security-harness/nightly-execution-repair-20261217.md
+ff5942b758810cce28753d2b3d76758af4f49e1863c1bbe21e79194d4fa913ac  ./conductor/tracks/16-quality-security-harness/nightly-layout-repair-20261220.md
 792280bddfcabf92f2cb5dfdaf3d6092cdd721a3474c7515d3870df39299dad8  ./conductor/tracks/16-quality-security-harness/plan.md
 fdd3390b055ba87236827435afc023436c258956f3ecb7d8bd8775fa00c7f6cf  ./conductor/tracks/16-quality-security-harness/rustdoc-output-collision-20261220.md
 6d7700d8f2da36e675eefb742bf03f7a4bad6bd2d85c2d7eb6c0c2f57292a5c7  ./conductor/tracks/16-quality-security-harness/spec.md
@@ -1650,6 +1652,7 @@ bb8accb07cfd577879219efa4e8680c1db86758e6cbc98158192f3f9c248388e  ./scripts/chec
 0373283f4da7fe45fc6b57f770794b4417c0a7718c9286e0f73ba495f5eb1c2d  ./scripts/check_licence_firewall.py
 50a329c67d4391d1433f4fc30b24984366c426068e2938bb828d86c2f66225e2  ./scripts/check_maturity_dossier.py
 74fd0de051047a57786763147ed9ad8fe737b0ba80c84b703fdd073ebf3c9e1f  ./scripts/check_methodology_benchmarks.py
+ffd0abf344b26dbf1bd32d8ac65bb90fad314d08f7244b41eb4810e1db47fa40  ./scripts/check_mutation_evidence.py
 cfca70a1652c911c31ea96f546c4d16501698088c3f20e39579fdbef95078c8d  ./scripts/check_native_query_corpus.py
 7fd21b651d5552ca44c0994f32444c595d7b155ede3d43b8aafb93ecc27bf3f2  ./scripts/check_packaging_reproducibility.py
 557865625a418345a682663da9b3847c3db7354d5d290690f095dede7d6c237a  ./scripts/check_portfolio_project.py
@@ -1796,6 +1799,7 @@ c7030a22793ba5ce4777c3bfd2bb5f36778df0f1b7f0b4031aa43b7180e01f8f  ./tests/test_m
 ccdfdd2712ef70876be4f3d82a90d95fdd43fd6ded22eb2760dbcebee721cde9  ./tests/test_maturity_dossier_check.py
 4791436d0c21ccb89cfac032e6b37ac02a8ccb9467c7e1a615438aa54b73c7df  ./tests/test_maturity_gap_closure_governance.py
 da3f42064f69d01a7dc490566226251ff96797e89302b7b06cf16a1a8a49c41e  ./tests/test_mcp_authority_state_machine.py
+3418780ca92261a91a1955dced25f79024bf1377828c69f38e6ce60000db3a87  ./tests/test_mutation_evidence.py
 6bb46cb1821288da9f9e25e76385d450312e3de282191cab902f4c20e5e7040e  ./tests/test_native_query_corpus.py
 0149fd0353989a45cbf9d3f485c3894f8304467610f615d263114f08ed067c87  ./tests/test_open_connectors_governance.py
 3f942c6dd39be609a85dda8f8ddc43de3c3cded0e0beac20cbffc7089bbde304  ./tests/test_operational_reliability_governance.py
@@ -1946,7 +1950,7 @@ b56dec3ce66c3510caf95c7b21b4212094b9a2e3a4a38bca7bd3da1e4b3d10f1  ./third_party/
 7aa7836caf38f111164843a2f64c83bffe1065b3da3d84638deffb51f13280ec  ./third_party/noyalib/src/cst/emit.rs
 1784aa28ac946e00f5164e0fb9fef3929cb9bce4cd4e74a357294c01dfbaedca  ./third_party/noyalib/src/cst/entry.rs
 4ef29217d6552e3467c6b0d8fddc226247ab3bc14fea908906508082df59b850  ./third_party/noyalib/src/cst/format.rs
-59768cc4305f612f1a5435a402c9b2a0d3738d2e15e7c67495e9d71a57b3cbe0  ./third_party/noyalib/src/cst/green.rs
+50aed26677fd3eabf59e1c927fcd58898a050862a7f46bb7b46a0b669cf66689  ./third_party/noyalib/src/cst/green.rs
 ff93729ca9c5e1c107df45c8f1219a43f2e09008f6b2bda01f52ce9415787963  ./third_party/noyalib/src/cst/mod.rs
 4a5ab67401e42dd8ba57367b8529f3098757273839663374d164c697b9afc5ad  ./third_party/noyalib/src/cst/syntax.rs
 f9e53bf54422ddd7f08950a722008c850843c02fa4cee6b4fb888c3c3dcc9ad1  ./third_party/noyalib/src/de.rs
@@ -2716,6 +2720,7 @@ e9ca77440118666efed74028a6857981044c112566e08b74a670f6f5bb2be341  ./verification
 745bb3fe5bd43de5ae08250c820a6b80e68d5a6b17e8704866a18fe9504c062a  ./verification/noyalib-fork/Cargo.toml
 ae9385f1b2331cc924898c73b07b0509918168ad7992db58332e2bd389517aee  ./verification/noyalib-fork/README.md
 283fb0210ac03ba05c6001cfd0e17c2de28e6c5210613ce5a31e79ab8e08eb9f  ./verification/noyalib-fork/fixture-hashes.sha256
+f4a673ea0333dae2dfb1b4ffe58e030a0b99df5f4c0a184fdbe07286b6cd04a6  ./verification/noyalib-fork/layout-review-20261220.md
 b933b7f5649f5ee396aac310b1e22691d1f786111bc8a75b7585d67f6a7bdfaf  ./verification/noyalib-fork/tests/combined.rs
 6e8eabbd4ce34fdff23916404e44542b3dd6716d4a287923d3a57e352d05b5f3  ./verification/noyalib-fork/tests/peak.rs
 e5f8bbbfb29f4b3f41756bed77c347b9869e32d9c9a4ee963427d864e4605ac6  ./verification/noyalib-fork/tests/typed.rs
