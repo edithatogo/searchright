@@ -240,34 +240,41 @@ def assess(directory: Path) -> dict:
 
 def aggregate(directory: Path, *, shards: int, commit: str, run_id: str, attempt: int,
               matrix_result: str) -> dict:
+    import re
     report = {"status": "failed", "errors": [], "shards": [], "selected_attempts": {}}
-    candidates = {}
+    name_re = re.compile(r"^mutation-(plan|result)-shard-(\d+)-attempt-(\d+)$")
+    discovered = {}
     for path in sorted(directory.glob("mutation-*-shard-*-attempt-*")):
-        try:
-            plan, _, _ = validate_plan(path)
-            require(plan["commit"] == commit and plan["run_id"] == run_id, "artifact belongs to another revision or run")
-            require(plan["shards"] == shards and plan["attempt"] <= attempt, "artifact shard count or attempt mismatch")
-            kind = "plan" if path.name.startswith("mutation-plan-") else "result"
-            expected_name = f"mutation-{kind}-shard-{plan['shard']}-attempt-{plan['attempt']}"
-            require(path.name == expected_name, "artifact name and plan disagree")
-            candidates[(plan["shard"], plan["attempt"], kind)] = path
-        except (OSError, ValueError, KeyError, TypeError) as error:
-            report["errors"].append(f"{path.name}: {error}")
+        match = name_re.match(path.name)
+        if not match:
+            report["errors"].append(f"{path.name}: unrecognized artifact name")
+            continue
+        kind, shard_idx, attempt_num = match.group(1), int(match.group(2)), int(match.group(3))
+        if shard_idx >= shards or attempt_num < 1 or attempt_num > attempt:
+            report["errors"].append(f"{path.name}: artifact shard count or attempt mismatch")
+            continue
+        discovered[(shard_idx, attempt_num, kind)] = path
     reference, union = None, Counter()
     for k in range(shards):
-        attempts = [a for (index, a, _) in candidates if index == k]
+        attempts = [a for (index, a, _) in discovered if index == k]
         if not attempts:
             report["errors"].append(f"shard {k}: missing plan and result artifacts")
             continue
         latest = max(attempts)
         report["selected_attempts"][str(k)] = latest
-        plan_path, result_path = candidates.get((k, latest, "plan")), candidates.get((k, latest, "result"))
+        plan_path, result_path = discovered.get((k, latest, "plan")), discovered.get((k, latest, "result"))
         if plan_path is None or result_path is None:
             report["errors"].append(f"shard {k} attempt {latest}: missing plan or result artifact")
             continue
         try:
+            early_plan, _, _ = validate_plan(plan_path)
             plan, full, selected = validate_plan(result_path)
-            require(read_json(plan_path / "plan.json") == plan, "plan changed after its early upload")
+            for label, doc in (("plan", early_plan), ("result", plan)):
+                require(doc["commit"] == commit and doc["run_id"] == run_id,
+                        f"{label}: artifact belongs to another revision or run")
+                require(doc["shards"] == shards and doc["shard"] == k and doc["attempt"] == latest,
+                        f"{label}: artifact shard count or attempt mismatch")
+            require(early_plan == plan, "plan changed after its early upload")
             common = {key: plan[key] for key in ("commit", "run_id", "shards", "cargo_mutants",
                                                 "rustc", "cargo", "cargo_lock_sha256", "inventory_sha256")}
             if reference is None:

@@ -346,6 +346,27 @@ class MutationEvidenceTests(unittest.TestCase):
         report = self.aggregate(attempt=2)
         self.assertIn("shard 0 attempt 2: missing", " ".join(report["errors"]))
 
+    def test_superseded_malformed_earlier_attempt_is_ignored_after_valid_rerun(self):
+        bad_dir = self.root / "mutation-result-shard-0-attempt-1"
+        bad_dir.mkdir()
+        # Simulate inventory discovery failing before plan.json was written.
+        self.bundle(1)
+        self.bundle(0, attempt=2)
+        report = self.aggregate(attempt=2)
+        self.assertEqual(report["status"], "passed", report)
+        self.assertEqual(report["selected_attempts"], {"0": 2, "1": 1})
+
+    def test_malformed_latest_attempt_fails_without_fallback(self):
+        self.bundle(0, attempt=1)
+        self.bundle(1, attempt=1)
+        bad_plan = self.root / "mutation-plan-shard-0-attempt-2"
+        bad_result = self.root / "mutation-result-shard-0-attempt-2"
+        bad_plan.mkdir()
+        bad_result.mkdir()
+        report = self.aggregate(attempt=2)
+        self.assertEqual(report["status"], "failed", report)
+        self.assertEqual(report["selected_attempts"], {"0": 2, "1": 1})
+
     def test_aggregate_rechecks_raw_outcomes_instead_of_trusting_assessment(self):
         _, directory = self.bundle(0)
         self.bundle(1)
