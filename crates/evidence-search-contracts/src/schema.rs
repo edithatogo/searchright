@@ -2,8 +2,9 @@ use schemars::{Schema, schema_for};
 use serde::Serialize;
 
 use crate::{
-    AuditEvent, BibliographicRecord, CompiledStrategy, NamedFilterPack, NativeSearchStrategy,
-    ProviderManifest, ProviderPage, SearchRun, SearchStrategy, SourceReceipt,
+    AuditEvent, BibliographicRecord, CompiledStrategy, DatasetCollection,
+    DatasetCollectionManifest, NamedFilterPack, NativeSearchStrategy, ProviderManifest,
+    ProviderPage, SearchRun, SearchStrategy, SourceReceipt,
 };
 
 /// A canonical catalogue entry whose root wire shape is owned by this Rust crate.
@@ -76,6 +77,14 @@ pub fn rust_owned_schemas() -> Vec<RustOwnedSchema> {
         entry::<CompiledStrategy>(
             "compiled-strategy",
             "contracts/json-schema/compiled-strategy.v1.schema.json",
+        ),
+        entry::<DatasetCollection>(
+            "dataset-collection",
+            "contracts/json-schema/dataset-collection.v1.schema.json",
+        ),
+        entry::<DatasetCollectionManifest>(
+            "dataset-collection-manifest",
+            "contracts/json-schema/dataset-collection-manifest.v1.schema.json",
         ),
         entry::<NamedFilterPack>(
             "named-filter-pack",
