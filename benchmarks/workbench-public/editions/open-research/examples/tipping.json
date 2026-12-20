@@ -1,0 +1,19 @@
+{
+  "treatment": {
+    "assigned": 1130,
+    "known": 1113,
+    "events": 122
+  },
+  "control": {
+    "assigned": 578,
+    "known": 574,
+    "events": 66
+  },
+  "thresholds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ]
+}

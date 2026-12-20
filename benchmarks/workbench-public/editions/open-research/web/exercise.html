@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'sha256-__HASH__'">
+<title>Evidence review · Research Methods Laboratory</title>
+<style>__CSS__</style>
+</head>
+<body>
+<a class="skip" href="#claim">Skip to the current claim</a>
+<header>
+  <div class="wrap line">
+    <div class="brand"><svg viewBox="0 0 36 36" width="34" height="34" aria-hidden="true">
+      <g fill="none" stroke="currentColor" stroke-width="2.6"><path d="M4 7h21v21H4zM11 14h21v17H11z"/><path d="M5 22l8-6 5 4 12-14" stroke="#8bdfce"/></g></svg>
+      <span>Research Methods Laboratory</span>
+    </div>
+    <div class="actions">
+      <button id="open" type="button">Resume</button>
+      <input type="file" id="import" accept=".json,application/json" hidden>
+      <button id="save" type="button">Save answers <span aria-hidden="true">↓</span></button>
+    </div>
+  </div>
+</header>
+<main class="wrap">
+  <noscript>Open questions.json to work without JavaScript. Record your answers in a copy of answers.json.</noscript>
+  <section class="lead" aria-labelledby="title">
+    <div>
+      <h1 id="title">Evaluate the evidence</h1>
+      <p>Judge each claim using only the facts shown. Select the facts that justify your answer.</p>
+    </div>
+    <div class="meter">
+      <div class="line"><strong id="progressText">Loading questions…</strong><span id="draftText"></span></div>
+      <progress max="1" value="0" id="progress" aria-label="Completed questions"></progress>
+    </div>
+  </section>
+  <nav aria-label="Choose a claim" class="jump" id="jump"></nav>
+  <div id="notice" role="status" aria-live="polite"></div>
+  <article>
+    <section class="statement" aria-labelledby="claim">
+      <div class="eyebrow" id="number"></div>
+      <h2 id="claim" tabindex="-1"></h2>
+    </section>
+    <section class="sources" aria-label="Supporting evidence">
+      <fieldset>
+        <legend>Case facts <span id="selected"></span></legend>
+        <div id="facts"></div>
+      </fieldset>
+    </section>
+    <section class="response" aria-label="Your assessment">
+      <fieldset>
+        <legend>Your judgement</legend>
+        <div id="options"></div>
+      </fieldset>
+      <label for="why" class="why">Explain your choice</label>
+      <p id="help">Give the reason or name the missing information. Use public facts only.</p>
+      <textarea rows="3" id="why" maxlength="1600" aria-describedby="help" placeholder="Which detail settles the claim?"></textarea>
+      <div class="line controls">
+        <button type="button" id="prev">← Previous</button>
+        <button type="button" id="next">Next claim →</button>
+      </div>
+      <button class="link" type="button" id="unanswered">Go to next unanswered claim</button>
+    </section>
+  </article>
+  <footer>
+    <strong>Offline exercise</strong>
+    <p>Changes stay in this tab. Save your JSON file before closing and choose Resume to open it later. Score the saved answers with the local review tool.</p>
+    <small id="version"></small>
+  </footer>
+</main>
+<dialog id="confirm" aria-labelledby="confirmTitle">
+  <h2 id="confirmTitle">Replace the current answers?</h2>
+  <p>Resuming a saved exercise replaces what is in this tab. Save the current answers first to keep them.</p>
+  <form method="dialog" class="line">
+    <button value="cancel" autofocus>Keep current</button>
+    <button value="ok">Use saved answers</button>
+  </form>
+</dialog>
+<script>__SCRIPT__</script>
+</body>
+</html>

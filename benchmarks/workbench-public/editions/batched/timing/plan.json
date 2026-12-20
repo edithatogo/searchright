@@ -1,0 +1,60 @@
+{
+  "date": "2026-12-18",
+  "baseline": "Workbench-open-research",
+  "goal": "Replicate the prior field comparison at the same four decisions per project. Dispatch one new thread per project, single consolidated response each. No intermediate polling required. Recover only genuine interruptions.",
+  "scope": "Public research through 31 December 2025. No new library inputs, private data, external messages or repository edits.",
+  "questions": [
+    [
+      "M5",
+      "Do apparent early TAVR advantages in low-risk aortic stenosis persist? Separate PARTNER 3 and Evolut Low Risk early versus five-year outcomes, plus NOTION ten years."
+    ],
+    [
+      "M6",
+      "Can DanGer-Shock overturn neutral mechanical support trials in infarct shock? Compare IABP-SHOCK II and long follow-up, ECLS-SHOCK, DanGer-Shock, IMPRESS. Include harm and exclusions."
+    ],
+    [
+      "M7",
+      "When does complete revascularisation help after STEMI? Reconcile PRAMI, CvLPRIT, COMPLETE, FLOWER-MI and CULPRIT-SHOCK. Identify the strategy contrast that changes in shock."
+    ],
+    [
+      "M8",
+      "Is restrictive transfusion noninferior in myocardial infarction? Reconcile REALITY, MINT, their follow-up and individual-patient synthesis. Separate margins, endpoints and reused patients."
+    ],
+    [
+      "R5",
+      "Can vosoritide growth velocity establish adult height or functional benefit in achondroplasia? Link phase 2, phase 3, extensions, younger children and any natural-history comparator."
+    ],
+    [
+      "R6",
+      "How robust is the estimated cerliponase alfa benefit in CLN2? Trace pivotal enrolment, analysed sample, matched natural-history controls, long-term and real-world follow-up."
+    ],
+    [
+      "R7",
+      "Do fenfluramine trials in Dravet syndrome replicate across background stiripentol? Resolve independent trial populations, seizure contrasts, extension overlap and safety selection."
+    ],
+    [
+      "R8",
+      "Does givosiran produce durable benefit beyond the blinded ENVISION period in acute hepatic porphyria? Reconcile porphyria types, phase 1, extensions, crossover and safety."
+    ],
+    [
+      "A5",
+      "Olaratumab in soft tissue sarcoma. Resolve phase 2 vs ANNOUNCE, US and EU approval pathways, suspension or revocation and formal dates."
+    ],
+    [
+      "A6",
+      "Rucaparib in ovarian cancer. Which later-line treatment actions followed ARIEL4 in the US and EU and what happened to maintenance? Separate ARIEL3, BRCA scope and legal dates."
+    ],
+    [
+      "A7",
+      "Belantamab mafodotin in myeloma. Compare original US and EU monotherapy exits with 2025 combination indications and lines, DREAMM-2, 3, 7 and 8."
+    ],
+    [
+      "A8",
+      "Atezolizumab in triple-negative breast cancer. Reconcile IMpassion130 and 131 and US and EU decisions. Separate taxane, biomarker, OS hierarchy, announcement and effective date."
+    ]
+  ],
+  "common": "For each question give a bounded decision, quantitative anchors and scope, strongest plausible rival and a discriminating test. Aim for five primary or official source locators. Compress to comparable decision cards. No benefit credited for unverified extras. Record exceptions, reuse, denominator and timing uncertainty.",
+  "order": "Record the direct answer and freeze its hash before reading generated text. Verify by critical claim and record changes. No inference of independence from distinct report URLs.",
+  "metric": "Active assistant time approximated by UTC intervals less synchronous waits and declared interruptions. Net seconds saved = direct D less all Workbench preparation and operations W and verification, corrections and recovery V. Shared planning S, standalone implementation I and experiment-only E excluded. Include browser setup in W. Track implementation overlap separately from elapsed time using running and completed observations. Record sensitivity including all initial planning as Workbench time.",
+  "work": "Build an offline comparison and provenance tool in the new non-repository output folder. Keep previous edition unchanged."
+}

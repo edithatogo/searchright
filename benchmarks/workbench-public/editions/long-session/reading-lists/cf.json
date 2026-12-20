@@ -1,0 +1,210 @@
+{
+  "topic": "cf",
+  "question": "Which genotype, age group, background therapy and time point define the lung function comparison?",
+  "links": [
+    {
+      "report": "pairs:5",
+      "product": "products:1",
+      "substance": "ivacaftor"
+    },
+    {
+      "report": "pairs:6",
+      "product": "products:1",
+      "substance": "ivacaftor"
+    },
+    {
+      "report": "pairs:21",
+      "product": "products:3",
+      "substance": "elexacaftor + tezacaftor + ivacaftor"
+    },
+    {
+      "report": "pairs:22",
+      "product": "products:3",
+      "substance": "elexacaftor + tezacaftor + ivacaftor"
+    }
+  ],
+  "overlap": [],
+  "scope": "Curated topical links for reading only. No inference of common participants, treatment eligibility, approval evidence, reimbursement or effects across populations.",
+  "sources": [
+    {
+      "id": "pairs:5",
+      "project": "methods",
+      "name": "STRIVE ivacaftor Ramsey",
+      "data": {
+        "id": "pairs:5",
+        "pmid": "22047557",
+        "label": "STRIVE ivacaftor Ramsey",
+        "collection": "pair-3",
+        "participants": 167,
+        "basis": "randomised",
+        "scope": "primary",
+        "outcome": null,
+        "measure": null,
+        "unit": "text",
+        "active": null,
+        "control": null,
+        "estimate": null,
+        "low": null,
+        "high": null,
+        "note": "ppFEV1 +10.6 points through week 24 vs placebo, 161 dosed | Age strata differ"
+      },
+      "sources": [
+        {
+          "role": "source",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/22047557/"
+        }
+      ]
+    },
+    {
+      "id": "products:1",
+      "project": "atlas",
+      "name": "kalydeco / ivacaftor",
+      "data": {
+        "id": "products:1",
+        "us": "kalydeco",
+        "eu": "kalydeco",
+        "substance": "ivacaftor",
+        "us_day": "2012-01-31",
+        "eu_day": "2012-07-23",
+        "conversion": null,
+        "population": "CF",
+        "original_status": null,
+        "later_event": null,
+        "date_note": null,
+        "reimbursement": "unknown",
+        "eu_minus_us_days": 174,
+        "to_conversion_days": null,
+        "earlier": "US"
+      },
+      "sources": [
+        {
+          "role": "EMA",
+          "url": "https://www.ema.europa.eu/en/medicines/human/EPAR/kalydeco"
+        },
+        {
+          "role": "FDA",
+          "url": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=203188"
+        }
+      ]
+    },
+    {
+      "id": "pairs:6",
+      "project": "methods",
+      "name": "ENVISION ivacaftor Davies",
+      "data": {
+        "id": "pairs:6",
+        "pmid": "23590265",
+        "label": "ENVISION ivacaftor Davies",
+        "collection": "pair-3",
+        "participants": 52,
+        "basis": "randomised",
+        "scope": "primary",
+        "outcome": null,
+        "measure": null,
+        "unit": "text",
+        "active": null,
+        "control": null,
+        "estimate": null,
+        "low": null,
+        "high": null,
+        "note": "ppFEV1 +12.5 points through week 24 vs placebo | Age strata differ"
+      },
+      "sources": [
+        {
+          "role": "source",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/23590265/"
+        }
+      ]
+    },
+    {
+      "id": "pairs:21",
+      "project": "methods",
+      "name": "Middleton CF triple 2019",
+      "data": {
+        "id": "pairs:21",
+        "pmid": "31697873",
+        "label": "Middleton CF triple 2019",
+        "collection": "pair-11",
+        "participants": 403,
+        "basis": "randomised",
+        "scope": "primary",
+        "outcome": null,
+        "measure": null,
+        "unit": "text",
+        "active": null,
+        "control": null,
+        "estimate": null,
+        "low": null,
+        "high": null,
+        "note": "Week 4 ppFEV1 +13.8 points vs placebo | Different genotypes and comparators"
+      },
+      "sources": [
+        {
+          "role": "source",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/31697873/"
+        }
+      ]
+    },
+    {
+      "id": "products:3",
+      "project": "atlas",
+      "name": "trikafta / elexacaftor + tezacaftor + ivacaftor",
+      "data": {
+        "id": "products:3",
+        "us": "trikafta",
+        "eu": "kaftrio",
+        "substance": "elexacaftor + tezacaftor + ivacaftor",
+        "us_day": "2019-10-21",
+        "eu_day": "2020-08-21",
+        "conversion": null,
+        "population": "CF",
+        "original_status": null,
+        "later_event": null,
+        "date_note": null,
+        "reimbursement": "unknown",
+        "eu_minus_us_days": 305,
+        "to_conversion_days": null,
+        "earlier": "US"
+      },
+      "sources": [
+        {
+          "role": "EMA",
+          "url": "https://www.ema.europa.eu/en/medicines/human/EPAR/kaftrio"
+        },
+        {
+          "role": "FDA",
+          "url": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=212273"
+        }
+      ]
+    },
+    {
+      "id": "pairs:22",
+      "project": "methods",
+      "name": "Heijerman CF triple 2019",
+      "data": {
+        "id": "pairs:22",
+        "pmid": "31679946",
+        "label": "Heijerman CF triple 2019",
+        "collection": "pair-11",
+        "participants": 107,
+        "basis": "randomised",
+        "scope": "primary",
+        "outcome": null,
+        "measure": null,
+        "unit": "text",
+        "active": null,
+        "control": null,
+        "estimate": null,
+        "low": null,
+        "high": null,
+        "note": "Week 4 ppFEV1 +10.0 points vs tezacaftor/ivacaftor | Different genotypes and comparators"
+      },
+      "sources": [
+        {
+          "role": "source",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/31679946/"
+        }
+      ]
+    }
+  ]
+}

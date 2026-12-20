@@ -1,0 +1,51 @@
+{
+  "id": "R1",
+  "title": "How much independent infantile SMA survival evidence is present?",
+  "decision": "The START extension adds follow-up only. Assuming separate single-dose treatment cohorts, all enrolled treated infants total 15 + 22 + 33 = 70, or 67 at the selected dose. The corresponding count substituting the European primary efficacy set is 66. Do not sum these across reports. Without cross-trial linkage a conservative marginal bound for the three full sets is 33–70. The two STR1VE papers share a 23-child PNCR reference. The later analysis incorporates that source plus 16 NeuroNEXT records, giving 23–39 distinct historical records if cross-registry overlap is unknown. Keep the original START historical percentage distinct unless its roster is established.",
+  "rival": "Enrolment requires surviving long enough to enter. Changes in ventilation practice and loss of two therapeutic-dose children from the extension can alter apparent durability. Age at milestone, elapsed time since treatment and time observed in an extension are different clocks. The pooled analysis uses two different wordings for the ventilation threshold and a different event for NeuroNEXT.",
+  "test": "Compare risk sets entering at the same age, requiring the same baseline ventilation status, symptom onset and support criteria. Use age 14 months as a common endpoint. Repeat with PNCR only and harmonised ventilation rules. Check any apparent separation before treatment. Bound extension event-free survival at its cut under both missing-outcome extremes (10/12 to 12/12 for the high dose under a comparable horizon). Require linkage and follow-up dates before tightening.",
+  "sources": [
+    {
+      "id": "R1-1",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/29091557/",
+      "kind": "trial",
+      "locator": "START results at August 2017 cut",
+      "finding": "15/15 alive free of the event at age 20 months, including 12 high-dose participants. Historical figure 8%."
+    },
+    {
+      "id": "R1-2",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/33999158/",
+      "kind": "follow-up",
+      "locator": "START extension results at June 2020 cut",
+      "finding": "13 returning children, 3 low and 10 therapeutic. Ten therapeutic-dose participants remained alive without permanent ventilation at the cut."
+    },
+    {
+      "id": "R1-3",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/33743238/",
+      "kind": "trial",
+      "locator": "STR1VE US, methods and findings",
+      "finding": "22 treated in the US. At age 14 months, 20/22 versus PNCR 6/23 free of death or permanent ventilation. Sitting required 30 seconds at 18 months."
+    },
+    {
+      "id": "R1-4",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/34536405/",
+      "kind": "trial",
+      "locator": "STR1VE EU methods and findings",
+      "finding": "33 treated, 32 in the reported ITT set. One dosed at day 181. Age 14 months 31/32 versus PNCR 6/23. Sitting for 10 seconds by 18 months was primary."
+    },
+    {
+      "id": "R1-5",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/25080519/",
+      "kind": "historical cohort",
+      "locator": "PNCR original observational results",
+      "finding": "34 enrolled of 54 eligible. Do not use the full cohort denominator for the 23-child comparison."
+    },
+    {
+      "id": "R1-6",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12450141/",
+      "kind": "analysis",
+      "locator": "Pooled analysis, statistical analysis, natural history comparison and Table 1",
+      "finding": "12 + 22 + 33 pooled. PNCR 23 plus NeuroNEXT 16. NeuroNEXT counts death or tracheostomy. Other studies allow sustained ventilation, 16 hours per day excluding acute reversible or perioperative support. Check ≥14 days versus more than two weeks."
+    }
+  ]
+}
