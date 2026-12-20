@@ -41,7 +41,7 @@ test('hash-bound inline script treats pasted markup as text',()=>{
  const page=researchPage(reconcile(cases,rows))
  assert.equal(page.split('<script>').length,2)
  assert.ok(!page.includes('<b>data'))
- const source=page.match(/<script>([^]*?)<\/script>/)[1]
+ const source=page.split('<script>')[1].split('</script>')[0]
  const digest=createHash('sha256').update(source).digest('base64')
  assert.ok(page.includes("script-src 'sha256-"+digest+"'"))
  assert.doesNotThrow(()=>new Script(source))

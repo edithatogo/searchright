@@ -38,7 +38,7 @@ test('static export binds the exact escaped script and preserves text in the str
  assert.equal(html.split('</script>').length,2)
  assert.equal(html.includes('Synthetic example </script>'),false)
  assert.equal(JSON.parse(files['comparisons.json']).cases[0].native.observed,reviews[0].observed)
- const script=html.match(/<script>([\s\S]+)<\/script>/)[1]
+ const script=html.split('<script>')[1].split('</script>')[0]
  const digest=createHash('sha256').update(script).digest('base64')
  assert.ok(html.includes("script-src 'sha256-"+digest+"'"))
  assert.doesNotThrow(()=>new Function(script))

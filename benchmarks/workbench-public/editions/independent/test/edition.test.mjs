@@ -49,7 +49,7 @@ test('review contains every link, CSP matches the script and text stays inert',(
  assert.equal(html,read('review/index.html'))
  assert.equal((html.match(/Open project batch/g)||[]).length,12)
  for(const s of out.cases.flatMap(c=>c.trial))assert.ok(html.includes(s.url))
- const script=html.match(/<script>(.*?)<\/script>/s)[1]
+ const script=html.split('<script>')[1].split('</script>')[0]
  assert.ok(html.includes("script-src 'sha256-"+createHash('sha256').update(script).digest('base64')+"'"))
  const edited=structuredClone(out)
  edited.cases[0].review='<b>test</b>'

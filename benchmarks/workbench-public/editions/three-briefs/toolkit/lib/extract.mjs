@@ -22,7 +22,7 @@ export function packageData(db){
  emit('studies',rows.filter(r=>r.pmid).map(row=>{
     const r=detail(db,row.id),s=r.raw
     return {id:r.id,pmid:r.pmid,report:r.name,n:r.reported_n,basis:r.basis,
-      description:s.result??s.typed?.note??null,review:r.review,source:r.links.find(u=>u.includes('pubmed.ncbi.nlm.nih.gov'))}
+      description:s.result??s.typed?.note??null,review:r.review,source:r.links.find(u=>{try{return new URL(u).hostname==='pubmed.ncbi.nlm.nih.gov'}catch{return false}})}
  }))
  emit('decisions',rows.filter(r=>r.project==='atlas').map(row=>{
     const r=detail(db,row.id),s=r.raw
