@@ -259,8 +259,14 @@ pub fn parse_datacite_page(
             .as_object_mut()
             .ok_or_else(|| malformed("datacite", "invalid normalized metadata object"))?;
         let relations = related_identifiers(attributes)?;
-        if let Some(reported) = attributes.get("relatedIdentifiers").and_then(Value::as_array) {
-            metadata.insert("related_identifiers_total".to_owned(), json!(reported.len()));
+        if let Some(reported) = attributes
+            .get("relatedIdentifiers")
+            .and_then(Value::as_array)
+        {
+            metadata.insert(
+                "related_identifiers_total".to_owned(),
+                json!(reported.len()),
+            );
             metadata.insert(
                 "related_identifiers_truncated".to_owned(),
                 json!(reported.len() > relations.len()),

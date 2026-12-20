@@ -199,3 +199,15 @@ The active receiving candidate is [PR868](https://github.com/edithatogo/searchri
 Its initial source commit is `ffe778da93ec9030f816265c50740384c95ec517`;
 subsequent review repairs remain in that same candidate. The exact current-head
 CI and live replay, rather than this source note, determine acceptance.
+
+### Native formatter finding and repair
+
+The first native macOS execution at candidate
+`a23f03b7164dedee191cef63ee20d32c0c8845d7`,
+[CI50575666289 job156057375424](https://github.com/edithatogo/searchright/actions/runs/50575666289/job/156057375424),
+failed `cargo fmt --all -- --check`. Its pinned formatter requested four diff
+hunks across the facade tests and DataCite parser. Apply those exact whitespace
+changes and regenerate the corresponding source-manifest entries; no parser,
+budget or source-query behavior changes. This failed attempt remains retained.
+The earlier privacy workflow passed; fresh native and source qualification are
+required for the repaired candidate.

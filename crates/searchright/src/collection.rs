@@ -572,8 +572,7 @@ mod failure_tests {
     }
 
     #[test]
-    fn malformed_omicsdi_fields_have_distinct_codes()
-    -> Result<(), Box<dyn std::error::Error>> {
+    fn malformed_omicsdi_fields_have_distinct_codes() -> Result<(), Box<dyn std::error::Error>> {
         for (row, expected) in [
             (
                 json!({"source":"geo","id":"SYNTH","title":""}),
@@ -627,10 +626,7 @@ mod failure_tests {
         let page = parse_datacite_page(&payload, &request)?;
         let record = page.records.first().ok_or("missing projected dataset")?;
         assert!(public_metadata(record, "datacite"));
-        assert_eq!(
-            record.provider_metadata["related_identifiers_total"],
-            129
-        );
+        assert_eq!(record.provider_metadata["related_identifiers_total"], 129);
         assert_eq!(
             record.provider_metadata["related_identifiers_truncated"],
             true
@@ -687,11 +683,20 @@ mod failure_tests {
     fn budget_categories_do_not_export_unknown_kinds_or_limits() {
         for (kind, expected) in [
             ("response_bytes", "budget_exceeded.response_bytes"),
-            ("total_timeout_seconds", "budget_exceeded.total_timeout_seconds"),
-            ("subrequests_per_page", "budget_exceeded.subrequests_per_page"),
+            (
+                "total_timeout_seconds",
+                "budget_exceeded.total_timeout_seconds",
+            ),
+            (
+                "subrequests_per_page",
+                "budget_exceeded.subrequests_per_page",
+            ),
             ("untrusted-secret-marker", "budget_exceeded"),
         ] {
-            let error = ProviderError::BudgetExceeded { kind, limit: 123_456 };
+            let error = ProviderError::BudgetExceeded {
+                kind,
+                limit: 123_456,
+            };
             assert_eq!(failure_code(&error), expected);
             assert!(!failure_code(&error).contains("123456"));
             assert!(!failure_code(&error).contains("secret-marker"));
