@@ -1,5 +1,5 @@
 use std::{
-    collections::BTreeMap,
+    collections::{BTreeMap, BTreeSet},
     future::Future,
     net::{IpAddr, Ipv4Addr, Ipv6Addr},
     sync::{
@@ -11,8 +11,8 @@ use std::{
 
 use async_trait::async_trait;
 use evidence_search_contracts::{
-    BibliographicRecord, ProviderCapability, ProviderManifest, ProviderPage, SearchRequest,
-    SourceReceipt, Validate,
+    BibliographicRecord, ExecutionPolicy, ProviderCapability, ProviderManifest, ProviderPage,
+    SearchRequest, SourceReceipt, Validate,
 };
 use time::{OffsetDateTime, format_description::well_known::Rfc3339};
 use tokio::sync::Mutex;
@@ -83,13 +83,60 @@ pub trait PageCache: Send + Sync {
     async fn get(&self, key: &str) -> Result<Option<CachedProviderPage>, ProviderError>;
     /// Store one page by a non-secret cache key.
     async fn put(&self, key: &str, page: &CachedProviderPage) -> Result<(), ProviderError>;
+
+    /// Open optional cumulative recovery accounting for this exact execution.
+    ///
+    /// A supporting backend returns elapsed wall time since its original start.
+    /// The registry calls this only for writable fixture/replay caches. Read-only
+    /// replay and backends without recovery support retain their existing behavior.
+    async fn begin_recovery(
+        &self,
+        _execution_key: &str,
+        _policy: &ExecutionPolicy,
+    ) -> Result<Option<Duration>, ProviderError> {
+        Ok(None)
+    }
+
+    /// Persist an admission before the adapter operation starts; never refund it
+    /// after cancellation. Return the zero-based admission number for this page.
+    async fn reserve_recovery(
+        &self,
+        _execution_key: &str,
+        _page_key: &str,
+        _reservation: RecoveryReservation,
+        _policy: &ExecutionPolicy,
+    ) -> Result<u32, ProviderError> {
+        Err(ProviderError::Cache(
+            "page cache does not support recovery accounting".to_owned(),
+        ))
+    }
+}
+
+/// Cumulative admissions retained by a recovery-capable page cache.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum RecoveryReservation {
+    /// One page attempt, including an interrupted or cancelled attempt.
+    PageAttempt,
+    /// One operation admitted through the page context, across all attempts.
+    Subrequest,
+}
+
+impl RecoveryReservation {
+    /// Maximum admissions for one page under the existing execution policy.
+    #[must_use]
+    pub fn limit(self, policy: &ExecutionPolicy) -> u32 {
+        match self {
+            Self::PageAttempt => u32::from(policy.max_retries) + 1,
+            Self::Subrequest => MAX_SUBREQUESTS_PER_PAGE,
+        }
+    }
 }
 
 /// Corruption-detecting page envelope stored behind an authority-derived cache namespace.
 ///
 /// The digest and request key detect accidental backend mix-ups or corruption. They are not an
 /// authentication mechanism for an untrusted cache backend.
-#[derive(Debug, Clone)]
+#[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
 pub struct CachedProviderPage {
     /// Exact cache key this envelope was created for.
     pub request_key: String,
@@ -97,6 +144,38 @@ pub struct CachedProviderPage {
     pub page: ProviderPage,
     /// BLAKE3 digest of the canonical page representation.
     pub response_digest: String,
+}
+
+impl CachedProviderPage {
+    /// Construct an envelope with the same canonical digest used during replay.
+    pub fn from_page(request_key: String, page: ProviderPage) -> Result<Self, ProviderError> {
+        let response_digest = provider_page_digest(&page)?;
+        let envelope = Self {
+            request_key,
+            page,
+            response_digest,
+        };
+        envelope.validate_for_key(&envelope.request_key)?;
+        Ok(envelope)
+    }
+
+    /// Reject a page with a mismatched request key, invalid contract or changed bytes.
+    pub fn validate_for_key(&self, key: &str) -> Result<(), ProviderError> {
+        if self.request_key != key {
+            return Err(ProviderError::Cache(
+                "cached provider page is bound to a different request key".to_owned(),
+            ));
+        }
+        self.page.validate().map_err(|error| {
+            ProviderError::Cache(format!("cached provider page is invalid: {error}"))
+        })?;
+        if provider_page_digest(&self.page)? != self.response_digest {
+            return Err(ProviderError::Cache(
+                "cached provider page failed its response digest check".to_owned(),
+            ));
+        }
+        Ok(())
+    }
 }
 
 /// In-memory cache for deterministic tests and single-process replay.
@@ -350,6 +429,15 @@ pub struct PageExecutionContext<'a> {
     attempt_deadline: tokio::time::Instant,
     per_operation_seconds: u64,
     used: &'a mut u32,
+    recovery: Option<RecoveryContext<'a>>,
+}
+
+#[derive(Clone, Copy)]
+struct RecoveryContext<'a> {
+    cache: &'a dyn PageCache,
+    execution_key: &'a str,
+    page_key: &'a str,
+    policy: &'a ExecutionPolicy,
 }
 
 impl PageExecutionContext<'_> {
@@ -376,7 +464,31 @@ impl PageExecutionContext<'_> {
             if tokio::time::Instant::now() >= deadline {
                 return Err(self.timeout_error());
             }
-            *self.used += 1;
+            if let Some(recovery) = self.recovery {
+                let previous = recovery
+                    .cache
+                    .reserve_recovery(
+                        recovery.execution_key,
+                        recovery.page_key,
+                        RecoveryReservation::Subrequest,
+                        recovery.policy,
+                    )
+                    .await?;
+                if previous >= MAX_SUBREQUESTS_PER_PAGE {
+                    return Err(ProviderError::BudgetExceeded {
+                        kind: "subrequests_per_page",
+                        limit: u64::from(MAX_SUBREQUESTS_PER_PAGE),
+                    });
+                }
+                *self.used = previous + 1;
+            } else {
+                *self.used += 1;
+            }
+            // A durable reservation may itself take time or finish after its
+            // caller is cancelled. Charge it conservatively before invoking I/O.
+            if tokio::time::Instant::now() >= deadline {
+                return Err(self.timeout_error());
+            }
             let future = operation();
             self.limiter
                 .floor_ms
@@ -540,26 +652,61 @@ impl ProviderRegistry {
         }
 
         let manifest = &slot.manifest;
-        let started = tokio::time::Instant::now();
+        let mut started = tokio::time::Instant::now();
         let total_timeout = request
             .policy
             .total_timeout_seconds
             .map(Duration::from_secs);
+        let mut recovery_key = None;
+        if request.policy.cache_write_enabled
+            && request.policy.replay_enabled
+            && mode != ProviderMode::Live
+            && let Some(cache) = &self.cache
+        {
+            let key = canonical_digest(&serde_json::json!({
+                "namespace": &self.cache_namespace,
+                "provider_id": provider_id,
+                "provider_version": &manifest.version,
+                "mode": mode.as_str(),
+                "endpoint": &slot.endpoint_label,
+                "runtime_version": env!("CARGO_PKG_VERSION"),
+                "request": &request,
+            }))?;
+            if let Some(elapsed) = tokio::time::timeout(
+                remaining_operation_timeout(
+                    started,
+                    total_timeout,
+                    request.policy.timeout_seconds,
+                )?,
+                cache.begin_recovery(&key, &request.policy),
+            )
+            .await
+            .map_err(|_| {
+                operation_timeout_error(
+                    provider_id,
+                    request.policy.timeout_seconds,
+                    started,
+                    total_timeout,
+                )
+            })?? {
+                // Charge the recovery lookup as well as persisted elapsed time.
+                // Using the pre-lookup instant avoids granting time while a
+                // completed blocking lookup waits to resume on this executor.
+                started = started.checked_sub(elapsed).ok_or_else(|| {
+                    ProviderError::Cache("recovery start exceeds platform clock range".to_owned())
+                })?;
+                recovery_key = Some(key);
+            }
+        }
         let minimum_interval_ms = request
             .policy
             .min_interval_ms
             .max(manifest.default_min_interval_ms);
-        let request_fingerprint = canonical_json(&serde_json::json!({
-            "provider_id": provider_id,
-            "provider_version": &manifest.version,
-            "runtime_version": env!("CARGO_PKG_VERSION"),
-            "strategy": &request.strategy,
-            "initial_cursor": &request.cursor,
-            "page_size": request.page_size,
-            "policy": &request.policy,
-        }));
+        let query_hash = source_request_digest(provider_id, &manifest.version, &request)?;
 
         let mut records = Vec::new();
+        let mut visited_cursors = BTreeSet::new();
+        let started_from_first_page = request.cursor.is_none();
         let mut pages = 0_u32;
         let mut cache_hits = 0_u32;
         let mut cache_writes = 0_u32;
@@ -579,6 +726,18 @@ impl ProviderRegistry {
                 }
                 break;
             }
+            // A repeated opaque cursor cannot advance this execution. Do not issue
+            // another request or return a misleading successful source receipt.
+            if request
+                .cursor
+                .as_ref()
+                .is_some_and(|cursor| !visited_cursors.insert(cursor.clone()))
+            {
+                return Err(ProviderError::Upstream {
+                    provider: provider_id.to_owned(),
+                    message: "provider repeated a pagination cursor".to_owned(),
+                });
+            }
             let (page, cache_hit, cache_write) = self
                 .execute_page_with_retries(
                     slot,
@@ -588,12 +747,27 @@ impl ProviderRegistry {
                     started,
                     total_timeout,
                     minimum_interval_ms,
+                    recovery_key.as_deref(),
                     &mut warnings,
                 )
                 .await?;
             pages += 1;
             cache_hits = cache_hits.saturating_add(u32::from(cache_hit));
             cache_writes = cache_writes.saturating_add(u32::from(cache_write));
+
+            // Some providers echo the last cursor on an empty terminal page.
+            // Accept only a count-reconciled run that began at the first page.
+            if started_from_first_page
+                && request.cursor.is_some()
+                && page.next_cursor == request.cursor
+                && page.records.is_empty()
+                && page.total_available == Some(usize_to_u64(records.len()))
+            {
+                warnings.push(
+                    "empty terminal cursor echo reconciled with provider-reported total".to_owned(),
+                );
+                break;
+            }
 
             let mut records_truncated = false;
             for record in page.records {
@@ -617,11 +791,20 @@ impl ProviderRegistry {
             }
         }
 
+        // A provider-qualified record identity must occur at most once in this
+        // source run. Never silently drop an observation or issue a success
+        // receipt for overlapping pages; distinct sources remain separate.
+        let mut emitted = BTreeSet::new();
+        for record in &records {
+            if !emitted.insert(&record.record_id) {
+                return Err(ProviderError::Upstream {
+                    provider: provider_id.to_owned(),
+                    message: "provider repeated a record identity across pages".to_owned(),
+                });
+            }
+        }
+
         let executed_at = OffsetDateTime::now_utc().format(&Rfc3339)?;
-        let query_hash = {
-            let bytes = serde_json::to_vec(&request_fingerprint)?;
-            blake3::hash(&bytes).to_hex().to_string()
-        };
         let receipt_id = uuid::Uuid::now_v7().to_string();
         for record in &mut records {
             record.source_receipt_id.clone_from(&receipt_id);
@@ -674,6 +857,7 @@ impl ProviderRegistry {
         started: tokio::time::Instant,
         total_timeout: Option<Duration>,
         minimum_interval_ms: u64,
+        recovery_key: Option<&str>,
         warnings: &mut Vec<String>,
     ) -> Result<(ProviderPage, bool, bool), ProviderError> {
         let cache_key = if self.cache.is_some() {
@@ -705,24 +889,20 @@ impl ProviderRegistry {
                 timeout_seconds: request.policy.timeout_seconds,
             })??
         {
-            if cached.request_key != cache_key {
-                return Err(ProviderError::Cache(
-                    "cached provider page is bound to a different request key".to_owned(),
-                ));
-            }
-            cached.page.validate().map_err(|error| {
-                ProviderError::Cache(format!("cached provider page is invalid: {error}"))
-            })?;
-            let actual_digest = provider_page_digest(&cached.page)?;
-            if actual_digest != cached.response_digest {
-                return Err(ProviderError::Cache(
-                    "cached provider page failed its response digest check".to_owned(),
-                ));
-            }
+            cached.validate_for_key(cache_key)?;
             warnings.push(format!("provider page replayed from cache `{cache_key}`"));
             return Ok((cached.page, true, false));
         }
 
+        let recovery = match (recovery_key, self.cache.as_deref(), cache_key.as_deref()) {
+            (Some(execution_key), Some(cache), Some(page_key)) => Some(RecoveryContext {
+                cache,
+                execution_key,
+                page_key,
+                policy: &request.policy,
+            }),
+            _ => None,
+        };
         let mut retry_count = 0_u8;
         let mut subrequests_used = 0_u32;
         loop {
@@ -741,6 +921,37 @@ impl ProviderRegistry {
                         "operation deadline exceeds platform range".to_owned(),
                     )
                 })?;
+            if let Some(recovery) = recovery {
+                let previous = tokio::time::timeout_at(
+                    attempt_deadline,
+                    recovery.cache.reserve_recovery(
+                        recovery.execution_key,
+                        recovery.page_key,
+                        RecoveryReservation::PageAttempt,
+                        recovery.policy,
+                    ),
+                )
+                .await
+                .map_err(|_| {
+                    operation_timeout_error(
+                        provider_id,
+                        request.policy.timeout_seconds,
+                        started,
+                        total_timeout,
+                    )
+                })??;
+                retry_count =
+                    u8::try_from(previous).map_err(|_| ProviderError::BudgetExceeded {
+                        kind: "page_attempts",
+                        limit: u64::from(RecoveryReservation::PageAttempt.limit(&request.policy)),
+                    })?;
+                if retry_count > request.policy.max_retries {
+                    return Err(ProviderError::BudgetExceeded {
+                        kind: "page_attempts",
+                        limit: u64::from(RecoveryReservation::PageAttempt.limit(&request.policy)),
+                    });
+                }
+            }
             let mut context = PageExecutionContext {
                 limiter: &slot.limiter,
                 provider_id,
@@ -752,6 +963,7 @@ impl ProviderRegistry {
                 attempt_deadline,
                 per_operation_seconds: request.policy.timeout_seconds,
                 used: &mut subrequests_used,
+                recovery,
             };
             let result = tokio::time::timeout_at(
                 attempt_deadline,
@@ -788,11 +1000,7 @@ impl ProviderRegistry {
                             )?,
                             cache.put(
                                 cache_key,
-                                &CachedProviderPage {
-                                    request_key: cache_key.to_owned(),
-                                    response_digest: provider_page_digest(&page)?,
-                                    page: page.clone(),
-                                },
+                                &CachedProviderPage::from_page(cache_key.to_owned(), page.clone())?,
                             ),
                         )
                         .await
@@ -933,6 +1141,76 @@ fn canonical_digest<T: serde::Serialize>(value: &T) -> Result<String, ProviderEr
 /// Compute the canonical BLAKE3 digest used to bind a source receipt to its records.
 pub fn canonical_record_digest(records: &[BibliographicRecord]) -> Result<String, ProviderError> {
     canonical_digest(&records)
+}
+
+/// Recompute the exact request fingerprint used in a source receipt.
+///
+/// The caller supplies the original request (including its initial cursor)
+/// and the independently selected provider/version. This is a local digest,
+/// not authentication of the transport or approval of the search protocol.
+pub fn source_request_digest(
+    provider_id: &str,
+    provider_version: &str,
+    request: &SearchRequest,
+) -> Result<String, ProviderError> {
+    let fingerprint = canonical_json(&serde_json::json!({
+        "provider_id": provider_id,
+        "provider_version": provider_version,
+        "runtime_version": env!("CARGO_PKG_VERSION"),
+        "strategy": &request.strategy,
+        "initial_cursor": &request.cursor,
+        "page_size": request.page_size,
+        "policy": &request.policy,
+    }));
+    let bytes = serde_json::to_vec(&fingerprint)?;
+    Ok(blake3::hash(&bytes).to_hex().to_string())
+}
+
+/// Verify a source receipt against independently retained execution inputs
+/// and the complete, ordered normalized record sequence.
+///
+/// The digest is meaningful only for the same runtime version. This checks
+/// local consistency, not provider authenticity, recall or source rights.
+pub fn verify_source_receipt_inputs(
+    receipt: &SourceReceipt,
+    request: &SearchRequest,
+    provider_id: &str,
+    provider_version: &str,
+    records: &[BibliographicRecord],
+) -> Result<(), ProviderError> {
+    validate_request(request, &receipt.source_label)?;
+    receipt
+        .validate()
+        .map_err(|_| ProviderError::InvalidRequest("invalid source receipt".to_owned()))?;
+    if receipt.provider_id != provider_id
+        || receipt.provider_version != provider_version
+        || receipt.review_id != request.review_id
+        || receipt.run_id != request.run_id
+        || receipt.strategy_id != request.strategy.strategy_id
+        || receipt.compiler_version != request.strategy.compiler_version
+        || receipt.policy != request.policy
+        || receipt.query_hash != source_request_digest(provider_id, provider_version, request)?
+        || receipt.records_retrieved != usize_to_u64(records.len())
+        || receipt.records_retrieved > request.policy.max_records
+        || receipt.pages_retrieved > request.policy.max_pages
+        || receipt.result_digest != canonical_record_digest(records)?
+    {
+        return Err(ProviderError::InvalidRequest(
+            "retained request or record sequence does not match source receipt".to_owned(),
+        ));
+    }
+    let mut identities = BTreeSet::new();
+    for record in records {
+        if record.source_receipt_id != receipt.receipt_id
+            || record.validate().is_err()
+            || !identities.insert(&record.record_id)
+        {
+            return Err(ProviderError::InvalidRequest(
+                "retained record identity or receipt linkage is invalid".to_owned(),
+            ));
+        }
+    }
+    Ok(())
 }
 
 fn validate_cache_namespace(namespace: String) -> Result<String, ProviderError> {
@@ -1170,6 +1448,12 @@ mod tests {
         has_next_page: bool,
     }
 
+    struct DuplicateRecordFixture;
+
+    struct TerminalEchoFixture {
+        total: u64,
+    }
+
     struct CountingLive {
         calls: Arc<AtomicUsize>,
         endpoint: String,
@@ -1391,6 +1675,60 @@ mod tests {
     }
 
     #[async_trait]
+    impl SearchProvider for DuplicateRecordFixture {
+        fn manifest(&self) -> ProviderManifest {
+            EmptyFixture.manifest()
+        }
+
+        fn mode(&self) -> ProviderMode {
+            ProviderMode::Fixture
+        }
+
+        fn endpoint_label(&self) -> Option<String> {
+            None
+        }
+
+        async fn execute_page(
+            &self,
+            request: &SearchRequest,
+        ) -> Result<ProviderPage, ProviderError> {
+            let mut page = RecordFixture.execute_page(request).await?;
+            page.next_cursor = request.cursor.is_none().then(|| "next-page".to_owned());
+            page.total_available = Some(2);
+            Ok(page)
+        }
+    }
+
+    #[async_trait]
+    impl SearchProvider for TerminalEchoFixture {
+        fn manifest(&self) -> ProviderManifest {
+            EmptyFixture.manifest()
+        }
+
+        fn mode(&self) -> ProviderMode {
+            ProviderMode::Fixture
+        }
+
+        fn endpoint_label(&self) -> Option<String> {
+            None
+        }
+
+        async fn execute_page(
+            &self,
+            request: &SearchRequest,
+        ) -> Result<ProviderPage, ProviderError> {
+            let mut page = if request.cursor.is_none() {
+                RecordFixture.execute_page(request).await?
+            } else {
+                EmptyFixture.execute_page(request).await?
+            };
+            page.next_cursor = Some("next-page".to_owned());
+            page.total_available = Some(self.total);
+            Ok(page)
+        }
+    }
+
+    #[async_trait]
     impl SearchProvider for CountingLive {
         fn manifest(&self) -> ProviderManifest {
             ProviderManifest {
@@ -1543,6 +1881,80 @@ mod tests {
     }
 
     #[tokio::test]
+    async fn reconciled_empty_terminal_cursor_echo_completes() -> Result<(), ProviderError> {
+        let mut registry = ProviderRegistry::new();
+        registry.register(Arc::new(TerminalEchoFixture { total: 1 }))?;
+        let mut bounded = request();
+        bounded.policy.max_pages = 3;
+        let result = registry.execute("empty", bounded, "fixture").await?;
+        assert_eq!(result.records.len(), 1);
+        assert_eq!(result.receipt.pages_retrieved, 2);
+        assert!(result.receipt.warnings.iter().any(|warning| {
+            warning == "empty terminal cursor echo reconciled with provider-reported total"
+        }));
+        Ok(())
+    }
+
+    #[tokio::test]
+    async fn unreconciled_empty_cursor_echo_fails_closed() -> Result<(), ProviderError> {
+        let mut registry = ProviderRegistry::new();
+        registry.register(Arc::new(TerminalEchoFixture { total: 2 }))?;
+        let mut bounded = request();
+        bounded.policy.max_pages = 3;
+        let result = registry.execute("empty", bounded, "fixture").await;
+        assert!(matches!(
+            result,
+            Err(ProviderError::Upstream { message, .. })
+                if message == "provider repeated a pagination cursor"
+        ));
+        Ok(())
+    }
+
+    #[tokio::test]
+    async fn overlapping_pages_cannot_emit_a_successful_receipt() -> Result<(), ProviderError> {
+        let cache = Arc::new(MemoryPageCache::new());
+        let mut registry = registry_with_cache(cache.clone(), "duplicate-page-fixture");
+        registry.register(Arc::new(DuplicateRecordFixture))?;
+        let mut bounded = request();
+        bounded.policy.cache_write_enabled = true;
+        for _ in 0..2 {
+            let result = registry.execute("empty", bounded.clone(), "fixture").await;
+            assert!(matches!(
+                result,
+                Err(ProviderError::Upstream { provider, message })
+                    if provider == "empty"
+                        && message == "provider repeated a record identity across pages"
+            ));
+        }
+        assert_eq!(cache.len().await, 2);
+        Ok(())
+    }
+
+    #[tokio::test]
+    async fn repeated_cursor_fails_closed() -> Result<(), ProviderError> {
+        for (initial_cursor, expected_calls) in [(None, 2), (Some("next-page".to_owned()), 1)] {
+            let calls = Arc::new(AtomicUsize::new(0));
+            let mut registry = ProviderRegistry::new();
+            registry.register(Arc::new(BudgetFixture {
+                calls: Arc::clone(&calls),
+                extra_record: false,
+                has_next_page: true,
+            }))?;
+            let mut bounded = request();
+            bounded.cursor = initial_cursor;
+            bounded.policy.max_pages = 3;
+            let result = registry.execute("empty", bounded, "fixture").await;
+            assert!(matches!(
+                result,
+                Err(ProviderError::Upstream { provider, message })
+                    if provider == "empty" && message == "provider repeated a pagination cursor"
+            ));
+            assert_eq!(calls.load(Ordering::SeqCst), expected_calls);
+        }
+        Ok(())
+    }
+
+    #[tokio::test]
     async fn fixture_executes_without_live_permission() {
         let mut registry = ProviderRegistry::new();
         assert!(registry.register(Arc::new(EmptyFixture)).is_ok());
@@ -1575,6 +1987,40 @@ mod tests {
             assert_eq!(replay.receipt.cache_hits, 1);
             assert_eq!(replay.receipt.execution_mode, "replay");
         }
+    }
+
+    #[tokio::test]
+    async fn receipt_inputs_bind_original_request_and_ordered_records() -> Result<(), ProviderError>
+    {
+        let mut registry = ProviderRegistry::new();
+        registry.register(Arc::new(RecordFixture))?;
+        let original = request();
+        let result = registry
+            .execute("empty", original.clone(), "fixture")
+            .await?;
+        verify_source_receipt_inputs(&result.receipt, &original, "empty", "1", &result.records)?;
+        let mut changed = original.clone();
+        changed.strategy.query.push_str(" changed");
+        assert!(
+            verify_source_receipt_inputs(&result.receipt, &changed, "empty", "1", &result.records)
+                .is_err()
+        );
+        assert!(
+            verify_source_receipt_inputs(&result.receipt, &original, "empty", "2", &result.records)
+                .is_err()
+        );
+        let mut records = result.records.clone();
+        if let Some(record) = records.first_mut() {
+            record.title.push_str(" changed");
+        }
+        assert!(
+            verify_source_receipt_inputs(&result.receipt, &original, "empty", "1", &records)
+                .is_err()
+        );
+        assert!(
+            verify_source_receipt_inputs(&result.receipt, &original, "empty", "1", &[]).is_err()
+        );
+        Ok(())
     }
 
     #[tokio::test]
