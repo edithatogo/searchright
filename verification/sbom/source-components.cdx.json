@@ -1302,7 +1302,7 @@
       "version": "29eef336d9b2848a0b548edc03f92a220660cdb8"
     },
     {
-      "bom-ref": "github-action:edithatogo/repository-standards/.github/actions/privacy-secrets@985503bc8eae58e7d6ef36a6e5427d0077e0193c",
+      "bom-ref": "github-action:edithatogo/repository-standards/.github/actions/privacy-secrets@15ec5996e45710bc0d22649b492fb1f7870cff93",
       "name": "edithatogo/repository-standards/.github/actions/privacy-secrets",
       "properties": [
         {
@@ -1311,7 +1311,19 @@
         }
       ],
       "type": "application",
-      "version": "985503bc8eae58e7d6ef36a6e5427d0077e0193c"
+      "version": "15ec5996e45710bc0d22649b492fb1f7870cff93"
+    },
+    {
+      "bom-ref": "github-action:edithatogo/repository-standards/.github/workflows/reusable-merge-conflict-reconcile.yml@3723466f0686592669a08f1d5f0df8f0b5e0cfa0",
+      "name": "edithatogo/repository-standards/.github/workflows/reusable-merge-conflict-reconcile.yml",
+      "properties": [
+        {
+          "name": "searchright:component-kind",
+          "value": "github-action"
+        }
+      ],
+      "type": "application",
+      "version": "3723466f0686592669a08f1d5f0df8f0b5e0cfa0"
     },
     {
       "bom-ref": "github-action:fair-software/howfairis-github-action@4c11146488125aa6e1531184eed51d781bcd5871",
@@ -1804,7 +1816,7 @@
       }
     ]
   },
-  "serialNumber": "urn:uuid:695e0acb-3d78-5e59-8f7f-201440402f18",
+  "serialNumber": "urn:uuid:c43e8f6d-a6e4-5947-845c-036dec7c380d",
   "specVersion": "1.6",
   "version": 1
 }

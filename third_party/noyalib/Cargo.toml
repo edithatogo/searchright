@@ -718,7 +718,7 @@ version = "1.13"
 default-features = false
 
 [dependencies.sval]
-version = "2.22.0"
+version = "2"
 optional = true
 default-features = false
 

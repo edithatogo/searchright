@@ -65,7 +65,7 @@ def main() -> int:
             if not isinstance(job, dict):
                 errors.append(f"{path.name}/{job_name}: job must be a mapping")
                 continue
-            if not isinstance(job.get("timeout-minutes"), int):
+            if not isinstance(job.get("uses"), str) and not isinstance(job.get("timeout-minutes"), int):
                 errors.append(f"{path.name}/{job_name}: timeout-minutes is required")
             effective_permissions = job.get("permissions", workflow.get("permissions"))
             if has_write(effective_permissions):
