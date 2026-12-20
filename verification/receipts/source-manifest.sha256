@@ -20,7 +20,7 @@ cce714669169df331306081360d5d495e972a1278bb5afdd4b4056bf74fa249a  ./.github/work
 a568e0bbcfbce5a848f154e0485453981054e051a315a1b4359f952bd686f943  ./.github/workflows/nightly.yml
 db2ae4c7fe4ab2749d425fe617678241c71962b8948ef94a696addbf7b099026  ./.github/workflows/omicsdi-focused.yml
 73318e5deed92dbb0e10eb9a76327b25b138a949e74d3cd39fccfbf78b502111  ./.github/workflows/pr-delivery.yml
-f4485513368b250cdaf37c2083603d9179e409413a93f36e3ef27831580ab688  ./.github/workflows/privacy-secrets.yml
+702a88473c69ea79047c23c231c7a0579e411c1d4b9647e73ae839df392db284  ./.github/workflows/privacy-secrets.yml
 5995257bccc044979cf2147ab57eb9b1e2165c41ba0af201dcf0668a061601de  ./.github/workflows/public-api.yml
 1e48bc62ad1aba1910929f477815dd9793c201f17645177f99e8f30b77bab26b  ./.github/workflows/release-candidate.yml
 0c784c5a44198e1a8953b17ef434010a0740c8c1da0e2232923660b34aaca9cd  ./.github/workflows/release.yml
@@ -28,6 +28,7 @@ f4485513368b250cdaf37c2083603d9179e409413a93f36e3ef27831580ab688  ./.github/work
 767f9b8a7eb702bd3a27109cc7cc095a13fe05955691e9d958e9465b5aed2814  ./.github/workflows/security.yml
 8a6c385c390a2316e0aeaf69a300e2656a05e6247881f12e6201a4bd114a7318  ./.gitignore
 ed5f8c3a259fbdfb99d06d519b5dd72f7838bcc0fb0e810545683725d6b6b0b7  ./.gitleaks.toml
+79ffd48ba04a6dd0c4fc80393a3d64736b17d223429e087862514d77b624fa19  ./.gitleaksignore
 6594d7d20dad9cb44f9393d5da8163a12170b357a9a77bbfa3ec131b1bd0bdb1  ./.markdownlint-cli2.jsonc
 9ed9cb84a6594f41b50938a3fccfa8e6b0c470927a8143978443e564393f8ba6  ./.vale.ini
 8a5376570af4908c830d7aadfd5a4466d3630712377cd1a9a28249af754a254c  ./.vale/config/vocabularies/Searchright/accept.txt
@@ -883,6 +884,7 @@ fb1d37194fd6d897718e228e5a6e1b952629d99b7e1797d54fabacd0180238db  ./conductor/tr
 b169439598c97baf697f3a71d144eb4843ec65fe510e1fd516fa8f682f6a327d  ./conductor/tracks/16-quality-security-harness/nightly-execution-repair-20261217.md
 ff5942b758810cce28753d2b3d76758af4f49e1863c1bbe21e79194d4fa913ac  ./conductor/tracks/16-quality-security-harness/nightly-layout-repair-20261220.md
 792280bddfcabf92f2cb5dfdaf3d6092cdd721a3474c7515d3870df39299dad8  ./conductor/tracks/16-quality-security-harness/plan.md
+67b0b73a021965df2555d70102a10663af6c85edf72a83bab3d14df29ef04ab8  ./conductor/tracks/16-quality-security-harness/privacy-ci-repair-20261217.md
 fdd3390b055ba87236827435afc023436c258956f3ecb7d8bd8775fa00c7f6cf  ./conductor/tracks/16-quality-security-harness/rustdoc-output-collision-20261220.md
 6d7700d8f2da36e675eefb742bf03f7a4bad6bd2d85c2d7eb6c0c2f57292a5c7  ./conductor/tracks/16-quality-security-harness/spec.md
 5b2ceca94827c8a00a571a9d6773f58c9e4825e081c2366ad45c1a2fa98c0117  ./conductor/tracks/16-quality-security-harness/traceability.json
@@ -2773,7 +2775,7 @@ b24e136202659c3a75512e621400f7f3ba2b1968166839c3f419fe7abd21db48  ./verification
 7602b331629a6d0f7e3352005c30b449b27358b76c42efa0281ef7bbc746ff06  ./verification/reviews/track-16-rustls-native-certs-0.8.4/security_safety.md
 0acf33c9f2412b8842e1568f0b01c4ab9aa3d7df5f55e1e7244e5cd3ba27db22  ./verification/reviews/track-16-rustls-native-certs-0.8.4/source-manifest.json
 3c80d96641b9cb0c62ab8911e670058ccae332cf22a3231c180dd7bc26c45a9a  ./verification/reviews/track-16-rustls-native-certs-0.8.4/testing.md
-307129af4c9ef627fdf797bd3f23806db771446db645753fedd574afd3ce06c5  ./verification/sbom/source-components.cdx.json
+ebcd82686256591a013229dda561ff5db996585577288bfd3b49af1280fb12ba  ./verification/sbom/source-components.cdx.json
 d3fbe3c21aac0c0d1e8baa26989ba9167b54faa8d7ef96f469f24d2821518a01  ./verification/vertical-slice/README.md
 70d7370a20bb7ff9a0f3972ebd318d3f465ac74b3cdc75b8402fee236d685ec2  ./verification/vertical-slice/decisions.json
 c511ace5eda3be3c253e80549755a5e30c9b6a6af0ab2a9189a27fd6a92be697  ./verification/vertical-slice/expected.json
