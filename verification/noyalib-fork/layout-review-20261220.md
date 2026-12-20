@@ -69,3 +69,24 @@ The exact candidate still requires the pinned Rust 1.97.1 checks, the full
 Nightly forward-compatibility command, native fork/CST qualification and all
 required receiving checks. Existing mutation evidence belongs to its recorded
 head and cannot qualify this changed source.
+
+## Strict qualification follow-up
+
+The published candidate `258a5eb34d068b1ad81ad30c7ea70522f3e29ea1` then failed
+[Windows job 156078798088](https://github.com/edithatogo/searchright/actions/runs/50582585312/job/156078798088).
+Rust 1.97.1 on `x86_64-pc-windows-msvc`, running the unchanged strict Clippy
+command, rejected the two `core::mem::size_of` calls with
+`unused_qualifications` and suggested the already-in-scope `size_of` spelling.
+
+This follow-up changes only those two call spellings. Both 24-byte ceilings,
+the enum-local layout allowance, all other source declarations and every
+existing lint remain unchanged. The resulting `green.rs` SHA-256 is
+`50aed26677fd3eabf59e1c927fcd58898a050862a7f46bb7b46a0b669cf66689`;
+the earlier candidate hash and review above remain historical evidence.
+
+The exact-source module probe on the available Rust 1.100.1 now denies both
+`unused_qualifications` and `variant_size_differences`. It reproduces exactly
+the two qualification errors before this change and passes afterward, with
+both whole types still 24 bytes. This probe remains supplemental: the new
+source still requires pinned compiler, full crate, Nightly, native and receiving
+qualification. No dependencies, locks, optional features or approvals change.

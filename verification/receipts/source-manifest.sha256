@@ -880,7 +880,7 @@ fe9be537cf9c30f813a5ec937416d41c3e94fec19882df955ba4407877d8e1d8  ./conductor/tr
 fb1d37194fd6d897718e228e5a6e1b952629d99b7e1797d54fabacd0180238db  ./conductor/tracks/16-quality-security-harness/evidence.json
 0ffd70788543f2238d0b4aa0b87d06284bd8e374102c956127f147a4cecc2ff4  ./conductor/tracks/16-quality-security-harness/metadata.json
 b169439598c97baf697f3a71d144eb4843ec65fe510e1fd516fa8f682f6a327d  ./conductor/tracks/16-quality-security-harness/nightly-execution-repair-20261217.md
-1936a0ee74c1f14c32c8abc921c18110ef76aede1fb8f78ea75e96641f4a49df  ./conductor/tracks/16-quality-security-harness/nightly-layout-repair-20261220.md
+1b3fb92e7d770003cf3669f2b4459e8286b4f126d52dfc927c51f3cb9ea2cf69  ./conductor/tracks/16-quality-security-harness/nightly-layout-repair-20261220.md
 792280bddfcabf92f2cb5dfdaf3d6092cdd721a3474c7515d3870df39299dad8  ./conductor/tracks/16-quality-security-harness/plan.md
 6d7700d8f2da36e675eefb742bf03f7a4bad6bd2d85c2d7eb6c0c2f57292a5c7  ./conductor/tracks/16-quality-security-harness/spec.md
 5b2ceca94827c8a00a571a9d6773f58c9e4825e081c2366ad45c1a2fa98c0117  ./conductor/tracks/16-quality-security-harness/traceability.json
@@ -1947,7 +1947,7 @@ b56dec3ce66c3510caf95c7b21b4212094b9a2e3a4a38bca7bd3da1e4b3d10f1  ./third_party/
 7aa7836caf38f111164843a2f64c83bffe1065b3da3d84638deffb51f13280ec  ./third_party/noyalib/src/cst/emit.rs
 1784aa28ac946e00f5164e0fb9fef3929cb9bce4cd4e74a357294c01dfbaedca  ./third_party/noyalib/src/cst/entry.rs
 4ef29217d6552e3467c6b0d8fddc226247ab3bc14fea908906508082df59b850  ./third_party/noyalib/src/cst/format.rs
-b2d33d130b49e6dbb14625fdcd583a9f6381cb8efc8248d12a65e06f28bf5af4  ./third_party/noyalib/src/cst/green.rs
+50aed26677fd3eabf59e1c927fcd58898a050862a7f46bb7b46a0b669cf66689  ./third_party/noyalib/src/cst/green.rs
 ff93729ca9c5e1c107df45c8f1219a43f2e09008f6b2bda01f52ce9415787963  ./third_party/noyalib/src/cst/mod.rs
 4a5ab67401e42dd8ba57367b8529f3098757273839663374d164c697b9afc5ad  ./third_party/noyalib/src/cst/syntax.rs
 f9e53bf54422ddd7f08950a722008c850843c02fa4cee6b4fb888c3c3dcc9ad1  ./third_party/noyalib/src/de.rs
@@ -2717,7 +2717,7 @@ e9ca77440118666efed74028a6857981044c112566e08b74a670f6f5bb2be341  ./verification
 745bb3fe5bd43de5ae08250c820a6b80e68d5a6b17e8704866a18fe9504c062a  ./verification/noyalib-fork/Cargo.toml
 ae9385f1b2331cc924898c73b07b0509918168ad7992db58332e2bd389517aee  ./verification/noyalib-fork/README.md
 283fb0210ac03ba05c6001cfd0e17c2de28e6c5210613ce5a31e79ab8e08eb9f  ./verification/noyalib-fork/fixture-hashes.sha256
-23d0974a8a9cbff58a5cf7bd68d415c84dc44fb59266f0bd343a029196986f8d  ./verification/noyalib-fork/layout-review-20261220.md
+f4a673ea0333dae2dfb1b4ffe58e030a0b99df5f4c0a184fdbe07286b6cd04a6  ./verification/noyalib-fork/layout-review-20261220.md
 b933b7f5649f5ee396aac310b1e22691d1f786111bc8a75b7585d67f6a7bdfaf  ./verification/noyalib-fork/tests/combined.rs
 6e8eabbd4ce34fdff23916404e44542b3dd6716d4a287923d3a57e352d05b5f3  ./verification/noyalib-fork/tests/peak.rs
 e5f8bbbfb29f4b3f41756bed77c347b9869e32d9c9a4ee963427d864e4605ac6  ./verification/noyalib-fork/tests/typed.rs

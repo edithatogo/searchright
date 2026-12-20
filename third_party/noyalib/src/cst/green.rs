@@ -182,8 +182,8 @@ pub struct GreenNode {
 // scale with pointer width. Growth beyond the existing 24-byte budget needs
 // a fresh layout and allocation review on the affected target.
 const _: () = {
-    assert!(core::mem::size_of::<GreenChild>() <= 24);
-    assert!(core::mem::size_of::<GreenNode>() <= 24);
+    assert!(size_of::<GreenChild>() <= 24);
+    assert!(size_of::<GreenNode>() <= 24);
 };
 
 impl GreenNode {

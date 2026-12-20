@@ -44,3 +44,19 @@ blocking issue in the exact source delta and evidence. New-head hosted
 compilation, native tests, complete verification and complete mutation evidence
 remain required. The live run on the previous head is preserved as evidence of
 that head; it is not candidate qualification.
+
+## Windows qualification follow-up
+
+[Windows job 156078798088](https://github.com/edithatogo/searchright/actions/runs/50582585312/job/156078798088)
+on published head `258a5eb34d068b1ad81ad30c7ea70522f3e29ea1` reached strict Clippy
+with pinned Rust 1.97.1 and rejected the two `core::mem::size_of` calls as
+unnecessary qualifications. This bounded repair uses the compiler's suggested
+`size_of` spelling at those two sites, preserving both 24-byte ceilings and
+every lint, workflow and dependency input.
+
+The Rust 1.100.1 exact-source module probe reproduces both errors with
+`-D unused_qualifications -D variant_size_differences` and passes after the
+spelling change, retaining 24-byte whole-type sizes. Earlier failure and review
+evidence remains above; the fork review binds the new source hash. New-head
+pinned/native, full Nightly, complete verification and receiving checks remain
+required. No mutation run was cancelled, restarted or treated as a pass.
