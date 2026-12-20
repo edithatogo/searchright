@@ -1,5 +1,5 @@
 # Temporary read-only qualification branch; not a replacement for PR checks.
-# The three immutable candidates remain independent receiving PRs.
+# The four immutable candidates remain independent receiving PRs.
 name: Complete candidate verification
 
 on:
@@ -14,7 +14,7 @@ concurrency:
 
 jobs:
   verify:
-    name: Full verification of three exact repair candidates
+    name: Full verification of four exact repair candidates
     runs-on: ubuntu-latest
     timeout-minutes: 90
     env:
@@ -56,6 +56,7 @@ jobs:
               (863, '985734dcacda962af059e36a059839c05b31c3a0'),
               (864, '1507b28dab3bb05743e6bb4eb7090c5bb8c88114'),
               (866, 'df23bc82035325b1676175f0607ade41986bcae6'),
+              (869, '76a682ea1712330deab4b56c17d5001178c9977f'),
           ]
           output = Path(os.environ['SEARCHRIGHT_VERIFICATION_ROOT'])
           output.mkdir(parents=True, exist_ok=True)
