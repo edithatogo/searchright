@@ -8,7 +8,7 @@ ed52073385e93f7d864e262070366de5c2d7b0496fda20541ba4819fa92d074b  ./.github/ISSU
 5f2586e3fc3c921c49a1870f8e2d3d73879ff9de9215231c3bd65f2358f60b67  ./.github/dependabot.yml
 981a0e128be8e3b7c190935d1680264e9a854d1ee1339627287d7cd57eb9f350  ./.github/pull_request_template.md
 ed885101114ecd525ee170babaf5a4e479ea8a1cbdd2f24659fd2dd5dc736f88  ./.github/workflows/ci.yml
-c567f464e66722182e80edb588484453d7e2e36b2912544c3f753884a4da9fd9  ./.github/workflows/clean-room.yml
+26b17f9c376b81c5aa7690ad1cb3e095e0559f2bfc740421d288024913733bf7  ./.github/workflows/clean-room.yml
 03c8e9e49e69b588ec7fc762ecc0bd34827aa97f479dc5206817d2f30cadba3a  ./.github/workflows/coverage.yml
 fd53e4c245cce3db0bb996c9ff19a11d4a2ef2cd5094130163b9aea2df88412a  ./.github/workflows/fair-software.yml
 342dd0894aad3adc3e63a354a9493586724bfbe71ae643a237060a89c85b4605  ./.github/workflows/formal.yml

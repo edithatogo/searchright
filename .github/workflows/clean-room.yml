@@ -4,13 +4,16 @@ name: Complete candidate verification
 
 on:
   workflow_dispatch:
+  push:
+    branches: [verify/16-ci-repairs-20261220]
+    paths: [.github/workflows/clean-room.yml]
 
 permissions:
   contents: read
 
 concurrency:
   group: candidate-verification-${{ github.ref }}
-  cancel-in-progress: false
+  cancel-in-progress: true
 
 jobs:
   verify:
