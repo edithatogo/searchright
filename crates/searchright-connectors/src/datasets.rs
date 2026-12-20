@@ -169,22 +169,21 @@ fn related_identifiers(attributes: &Value) -> Result<Vec<Value>, ProviderError> 
     let relations = relations
         .as_array()
         .ok_or_else(|| malformed("datacite", "invalid related identifier collection"))?;
-    if relations.len() > 128 {
-        return Err(malformed(
-            "datacite",
-            "related identifier collection exceeds metadata budget",
-        ));
+    let mut projected = Vec::with_capacity(relations.len().min(128));
+    // Validate every entry; the cap bounds storage, not response validation.
+    for relation in relations {
+        let relation_type = string_field(relation, "relationType", "datacite", 128)?;
+        let identifier_type = string_field(relation, "relatedIdentifierType", "datacite", 128)?;
+        let identifier = string_field(relation, "relatedIdentifier", "datacite", 2_048)?;
+        if projected.len() < 128 {
+            projected.push(json!({
+                "relation_type": relation_type,
+                "identifier_type": identifier_type,
+                "identifier": identifier,
+            }));
+        }
     }
-    relations
-        .iter()
-        .map(|relation| {
-            Ok(json!({
-                "relation_type":string_field(relation,"relationType","datacite",128)?,
-                "identifier_type":string_field(relation,"relatedIdentifierType","datacite",128)?,
-                "identifier":string_field(relation,"relatedIdentifier","datacite",2_048)?,
-            }))
-        })
-        .collect()
+    Ok(projected)
 }
 
 /// Parse a `DataCite` cursor page, retaining dataset DOI and declared relationship semantics.
@@ -259,10 +258,15 @@ pub fn parse_datacite_page(
             .provider_metadata
             .as_object_mut()
             .ok_or_else(|| malformed("datacite", "invalid normalized metadata object"))?;
-        metadata.insert(
-            "related_identifiers".to_owned(),
-            Value::Array(related_identifiers(attributes)?),
-        );
+        let relations = related_identifiers(attributes)?;
+        if let Some(reported) = attributes.get("relatedIdentifiers").and_then(Value::as_array) {
+            metadata.insert("related_identifiers_total".to_owned(), json!(reported.len()));
+            metadata.insert(
+                "related_identifiers_truncated".to_owned(),
+                json!(reported.len() > relations.len()),
+            );
+        }
+        metadata.insert("related_identifiers".to_owned(), Value::Array(relations));
         for (input, output) in [
             ("version", "version"),
             ("updated", "metadata_updated_at"),

@@ -201,3 +201,99 @@ fn omicsdi_declared_modality_labels_are_bounded_and_never_inferred_from_title()
     assert!(searchright_connectors::parse_omicsdi_page(&malformed, 0, 1).is_err());
     Ok(())
 }
+
+#[test]
+fn datacite_bounds_relationship_projection_and_reports_omissions()
+-> Result<(), Box<dyn std::error::Error>> {
+    for total in [0_usize, 128, 129] {
+        let mut payload = datacite();
+        let relations: Vec<_> = (0..total)
+            .map(|index| {
+                json!({
+                    "relationType": "HasPart",
+                    "relatedIdentifierType": "DOI",
+                    "relatedIdentifier": format!("10.1234/part.{index}"),
+                })
+            })
+            .collect();
+        payload["data"][0]["attributes"]["relatedIdentifiers"] = json!(relations);
+        let page = parse_datacite_page(&payload, &request())?;
+        let record = page.records.first().ok_or("missing record")?;
+        let retained = record.provider_metadata["related_identifiers"]
+            .as_array()
+            .ok_or("missing related identifiers")?;
+        assert_eq!(retained.len(), total.min(128));
+        for (index, relation) in retained.iter().enumerate() {
+            assert_eq!(
+                relation,
+                &json!({
+                    "relation_type": "HasPart",
+                    "identifier_type": "DOI",
+                    "identifier": format!("10.1234/part.{index}"),
+                })
+            );
+        }
+        assert_eq!(
+            record.provider_metadata["related_identifiers_total"],
+            json!(total)
+        );
+        assert_eq!(
+            record.provider_metadata["related_identifiers_truncated"],
+            json!(total > 128)
+        );
+        assert_eq!(record.identifiers.doi.as_deref(), Some("10.1234/dataset.1"));
+        assert_eq!(record.title, "Methylation dataset");
+        assert_eq!(page.total_available, Some(3));
+        assert_eq!(page.next_cursor.as_deref(), Some("opaque-token"));
+    }
+    Ok(())
+}
+
+#[test]
+fn datacite_validates_relationships_beyond_the_projection_limit() {
+    let mut payload = datacite();
+    let mut relations: Vec<_> = (0..129)
+        .map(|index| {
+            json!({
+                "relationType": "HasPart",
+                "relatedIdentifierType": "DOI",
+                "relatedIdentifier": format!("10.1234/part.{index}"),
+            })
+        })
+        .collect();
+    relations[128]["relatedIdentifier"] = json!(true);
+    payload["data"][0]["attributes"]["relatedIdentifiers"] = json!(relations);
+    assert!(parse_datacite_page(&payload, &request()).is_err());
+}
+
+#[test]
+fn datacite_unreported_relationships_keep_the_legacy_unknown_projection()
+-> Result<(), Box<dyn std::error::Error>> {
+    for reported in [None, Some(Value::Null)] {
+        let mut payload = datacite();
+        let attributes = payload["data"][0]["attributes"]
+            .as_object_mut()
+            .ok_or("missing attributes")?;
+        if let Some(value) = reported {
+            attributes.insert("relatedIdentifiers".to_owned(), value);
+        } else {
+            attributes.remove("relatedIdentifiers");
+        }
+        let page = parse_datacite_page(&payload, &request())?;
+        let record = page.records.first().ok_or("missing record")?;
+        assert_eq!(record.provider_metadata["related_identifiers"], json!([]));
+        assert!(
+            record
+                .provider_metadata
+                .get("related_identifiers_total")
+                .is_none()
+        );
+        assert!(
+            record
+                .provider_metadata
+                .get("related_identifiers_truncated")
+                .is_none()
+        );
+    }
+    Ok(())
+}

@@ -277,6 +277,22 @@ jobs:
                   assert status in ("complete", "partial") and code is None
                   assert receipt["execution_mode"] == "live"
                   outcome["records_retrieved"] = receipt["records_retrieved"]
+                  if source["provider_id"] == "datacite":
+                      records = [r for r in value["records"]
+                                 if r["source_receipt_id"] == receipt["receipt_id"]]
+                      assert len(records) == receipt["records_retrieved"]
+                      outcome["records_with_truncated_relationships"] = sum(
+                          r["provider_metadata"].get("related_identifiers_truncated") is True
+                          for r in records
+                      )
+                      outcome["related_identifiers_reported"] = sum(
+                          r["provider_metadata"].get("related_identifiers_total", 0)
+                          for r in records
+                      )
+                      outcome["related_identifiers_retained"] = sum(
+                          len(r["provider_metadata"].get("related_identifiers", []))
+                          for r in records
+                      )
                   outcome["receipt_sha256"] = hashlib.sha256(
                       json.dumps(receipt, sort_keys=True, separators=(",", ":")).encode()
                   ).hexdigest()
@@ -309,3 +325,28 @@ jobs:
             ${{ runner.temp }}/held-query-diagnostics.json
           if-no-files-found: error
           retention-days: 14
+
+      - name: Verify the independently recovered DataCite queries
+        if: >-
+          !cancelled() &&
+          ((github.event_name == 'pull_request' &&
+          contains(github.event.pull_request.labels.*.name, 'track:20') &&
+          contains(github.event.pull_request.labels.*.name, 'state:evidence-open')) ||
+          (github.event_name == 'workflow_dispatch' && inputs.replay_held_queries))
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import json
+          import os
+          from pathlib import Path
+          report = json.loads(
+              Path(os.environ["RUNNER_TEMP"], "held-query-diagnostics.json").read_text()
+          )
+          outcomes = [o for o in report["outcomes"] if o["provider_id"] == "datacite"]
+          assert {o["request_id"] for o in outcomes} == {"datacite-fabry", "datacite-gaucher"}
+          for outcome in outcomes:
+              assert outcome["status"] in ("complete", "partial"), outcome["error_code"]
+              assert outcome["records_retrieved"] > 0
+          # This does not convert the separate strict OmicsDI failure to success.
+          PY

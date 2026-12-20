@@ -16,7 +16,7 @@ pub const OMICSDI_ENDPOINT: &str = "https://www.omicsdi.org/ws/dataset/search";
 pub struct OmicsDiRequest {
     /// Native query, not a claim of cross-source semantic equivalence.
     pub query: String,
-    /// Zero-based logical row offset, aligned to the requested page size.
+    /// Zero-based ordinal of the first requested dataset.
     pub offset: u64,
     /// Requested page size (1 through 100).
     pub page_size: u32,
@@ -29,10 +29,9 @@ impl OmicsDiRequest {
             || self.query.len() > 16_384
             || self.query.chars().any(char::is_control)
             || !(1..=100).contains(&self.page_size)
-            || !self.offset.is_multiple_of(u64::from(self.page_size))
         {
             return Err(ProviderError::InvalidRequest(
-                "invalid OmicsDI query, page size or offset alignment".to_owned(),
+                "invalid OmicsDI query or page size".to_owned(),
             ));
         }
         let mut endpoint = url::Url::parse(OMICSDI_ENDPOINT).map_err(|_| {
@@ -41,10 +40,7 @@ impl OmicsDiRequest {
         endpoint
             .query_pairs_mut()
             .append_pair("query", &self.query)
-            .append_pair(
-                "start",
-                &(self.offset / u64::from(self.page_size)).to_string(),
-            )
+            .append_pair("start", &self.offset.to_string())
             .append_pair("size", &self.page_size.to_string());
         Ok(endpoint)
     }

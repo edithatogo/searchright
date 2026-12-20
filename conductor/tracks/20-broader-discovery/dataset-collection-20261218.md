@@ -148,3 +148,49 @@ and null organism fields, multiple valid taxa, and malformed entries before
 or after a blank. The observed four formatter differences are repaired in
 the same candidate. Preserve the failed attempt and requalify the exact new
 head; pagination, identity and the 128-relationship budget are unchanged.
+
+### Bounded source repair and independent receiving — 20 December
+
+PR [865](https://github.com/edithatogo/searchright/pull/865) was received as
+`b3a0435d45fcb8d0268bf3a2c4b71e0c5fd7e593`. Its nine non-live workflows passed;
+[dataset qualification 50443108888](https://github.com/edithatogo/searchright/actions/runs/50443108888)
+retained a failed strict OmicsDI test. Diagnostic artifact 17291387518 was
+independently verified (1,185 bytes; SHA-256
+`ff0946a75c54eff23d9526469858f91d41dd89569554a667ff69b497fc33a6f5`).
+Kabuki/Sotos exhausted an unspecified budget, the other four OmicsDI queries
+timed out, and both DataCite queries exceeded the relationship projection limit.
+No held query completed in that historical run.
+
+The [current OmicsDI documentation](https://omicsdi.readthedocs.io/en/latest/ws.html#pagination)
+defines start as the first record's zero-based ordinal. A separate bounded
+public observation found overlapping identities for starts 0 and 1 at size 2.
+Restore the documented row offset rather than keep the unsupported page-index
+translation. The strict count and four-distinct-record live check remains
+unchanged; inconsistent source pages remain an external qualification hold.
+Fixed budget categories now distinguish response bytes, total duration and
+subrequest admission without changing limits or exposing error text.
+
+[DataCite's schema](https://datacite-metadata-schema.readthedocs.io/en/4.7/properties/relatedidentifier/)
+permits 0..n relationships. Validate every entry and retain the first 128 with
+explicit paired total/truncation metadata. A malformed omitted entry still fails.
+The receiver must validate and preserve the pair and keep incomplete relationship
+interpretation separate from dataset-query exhaustion.
+
+This continuation has a narrower acceptance boundary than the earlier
+all-provider pagination milestone: exact code/consumer compatibility and
+observed DataCite recovery can be received independently while OmicsDI remains
+held. This uses the existing per-source failure isolation and does not waive a
+required check, rewrite historical failure evidence, change queries or budgets,
+or grant scientific/payload admission. The parent OmicsDI milestone stays open.
+
+- [ ] Pass the exact candidate's connector/facade regressions and required checks.
+- [ ] Replay the same eight requests; record actual DataCite outcomes and
+      relationship projection counters, retaining OmicsDI failures.
+- [ ] Receive the paired metadata contract in the existing Rare Venomics package.
+- [ ] Pin the exact accepted producer and verify the existing immutable publisher.
+- [ ] Preserve unresolved OmicsDI completeness and source-specific holds.
+
+Focused independent reviews covered source semantics, bounded projection and
+receiving compatibility. They are agent reviews, not independent institutions.
+Native Rust is unavailable in the local session; the actual hosted commands and
+results will be linked in the candidate PR before code acceptance.
