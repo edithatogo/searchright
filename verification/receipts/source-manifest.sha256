@@ -73,10 +73,10 @@ db6e5881a3fca95b3d239f6a455de4223a75542acc716acec8c54432eb6548ef  ./benchmarks/s
 e47910961a73641703043f87d51ff5a7ecb4ca7aa9a18ae349ea4e4bc51e19f1  ./benchmarks/workbench-public/.gitattributes
 67968c637ec11798c77ab5ca35ae93cede5c11e695548951f4bb1fab9a70dd47  ./benchmarks/workbench-public/AGENTS.md
 f8743b7c28edc0f44b79f68797da64b97889750b047f59818963ba64171e69ae  ./benchmarks/workbench-public/README.md
-1730f11614179379d1cc25a2ee5ef364ad59346d7ce824ab4417a0fb7aa53ad4  ./benchmarks/workbench-public/SHA256SUMS
+649c8354859b330b9ff95627ab344ab99ec08c157e449b81d33affcd714bbc5f  ./benchmarks/workbench-public/SHA256SUMS
 cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30  ./benchmarks/workbench-public/editions/batched/LICENSE
 043f6f040ac011a483d50827296bf05957e4422ffd0a94a162d52c80ca8b2d64  ./benchmarks/workbench-public/editions/batched/README.md
-90e023987ebdb60992601476717c2d5ddfb9eb6889a563a97703eb6f26224db8  ./benchmarks/workbench-public/editions/batched/SHA256SUMS
+db2001e19f32d8e746e615ee9b66013db71773cf0f0e077c91d3c6a337dab1b3  ./benchmarks/workbench-public/editions/batched/SHA256SUMS
 f81e0649a74054a194eaa23e5216c7afa00fdd7a6b52f6f7e5ac266227c4e5d0  ./benchmarks/workbench-public/editions/batched/analysis.receipt.json
 a7b2fb7733d9b015db8fe494fc71956f59ebe98dd18d84fc2b92097c84d2b845  ./benchmarks/workbench-public/editions/batched/analysis/actions.csv
 906efc252c465744af81bc0cce6a882989133af83f92eb1f5ae722c620c57f54  ./benchmarks/workbench-public/editions/batched/analysis/analysis.json
@@ -127,7 +127,7 @@ d8680a9ff55f58e2b5916945a7c2047b1215faf2b67413714ef2874f49928a95  ./benchmarks/w
 885814afd625804995d279ce84aac00d42b0f588ea6c01ae5836ee8d05653ca4  ./benchmarks/workbench-public/editions/batched/research/R7.json
 75422142f504838a2b8f75bebbdee96ecbdff8d221d6f42380ce977841f7f58b  ./benchmarks/workbench-public/editions/batched/research/R8.json
 2eb5221ecbf3744791f5135fbc4e322d116ae5091e9644300e0be3bb97a7e3dc  ./benchmarks/workbench-public/editions/batched/research/observations.json
-d67a9a3662f57e77b6c06b22f8efa8d2c169dffab01fd4f2fad417d331bc5c16  ./benchmarks/workbench-public/editions/batched/test/browser.test.mjs
+5fed4c721d1600349b1c59f397d77693713ee2caa36d26b37a1ae31c7e155d78  ./benchmarks/workbench-public/editions/batched/test/browser.test.mjs
 34ac68861ff761406bc0a74aa1bc42fc7cfc3c8a02b46e4c0ee6a6ce6b3e5ed7  ./benchmarks/workbench-public/editions/batched/test/calendar.test.mjs
 c4ea59af0cd974e80a38ef0d9de9a8df31bafb706af4df04781a155e813c7bba  ./benchmarks/workbench-public/editions/batched/test/cli.test.mjs
 c6a27e628d32edebd265c969cfafab3d654ef8c295b498099e2d0470bf567243  ./benchmarks/workbench-public/editions/batched/test/clock.test.mjs
@@ -245,7 +245,7 @@ af9a85bb7151d5ff726803cdb445c5cb294419949c7f54f6f39d17c34f13cb57  ./benchmarks/w
 e350db1de0b4315bb0f19ab3a18f77b9c242e7db7ca412eff099e0906b26a2a6  ./benchmarks/workbench-public/editions/exploratory/trial/searches.json
 cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30  ./benchmarks/workbench-public/editions/independent/LICENSE
 ff0693f730d62549272a599d67f6ea483f2889973949e22c4b05c519ff3adab1  ./benchmarks/workbench-public/editions/independent/README.md
-c7b98989b3d5a4cf26b6a022fd1e35fd9de338a9d879a818eaa61f228fe803c5  ./benchmarks/workbench-public/editions/independent/SHA256SUMS
+136cd2fc97f39d8d95c95adf94b393273e5f3ad436a39f43856ca0882243169d  ./benchmarks/workbench-public/editions/independent/SHA256SUMS
 9ef7dae08cc810c627c0c22555a5755f1eb66f0f8c94346386b9825bbfd0b9de  ./benchmarks/workbench-public/editions/independent/audit.mjs
 5a920c266f134c459f2d30ad38bf3c31f9472a9d1787919fcf5563e7820b3f24  ./benchmarks/workbench-public/editions/independent/catalogue.json
 b14436a82a2e67a89652d31f2759cb8e0720edc16a05de405d18293e254c41f0  ./benchmarks/workbench-public/editions/independent/collect.mjs
@@ -283,7 +283,7 @@ fd901c1e1214822f0bbd0d23733d8b0e25ee41308aea0e52cdb03f2ef4e2555d  ./benchmarks/w
 07418385e66611f15ac6bcc2652167a3fb954827ba18129a25fd461d474de331  ./benchmarks/workbench-public/editions/independent/review/cases.csv
 ea608584607c21d1a4877c98dcbd1b822a1cdb693edd455d601acfb4d605416c  ./benchmarks/workbench-public/editions/independent/review/cases.json
 edd436658ef40b3ae1655d6e7f1d0d0042592f897bfaf30f427884bbc1d2605f  ./benchmarks/workbench-public/editions/independent/review/index.html
-d2ebe50944462d53fe92298903554ed920679a3ad02e849170a7cbb8025408ec  ./benchmarks/workbench-public/editions/independent/test/edition.test.mjs
+4980308b84692b978deaff4b5fa11c366bfe9f2fb9e4d129ab65009ade0df182  ./benchmarks/workbench-public/editions/independent/test/edition.test.mjs
 bb1744ad99976f7d99c51e6023381d7fca38ca9d3bfb7bb8c940b913135ba2a7  ./benchmarks/workbench-public/editions/independent/test/risks.test.mjs
 6102d6dc3f0e39b23e12b316e5f2f3a8dd40cd6d3baa993ba6e3c2814f79b780  ./benchmarks/workbench-public/editions/independent/test/scope.test.mjs
 1c30414fa9bb3cdda047b0e5da3f14cfec4ecb662f8c346ddbf1984efc880a78  ./benchmarks/workbench-public/editions/independent/test/transport.test.mjs
@@ -401,7 +401,7 @@ dc62d5d525ad9a9116d6ba74bfa952a3241a197f9bc26d10639030c944c28569  ./benchmarks/w
 e4b87f00b671348d2b450af5a01513282b8c102338e6e01736d953e1d095a57c  ./benchmarks/workbench-public/editions/long-session/research/reviewed.json
 cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30  ./benchmarks/workbench-public/editions/open-research/LICENSE
 a4f90d4b4b0001df6cdf69c138e78fbd03b5fa45efdfe4c42b3ea5de88f1b889  ./benchmarks/workbench-public/editions/open-research/README.md
-e81dacc830125d2d46720c97324432299eda550c085921dcdc6b072b4684e920  ./benchmarks/workbench-public/editions/open-research/SHA256SUMS
+27ac459733911394426651b7c16cf0625cb5ae8d15616f5fe6d0c7909e87a771  ./benchmarks/workbench-public/editions/open-research/SHA256SUMS
 dcfa10b3fd55c4e99143fd541886062c7cee7514b0b7beb2d85ad19d87578c23  ./benchmarks/workbench-public/editions/open-research/audit/SHA256SUMS
 725621ee9049921fc602981b65ef298887afb65667fa0390b4a9da39d7429f8a  ./benchmarks/workbench-public/editions/open-research/audit/arms.csv
 3d6a7b738930c366262198b9dc3f3ce05dedae355fdcdf01a67c0489539f4142  ./benchmarks/workbench-public/editions/open-research/audit/audit.json
@@ -495,11 +495,11 @@ b3677f3ab05c4397a039b7c4cbb2b175f53d40cf19e7a4f40f4cc106946b0cff  ./benchmarks/w
 6eecb9ac86d56295ee3e6b71bc6cd94cb3f068317ccba216765bee1c705462bf  ./benchmarks/workbench-public/editions/open-research/test/events.test.mjs
 d1bc3337f99f7020091df7ede9dd22601d449b44e1f78e867ffe20f821d321b7  ./benchmarks/workbench-public/editions/open-research/test/examples.test.mjs
 c44961ca867360cf662e39a2622296f4cca5a44109785b790d6b8d7c381b8f73  ./benchmarks/workbench-public/editions/open-research/test/graph.test.mjs
-76bd05f5d483a3eb1a824ec0ea39ab0a9df7f1efada421cb91d25b9efb850264  ./benchmarks/workbench-public/editions/open-research/test/interactive.test.mjs
+9571e41cd8979716ea2bb7f0232e4fd60b3bddb2635fd539f262a2f1b713ff55  ./benchmarks/workbench-public/editions/open-research/test/interactive.test.mjs
 6cf3f9352636a22171407e91a66314787285c67b39583f3ac2e7500a68880d87  ./benchmarks/workbench-public/editions/open-research/test/paired.test.mjs
 7957b7cdf5864251d415fc094faa357e9ea53fb026360353038c5f434ebedcfb  ./benchmarks/workbench-public/editions/open-research/test/provenance.test.mjs
 eca271427432ba7eef1f419db52b32c42dc96a8b2b9daf44e43fcf92dc7c1228  ./benchmarks/workbench-public/editions/open-research/test/relational.test.mjs
-2d1ac7c4b52423f402743e0c826d48fdb26c8528a2aa654d5e6c88fad48b2a5a  ./benchmarks/workbench-public/editions/open-research/test/review.test.mjs
+8078240beb38b14514de0e79b8b0b70c3f3384c25b375e33b6e67a190091caa9  ./benchmarks/workbench-public/editions/open-research/test/review.test.mjs
 4f406e452c270d2eb6a838e23d1f3dbded779c133227589eabccd64d6cbd3d4a  ./benchmarks/workbench-public/editions/open-research/test/robustness.test.mjs
 9c73788825cf892d6143cab140660fc3d5ba33be22fbc6c8fc04d5bca1de6546  ./benchmarks/workbench-public/editions/open-research/test/sensitivity.test.mjs
 aa90747027fc3ce512c07ecd9f8b097edd11e26faa1a1b693e12884093af5a07  ./benchmarks/workbench-public/editions/open-research/test/timing.test.mjs
@@ -563,7 +563,7 @@ f4ac4e7430cd107701765430c593364b092ddf7280416b0a6a71fd9ccbe53de6  ./benchmarks/w
 c84d60053a9471e936bb07d277a847b99190ac09141ffd9c93346fd773a19691  ./benchmarks/workbench-public/editions/scale-test/validate.mjs
 45095fe6de0774bca620b0abcece0f7d9f31cfb8ac249cf1f908db6a94f031b4  ./benchmarks/workbench-public/editions/scale-test/verified.json
 da78eae36fa502343910f5eb786a91b973ce238db5cd3813f92cfbafd56bec3b  ./benchmarks/workbench-public/editions/three-briefs/README.md
-7d30bdd6e669336da5b8306c337fbdaeeff1bb9c057bb842b3b978e0bf022892  ./benchmarks/workbench-public/editions/three-briefs/SHA256SUMS
+4b740d81115780af819ad9200b9a72fd6918fe252c8c7f66620e992b87a21c4f  ./benchmarks/workbench-public/editions/three-briefs/SHA256SUMS
 fcd3366dba0bf5883b344b877bec8f5fc5b922a7e6ed88c935ce6c9b6fda2ef7  ./benchmarks/workbench-public/editions/three-briefs/combined.sqlite
 2dd762b6efcb414a0cbba89f6364c7b3d7e1526ca69b9dd66b041ba52993f4a9  ./benchmarks/workbench-public/editions/three-briefs/database.json
 0dfc4dab3eee7286d9b00171fc935f9ca43e2c6d2b6b62ac876acdb76c1dce01  ./benchmarks/workbench-public/editions/three-briefs/research/arms.json
@@ -606,7 +606,7 @@ f686952dece837ff944ef4a30f9e51d54d686885b5ea44a02f30333c34860e41  ./benchmarks/w
 d5a5227354b4d2d65be3d139592a04172308c3c14f88ff394fb7bd0c7dd06f4b  ./benchmarks/workbench-public/editions/three-briefs/toolkit/lib/database.mjs
 44c43fc3a6e0870fe5ecb63e787acf466f3eaaeea3aa1161d32ba75f66124acf  ./benchmarks/workbench-public/editions/three-briefs/toolkit/lib/effects.mjs
 ed74a6e5a6c15bd870202836eeea43f2a31d28166de2071712e1424ace2a0269  ./benchmarks/workbench-public/editions/three-briefs/toolkit/lib/evaluation.mjs
-0bd138d53c6ae536f68755061d787fb0e48ea647f5fe464f643e9e27cf896c30  ./benchmarks/workbench-public/editions/three-briefs/toolkit/lib/extract.mjs
+05752a74f190aac4c004811afe341ef1a4831107e158e44839f80b27f3d350e5  ./benchmarks/workbench-public/editions/three-briefs/toolkit/lib/extract.mjs
 e8dd97aa0df07e39a8a606fcc01bf29a582bdf4d56455b7d005bf98bb5febdaa  ./benchmarks/workbench-public/editions/three-briefs/toolkit/lib/graph.mjs
 50119cf1474e8c956240ac2d3ce0b75a2e3420d6a0920db90b58101795aa5f97  ./benchmarks/workbench-public/editions/three-briefs/toolkit/lib/history.mjs
 a3369a9560025d5a7223a6868922839741adf2c8d46c67092793664afe15e466  ./benchmarks/workbench-public/editions/three-briefs/toolkit/lib/lineage.mjs

@@ -19,9 +19,9 @@ test('the exercise includes questions and locators, with no evaluation key or ex
  assert.match(html,/default-src 'none'/)
 })
 test('inline program exactly matches declared script digest',()=>{
- const scripts=Array.from(html.matchAll(/<script>([\s\S]+?)<\/script>/g))
+ const scripts=html.split('<script>').slice(1).map(s=>s.split('</script>')[0])
  assert.equal(scripts.length,1)
- const digest=createHash('sha256').update(scripts[0][1]).digest('base64')
+ const digest=createHash('sha256').update(scripts[0]).digest('base64')
  assert.ok(html.includes("script-src 'sha256-"+digest+"'"))
  assert.ok(!html.includes('__SCRIPT__'))
 })
@@ -30,8 +30,8 @@ test('transport preserves literal punctuation and does not emit case content as 
  foreign[0].sources[0].finding='A comparison of 2 < 3 & 3 > 2 with </script> in a literal string.'
  const x=exercise(prepare(foreign,keys))
  assert.ok(x.includes('2 \\u003c 3 \\u0026 3 \\u003e 2'))
- assert.equal(x.match(/<\/script>/g).length,1)
- assert.equal(x.match(/<script>/g).length,1)
+ assert.equal(x.split('</script>').length-1,1)
+ assert.equal(x.split('<script>').length-1,1)
 })
 test('the view cannot silently drift from a frozen question set',()=>{
  const copy=structuredClone(model)
