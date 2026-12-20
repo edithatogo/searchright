@@ -135,13 +135,18 @@
         "scripts/check_cargo_vet_governance.py",
         "scripts/test_cargo_vet_governance.py",
         "docs/security/cargo-vet-governance.md",
-        "supply-chain/exemption-proposals.json"
+        "supply-chain/exemption-proposals.json",
+        "supply-chain/exemption-proposal.schema.json",
+        "verification/receipts/track-16-dependency-risk-approval-20261217.json",
+        "verification/receipts/track-16-dependency-risk-inventory-20261217.json"
       ],
       "implementation_symbols": [
         "scripts/check_gate_catalog.py::main",
         "scripts/check_architecture_fitness.py::main",
         "scripts/check_cargo_vet_governance.py::main",
-        "scripts/test_cargo_vet_governance.py::CargoVetGovernanceTests"
+        "scripts/test_cargo_vet_governance.py::CargoVetGovernanceTests",
+        "scripts/check_cargo_vet_governance.py::check_december_scope",
+        "scripts/test_cargo_vet_governance.py::DecemberCargoVetDecisionTests"
       ],
       "deterministic_tests": [
         "python scripts/check_toolchain_manifest.py",
@@ -159,10 +164,12 @@
         "verification/receipts/track-16-conductor-review-2026-11-09.json",
         "verification/receipts/track-16-agent-panel-evaluation.json",
         "verification/receipts/track-16-pr752-delivery-2026-11-06.json",
-        "verification/receipts/track-16-native-certs-review-2026-11-06.json"
+        "verification/receipts/track-16-native-certs-review-2026-11-06.json",
+        "verification/receipts/track-16-dependency-risk-approval-20261217.json",
+        "verification/receipts/track-16-dependency-admission-20261217.json"
       ],
       "open_gates": [],
-      "permitted_claim": "Supply chain configuration, cargo-vet governance, architecture fitness, and gate catalog consistency pass deterministically."
+      "permitted_claim": "Supply chain configuration, cargo-vet governance, architecture fitness, and gate catalog consistency pass deterministically. The separate December risk decision is enforced only for its exact approved inventory and fixed expiry; a passing metadata check is not a dependency source audit."
     },
     {
       "assertion_id": "T16-A005",

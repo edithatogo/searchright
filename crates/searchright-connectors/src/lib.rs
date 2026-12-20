@@ -5,9 +5,17 @@
 
 #![forbid(unsafe_code)]
 
+mod datasets;
 mod efetch;
+mod omicsdi;
 pub mod regulatory;
+pub use datasets::{
+    DATACITE_ENDPOINT, DataCiteRequest, GEO_SEARCH_ENDPOINT, GEO_SUMMARY_ENDPOINT,
+    GeoSearchRequest, geo_summary_endpoint, parse_datacite_page, parse_geo_search_page,
+    parse_geo_summary_page,
+};
 pub use efetch::{PubMedFetchRequest, parse_pubmed_fetch_page};
+pub use omicsdi::{OMICSDI_ENDPOINT, OmicsDiRequest, parse_omicsdi_page};
 
 use std::{
     collections::{BTreeMap, BTreeSet},
@@ -1031,6 +1039,8 @@ mod live {
     const EFETCH_MAX_RESPONSE_BYTES: u64 = 8 * 1024 * 1024;
     const NCBI_RATE_GROUP: &str = "ncbi-eutils";
 
+    include!("dataset_live.rs");
+
     trait ByteTransport: Send + Sync {
         fn fetch<'a>(
             &'a self,
@@ -1057,45 +1067,7 @@ mod live {
     }
 
     fn parse_search_ids(payload: &Value) -> Result<(u64, Vec<String>), ProviderError> {
-        let result = payload
-            .get("esearchresult")
-            .filter(|value| value.is_object())
-            .ok_or_else(|| super::malformed("pubmed", "missing ESearch result"))?;
-        if payload.get("error").is_some()
-            || result.get("error").is_some()
-            || result.get("errorlist").is_some()
-        {
-            return Err(super::malformed("pubmed", "ESearch reports an error"));
-        }
-        let count = result
-            .get("count")
-            .and_then(Value::as_str)
-            .filter(|text| !text.is_empty() && text.bytes().all(|byte| byte.is_ascii_digit()))
-            .and_then(|text| text.parse::<u64>().ok())
-            .ok_or_else(|| super::malformed("pubmed", "ESearch count is malformed"))?;
-        let ids = result
-            .get("idlist")
-            .and_then(Value::as_array)
-            .ok_or_else(|| super::malformed("pubmed", "ESearch ID list is malformed"))?;
-        let mut seen = std::collections::BTreeSet::new();
-        let mut output = Vec::new();
-        for id in ids {
-            let id = id
-                .as_str()
-                .filter(|text| !text.is_empty() && text.bytes().all(|byte| byte.is_ascii_digit()))
-                .ok_or_else(|| super::malformed("pubmed", "ESearch ID is malformed"))?;
-            if !seen.insert(id) {
-                return Err(super::malformed("pubmed", "duplicate ESearch ID"));
-            }
-            output.push(id.to_owned());
-        }
-        if u64::try_from(output.len()).unwrap_or(u64::MAX) > count {
-            return Err(super::malformed(
-                "pubmed",
-                "ESearch count is smaller than returned ID list",
-            ));
-        }
-        Ok((count, output))
+        super::datasets::parse_ncbi_search_ids(payload, "pubmed")
     }
 
     fn validate_search_progress(
@@ -1723,6 +1695,68 @@ mod live {
         }
     }
 
+    /// Explicitly selected `OmicsDI` metadata discovery candidate.
+    ///
+    /// Not registered by the default MVP path. Support remains planned pending
+    /// fixture, live policy and exact-revision consumer evidence.
+    #[derive(Debug, Clone)]
+    pub struct OmicsDiProvider;
+
+    #[async_trait]
+    impl SearchProvider for OmicsDiProvider {
+        fn manifest(&self) -> ProviderManifest {
+            let mut manifest = open_manifest("omicsdi", "OmicsDI", &["www.omicsdi.org"], 1_000);
+            concat!(env!("CARGO_PKG_VERSION"), ".omicsdi.parser.6")
+                .clone_into(&mut manifest.version);
+            manifest.support_level = ProviderSupportLevel::Planned;
+            manifest.policy_notes.push(
+                "project metadata candidate only; rights and file availability unverified"
+                    .to_owned(),
+            );
+            manifest
+        }
+
+        fn mode(&self) -> ProviderMode {
+            ProviderMode::Live
+        }
+
+        fn endpoint_label(&self) -> Option<String> {
+            Some(super::OMICSDI_ENDPOINT.to_owned())
+        }
+
+        async fn execute_page(
+            &self,
+            request: &SearchRequest,
+        ) -> Result<ProviderPage, ProviderError> {
+            if !request.policy.live_enabled {
+                return Err(ProviderError::LiveDisabled("omicsdi".to_owned()));
+            }
+            let offset = request
+                .cursor
+                .as_deref()
+                .map_or(Ok(0_u64), str::parse::<u64>)
+                .map_err(|_| ProviderError::InvalidRequest("invalid OmicsDI offset".to_owned()))?;
+            let endpoint = super::OmicsDiRequest {
+                query: request.strategy.query.clone(),
+                offset,
+                page_size: request.page_size,
+            }
+            .endpoint()?;
+            let (payload, digest) = fetch_json("omicsdi", endpoint, request).await?;
+            let mut page = super::parse_omicsdi_page(&payload, offset, request.page_size)?;
+            page.diagnostics
+                .insert("raw_response_digest".to_owned(), Value::String(digest));
+            Ok(page)
+        }
+    }
+
+    /// Explicitly register the `OmicsDI` candidate, without a live call.
+    pub fn register_omicsdi_candidate(
+        registry: &mut ProviderRegistry,
+    ) -> Result<(), ProviderError> {
+        registry.register(Arc::new(OmicsDiProvider))
+    }
+
     /// Register the four open MVP live providers. Live execution still requires
     /// the Cargo feature and each request's explicit `live_enabled` policy.
     pub fn register_mvp_live_providers(
@@ -1755,6 +1789,7 @@ mod live {
     #[cfg(test)]
     mod orchestration_tests {
         include!("pubmed_orchestration_tests.rs");
+        include!("dataset_orchestration_tests.rs");
     }
 
     #[cfg(test)]
@@ -1861,8 +1896,9 @@ mod live {
 
 #[cfg(feature = "live")]
 pub use live::{
-    CrossrefProvider, EuropePmcProvider, LiveProviderConfig, OpenAlexProvider,
-    PubMedEfetchProvider, PubMedProvider, register_mvp_live_providers,
+    CrossrefProvider, DataCiteProvider, EuropePmcProvider, GeoProvider, LiveProviderConfig,
+    OmicsDiProvider, OpenAlexProvider, PubMedEfetchProvider, PubMedProvider,
+    register_dataset_live_providers, register_mvp_live_providers, register_omicsdi_candidate,
     register_pubmed_efetch_provider,
 };
 

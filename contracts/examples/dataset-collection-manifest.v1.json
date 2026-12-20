@@ -1,0 +1,42 @@
+{
+  "schema_version": "org.searchright.dataset-collection-manifest.v1",
+  "collection_id": "example-metadata-collection",
+  "profile_id": "example-methylation-subscription",
+  "requests": [
+    {
+      "request_id": "omicsdi-methylation",
+      "provider_id": "omicsdi",
+      "source_label": "OmicsDI",
+      "native_query": "methylation",
+      "page_size": 2
+    },
+    {
+      "request_id": "datacite-methylation",
+      "provider_id": "datacite",
+      "source_label": "DataCite Findable datasets",
+      "native_query": "methylation",
+      "page_size": 2
+    },
+    {
+      "request_id": "geo-methylation",
+      "provider_id": "geo",
+      "source_label": "NCBI GEO DataSets",
+      "native_query": "methylation AND gse[Entry Type]",
+      "page_size": 2
+    }
+  ],
+  "policy": {
+    "live_enabled": false,
+    "max_records": 2,
+    "max_pages": 1,
+    "timeout_seconds": 10,
+    "total_timeout_seconds": 30,
+    "max_retries": 0,
+    "min_interval_ms": 0,
+    "retry_base_delay_ms": null,
+    "retry_max_delay_ms": null,
+    "max_response_bytes": 1048576,
+    "replay_enabled": false,
+    "cache_write_enabled": false
+  }
+}

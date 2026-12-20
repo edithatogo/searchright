@@ -7,12 +7,18 @@
 #![forbid(unsafe_code)]
 
 mod audit;
+mod collection;
 mod provider;
 mod query;
 mod record;
 mod schema;
 
 pub use audit::{Actor, AuditEvent, AuditEventDraft};
+pub use collection::{
+    DATASET_COLLECTION_MANIFEST_SCHEMA_VERSION, DATASET_COLLECTION_SCHEMA_VERSION,
+    DatasetCollection, DatasetCollectionManifest, DatasetCollectionRequest,
+    DatasetCollectionSource, DatasetCollectionStatus,
+};
 pub use provider::{
     ExecutionPolicy, ProviderCapability, ProviderManifest, ProviderPage, ProviderSupportLevel,
     SearchRequest, SearchRun, SourceReceipt,
