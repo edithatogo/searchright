@@ -47,6 +47,10 @@ use crate::prelude::*;
 /// }
 /// ```
 #[derive(Debug, Clone)]
+#[allow(
+    variant_size_differences,
+    reason = "Nodes stay inline and tokens keep compact u32 lengths; whole-type sizes have compile-time ceilings"
+)]
 pub enum GreenChild {
     /// A nested node.
     Node(GreenNode),
@@ -56,11 +60,12 @@ pub enum GreenChild {
     ///
     /// `len` is `u32` (not `usize`) — YAML documents are bounded
     /// at 4 GiB by the parser's `max_document_length` cap, and
-    /// the narrower field halves the size of every leaf in the
-    /// CST. On a 64-bit target this drops `GreenChild::Token`
-    /// from 24 bytes to 8 bytes and meaningfully improves L1/L2
-    /// cache locality on tree traversals. Cast to `usize` at
-    /// arithmetic call sites: `&source[offset..offset + len as usize]`.
+    /// the narrower field keeps the token payload compact. Each token
+    /// still occupies the full `GreenChild` size in a child array; the
+    /// payload size is not the enum's stride. The compile-time bounds
+    /// below limit whole-type storage on every compiled target. Cast to
+    /// `usize` at arithmetic call sites:
+    /// `&source[offset..offset + len as usize]`.
     Token {
         /// Classification of this leaf.
         kind: SyntaxKind,
@@ -171,6 +176,15 @@ pub struct GreenNode {
     text_len: u32,
     children: Arc<[GreenChild]>,
 }
+
+// Bound actual child-array storage rather than the relative sizes of the
+// variants. These are ceilings, not ABI promises; they deliberately do not
+// scale with pointer width. Growth beyond the existing 24-byte budget needs
+// a fresh layout and allocation review on the affected target.
+const _: () = {
+    assert!(size_of::<GreenChild>() <= 24);
+    assert!(size_of::<GreenNode>() <= 24);
+};
 
 impl GreenNode {
     /// Build a green node from its kind and children. The total
