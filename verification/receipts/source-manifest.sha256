@@ -877,6 +877,7 @@ e1726b02d79af51ad2b112793ed8f3e2843659617f9fc409679d7fcb7220a86a  ./conductor/tr
 2c4247db6cb867ae08da0388e43885a1e8d5e8abb2a5b027b0d7220f579b8fdb  ./conductor/tracks/15-estate-migration/plan.md
 9a486c3105b6bd73f804604bad1271d29a0fb950543e3fb4bb823e78271d9e87  ./conductor/tracks/15-estate-migration/spec.md
 fe9be537cf9c30f813a5ec937416d41c3e94fec19882df955ba4407877d8e1d8  ./conductor/tracks/15-estate-migration/traceability.json
+6ea63eaed7fe1b823120696cc8768c62d32f95cb347cbd96e61af14e47a6c8be  ./conductor/tracks/16-quality-security-harness/document-confidence-regression-20261220.md
 fb1d37194fd6d897718e228e5a6e1b952629d99b7e1797d54fabacd0180238db  ./conductor/tracks/16-quality-security-harness/evidence.json
 0ffd70788543f2238d0b4aa0b87d06284bd8e374102c956127f147a4cecc2ff4  ./conductor/tracks/16-quality-security-harness/metadata.json
 b169439598c97baf697f3a71d144eb4843ec65fe510e1fd516fa8f682f6a327d  ./conductor/tracks/16-quality-security-harness/nightly-execution-repair-20261217.md
@@ -1344,6 +1345,7 @@ b7110c68d295fc2c51441dae4fee6fe70bbe25ceb0b7b25a2a9ab9e8623319a0  ./crates/searc
 6c883c23d6f2eb4890e9b5021c40950f038ab645a261f249879bcee30806aa3b  ./crates/searchright-contracts/src/study.rs
 2eb9d038049e2df197852f4007ca25922965bfe48e12c69f6efe18e18c386459  ./crates/searchright-contracts/src/validation.rs
 30c74e599a335860c1ee013689d78287994002964db3535e2543f786b3874138  ./crates/searchright-contracts/tests/delivery_validation.rs
+11d5017808db153cd96b815ef537019e4586d0415abd3763d06c2de695fe8b1f  ./crates/searchright-contracts/tests/document_confidence.rs
 ac1e1418d31d32492fc635fb6a6768ff608904ef2896470a249a539958f2dd36  ./crates/searchright-dedup/Cargo.toml
 b3a6563613eebe35b4e22805bca33f4c34718e622ef4514395745d53aadb9e50  ./crates/searchright-dedup/src/lib.rs
 54fb8f8c9bd1fafff692444743a384ea048abdb19f18cafa0213dd2afb0d8c7e  ./crates/searchright-dedup/tests/normalisation_and_config.rs
