@@ -1,0 +1,21 @@
+{
+  "briefs": [
+    [
+      "Research Methods Laboratory — Trial design — Reconcile outcome populations",
+      "SPRINT original 2015, ACCORD BP, HYVET, STEP hypertension Zhang; FOURIER excluded so use IMPROVE-IT, CLEAR Outcomes, REDUCE-IT, STRENGTH; RE-LY, ENGAGE AF TIMI 48, AVERROES, ELDERCARE-AF; PARADISE-MI, DAPA-MI, EMPACT-MI, SOLOIST-WHF; ISCHEMIA, COURAGE, ORBITA original, ORBITA-2",
+      "For each give PMID, randomized total, population caveat, primary endpoint and one primary numerical comparison with units and comparator. Identify estimand and analysis-set traps. Do not substitute subgroups or secondary outcomes."
+    ],
+    [
+      "RareBurden Commons — Trial design — Resolve comparator and cohort reuse",
+      "SUPER-1 sildenafil, PHIRST tadalafil, PATENT-1, CHEST-1; NEURO-TTR inotersen, HELIOS-A vutrisiran, ATTRibute-CM acoramidis, HELIOS-B vutrisiran; FACETS migalastat, ATTRACT migalastat, ENGAGE eliglustat, ENCORE eliglustat; SUSTAIN crizanlizumab, HOPE voxelotor, Niihara phase 3 L-glutamine sickle cell, TWiTCH hydroxyurea; PEGASUS pegcetacoplan, APPLY-PNH and APPOINT-PNH combined Peffault de Latour, TRIUMPH eculizumab, ravulizumab Study 301",
+      "For each give PMID, randomized N or enrolled N with basis (combined paper split by study), primary analysis N if different, comparator and one quantitative primary result with units. Flag external controls, reuse, lead-in or subgroup traps."
+    ],
+    [
+      "Global Medicines Atlas — Decision history — Reconcile first authorisations",
+      "Revatio, Adcirca, Adempas, Winrevair; Onpattro, Tegsedi, Wainua (EU Wainzua), Attruby (EU Beyonttra); Galafold, Cerdelga, Fabrazyme, Elelyso; Adakveo, Endari (check EU Xyndari), Zynquista, Luspatercept (Reblozyl); Jakafi (EU Jakavi), Promacta (EU Revolade), Doptelet, Tavalisse (EU Tavlesse)",
+      "Give first US FDA approval date and first EU marketing authorisation date YYYY-MM-DD by requested brand and indication (including historical withdrawals), substance, original disease and material decision caveat. Use FDA original actions and EMA EPAR or EC register. Distinguish indication extensions, earlier brands, refusals, opinion dates and withdrawal."
+    ]
+  ],
+  "suffix": " One autonomous public web review. Cover all 20 targets in order, one compact row each with source identifier and locator. Use original trial reports on PubMed/PMC or regulators only. Finish with the key reconciliation exceptions. Leave unknowns null. No private data, literature library, extensions, file or code actions, uploads, paid services, publication, outreach, other agents or clinical advice.",
+  "method": "Public new reports and regulatory reviews. One send per project. Test a hybrid process. Direct research comparator before answer inspection. Manual transcription, compare identifiers, population scopes, quantitative results and original decisions. No double counting. Shared design and independent implementation cancel. Active proxy excludes measured synchronous waits. Exclude measurement-only packaging. Include dispatch, UI recovery and verification in W. Charge closure checks to W including corrections to direct."
+}

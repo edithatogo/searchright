@@ -1,0 +1,53 @@
+{
+  "version": 3,
+  "schema": "8c520e2240508953013ad448861026d44d8e8a54013ced4ab2c3c64fb189ef23",
+  "tables": {
+    "sources": {
+      "n": 371,
+      "digest": "17e93c0cc7c1a5b11305ac4c43e827720fea0037a71c864a2a722ecb37c4f88c"
+    },
+    "historical": {
+      "n": 213,
+      "digest": "c314a1fd7832a015f48de7bd8659f22a2e40db060f9b4f69aae3f73241b5036a"
+    },
+    "historical_links": {
+      "n": 305,
+      "digest": "ea8976abe8fbdffae873efa759d7438758cd8cd7da146f0a02433d13b917a790"
+    },
+    "dependencies": {
+      "n": 54,
+      "digest": "73fb4ce8b3bdfa2ba579ceb8bdcb93328282e8e284bf6264c094267f8a8cad0d"
+    },
+    "investigations": {
+      "n": 12,
+      "digest": "4fe8f39cc00f18d3736be5cb988ad5a8673565ba884f64d3b6817393fe93a43a"
+    },
+    "extracts": {
+      "n": 73,
+      "digest": "e4b19d0cd6d565a9e265fc139e34ec38c02b720fcb16e7922c22dc17c06b8680"
+    },
+    "challenges": {
+      "n": 18,
+      "digest": "ca32a669951747c8516ce5c84e1b3ee729f1e4b6b1c158a2035a1abbf2c0f06a"
+    },
+    "evidence_options": {
+      "n": 29,
+      "digest": "41d8e539320dd633f92c374ca5903bad98f3c576be4279fbad12ee6fa76f7476"
+    },
+    "prior_date_pairs": {
+      "n": 56,
+      "digest": "2e282b2cf3434db3a9e2f095dd1edaf587987bb265c0e0f303624b0faaa26894"
+    },
+    "examples": {
+      "n": 14,
+      "digest": "8b1820a7e778b6b9c0bd9f45e9eb8bcc25f2d381ec1dfec33b908e0df3ce8c71"
+    },
+    "meta": {
+      "n": 4,
+      "digest": "5c50c81c75a26a3c12355f5105fd313156cef0dd06ce3b94cd4503bda02804cb"
+    }
+  },
+  "logical": "9a69eebf01e083f0396275fb6e0eee867180b732c3898de8bfe4e8273f3dc653",
+  "integrity": "ok",
+  "sha256": "3b4f1cd26c84ab0349d1bfb49d30fce95a83894d1e1e6617b7a89208581be658"
+}

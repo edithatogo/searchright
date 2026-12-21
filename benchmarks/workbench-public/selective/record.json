@@ -1,0 +1,173 @@
+{
+  "id": "M4",
+  "initialRoute": "local",
+  "fingerprint": "784629db42ae9107d427d16fa9acac67b1ed84344de6536f3c3155c25ac6ca6f",
+  "title": "Left main disease and the five-year composite",
+  "route": "local",
+  "decision": "Both point estimates for the pooled five-year composite favour CABG. The PCI versus CABG hazard ratio moves from 1.14 (95% CI 0.99–1.31) to 1.29 (1.12–1.49). Only SYNTAX and EXCEL supplied universal definitions. The second estimate combines definitions. There is no point-direction reversal.",
+  "reopen": "a common-definition analysis covers all four trials, or EXCEL reports an observed time-to-first composite under both rules.",
+  "sources": {
+    "acs": {
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10233454/",
+      "asOf": "2023-05-31",
+      "basis": "Journal publication",
+      "accessed": "2026-12-18",
+      "locator": "Bergmark et al. Study Population and Table 3, strata ordered ACS PCI, ACS CABG, no ACS PCI, no ACS CABG. One unknown presentation.",
+      "family": "Left main IPD",
+      "type": "Public HTML",
+      "sha256": "dd82ea529428500dd2f952cf03598acce86f5ddf0009ef77a8155fd3f74b1663"
+    },
+    "ipd": {
+      "url": "https://pubmed.ncbi.nlm.nih.gov/34793745/",
+      "doi": "10.1016/S0140-6736(21)02334-5",
+      "asOf": "2021-12-18",
+      "accessed": "2026-12-18",
+      "sha256": "d582b48dcabacaca68ede73a922ebe7c8d2a5b91dce1fa1e37bb88e43770c341",
+      "family": "Left main IPD",
+      "locator": "Findings. Four trials, allocation and primary mortality outcome.",
+      "type": "PubMed abstract, UTF-8",
+      "basis": "Print date or end of print month"
+    },
+    "review": {
+      "url": "https://academic.oup.com/ejcts/article/64/2/ezad286/7252193",
+      "asOf": "2023-12-31",
+      "basis": "Publication year upper bound for the joint review",
+      "accessed": "2026-12-18",
+      "locator": "Byrne et al. 10.1093/ejcts/ezad286. Pages 5–6 for coverage and HRs, pp 7–8 for absolute risk differences and Figure 2 footnote.",
+      "family": "Left main IPD",
+      "type": "PDF",
+      "sha256": "f0c7287e716e7dc28e75ee824b13ee44c8965d68b7ab44518c12d383da1e0ecd",
+      "fileUrl": "https://carillon-primrose-8ee7.squarespace.com/s/Byrne-at-al-EJCTS-2023.pdf"
+    }
+  },
+  "blocks": [
+    {
+      "name": "Population",
+      "sources": [
+        "ipd",
+        "review"
+      ],
+      "scope": "Four trials and 4394 randomised people. The same trial families recur across reports.",
+      "limit": "Overall assignment is not the endpoint-specific denominator. NOBLE procedural MI availability was 46%."
+    },
+    {
+      "name": "Component denominators",
+      "sources": [
+        "acs",
+        "ipd"
+      ],
+      "scope": "Among participants classified by acute coronary syndrome, the procedural MI rows total 3743 under protocol definitions and 2564 under universal definitions.",
+      "limit": "These are component-specific subsets in a secondary analysis of the same cohort. Neither supplies the composite risk set. Table 3 footnote c specifies odds ratios for these rows."
+    },
+    {
+      "name": "Estimators",
+      "sources": [
+        "review"
+      ],
+      "scope": "PCI then CABG, five-year death, MI or stroke. Compare the protocol definition with universal where available and protocol elsewhere.",
+      "limit": "Protocol HR interval includes 1 while its risk difference interval excludes zero. Respect scale and interval construction. An interaction or reversal cannot be inferred by comparing significance."
+    },
+    {
+      "name": "Provenance",
+      "sources": [
+        "review",
+        "ipd"
+      ],
+      "scope": "Published pooled results as reported by the joint review.",
+      "limit": "No raw participant analysis was performed. A hypothetical substitution of event counts, as in https://academic.oup.com/ejcts/article/60/3/443/6325339 Table 2, cannot establish the observed first-event result."
+    }
+  ],
+  "observations": {
+    "bergmark": {
+      "strata": [
+        725,
+        741,
+        1472,
+        1455
+      ],
+      "unknown": 1,
+      "protocol": [
+        668,
+        687,
+        1233,
+        1155
+      ],
+      "universal": [
+        472,
+        474,
+        814,
+        804
+      ]
+    },
+    "trials": [
+      "EXCEL",
+      "NOBLE",
+      "SYNTAX",
+      "PRECOMBAT"
+    ],
+    "definitions": [
+      "EXCEL",
+      "SYNTAX"
+    ],
+    "total": 4394,
+    "nobleCoveragePercent": 46,
+    "protocol": {
+      "percent": [
+        19.6,
+        17.1
+      ],
+      "hr": [
+        1.14,
+        0.99,
+        1.31
+      ],
+      "rd": [
+        2.5,
+        0.1,
+        4.8
+      ]
+    },
+    "hybrid": {
+      "percent": [
+        19.7,
+        15.5
+      ],
+      "hr": [
+        1.29,
+        1.12,
+        1.49
+      ],
+      "rd": [
+        4.2,
+        1.9,
+        6.4
+      ]
+    }
+  },
+  "challenge": {
+    "review": {
+      "fingerprint": "784629db42ae9107d427d16fa9acac67b1ed84344de6536f3c3155c25ac6ca6f",
+      "kind": "estimand",
+      "unresolved": true,
+      "publicChecked": true,
+      "wouldChange": "Replace a non-identification statement with the actual recomputed composite contrast where documented.",
+      "publicTest": "Look for original recalculated time-to-first endpoints in primary trial reports, pooled supplements and published exchanges."
+    },
+    "question": "One independent scientific challenge. Public evidence through 2026-12-18 only. PMID 33004126, PMID 34793745. Which definition, time origin or handling of intercurrent events could reverse the apparent contrast? Can the estimands be aligned? Seek counterevidence. Return one finding with primary source URLs, exact locators and uncertainty, or state what is missing. No private sources, library access, uploads, clinical advice, extensions or new permissions. Specifically in left main PCI vs CABG, does the choice of procedural MI definition change the actual five-year death, stroke or MI composite? Give any directly reanalysed estimates, uncertainty, participants and trial coverage. Separate reconstruction from reported first-event data, and test independence. One answer under 190 words. Use public literature and web search only. No background scripts. Finish with limitations if sources are inaccessible.",
+    "history": {
+      "outcome": "inconclusive",
+      "evidence": "7f04d4a862ccdd7424f6706cd87dc1925cff0dc9199d0eb1702dbd92f494d87b",
+      "locator": "Byrne et al. pp 5, 7–8, figures 1–2. PMID 34793745.",
+      "disposition": "A Workbench progress message identified Bergmark et al. Table 3 adds component denominators, verified in the public article. The five-year composite and its uncertainty came from the independent local review. No completed answer was visible at the measurement cutoff."
+    },
+    "outcome": "inconclusive",
+    "accepted": false,
+    "independence": "One fresh unprimed thread. Secondary pooled analysis based on the same trials. No independent replication or scientific sign-off.",
+    "disposition": "A Workbench progress message identified Bergmark et al. Table 3 adds component denominators, verified in the public article. The five-year composite and its uncertainty came from the independent local review. No completed answer was visible at the measurement cutoff.",
+    "lead": "PMC10233454, Table 3 and Study Population. The numerical extraction is local. PMID 32668128 verifies the identity of the EXCEL reply only.",
+    "extraSourceLeadsUsed": 1,
+    "additionalDecisionChanges": 0,
+    "repeat": false,
+    "serviceState": "Still generating at last read. No duplicate submission. Check the original thread for any late answer before further use."
+  }
+}

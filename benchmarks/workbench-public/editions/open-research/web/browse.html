@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'sha256-__HASH__'; base-uri 'none'; form-action 'none'">
+<title>Research comparisons · Evidence review</title>
+<style>__CSS__</style>
+</head>
+<body>
+<a class="skip" href="#focus">Skip to selected question</a>
+<header>
+<div class="wrap">
+<p class="kicker">Public evidence &nbsp; / &nbsp; Research review</p>
+<h1>Research comparisons</h1>
+<div id="summary"></div>
+</div>
+</header>
+<main class="wrap">
+<noscript>Use questions.csv and sources.csv when scripts are disabled.</noscript>
+<div class="filters" role="search" aria-label="Filter questions">
+<label>Search the evidence<input type="search" id="query" placeholder="Try a trial name or an outcome"></label>
+<label>Project<select id="project"><option value="">All projects</option></select></label>
+<label>Review outcome<select id="outcome"><option value="">All outcomes</option></select></label>
+<button type="button" id="clear">Reset</button>
+</div>
+<div class="layout">
+<nav aria-label="Questions">
+<p id="found" role="status"></p>
+<div id="list"></div>
+</nav>
+<article id="focus" tabindex="-1" aria-labelledby="title"></article>
+</div>
+<footer>
+<p id="basis"></p>
+<p>Evidence horizon through 31 December 2025. Research methods only. The historical actions do not establish current status or clinical advice. Opening source links requires internet access. Workbench threads require project access.</p>
+</footer>
+</main>
+<script>__SCRIPT__</script>
+</body>
+</html>

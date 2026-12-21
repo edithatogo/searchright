@@ -1,0 +1,14 @@
+{
+  "name": "public-evidence-review",
+  "version": "3.0.0",
+  "license": "Apache-2.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=26.15.0"
+  },
+  "scripts": {
+    "test": "node --test",
+    "demo": "node bin/evidence.mjs demo"
+  }
+}

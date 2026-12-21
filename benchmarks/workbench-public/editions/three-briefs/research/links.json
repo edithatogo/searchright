@@ -1,0 +1,146 @@
+[
+  [
+    "current/R2.2",
+    "legacy/pairs:11",
+    "external comparator in HELIOS-A",
+    "group"
+  ],
+  [
+    "current/R1.1",
+    "current/A1.1",
+    "substance topic only",
+    "topic"
+  ],
+  [
+    "current/R1.2",
+    "current/A1.2",
+    "substance topic only",
+    "topic"
+  ],
+  [
+    "current/R1.3",
+    "current/A1.3",
+    "substance topic only",
+    "topic"
+  ],
+  [
+    "current/R1.4",
+    "current/A1.3",
+    "substance topic only",
+    "topic"
+  ],
+  [
+    "current/R2.1",
+    "current/A2.2",
+    "substance topic only",
+    "topic"
+  ],
+  [
+    "current/R2.2",
+    "current/A2.1",
+    "substance topic only",
+    "topic"
+  ],
+  [
+    "current/R2.3",
+    "current/A2.4",
+    "substance topic only",
+    "topic"
+  ],
+  [
+    "current/R3.1",
+    "current/A3.1",
+    "substance topic only",
+    "topic"
+  ],
+  [
+    "current/R3.2",
+    "current/A3.1",
+    "substance topic only",
+    "topic"
+  ],
+  [
+    "current/R3.3",
+    "current/A3.2",
+    "substance topic only",
+    "topic"
+  ],
+  [
+    "current/R3.4",
+    "current/A3.2",
+    "substance topic only",
+    "topic"
+  ],
+  [
+    "current/R4.1",
+    "current/A4.1",
+    "substance topic only",
+    "topic"
+  ],
+  [
+    "current/R4.3",
+    "current/A4.2",
+    "substance topic only",
+    "topic"
+  ],
+  [
+    "current/R2.2",
+    "prior/A4.4",
+    "substance topic only",
+    "topic"
+  ],
+  [
+    "current/R2.4",
+    "prior/A4.4",
+    "substance topic only",
+    "topic"
+  ],
+  [
+    "current/R5.1",
+    "prior/A3.3",
+    "substance topic only",
+    "topic"
+  ],
+  [
+    "current/R5.2",
+    "prior/A3.4",
+    "substance topic only",
+    "topic"
+  ],
+  [
+    "current/R5.3",
+    "prior/A3.1",
+    "substance topic only",
+    "topic"
+  ],
+  [
+    "current/R5.4",
+    "prior/A3.2",
+    "substance topic only",
+    "topic"
+  ],
+  [
+    "current/R4.2",
+    "legacy/products:12",
+    "voxelotor topic only",
+    "topic"
+  ],
+  [
+    "current/M4.2",
+    "prior/A2.2",
+    "dapagliflozin topic only",
+    "topic"
+  ],
+  [
+    "current/M4.3",
+    "prior/A2.1",
+    "empagliflozin topic only",
+    "topic"
+  ],
+  [
+    "current/M4.4",
+    "current/A4.3",
+    "sotagliflozin topic only",
+    "topic"
+  ]
+]
