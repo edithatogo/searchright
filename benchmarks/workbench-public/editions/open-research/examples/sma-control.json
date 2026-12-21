@@ -1,0 +1,41 @@
+{
+  "reports": [
+    {
+      "id": "usRef",
+      "n": 23,
+      "basis": "PNCR in US report",
+      "source": "R1-3"
+    },
+    {
+      "id": "euRef",
+      "n": 23,
+      "basis": "PNCR in EU report",
+      "source": "R1-4"
+    },
+    {
+      "id": "poolRef",
+      "n": 23,
+      "basis": "PNCR in pooled report",
+      "source": "R1-6"
+    },
+    {
+      "id": "neuro",
+      "n": 16,
+      "basis": "NeuroNEXT in pooled report",
+      "source": "R1-6"
+    }
+  ],
+  "links": [
+    {
+      "type": "equal",
+      "sets": [
+        "usRef",
+        "euRef",
+        "poolRef"
+      ],
+      "basis": "Model the repeatedly cited PNCR set as shared. Individual identifiers unavailable.",
+      "source": "R1-6"
+    }
+  ],
+  "note": "Shared records do not establish identical event definitions. Cross-registry overlap unknown."
+}

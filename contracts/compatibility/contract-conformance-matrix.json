@@ -394,6 +394,52 @@
       "downstream_consumer_conformance": "not_evidenced"
     },
     {
+      "id": "dataset-collection",
+      "owner_track": "20",
+      "stability": "alpha",
+      "schema": {
+        "path": "contracts/json-schema/dataset-collection.v1.schema.json",
+        "present": true,
+        "catalogued_id": "https://schemas.searchright.dev/dataset-collection.v1.schema.json",
+        "canonical_digest_matches": true
+      },
+      "example": {
+        "path": "contracts/examples/dataset-collection.v1.json",
+        "present": true,
+        "static_validation": true
+      },
+      "rust": {
+        "declared_type": "DatasetCollection",
+        "registry_status": "registered_root",
+        "compiler_conformance": "not_evidenced",
+        "round_trip_conformance": "not_evidenced"
+      },
+      "downstream_consumer_conformance": "not_evidenced"
+    },
+    {
+      "id": "dataset-collection-manifest",
+      "owner_track": "20",
+      "stability": "alpha",
+      "schema": {
+        "path": "contracts/json-schema/dataset-collection-manifest.v1.schema.json",
+        "present": true,
+        "catalogued_id": "https://schemas.searchright.dev/dataset-collection-manifest.v1.schema.json",
+        "canonical_digest_matches": true
+      },
+      "example": {
+        "path": "contracts/examples/dataset-collection-manifest.v1.json",
+        "present": true,
+        "static_validation": true
+      },
+      "rust": {
+        "declared_type": "DatasetCollectionManifest",
+        "registry_status": "registered_root",
+        "compiler_conformance": "not_evidenced",
+        "round_trip_conformance": "not_evidenced"
+      },
+      "downstream_consumer_conformance": "not_evidenced"
+    },
+    {
       "id": "diagnostic",
       "owner_track": "27",
       "stability": "alpha",
@@ -1738,7 +1784,7 @@
     "policy": "generated_clients_must_not_reimplement_domain_logic"
   },
   "rust_schema_parity": {
-    "registered_roots": 10,
+    "registered_roots": 12,
     "exact_parity": false,
     "scope_declaration": "evidence_search_contracts::rust_schema_parity_scope"
   },

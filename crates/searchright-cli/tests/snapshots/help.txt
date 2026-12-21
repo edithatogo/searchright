@@ -3,6 +3,8 @@ Contract-first systematic-search infrastructure
 Usage: searchright <COMMAND>
 
 Commands:
+  collect-datasets              Preview or explicitly collect bounded public dataset metadata for a
+                                local export
   init                          Preview or apply creation of a conservative local CLI configuration
   plan-review                   Validate and optionally persist a human-confirmed review-plan draft
   press-review-strategy         Validate and optionally persist human-confirmed PRESS evidence

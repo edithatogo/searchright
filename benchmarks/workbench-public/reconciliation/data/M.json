@@ -1,0 +1,147 @@
+{
+  "sources": [
+    [
+      "initial",
+      "27571011",
+      "DANISH",
+      "2016-12-31",
+      "Abstract, 67.6-month results"
+    ],
+    [
+      "age",
+      "28877914",
+      "DANISH",
+      "2017-12-31",
+      "Methods and results on selection impact curves"
+    ],
+    [
+      "late",
+      "41123523",
+      "DANISH",
+      "2025-12-16",
+      "13.2-year follow-up, abstract results"
+    ]
+  ],
+  "slots": [
+    {
+      "id": "M1",
+      "decision": "Original mortality comparison. Sudden death fell, but the primary all-cause estimate was imprecise (0.68 to 1.12). Other causes may dilute the effect.",
+      "facts": [
+        [
+          "ac",
+          "initial",
+          "all",
+          "all deaths",
+          "67.6m",
+          "HR",
+          "randomised",
+          0.87,
+          1116
+        ],
+        [
+          "sc",
+          "initial",
+          "all",
+          "sudden cardiac death",
+          "67.6m",
+          "HR",
+          "randomised",
+          0.5,
+          1116
+        ]
+      ]
+    },
+    {
+      "id": "M2",
+      "decision": "Age was prespecified, the optimal 70-year cutoff was estimated within the study. Continuous age modification P=0.03. Higher nonsudden mortality in older adults competes with preventable deaths.",
+      "facts": [
+        [
+          "young",
+          "age",
+          "≤70",
+          "all deaths",
+          "67.6m",
+          "HR",
+          "subgroup",
+          0.7,
+          null
+        ],
+        [
+          "older",
+          "age",
+          ">70",
+          "all deaths",
+          "67.6m",
+          "HR",
+          "subgroup",
+          1.05,
+          null
+        ],
+        [
+          "slope",
+          "age",
+          "all",
+          "all deaths",
+          "67.6m",
+          "p",
+          "continuous interaction",
+          0.03,
+          1116
+        ]
+      ]
+    },
+    {
+      "id": "M3",
+      "decision": "The same trial at 13.2 years showed age interaction for sudden cardiovascular death alone. Different horizons do not supply independent replications or a stable survival cutoff.",
+      "facts": [
+        [
+          "lateall",
+          "late",
+          "all",
+          "all deaths",
+          "13.2y",
+          "HR",
+          "randomised",
+          0.96,
+          1116
+        ],
+        [
+          "latesc",
+          "late",
+          "all",
+          "sudden CV death",
+          "13.2y",
+          "HR",
+          "randomised",
+          0.54,
+          1116
+        ],
+        [
+          "allp",
+          "late",
+          "all",
+          "all deaths",
+          "13.2y",
+          "p",
+          "age interaction",
+          0.89,
+          1116
+        ],
+        [
+          "scp",
+          "late",
+          "all",
+          "sudden CV death",
+          "13.2y",
+          "p",
+          "age interaction",
+          0.01,
+          1116
+        ]
+      ]
+    }
+  ],
+  "project": "M",
+  "cutoff": "2025-12-31",
+  "dateBasis": "31 December for year-only publication bounds. Otherwise the record or event date in the locator."
+}

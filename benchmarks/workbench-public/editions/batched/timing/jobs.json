@@ -1,0 +1,44 @@
+[
+  {
+    "id": "M",
+    "url": "https://workbench.invalid/science/workbench/projects/00000000-0000-4000-8000-000000000003/threads/00000000-0000-4000-8000-000000000004",
+    "sent": "05:11:54.091",
+    "live": "05:16:26.233",
+    "last": "05:24:29.382",
+    "initialLive": "05:11:54.391",
+    "initialLast": "05:13:08.439",
+    "extensionPrompt": "05:16:16.632",
+    "continued": "05:16:25.828",
+    "approval": [
+      "05:19:39.653",
+      "05:19:47.822",
+      "05:19:48.106",
+      "Public PubMed, conversation only"
+    ],
+    "done": "05:28:36.578"
+  },
+  {
+    "id": "R",
+    "url": "https://workbench.invalid/science/workbench/projects/00000000-0000-4000-8000-000000000005/threads/00000000-0000-4000-8000-000000000006",
+    "sent": "05:11:54.092",
+    "live": "05:16:26.160",
+    "last": "05:22:20.125",
+    "initialLive": "05:11:54.391",
+    "initialLast": "05:13:08.332",
+    "extensionPrompt": "05:16:16.522",
+    "continued": "05:16:25.828",
+    "done": "05:24:29.400"
+  },
+  {
+    "id": "A",
+    "url": "https://workbench.invalid/science/workbench/projects/00000000-0000-4000-8000-000000000001/threads/00000000-0000-4000-8000-000000000002",
+    "sent": "05:11:54.092",
+    "live": "05:16:26.160",
+    "last": "05:31:40.813",
+    "initialLive": "05:11:54.391",
+    "initialLast": "05:13:08.331",
+    "extensionPrompt": "05:16:16.521",
+    "continued": "05:16:25.828",
+    "done": "05:31:49.187"
+  }
+]

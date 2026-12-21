@@ -1,0 +1,84 @@
+[
+  {
+    "id": "R1.1",
+    "case": "R1",
+    "claim": "Two of the high-dose START participants are outside the extension cohort.",
+    "answer": "supported",
+    "rationale": "Twelve original high-dose participants and ten returning therapeutic-dose participants.",
+    "requires": [
+      [
+        "R1-1",
+        "R1-2"
+      ]
+    ],
+    "skill": "independence"
+  },
+  {
+    "id": "R1.2",
+    "case": "R1",
+    "claim": "The pooled treatment population equals 12 plus 22 plus the reported European ITT count.",
+    "answer": "contradicted",
+    "rationale": "The pool totals 67 using 33 European participants. The proposed sum is 66.",
+    "requires": [
+      [
+        "R1-4",
+        "R1-6"
+      ]
+    ],
+    "skill": "population"
+  },
+  {
+    "id": "R1.3",
+    "case": "R1",
+    "claim": "The two STR1VE reports used the same sitting duration at the same fixed visit.",
+    "answer": "contradicted",
+    "rationale": "The US required 30 seconds at 18 months and Europe 10 seconds by that age.",
+    "requires": [
+      [
+        "R1-3",
+        "R1-4"
+      ]
+    ],
+    "skill": "endpoint"
+  },
+  {
+    "id": "R1.4",
+    "case": "R1",
+    "claim": "All sixteen NeuroNEXT participants are proven distinct from all 23 PNCR participants.",
+    "answer": "undetermined",
+    "rationale": "The source totals do not establish individual-level disjointness.",
+    "requires": [
+      [
+        "R1-6"
+      ]
+    ],
+    "skill": "independence"
+  },
+  {
+    "id": "R1.5",
+    "case": "R1",
+    "claim": "One treated European infant is outside the reported 32-person analysis.",
+    "answer": "supported",
+    "rationale": "The report identifies 33 treated and the 181-day exclusion.",
+    "requires": [
+      [
+        "R1-4"
+      ]
+    ],
+    "skill": "population"
+  },
+  {
+    "id": "R1.6",
+    "case": "R1",
+    "claim": "Both original high-dose participants absent from the extension were event-free at its cutoff.",
+    "answer": "undetermined",
+    "rationale": "The original and returning counts do not determine their later outcomes.",
+    "requires": [
+      [
+        "R1-1",
+        "R1-2"
+      ]
+    ],
+    "skill": "causal"
+  }
+]

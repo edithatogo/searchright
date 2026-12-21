@@ -1,0 +1,781 @@
+{
+  "dateUTC": "2026-12-17",
+  "phases": [
+    [
+      "03:43:38.685",
+      "W:route and setup"
+    ],
+    [
+      "03:44:32.470",
+      "S:design and research briefs"
+    ],
+    [
+      "03:44:59.353",
+      "W:open and dispatch"
+    ],
+    [
+      "03:46:20.639",
+      "I:source contracts and verified ingestion"
+    ],
+    [
+      "03:47:23.718",
+      "W:status one"
+    ],
+    [
+      "03:47:29.096",
+      "I:database and provenance"
+    ],
+    [
+      "03:48:26.521",
+      "W:status two"
+    ],
+    [
+      "03:48:36.915",
+      "I:typed trial and endpoint model"
+    ],
+    [
+      "03:49:23.566",
+      "W:check independent rounds"
+    ],
+    [
+      "03:49:29.852",
+      "I:family graph and endpoint comparability"
+    ],
+    [
+      "03:50:13.033",
+      "W:status four"
+    ],
+    [
+      "03:50:26.697",
+      "I:screening denominators and assumptions"
+    ],
+    [
+      "03:51:15.669",
+      "W:checkpoint five"
+    ],
+    [
+      "03:51:43.290",
+      "I:cohort audit and review queue"
+    ],
+    [
+      "03:52:08.815",
+      "E:session recovery"
+    ],
+    [
+      "03:54:00.073",
+      "W:read status and dispatch"
+    ],
+    [
+      "03:54:11.559",
+      "I:regulatory decision model"
+    ],
+    [
+      "03:55:14.853",
+      "W:next available queues"
+    ],
+    [
+      "03:55:58.585",
+      "I:search index and audit rules"
+    ],
+    [
+      "03:56:59.939",
+      "W:verify ongoing requests"
+    ],
+    [
+      "03:57:06.165",
+      "I:integrity round trips and CLI"
+    ],
+    [
+      "03:57:59.977",
+      "W:dispatch remaining batches"
+    ],
+    [
+      "03:58:11.275",
+      "I:benchmark generation and scoring"
+    ],
+    [
+      "03:59:10.756",
+      "W:check next rounds"
+    ],
+    [
+      "03:59:20.975",
+      "I:evaluation fixtures and reproducibility checks"
+    ],
+    [
+      "04:00:14.328",
+      "W:queue check and new starts"
+    ],
+    [
+      "04:00:26.814",
+      "I:version comparison and guardrails"
+    ],
+    [
+      "04:01:16.142",
+      "W:check A5 M5 R3"
+    ],
+    [
+      "04:01:28.326",
+      "I:author CLI usage and test portable recovery"
+    ],
+    [
+      "04:02:14.519",
+      "W:remaining rare batches"
+    ],
+    [
+      "04:03:21.043",
+      "I:analytical reproducibility and cross-project consistency"
+    ],
+    [
+      "04:04:23.709",
+      "W:inspect both final RareBurden queues"
+    ],
+    [
+      "04:04:33.672",
+      "I:add one-command clean reconstruction"
+    ],
+    [
+      "04:04:59.574",
+      "D:direct literature search and selection"
+    ],
+    [
+      "04:07:26.694",
+      "W:record terminal status while direct comparison remains blind"
+    ],
+    [
+      "04:07:59.661",
+      "D:rare report extraction and decision checks"
+    ],
+    [
+      "04:11:04.713",
+      "W:read responses and check evidence"
+    ],
+    [
+      "04:12:29.296",
+      "W:transcription, corrections and primary checks"
+    ],
+    [
+      "04:14:08.439",
+      "E:timing replay and packaging"
+    ]
+  ],
+  "timedCalls": [
+    [
+      "03:46:20.640",
+      "03:46:20.825",
+      "local",
+      0
+    ],
+    [
+      "03:46:53.830",
+      "03:46:54.139",
+      "local",
+      0
+    ],
+    [
+      "03:47:13.597",
+      "03:47:13.951",
+      "local",
+      0
+    ],
+    [
+      "03:47:23.172",
+      "03:47:23.718",
+      "local",
+      0
+    ],
+    [
+      "03:47:49.421",
+      "03:47:49.598",
+      "local",
+      0
+    ],
+    [
+      "03:48:04.912",
+      "03:48:05.351",
+      "local",
+      0
+    ],
+    [
+      "03:48:26.244",
+      "03:48:26.521",
+      "local",
+      0
+    ],
+    [
+      "03:48:57.873",
+      "03:48:58.116",
+      "local",
+      0
+    ],
+    [
+      "03:49:15.462",
+      "03:49:15.895",
+      "local",
+      0
+    ],
+    [
+      "03:49:23.026",
+      "03:49:23.566",
+      "local",
+      0
+    ],
+    [
+      "03:49:55.214",
+      "03:49:55.529",
+      "local",
+      0
+    ],
+    [
+      "03:50:12.740",
+      "03:50:13.033",
+      "local",
+      0
+    ],
+    [
+      "03:50:26.697",
+      "03:50:26.885",
+      "local",
+      0
+    ],
+    [
+      "03:50:52.786",
+      "03:50:53.125",
+      "local",
+      0
+    ],
+    [
+      "03:51:15.405",
+      "03:51:15.668",
+      "local",
+      0
+    ],
+    [
+      "03:52:08.366",
+      "03:52:08.815",
+      "local",
+      0
+    ],
+    [
+      "03:54:11.559",
+      "03:54:11.612",
+      "local",
+      0
+    ],
+    [
+      "03:54:16.626",
+      "03:54:16.694",
+      "local",
+      0
+    ],
+    [
+      "03:54:40.628",
+      "03:54:40.949",
+      "local",
+      0
+    ],
+    [
+      "03:54:45.623",
+      "03:54:45.693",
+      "local",
+      0
+    ],
+    [
+      "03:55:09.028",
+      "03:55:09.378",
+      "local",
+      0
+    ],
+    [
+      "03:55:14.792",
+      "03:55:14.852",
+      "local",
+      0
+    ],
+    [
+      "03:55:58.586",
+      "03:55:58.666",
+      "local",
+      0
+    ],
+    [
+      "03:56:31.319",
+      "03:56:31.819",
+      "local",
+      0
+    ],
+    [
+      "03:56:36.111",
+      "03:56:36.181",
+      "local",
+      0
+    ],
+    [
+      "03:56:59.782",
+      "03:56:59.939",
+      "local",
+      0
+    ],
+    [
+      "03:57:17.067",
+      "03:57:17.479",
+      "local",
+      0
+    ],
+    [
+      "03:57:46.366",
+      "03:57:48.368",
+      "local",
+      0
+    ],
+    [
+      "03:57:53.937",
+      "03:57:53.997",
+      "local",
+      0
+    ],
+    [
+      "03:57:59.732",
+      "03:57:59.977",
+      "local",
+      0
+    ],
+    [
+      "03:58:46.181",
+      "03:58:46.788",
+      "local",
+      0
+    ],
+    [
+      "03:58:57.260",
+      "03:58:58.235",
+      "local",
+      0
+    ],
+    [
+      "03:59:20.975",
+      "03:59:21.040",
+      "local",
+      0
+    ],
+    [
+      "03:59:46.365",
+      "03:59:46.834",
+      "local",
+      0
+    ],
+    [
+      "03:59:54.733",
+      "03:59:55.244",
+      "local",
+      0
+    ],
+    [
+      "04:00:14.103",
+      "04:00:14.328",
+      "local",
+      0
+    ],
+    [
+      "04:00:48.425",
+      "04:00:49.098",
+      "local",
+      0
+    ],
+    [
+      "04:01:15.889",
+      "04:01:16.142",
+      "local",
+      0
+    ],
+    [
+      "04:02:02.939",
+      "04:02:05.423",
+      "local",
+      0
+    ],
+    [
+      "04:02:13.783",
+      "04:02:14.519",
+      "local",
+      0
+    ],
+    [
+      "04:03:28.689",
+      "04:03:28.980",
+      "local",
+      0
+    ],
+    [
+      "04:03:36.155",
+      "04:03:36.326",
+      "local",
+      0
+    ],
+    [
+      "04:04:06.413",
+      "04:04:06.700",
+      "local",
+      1
+    ],
+    [
+      "04:04:10.363",
+      "04:04:10.423",
+      "local",
+      0
+    ],
+    [
+      "04:04:20.273",
+      "04:04:23.709",
+      "local",
+      0
+    ],
+    [
+      "04:04:51.264",
+      "04:04:51.587",
+      "local",
+      0
+    ],
+    [
+      "04:05:15.454",
+      "04:05:40.622",
+      "PubMed batches",
+      0
+    ],
+    [
+      "04:05:55.426",
+      "04:05:58.570",
+      "Targeted report search",
+      0
+    ],
+    [
+      "04:08:52.689",
+      "04:09:11.540",
+      "Parallel FDA and EMA search",
+      0
+    ],
+    [
+      "04:09:44.739",
+      "04:09:48.804",
+      "FDA and EMA exceptions",
+      0
+    ],
+    [
+      "04:10:00.477",
+      "04:10:18.413",
+      "Original FDA indication locators",
+      0
+    ],
+    [
+      "04:10:33.352",
+      "04:10:37.405",
+      "EC register and uncommon name checks",
+      0
+    ],
+    [
+      "04:10:59.618",
+      "04:10:59.670",
+      "freeze reference",
+      0
+    ],
+    [
+      "04:10:59.670",
+      "04:10:59.854",
+      "local",
+      0
+    ],
+    [
+      "04:12:29.297",
+      "04:12:29.331",
+      "observed answers",
+      0
+    ],
+    [
+      "04:12:29.331",
+      "04:12:29.511",
+      "local",
+      0
+    ],
+    [
+      "04:12:41.954",
+      "04:12:45.013",
+      "Disputed denominator and result verification",
+      0
+    ],
+    [
+      "04:12:56.322",
+      "04:13:00.833",
+      "Confirm count scope and labels",
+      0
+    ],
+    [
+      "04:13:08.097",
+      "04:13:10.999",
+      "Confirm declared trial enrolment source",
+      0
+    ],
+    [
+      "04:13:34.870",
+      "04:13:35.737",
+      "Registry flow checks",
+      0
+    ],
+    [
+      "04:13:42.378",
+      "04:13:43.040",
+      "Registered enrollment",
+      0
+    ],
+    [
+      "04:14:08.173",
+      "04:14:08.230",
+      "Save checked corrections",
+      0
+    ],
+    [
+      "04:14:08.230",
+      "04:14:08.438",
+      "local",
+      0
+    ]
+  ],
+  "browserWaitSeconds": {
+    "03:43:38.685": [
+      0.078,
+      5.3,
+      0.1
+    ],
+    "03:44:59.353": [
+      0.0067,
+      3.8605,
+      4.6451,
+      0.9754,
+      0.5519
+    ],
+    "03:47:23.718": [
+      0.3159
+    ],
+    "03:48:26.521": [
+      0.717
+    ],
+    "03:49:23.566": [
+      0.805
+    ],
+    "03:50:13.033": [
+      0.8074
+    ],
+    "03:51:15.669": [
+      18.6917
+    ],
+    "03:54:00.073": [
+      0.0271,
+      0.6403
+    ],
+    "03:55:14.853": [
+      0.2808,
+      0.2283,
+      0.2295,
+      0.2384,
+      1.4691
+    ],
+    "03:56:59.939": [
+      0.6889
+    ],
+    "03:57:59.977": [
+      0.6217
+    ],
+    "03:59:10.756": [
+      0.2922
+    ],
+    "04:00:14.328": [
+      0.7158
+    ],
+    "04:01:16.142": [
+      0.27
+    ],
+    "04:02:14.519": [
+      0.3428,
+      0.2192,
+      0.2638,
+      0.2714,
+      2.1204,
+      0.6241,
+      0.3323,
+      0.5886,
+      0.6606
+    ],
+    "04:04:23.709": [
+      0.3074
+    ],
+    "04:07:26.694": [
+      0.5252
+    ],
+    "04:11:04.713": [
+      0.5061,
+      0.0193,
+      0.0143,
+      0.0126,
+      0.0114,
+      0.6896,
+      1.9181,
+      0.0112
+    ]
+  },
+  "threads": [
+    "https://workbench.invalid/science/workbench/projects/00000000-0000-4000-8000-000000000003/threads/00000000-0000-4000-8000-000000000016",
+    "https://workbench.invalid/science/workbench/projects/00000000-0000-4000-8000-000000000005/threads/00000000-0000-4000-8000-000000000017",
+    "https://workbench.invalid/science/workbench/projects/00000000-0000-4000-8000-000000000001/threads/00000000-0000-4000-8000-000000000018",
+    "https://workbench.invalid/science/workbench/projects/00000000-0000-4000-8000-000000000005/threads/00000000-0000-4000-8000-000000000019"
+  ],
+  "turnFields": [
+    "task",
+    "sent",
+    "firstGenerating",
+    "lastGenerating",
+    "firstDone"
+  ],
+  "turns": [
+    [
+      "M1",
+      "03:46:12.829",
+      "03:46:13.107",
+      "03:48:31.836",
+      "03:49:26.189"
+    ],
+    [
+      "M2",
+      "03:49:26.321",
+      "03:49:26.636",
+      "03:51:38.171",
+      "03:54:06.682"
+    ],
+    [
+      "M3",
+      "03:54:06.776",
+      "03:54:07.058",
+      "03:57:02.214",
+      "03:58:06.921"
+    ],
+    [
+      "M4",
+      "03:58:07.015",
+      "03:58:07.304",
+      "03:59:15.287",
+      "04:00:19.634"
+    ],
+    [
+      "M5",
+      "04:00:19.749",
+      "04:00:20.038",
+      "04:01:22.515",
+      "04:02:17.935"
+    ],
+    [
+      "R1",
+      "03:46:12.811",
+      "03:46:13.098",
+      "03:50:18.321",
+      "03:51:38.158"
+    ],
+    [
+      "R2",
+      "03:51:38.279",
+      "03:51:38.567",
+      "03:55:47.965",
+      "03:57:02.211"
+    ],
+    [
+      "R3",
+      "03:57:02.298",
+      "03:57:02.585",
+      "04:02:49.947",
+      "04:03:07.637"
+    ],
+    [
+      "R4",
+      "04:03:14.847",
+      "04:03:15.136",
+      "04:04:27.964",
+      "04:07:42.842"
+    ],
+    [
+      "R5",
+      "04:03:07.310",
+      "04:03:07.598",
+      "04:07:42.793",
+      "04:11:13.845"
+    ],
+    [
+      "A1",
+      "03:46:12.821",
+      "03:46:13.098",
+      "03:47:26.732",
+      "03:48:31.831"
+    ],
+    [
+      "A2",
+      "03:48:31.975",
+      "03:48:32.264",
+      "03:49:26.185",
+      "03:50:18.327"
+    ],
+    [
+      "A3",
+      "03:50:18.444",
+      "03:50:18.735",
+      "03:54:06.671",
+      "03:55:47.966"
+    ],
+    [
+      "A4",
+      "03:55:48.500",
+      "03:55:48.864",
+      "03:57:02.212",
+      "03:58:06.919"
+    ],
+    [
+      "A5",
+      "03:58:07.011",
+      "03:58:07.304",
+      "04:00:19.629",
+      "04:01:22.514"
+    ]
+  ],
+  "plan": {
+    "grid": [
+      [
+        "Heart failure prevention|EMPA-REG OUTCOME (Zinman), CANVAS Program (Neal), DECLARE-TIMI 58 (Wiviott), VERTIS CV (Cannon)|Distinguish 3-point MACE from HF endpoints. Which are pooled trials?",
+        "Cystic fibrosis|TRAFFIC and TRANSPORT (Wainwright combined), EVOLVE (Taylor-Cousar), EXPAND (Rowe), SIMPLIFY (Mayer-Hamblett combined)|Distinguish enrolled participants, crossovers, multiple trials and reused participants.",
+        "Hypolipidaemics|Repatha, Praluent, Leqvio, Evkeeza|Distinguish HoFH from general hypercholesterolaemia."
+      ],
+      [
+        "Diabetic kidney disease|FIDELIO-DKD (Bakris), FIGARO-DKD (Pitt), FIDELITY (Agarwal pooled), FINE-ONE (finerenone type 1 diabetes)|Separate kidney and cardiovascular outcomes from surrogate endpoints. Check why pooled N and parent totals may differ.",
+        "Pulmonary fibrosis|ASCEND (King), CAPACITY 004 and 006 (Noble combined), INPULSIS 1 and 2 (Richeldi combined), INBUILD (Flaherty)|Distinguish IPF from other progressive fibrosing diseases, repeated trials and FVC measures.",
+        "Cardiometabolic|Jardiance, Farxiga (EU Forxiga), Kerendia, Ozempic|Do not backdate later indications to original approval."
+      ],
+      [
+        "Stroke prevention|CHANCE (Wang), POINT (Johnston), THALES (Johnston), INSPIRES (Gao)|Separate stroke-only from composite outcomes, duration and safety.",
+        "Hereditary angioedema|FAST-1 and FAST-2 (Cicardi combined), FAST-3 (Lumry), COMPACT (Longhurst), VANGUARD (Craig garadacimab)|Separate acute relief from prevention, participants vs attacks and crossover vs parallel.",
+        "Complement|Soliris, Ultomiris, Empaveli (EU Aspaveli), Fabhalta|Identify the first indication and avoid inferring coverage."
+      ],
+      [
+        "Reperfusion|DAWN (Nogueira), DEFUSE 3 (Albers), SELECT2 (Sarraj), ANGEL-ASPECT (Huo)|Separate ordinal shift, utility score and dichotomised functional outcomes.",
+        "Neuromuscular|REGAIN (eculizumab), ADAPT (efgartigimod), CHAMPION MG (ravulizumab), MycarinG (rozanolixizumab)|Separate antibody subgroups, responder definitions, continuous scores and between-trial limits.",
+        "Neuromuscular|Vyvgart IV, Rystiggo, Zilbrysq, Amvuttra|Check antibody or genotype restrictions and distinguish later expansions."
+      ],
+      [
+        "Obesity comparisons|STEP 3 (Wadden), STEP 4 (Rubino), SURMOUNT-3 (Wadden), SURMOUNT-4 (Aronne)|Identify run-in attrition, randomised withdrawal and which baseline the change uses.",
+        "Inherited bleeding|A-LONG (Mahlangu), B-LONG (Powell), XTEND-1 (von Drygalski), ATLAS-INH (Young)|Identify lead-in comparisons, inhibitor status and bleed rate units.",
+        "Rare bleeding|Hemlibra, Altuviio (EU Altuvoct), Hympavzi, Qfitlia|Keep indication, inhibitor and age boundaries explicit. Preserve missing decisions."
+      ]
+    ],
+    "prompts": [
+      "Use original main trial reports on public PubMed only. Return each report PMID, total randomised N or null if unavailable, comparator, quantitative primary result including endpoint, units, estimate and interval if reported.",
+      "Use original trial reports on public PubMed only. Return each main report PMID, enrolled or randomised N explicitly labelled, number in efficacy subset if different and reported, comparator and a quantitative primary result with endpoint and units.",
+      "Use only first-party US FDA original decisions or FDA approval announcements and European Medicines Agency EPAR or EC Union Register. Return both first US approval date and first EU marketing authorisation date YYYY-MM-DD, active substance and original disease for each product."
+    ],
+    "suffix": " Check the sources separately, then reconcile them. Give precise URLs and locators. State gaps, avoid guessing. Start with ONE short plain-text line per report or product showing the requested fields, then concise explanation and sources. Maximum 450 words. Public ordinary web search only. No library, literature tool, extension, prior answers, code, files, uploads, private data, other agents, outreach, payments, clinical advice or publication.",
+    "design": "Successive rounds in three new project threads. New independent public reports and regulatory decisions. Review only status until the direct reference is frozen. No prior reference answers transmitted. Close the control at a citeable extraction for the same tasks. Count incomplete rows and correct with primary sources. Record differences in evidence quality.",
+    "implementation": "Implement a local, reusable public evidence database and CLI from previous public runs. Integrity checks, relationship queries, overlap control, screening and medicine decisions, corrections and audit exports. Functional tests and clean replay. No source repository edits.",
+    "clock": "UTC. W Workbench setup, dispatch, monitoring, checking and corrections. D timed equivalent direct work. I independent implementation. S shared task design. E experiment-only reporting. Active proxy equals observed phase elapsed less measured synchronous tool waits counted once. Pairs of synchronous wall intervals and timed calls must not double count. Include common S and I once on each side. No sums of concurrent thread durations. Separate implementation from claimed savings. Bracket overlap using generation status at checkpoints. This is not a measure of human effort or server utilisation."
+  }
+}

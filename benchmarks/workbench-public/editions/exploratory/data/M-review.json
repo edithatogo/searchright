@@ -1,0 +1,162 @@
+{
+  "sources": [
+    {
+      "id": "M8",
+      "url": "https://researchopenworld.com/wp-content/uploads/2019/09/IJOT-19-124_Emil-Jesper-Hansen.pdf",
+      "title": "VOPE trial report",
+      "locator": "Methods and results, forward bending versus rest. Six exclusions after randomisation.",
+      "family": "VOPE"
+    },
+    {
+      "id": "M9",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/30941490/",
+      "title": "Further height loss in VERTOS IV",
+      "locator": "Radiographic outcome defined as at least 4 mm",
+      "family": "VERTOS IV"
+    },
+    {
+      "id": "M10",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6517304/",
+      "title": "Cochrane review, November update",
+      "locator": "Subgroup analysis and response on the duration classification",
+      "family": "Overlapping sham trials, including VERTOS IV and VAPOUR"
+    },
+    {
+      "id": "M11",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7286037/",
+      "title": "Clark and colleagues on the duration classification",
+      "locator": "Dispute over prepublication VERTOS IV dates and eligibility",
+      "family": "Commentary from VAPOUR investigators"
+    },
+    {
+      "id": "M12",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9458567/",
+      "title": "Sustained pain in VERTOS II and IV",
+      "locator": "Combined 12-month high-pain counts",
+      "family": "VERTOS II and IV"
+    },
+    {
+      "id": "M13",
+      "url": "https://www.msac.gov.au/sites/default/files/documents/1466%2520Final%2520PSD_Apr2020.pdf",
+      "title": "MSAC application 1466",
+      "locator": "3 April 2020, public funding advice and prospective registry recommendation",
+      "family": "Australian assessment informed by VAPOUR"
+    },
+    {
+      "id": "M14",
+      "url": "https://www.bag.admin.ch/dam/fr/sd-web/KHh7Yv7NS336/h0036vpkp-hta-report.pdf",
+      "title": "Swiss vertebroplasty and kyphoplasty assessment",
+      "locator": "Budget impact of replacing procedures with conservative care, 2020–24",
+      "family": "Modelled Swiss spending"
+    },
+    {
+      "id": "M15",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5941218/",
+      "title": "VERTOS IV full text",
+      "locator": "Post hoc outcomes, Kaplan–Meier analysis, baseline opioid imbalance",
+      "family": "VERTOS IV"
+    }
+  ],
+  "leads": [
+    {
+      "id": "MH1",
+      "title": "Early severe fractures",
+      "native": "Workbench predicts greater pain reduction with very early stabilisation of severe fractures and proposes a treatment-by-duration test.",
+      "decision": "Same central test. VERTOS IV medians were 43 and 36 days. In VAPOUR the duration interaction was P=0.12. The proposed cutoffs for success are speculative. Do not generalise opiate refractoriness to all participants.",
+      "status": "overlap",
+      "matched": [
+        "MH1",
+        "MC2"
+      ],
+      "refs": [
+        "M2",
+        "M3",
+        "M4"
+      ],
+      "correction": false
+    },
+    {
+      "id": "MH2",
+      "title": "Pain during movement may separate mechanisms",
+      "native": "A block might ease pain at rest while stabilisation particularly helps loading. Expectations could instead change both scores.",
+      "decision": "VOPE analysed 46 of 52 randomised and attributed much of the group difference to bending. Test a blinded arm-by-posture interaction at common visits with equal procedural cues. Precise absence of greater benefit on loading would refute the extension. Evidence for an active block remains indirect.",
+      "status": "added",
+      "matched": [
+        "MH2",
+        "ME1"
+      ],
+      "refs": [
+        "M8",
+        "M6",
+        "M3"
+      ],
+      "correction": false
+    },
+    {
+      "id": "MC1",
+      "title": "Mean change can hide the persistent-pain tail",
+      "native": "Workbench contrasts the mean result with persistent pain, collapse and analgesic use within VERTOS IV.",
+      "decision": "At 12 months the change contrast was 0.13 (95% CI −0.41 to 0.66), yet 20% versus 41% had VAS ≥5 in a post hoc comparison. Prespecify the tail and account for incomplete follow-up. Height loss is a separate outcome. HR 1.02 concerns time to pain relief adjusted for strong opiates, not opioid discontinuation. VAPOUR also favoured treatment on mean reduction at day 14 by 1.2 (0.1–2.3).",
+      "status": "added",
+      "matched": [
+        "MC1"
+      ],
+      "refs": [
+        "M15",
+        "M9",
+        "M2"
+      ],
+      "correction": true
+    },
+    {
+      "id": "MC2",
+      "title": "Trial labels obscure actual timing",
+      "native": "Workbench identifies a shift from a strict six-week label to trial-defined acute groups in the review.",
+      "decision": "The updated review explicitly places trials with windows under six, nine and eight weeks together. VERTOS IV extended recruitment to nine weeks. Rerun with documented individual symptom duration and distinguish enrolment from treatment date. Do not infer that the updated review estimated a strict three-week effect or that misclassification decided the result.",
+      "status": "added",
+      "matched": [
+        "MC2",
+        "MH1"
+      ],
+      "refs": [
+        "M10",
+        "M11",
+        "M3"
+      ],
+      "correction": false
+    },
+    {
+      "id": "ME1",
+      "title": "Persistent pain and chronic oedema",
+      "native": "Workbench adds the combined VERTOS II and IV analysis to VERTOS V and favours selection by ongoing oedema.",
+      "decision": "The chronic phenotype decision was already present. The pooled 20.7% versus 40.1% high-pain contrast reuses VERTOS IV and mixes control types. It corroborates C1 within this batch. It cannot rule out expectation or identify the mechanism.",
+      "status": "overlap",
+      "matched": [
+        "ME2",
+        "MC1"
+      ],
+      "refs": [
+        "M7",
+        "M12",
+        "M15"
+      ],
+      "correction": false
+    },
+    {
+      "id": "ME2",
+      "title": "Track discharge and hospital days",
+      "native": "Workbench links the early VAPOUR subset to Australian funding advice, a suggested registry and Swiss budget modelling.",
+      "decision": "MSAC on 3 April 2020 supported restricted funding and advised a prospective registry including admission and length of stay. Collect hospital days with baseline inpatient status and discharge criteria. A compulsory registry is unestablished. The 86 early observations reuse VAPOUR. Swiss savings were modelled under substitution assumptions, not observed treatment effects.",
+      "status": "added",
+      "matched": [
+        "MC2"
+      ],
+      "refs": [
+        "M13",
+        "M4",
+        "M14"
+      ],
+      "correction": true
+    }
+  ]
+}

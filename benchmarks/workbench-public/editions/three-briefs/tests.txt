@@ -1,0 +1,31 @@
+✔ CLI reads packaged data independently of cwd (718.160042ms)
+✔ errors stay out of data output (325.912375ms)
+✔ each edition retained once with source and population labels (12.007708ms)
+✔ discard malformed records before merging (1.360458ms)
+✔ catalogue links and parameterised search (36.288833ms)
+✔ source reuse cannot enter the independent split (41.30925ms)
+✔ source mapping and incompatible estimands (17.781541ms)
+✔ hold entire family on unresolved comparator, retain misses on the denominator (15.915417ms)
+✔ duplicate editions cannot be credited and report null delta (30.243916ms)
+✔ prompts exclude reference values, notes and sources (0.365084ms)
+✔ export links every edition without filling missing dates or counts (129.433958ms)
+✔ includes pooled evidence but keeps topical links independent (2.481125ms)
+✔ a duplicate edition yields zero truly new source groups (4.65725ms)
+✔ approval, refusal and application withdrawal are distinct (12.668458ms)
+✔ preserve original disagreement and human-readable adjudication separately (2.601459ms)
+✔ one control shared by two comparisons and an external study (0.859625ms)
+✔ fail closed on impossible aggregation (0.302917ms)
+✔ separate treatment and analysis, retain null (0.718958ms)
+✔ all possible overlaps of small studies and missing distinct counts (4.492417ms)
+✔ reconcile known public exceptions (2.113042ms)
+✔ snapshot verified and cannot overwrite (24.370709ms)
+✔ reproduces frozen scores and separates downstream adjustments (11.682625ms)
+✔ rejects silent correction, includes missing reports and one-sided gaps (3.003792ms)
+ℹ tests 23
+ℹ suites 0
+ℹ pass 23
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1187.260833
