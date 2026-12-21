@@ -6,6 +6,7 @@
 #![forbid(unsafe_code)]
 
 mod authority;
+pub mod collection;
 mod engine;
 
 pub use authority::{

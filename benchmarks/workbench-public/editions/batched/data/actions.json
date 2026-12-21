@@ -1,0 +1,208 @@
+[
+  {
+    "id": "A5-US-1",
+    "question": "A5",
+    "jurisdiction": "US",
+    "indication": "Olaratumab + doxorubicin in specified adult soft tissue sarcoma",
+    "events": [
+      {
+        "date": "2016-10-19",
+        "kind": "grant",
+        "source": "A5-3",
+        "meaning": "Accelerated approval"
+      },
+      {
+        "date": "2020-02-25",
+        "kind": "revocation",
+        "source": "A5-4",
+        "meaning": "Effective BLA revocation"
+      }
+    ]
+  },
+  {
+    "id": "A5-EU-2",
+    "question": "A5",
+    "jurisdiction": "EU",
+    "indication": "Olaratumab + doxorubicin in advanced soft tissue sarcoma",
+    "events": [
+      {
+        "date": "2016-11-09",
+        "kind": "grant",
+        "source": "A5-6",
+        "meaning": "Conditional marketing authorisation"
+      },
+      {
+        "date": "2019-07-19",
+        "kind": "decision",
+        "source": "A5-5",
+        "meaning": "Binding Commission decision in Article 20 referral"
+      },
+      {
+        "date": "2019-07-22",
+        "kind": "revocation",
+        "source": "A5-6",
+        "meaning": "Revocation field in the EPAR"
+      }
+    ]
+  },
+  {
+    "id": "A6-US-3",
+    "question": "A6",
+    "jurisdiction": "US",
+    "indication": "Rucaparib, BRCA-mutated advanced ovarian cancer treatment after at least two chemotherapies",
+    "events": [
+      {
+        "date": "2016-12-19",
+        "kind": "grant",
+        "source": "A6-3",
+        "meaning": "Accelerated approval"
+      },
+      {
+        "date": "2018-04-06",
+        "kind": "conversion",
+        "source": "A6-3",
+        "meaning": "Traditional approval"
+      },
+      {
+        "date": "2022-06-01",
+        "kind": "request",
+        "source": "A6-4",
+        "meaning": "Sponsor requested withdrawal"
+      },
+      {
+        "date": "2024-03-26",
+        "kind": "withdrawal",
+        "source": "A6-4",
+        "meaning": "Withdrawal of the treatment indication"
+      }
+    ]
+  },
+  {
+    "id": "A6-EU-4",
+    "question": "A6",
+    "jurisdiction": "EU",
+    "indication": "Rucaparib, later-line BRCA-mutated ovarian cancer treatment",
+    "events": [
+      {
+        "date": "2022-05-04",
+        "kind": "interim",
+        "source": "A6-5",
+        "meaning": "Interim Commission action"
+      },
+      {
+        "date": "2022-09-21",
+        "kind": "decision",
+        "source": "A6-5",
+        "meaning": "Final Commission restriction of treatment use, maintenance outside this action"
+      }
+    ]
+  },
+  {
+    "id": "A7-US-5",
+    "question": "A7",
+    "jurisdiction": "US",
+    "indication": "Belantamab mafodotin monotherapy for relapsed or refractory myeloma",
+    "events": [
+      {
+        "date": "2020-08-05",
+        "kind": "grant",
+        "source": "A7-5",
+        "meaning": "Accelerated approval"
+      },
+      {
+        "date": "2023-02-06",
+        "kind": "withdrawal",
+        "source": "A7-5",
+        "meaning": "Original monotherapy withdrawal in FDA table"
+      }
+    ]
+  },
+  {
+    "id": "A7-EU-6",
+    "question": "A7",
+    "jurisdiction": "EU",
+    "indication": "Belantamab mafodotin monotherapy for relapsed or refractory myeloma",
+    "events": [
+      {
+        "date": "2020-08-25",
+        "kind": "grant",
+        "source": "A7-6",
+        "meaning": "Conditional authorisation"
+      },
+      {
+        "date": "2024-02-23",
+        "kind": "nonrenewal",
+        "source": "A7-6",
+        "meaning": "Nonrenewal of the original conditional authorisation"
+      }
+    ]
+  },
+  {
+    "id": "A7-EU-7",
+    "question": "A7",
+    "jurisdiction": "EU",
+    "indication": "Belantamab mafodotin with bortezomib and dexamethasone after at least one prior therapy",
+    "events": [
+      {
+        "date": "2025-07-23",
+        "kind": "grant",
+        "source": "A7-7",
+        "meaning": "New combination authorisation, bortezomib regimen"
+      }
+    ]
+  },
+  {
+    "id": "A7-EU-8",
+    "question": "A7",
+    "jurisdiction": "EU",
+    "indication": "Belantamab mafodotin with pomalidomide and dexamethasone after at least one prior therapy including lenalidomide",
+    "events": [
+      {
+        "date": "2025-07-23",
+        "kind": "grant",
+        "source": "A7-7",
+        "meaning": "Same combination authorisation, pomalidomide regimen"
+      }
+    ]
+  },
+  {
+    "id": "A7-US-9",
+    "question": "A7",
+    "jurisdiction": "US",
+    "indication": "Belantamab mafodotin with bortezomib and dexamethasone after at least two prior lines including a proteasome inhibitor and immunomodulatory agent",
+    "events": [
+      {
+        "date": "2025-10-23",
+        "kind": "grant",
+        "source": "A7-8",
+        "meaning": "New US combination approval"
+      }
+    ]
+  },
+  {
+    "id": "A8-US-10",
+    "question": "A8",
+    "jurisdiction": "US",
+    "indication": "Atezolizumab with nab-paclitaxel for specified PD-L1-positive advanced triple-negative breast cancer",
+    "events": [
+      {
+        "date": "2019-03-08",
+        "kind": "grant",
+        "source": "A8-4",
+        "meaning": "Accelerated approval"
+      },
+      {
+        "date": "2021-08-27",
+        "kind": "announcement",
+        "source": "A8-5",
+        "meaning": "Sponsor announcement of voluntary withdrawal"
+      },
+      {
+        "date": "2021-10-06",
+        "kind": "withdrawal",
+        "source": "A8-4",
+        "meaning": "FDA table withdrawal date"
+      }
+    ]
+  }
+]

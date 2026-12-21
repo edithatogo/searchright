@@ -1,0 +1,295 @@
+{
+  "date": "2026-12-18",
+  "phases": [
+    [
+      "05:09:49.158",
+      "W",
+      "Check Workbench access, ownership and earlier delivery",
+      2.4
+    ],
+    [
+      "05:10:12.993",
+      "S",
+      "Check novelty and define common question set, outcome and stopping rules",
+      0.167
+    ],
+    [
+      "05:10:50.697",
+      "W",
+      "Compose batch instructions and dispatch three new Workbench threads in the internal browser",
+      4.645
+    ],
+    [
+      "05:12:03.516",
+      "I",
+      "Inspect the existing evidence format and design cross-report linking for the new edition",
+      0.581
+    ],
+    [
+      "05:13:04.578",
+      "W",
+      "Check for permission stalls after first implementation checkpoint",
+      0.303
+    ],
+    [
+      "05:13:23.672",
+      "D",
+      "M5 direct mortality and composite comparisons across three valve trials",
+      4.686
+    ],
+    [
+      "05:13:53.728",
+      "D",
+      "M6 direct infarct shock device comparison",
+      10.559
+    ],
+    [
+      "05:14:29.983",
+      "D",
+      "M7 direct contrast of staged and immediate revascularisation",
+      4.175
+    ],
+    [
+      "05:14:50.758",
+      "D",
+      "M8 direct transfusion margin and follow-up review",
+      6.624
+    ],
+    [
+      "05:15:15.871",
+      "I",
+      "Implement reusable cohort and source diagnostics and validate the first study families",
+      0.364
+    ],
+    [
+      "05:16:02.460",
+      "W",
+      "Record batch status at first project handoff without viewing generated text",
+      12.724
+    ],
+    [
+      "05:16:35.109",
+      "D",
+      "R5 direct evaluation of growth velocity, height, functional and durability endpoints",
+      6.158
+    ],
+    [
+      "05:17:06.239",
+      "D",
+      "R6 direct CLN2 control selection, extension and real-world comparison",
+      4.512
+    ],
+    [
+      "05:17:35.119",
+      "D",
+      "R7 direct study identification and safety follow-up in Dravet syndrome",
+      6.793
+    ],
+    [
+      "05:18:06.303",
+      "D",
+      "R8 direct givosiran analysis and post-crossover inference",
+      4.398
+    ],
+    [
+      "05:18:31.048",
+      "I",
+      "Create an auditable tool for matched-subset and crossover denominator checks",
+      0.375
+    ],
+    [
+      "05:19:35.032",
+      "W",
+      "Observe generation after second project and subset code checkpoint",
+      2.939
+    ],
+    [
+      "05:19:57.612",
+      "D",
+      "A5 direct comparison of sarcoma trials and formal regulator decisions",
+      6.002
+    ],
+    [
+      "05:20:28.435",
+      "D",
+      "A6 direct identification of rucaparib treatment and maintenance scopes",
+      8.661
+    ],
+    [
+      "05:21:07.388",
+      "D",
+      "A7 direct comparison of belantamab monotherapy and combination treatment records",
+      7.178
+    ],
+    [
+      "05:21:44.442",
+      "D",
+      "A8 direct reconstruction of atezolizumab partner, subgroup and withdrawal dates",
+      7.147
+    ],
+    [
+      "05:22:16.188",
+      "W",
+      "Check concurrent progress at direct-research freeze",
+      0.158
+    ],
+    [
+      "05:22:24.891",
+      "I",
+      "Build a source-linked timeline with separate legal actions, announcements and substitution checks",
+      0.7
+    ],
+    [
+      "05:23:50.203",
+      "I",
+      "Implement noninferiority margin checks and tests for inappropriate comparisons",
+      0.414
+    ],
+    [
+      "05:24:24.925",
+      "W",
+      "Check the consolidated generation controls at the analysis checkpoint",
+      0.178
+    ],
+    [
+      "05:24:33.844",
+      "I",
+      "Bundle the case data, action histories, comparison checks and CLI inspection commands",
+      2.181
+    ],
+    [
+      "05:25:41.911",
+      "I",
+      "Reuse the local evidence browser and expose source, family and date diagnostics",
+      109.012
+    ],
+    [
+      "05:28:28.178",
+      "W",
+      "Confirm batched completion controls and any outstanding interruptions",
+      0.464
+    ],
+    [
+      "05:28:45.586",
+      "I",
+      "Test review completeness, source links, offline rendering and cross-project filters before consuming the native answers",
+      0.725
+    ],
+    [
+      "05:29:24.806",
+      "V",
+      "Read final Workbench answers and compare pivotal claims with the frozen direct searches",
+      0.34
+    ],
+    [
+      "05:29:40.246",
+      "V",
+      "Check discrepancies in the original reports and record the first eight decisions",
+      5.883
+    ],
+    [
+      "05:30:28.831",
+      "I",
+      "Develop multi-group count checks for comparing subsets in several reports, with worked cases",
+      0.662
+    ],
+    [
+      "05:31:35.300",
+      "V",
+      "Read the Atlas batch, verify dates and jurisdiction, and finalise the comparison",
+      1.015
+    ],
+    [
+      "05:32:03.835",
+      "V",
+      "Record scope restrictions and regulatory comparisons, then generate the reviewed edition",
+      0.916
+    ],
+    [
+      "05:32:04.752",
+      "V",
+      "Verify rendered batch dispositions and live project URLs",
+      3.956
+    ],
+    [
+      "05:32:24.088",
+      "E",
+      "End of paired field test. Clock analysis, replay and packaging follow.",
+      0
+    ]
+  ],
+  "jobs": [
+    {
+      "id": "M",
+      "url": "https://workbench.invalid/science/workbench/projects/00000000-0000-4000-8000-000000000003/threads/00000000-0000-4000-8000-000000000004",
+      "sent": "05:11:54.091",
+      "live": "05:16:26.233",
+      "last": "05:24:29.382",
+      "initialLive": "05:11:54.391",
+      "initialLast": "05:13:08.439",
+      "extensionPrompt": "05:16:16.632",
+      "continued": "05:16:25.828",
+      "approval": [
+        "05:19:39.653",
+        "05:19:47.822",
+        "05:19:48.106",
+        "Public PubMed, conversation only"
+      ],
+      "done": "05:28:36.578"
+    },
+    {
+      "id": "R",
+      "url": "https://workbench.invalid/science/workbench/projects/00000000-0000-4000-8000-000000000005/threads/00000000-0000-4000-8000-000000000006",
+      "sent": "05:11:54.092",
+      "live": "05:16:26.160",
+      "last": "05:22:20.125",
+      "initialLive": "05:11:54.391",
+      "initialLast": "05:13:08.332",
+      "extensionPrompt": "05:16:16.522",
+      "continued": "05:16:25.828",
+      "done": "05:24:29.400"
+    },
+    {
+      "id": "A",
+      "url": "https://workbench.invalid/science/workbench/projects/00000000-0000-4000-8000-000000000001/threads/00000000-0000-4000-8000-000000000002",
+      "sent": "05:11:54.092",
+      "live": "05:16:26.160",
+      "last": "05:31:40.813",
+      "initialLive": "05:11:54.391",
+      "initialLast": "05:13:08.331",
+      "extensionPrompt": "05:16:16.521",
+      "continued": "05:16:25.828",
+      "done": "05:31:49.187"
+    }
+  ],
+  "gaps": [
+    [
+      "05:26:26.000",
+      "05:28:12.962",
+      "Context recovery"
+    ]
+  ],
+  "schema": {
+    "zone": "UTC",
+    "phases": [
+      "time",
+      "category",
+      "activity",
+      "excluded seconds through next marker, includes explicit gaps"
+    ],
+    "category": {
+      "S": "common design",
+      "I": "independent implementation",
+      "D": "direct public research",
+      "W": "Workbench setup, dispatch, permissions and coordination",
+      "V": "Workbench readback, checking, correction and review QA",
+      "E": "end marker"
+    },
+    "gaps": [
+      "estimated start",
+      "end",
+      "reason"
+    ],
+    "jobs": "sent and continued are dispatch actions. initialLive and initialLast are the first and last running observations before the extension prompt was observed. live and last refer to running after Skip. done is the first observed stop. approval gives prompt observation, permission click, resumed running and scope."
+  }
+}

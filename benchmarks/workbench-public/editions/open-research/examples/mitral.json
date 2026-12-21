@@ -1,0 +1,115 @@
+[
+  {
+    "id": "COAPT",
+    "source": "M1-3",
+    "locator": "24-month primary effectiveness endpoint",
+    "groups": [
+      "COAPT"
+    ],
+    "population": "Symptomatic despite maximally tolerated medical therapy in COAPT",
+    "intervention": "Repair plus medical care",
+    "control": "Medical care under COAPT",
+    "components": [
+      "heart failure admission"
+    ],
+    "counting": "recurrent",
+    "measure": "hazard ratio",
+    "origin": "randomisation",
+    "horizon": "24 months",
+    "death": null,
+    "strategy": null,
+    "analysis": null,
+    "role": "primary"
+  },
+  {
+    "id": "COAPT-first",
+    "source": "M1-4",
+    "locator": "First heart failure admission",
+    "groups": [
+      "COAPT"
+    ],
+    "population": "Symptomatic despite maximally tolerated medical therapy in COAPT",
+    "intervention": "Repair plus medical care",
+    "control": "Medical care under COAPT",
+    "components": [
+      "heart failure admission"
+    ],
+    "counting": "first",
+    "measure": "hazard ratio",
+    "origin": "randomisation",
+    "horizon": "24 months",
+    "death": null,
+    "strategy": null,
+    "analysis": null,
+    "role": "unspecified"
+  },
+  {
+    "id": "MITRA-FR",
+    "source": "M1-1",
+    "locator": "12-month composite",
+    "groups": [
+      "MITRA-FR"
+    ],
+    "population": "MITRA-FR severe secondary regurgitation and LVEF 15–40%",
+    "intervention": "Repair plus medical care",
+    "control": "Medical care under MITRA-FR",
+    "components": [
+      "all-cause death",
+      "unplanned heart failure admission"
+    ],
+    "counting": "first",
+    "measure": "odds ratio",
+    "origin": "randomisation",
+    "horizon": "12 months",
+    "death": "component",
+    "strategy": null,
+    "analysis": "randomised",
+    "role": "primary"
+  },
+  {
+    "id": "MITRA-FR-long",
+    "source": "M1-2",
+    "locator": "24-month composite",
+    "groups": [
+      "MITRA-FR"
+    ],
+    "population": "MITRA-FR severe secondary regurgitation and LVEF 15–40%",
+    "intervention": "Repair plus medical care",
+    "control": "Medical care under MITRA-FR",
+    "components": [
+      "all-cause death",
+      "unplanned heart failure admission"
+    ],
+    "counting": "first",
+    "measure": "hazard ratio",
+    "origin": "randomisation",
+    "horizon": "24 months",
+    "death": "component",
+    "strategy": null,
+    "analysis": "randomised",
+    "role": "follow-up"
+  },
+  {
+    "id": "RESHAPE-HF2",
+    "source": "M1-7",
+    "locator": "First or recurrent heart failure admissions plus cardiovascular death",
+    "groups": [
+      "RESHAPE-HF2"
+    ],
+    "population": "RESHAPE-HF2 moderate to severe functional regurgitation",
+    "intervention": "Repair plus medical care",
+    "control": "Medical care under RESHAPE-HF2",
+    "components": [
+      "cardiovascular death",
+      "heart failure admission"
+    ],
+    "counting": "recurrent",
+    "measure": "rate ratio",
+    "origin": "randomisation",
+    "horizon": "24 months",
+    "death": "component",
+    "strategy": null,
+    "analysis": null,
+    "role": "primary"
+  }
+]

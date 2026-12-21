@@ -1,0 +1,34 @@
+{
+  "edition": "2026-12-17 Brisbane, two public research batches",
+  "start_here": "timing.csv contains the comparison. workbench.csv links the six new private chats and records each intervention. The links require the original Workbench account. All evidence inputs are public.",
+  "commands": [
+    "node timing.mjs",
+    "node score.mjs --test",
+    "node score.mjs answers.json"
+  ],
+  "runtime": "Node.js 26.15.0 with no dependencies. Apache-2.0 applies to the two scripts. Source publications and services retain their terms.",
+  "design": [
+    "plan.json and long-plan.json contain the briefs and the two designs. The second design followed observation of the first result. Research was new to the exercise. Primary studies include older reports.",
+    "For each batch the direct reference came first. The three Workbench questions were sent in separate new chats without sharing answers. Direct comparisons permitted simultaneous source requests. Measured direct research includes troubleshooting, including a failed rate assertion in the short batch and a results-format error in the long one. Prior exposure could speed review.",
+    "Measurements use session UTC from start of retrieval to saved reference for D and independent work for F. P includes opening projects, sending prompts, switching tasks, interruptions, checks, corrections, waiting and final readback. The source checks used PubMed, journal and regulator records. Minute resolution in the UI does not establish exact generation time. The clock records observations.",
+    "The short batch combined the three delegated questions with three other public research tasks. The long batch combined three fresh questions with building and testing a reusable benchmark from the first group of six. It included the independent checks across four tables. The benchmark was never used to predetermine the second group of answers.",
+    "Net saved equals D plus F less P. D plus F estimates sequential delivery using measured intervals. F occurs once in each route and was measured within P. P less F includes waiting and is not active labour. There is no continuous human, CPU or cost measurement. Concurrent durations are never added within a batch. Total adds the two distinct batches.",
+    "Exclude sign-in, common planning, preparation of instrumentation, final chat naming, timing analysis and archive work. The reference is the alternative and is excluded from P. Experimental wall time for both arms also includes collecting D.",
+    "As a sensitivity only, add the short full-text and renal analysis and the long publisher abstract check to the sequential estimate. This gives full credit to supplemental work done inside P. It does not establish how long those tasks would take independently."
+  ],
+  "data": [
+    "direct.json, foreground.json and extra.json preserve the short reference, independent extraction and follow-up. Use the CSVs for adjudicated fields. The combined direct field on Massachusetts records nine confirmed referrals. It cannot supply a count of all positive screens.",
+    "trial-families.csv and renal-outcomes.csv distinguish primary and reused participants. screening.csv separates abstract-only evidence from full reports. Repeated rows must not be added. authorisations.csv describes historical US limits and EU dates, without a coverage inference.",
+    "long-reference.json contains direct estimates and sources. mld-source-scope.csv keeps the extra NEJM finding separate from the PubMed test. Source gaps are null or blank.",
+    "workbench.csv is a human-readable summary of observations from the chats. The core usability judgement covers requested findings with explicit unknowns. Citation badges outside the specified evidence were excluded. It is not an automated score of the raw chats."
+  ],
+  "replay": [
+    "Submit only questions.json to a new evaluator. Save the six answer objects as one JSON file with source links in a separate file. Withhold key.json, previous chats and results. Use new evidence families for an unseen test.",
+    "The scorer checks field identity, shape, numeric values, booleans and explicit nulls against key.json. It exits nonzero on mismatch. Review source passages, definitions, reasons and eligibility separately. The 116 fields test the first six research questions. The 16 negative controls are deliberate mutations. Neither count grades Workbench.",
+    "Run timing.mjs with a new clock.json in the supplied format. Record a zero-length supplement interval at F_end for batches without supplemental work. The script assumes D before P and any supplement after F."
+  ],
+  "checks": {
+    "runtime": "Node 26.15.0 and work/.venv/bin/python 3.15.1",
+    "observations": "One positive fixture accepted and 16 altered cases rejected. Cross-checked 19 data rows across four tables. See SHA256SUMS for exact files."
+  }
+}

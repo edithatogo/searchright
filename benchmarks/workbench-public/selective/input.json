@@ -1,0 +1,91 @@
+{
+  "id": "M4",
+  "publicOnly": true,
+  "cutoff": "2026-12-18",
+  "sources": [
+    {
+      "id": "pmi",
+      "identifier": "33004126",
+      "family": "EXCEL",
+      "date": "2020-12-31",
+      "locator": "Methods and results by procedural MI definition"
+    },
+    {
+      "id": "ipd",
+      "identifier": "34793745",
+      "family": "Left main pooled trials",
+      "date": "2021-12-31",
+      "locator": "Findings, four trials and 5-year estimates"
+    }
+  ],
+  "rows": [
+    {
+      "row": "p0",
+      "ref": "pmi",
+      "population": "EXCEL procedures",
+      "endpoint": "protocol MI",
+      "time": "procedural",
+      "measure": "percent",
+      "analysis": "PCI",
+      "value": 3.6,
+      "n": 935
+    },
+    {
+      "row": "p1",
+      "ref": "pmi",
+      "population": "EXCEL procedures",
+      "endpoint": "protocol MI",
+      "time": "procedural",
+      "measure": "percent",
+      "analysis": "CABG",
+      "value": 6.1,
+      "n": 923
+    },
+    {
+      "row": "u0",
+      "ref": "pmi",
+      "population": "EXCEL procedures",
+      "endpoint": "third universal MI",
+      "time": "procedural",
+      "measure": "percent",
+      "analysis": "PCI",
+      "value": 4,
+      "n": 935
+    },
+    {
+      "row": "u1",
+      "ref": "pmi",
+      "population": "EXCEL procedures",
+      "endpoint": "third universal MI",
+      "time": "procedural",
+      "measure": "percent",
+      "analysis": "CABG",
+      "value": 2.2,
+      "n": 923
+    },
+    {
+      "row": "h0",
+      "ref": "ipd",
+      "population": "pooled randomised",
+      "endpoint": "death",
+      "time": "5y",
+      "measure": "HR",
+      "analysis": "PCI vs CABG",
+      "value": 1.1,
+      "n": 4394
+    },
+    {
+      "row": "h1",
+      "ref": "ipd",
+      "population": "pooled randomised",
+      "endpoint": "spontaneous MI",
+      "time": "5y",
+      "measure": "HR",
+      "analysis": "PCI vs CABG",
+      "value": 2.35,
+      "n": 4394
+    }
+  ],
+  "decision": "A procedural MI reversal alone cannot recover a time-to-first composite. A primary reanalysis could change this assessment. Establish actual endpoint definition, denominator, horizon, effect and overlap.",
+  "history": []
+}

@@ -42,6 +42,11 @@ pub use evidence_search_contracts::{
     SearchDialect, SearchField, SearchLimit, SearchRequest, SearchRun, SearchStrategy, SearchTerm,
     SourceReceipt, StrategyWarning, TranslationFidelity, Validate,
 };
+pub use evidence_search_contracts::{
+    DATASET_COLLECTION_MANIFEST_SCHEMA_VERSION, DATASET_COLLECTION_SCHEMA_VERSION,
+    DatasetCollection, DatasetCollectionManifest, DatasetCollectionRequest,
+    DatasetCollectionSource, DatasetCollectionStatus,
+};
 pub(crate) use evidence_search_contracts::{require_schema_version, require_text};
 
 pub use access::{AccessDecision, AccessRequest, AccessScope, PrincipalKind, TenantPolicy};

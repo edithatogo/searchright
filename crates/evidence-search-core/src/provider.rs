@@ -138,6 +138,10 @@ impl PageCache for MemoryPageCache {
 /// Result of bounded multi-page execution.
 #[derive(Debug, Clone)]
 pub struct ExecutionResult {
+    /// True only if the provider ended before any record/page budget truncation.
+    /// Runs starting at the first page must also meet every reported result total.
+    /// This describes one query execution, not source coverage or scientific recall.
+    pub complete: bool,
     /// Records in provider order.
     pub records: Vec<BibliographicRecord>,
     /// Redacted evidence receipt.
@@ -564,6 +568,9 @@ impl ProviderRegistry {
         let mut cache_hits = 0_u32;
         let mut cache_writes = 0_u32;
         let mut warnings = Vec::new();
+        let mut complete = false;
+        let started_at_first_page = request.cursor.is_none();
+        let mut greatest_reported_total = 0_u64;
         loop {
             if let Some(limit) = total_timeout
                 && started.elapsed() >= limit
@@ -592,6 +599,8 @@ impl ProviderRegistry {
                 )
                 .await?;
             pages += 1;
+            greatest_reported_total =
+                greatest_reported_total.max(page.total_available.unwrap_or(0));
             cache_hits = cache_hits.saturating_add(u32::from(cache_hit));
             cache_writes = cache_writes.saturating_add(u32::from(cache_write));
 
@@ -606,6 +615,7 @@ impl ProviderRegistry {
                 records.push(record);
             }
             if usize_to_u64(records.len()) >= request.policy.max_records {
+                complete = !records_truncated && page.next_cursor.is_none();
                 if !records_truncated && page.next_cursor.is_some() {
                     warnings.push("records truncated at max_records budget".to_owned());
                 }
@@ -613,8 +623,24 @@ impl ProviderRegistry {
             }
             request.cursor = page.next_cursor;
             if request.cursor.is_none() {
+                complete = true;
                 break;
             }
+        }
+
+        // A missing next cursor is not sufficient evidence of exhaustion when
+        // the same run reported more records. Keep the bounded sequence, but
+        // make the inconsistency explicit. Resumed cursors have no known prefix
+        // count, so this check applies only to runs starting at the first page.
+        if complete
+            && started_at_first_page
+            && usize_to_u64(records.len()) < greatest_reported_total
+        {
+            complete = false;
+            warnings.push(format!(
+                "provider ended before reported total (retrieved={}, reported_at_least={greatest_reported_total})",
+                records.len()
+            ));
         }
 
         let executed_at = OffsetDateTime::now_utc().format(&Rfc3339)?;
@@ -662,7 +688,11 @@ impl ProviderRegistry {
             cache_writes,
             warnings,
         };
-        Ok(ExecutionResult { records, receipt })
+        Ok(ExecutionResult {
+            complete,
+            records,
+            receipt,
+        })
     }
 
     async fn execute_page_with_retries(

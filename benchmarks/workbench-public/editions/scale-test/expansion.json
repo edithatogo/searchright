@@ -1,0 +1,78 @@
+{
+  "v": [
+    [
+      "ACCOMPLISH benazepril",
+      "ALLHAT primary JAMA 2002"
+    ],
+    [
+      "ACT DMD ataluren",
+      "EPIDYS givinostat"
+    ],
+    [
+      "STRIVE ivacaftor Ramsey",
+      "ENVISION ivacaftor Davies"
+    ],
+    [
+      "FOURIER evolocumab",
+      "ODYSSEY OUTCOMES alirocumab"
+    ],
+    [
+      "LOTS alglucosidase late Pompe",
+      "COMET avalglucosidase"
+    ],
+    [
+      "APOLLO patisiran",
+      "ATTR-ACT tafamidis"
+    ],
+    [
+      "PARADIGM-HF",
+      "VICTORIA vericiguat"
+    ],
+    [
+      "ENDEAR nusinersen",
+      "CHERISH nusinersen"
+    ],
+    [
+      "HOPE-B etranacogene",
+      "GENEr8-1 valoctocogene 2022"
+    ],
+    [
+      "OASIS 1 oral semaglutide",
+      "STEP 2 semaglutide"
+    ],
+    [
+      "Middleton CF triple 2019",
+      "Heijerman CF triple 2019"
+    ],
+    [
+      "exa-cel sickle cell NEJM",
+      "exa-cel beta thalassaemia NEJM"
+    ],
+    [
+      "SELECT semaglutide",
+      "FLOW semaglutide"
+    ],
+    [
+      "HAVEN 1 emicizumab",
+      "HAVEN 3 emicizumab"
+    ],
+    [
+      "Clarity AD lecanemab",
+      "TRAILBLAZER-ALZ 2 donanemab"
+    ],
+    [
+      "ARISTOTLE apixaban",
+      "ROCKET AF rivaroxaban"
+    ],
+    [
+      "SERAPHIN macitentan",
+      "GRIPHON selexipag"
+    ],
+    [
+      "HELP lanadelumab",
+      "APeX-2 berotralstat"
+    ]
+  ],
+  "c": "New independent evidence pair. Use only public web search of original PubMed abstracts, no literature tool, extension, libraries, prior answers, files, other agents, outreach, advice or payments. Find the original main trial report for each. For each give PMID, randomised N (or treated N in a single-arm study), comparator, and one quantitative primary endpoint result with units, population or evaluable denominator where relevant. Preserve unknowns. Explain in one sentence why the results can or cannot be compared. Compact two rows, PubMed URLs, under 160 words. Trials are ",
+  "design": "After first batch of 12, increase to 18, retaining 12 existing chats and adding two new ones per project. Time direct extraction with comparable prompts, same clock rules. Restrict to 36 additional public trial reports. Focus on identification, sample size, design and one primary finding. Shared final check of all records. During processing build and test a separate tool for partner-testing bounds and link evidence from public records. Report both batches."
+}
