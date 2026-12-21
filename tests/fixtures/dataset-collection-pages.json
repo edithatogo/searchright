@@ -1,0 +1,174 @@
+{
+  "requests": [
+    {
+      "request_id": "omicsdi-methylation",
+      "pages": [
+        {
+          "schema_version": "org.searchright.provider-page.v1",
+          "records": [
+            {
+              "schema_version": "org.searchright.bibliographic-record.v1",
+              "record_id": "omicsdi:3:geo:6:GSE100",
+              "source_receipt_id": "pending-receipt",
+              "native_id": "GSE100",
+              "kind": "dataset",
+              "identifiers": {
+                "doi": null,
+                "pmid": null,
+                "pmcid": null,
+                "trial_registration": null,
+                "openalex": null,
+                "isbn": null,
+                "other": {
+                  "omicsdi:geo": "GSE100"
+                }
+              },
+              "title": "Synthetic methylation fixture",
+              "abstract_text": null,
+              "authors": [],
+              "container_title": null,
+              "publication_year": null,
+              "publication_date": null,
+              "languages": [],
+              "subjects": [],
+              "urls": [],
+              "provider_metadata": {
+                "source": "geo",
+                "accession": "GSE100",
+                "taxonomy_ids": [
+                  "9606"
+                ],
+                "rights_status": "unverified",
+                "file_availability": "unverified",
+                "assay_labels": [
+                  "Epigenomics"
+                ]
+              }
+            }
+          ],
+          "next_cursor": null,
+          "total_available": 1,
+          "diagnostics": {}
+        }
+      ]
+    },
+    {
+      "request_id": "datacite-methylation",
+      "pages": [
+        {
+          "schema_version": "org.searchright.provider-page.v1",
+          "records": [
+            {
+              "schema_version": "org.searchright.bibliographic-record.v1",
+              "record_id": "datacite:8:datacite:23:10.1234/example.dataset",
+              "source_receipt_id": "pending-receipt",
+              "native_id": "10.1234/example.dataset",
+              "kind": "dataset",
+              "identifiers": {
+                "doi": "10.1234/example.dataset",
+                "pmid": null,
+                "pmcid": null,
+                "trial_registration": null,
+                "openalex": null,
+                "isbn": null,
+                "other": {
+                  "datacite:datacite": "10.1234/example.dataset"
+                }
+              },
+              "title": "Synthetic public dataset fixture",
+              "abstract_text": null,
+              "authors": [],
+              "container_title": null,
+              "publication_year": null,
+              "publication_date": null,
+              "languages": [],
+              "subjects": [],
+              "urls": [],
+              "provider_metadata": {
+                "source": "datacite",
+                "accession": "10.1234/example.dataset",
+                "taxonomy_ids": [],
+                "rights_status": "unverified",
+                "file_availability": "unverified",
+                "related_identifiers": [
+                  {
+                    "relation_type": "IsPreviousVersionOf",
+                    "identifier_type": "DOI",
+                    "identifier": "10.1234/example.next"
+                  }
+                ],
+                "version": "1",
+                "assay_labels": []
+              }
+            }
+          ],
+          "next_cursor": null,
+          "total_available": 1,
+          "diagnostics": {}
+        }
+      ]
+    },
+    {
+      "request_id": "geo-methylation",
+      "pages": [
+        {
+          "schema_version": "org.searchright.provider-page.v1",
+          "records": [
+            {
+              "schema_version": "org.searchright.bibliographic-record.v1",
+              "record_id": "geo:3:geo:6:GSE101",
+              "source_receipt_id": "pending-receipt",
+              "native_id": "GSE101",
+              "kind": "dataset",
+              "identifiers": {
+                "doi": null,
+                "pmid": null,
+                "pmcid": null,
+                "trial_registration": null,
+                "openalex": null,
+                "isbn": null,
+                "other": {
+                  "geo:geo": "GSE101"
+                }
+              },
+              "title": "Synthetic expression profiling fixture",
+              "abstract_text": null,
+              "authors": [],
+              "container_title": null,
+              "publication_year": null,
+              "publication_date": null,
+              "languages": [],
+              "subjects": [],
+              "urls": [],
+              "provider_metadata": {
+                "source": "geo",
+                "accession": "GSE101",
+                "taxonomy_ids": [],
+                "rights_status": "unverified",
+                "file_availability": "unverified",
+                "entry_type": "GSE",
+                "assay_type": "Expression profiling by high throughput sequencing",
+                "organism_label": "Homo sapiens",
+                "reported_sample_count": 8,
+                "sample_count_unit": "source_samples",
+                "related_identifiers": [
+                  {
+                    "relation_type": "References",
+                    "identifier_type": "PMID",
+                    "identifier": "123456"
+                  }
+                ],
+                "assay_labels": [
+                  "Expression profiling by high throughput sequencing"
+                ]
+              }
+            }
+          ],
+          "next_cursor": null,
+          "total_available": 1,
+          "diagnostics": {}
+        }
+      ]
+    }
+  ]
+}

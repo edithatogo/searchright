@@ -1,0 +1,2304 @@
+{
+  "frozen": {
+    "all": {
+      "cases": 60,
+      "complete": 55,
+      "fields": 120,
+      "comparable": 117,
+      "match": 115,
+      "different": 2,
+      "unresolved reference": 3
+    },
+    "projects": {
+      "M": {
+        "cases": 20,
+        "complete": 20,
+        "fields": 40,
+        "comparable": 40,
+        "match": 40
+      },
+      "R": {
+        "cases": 20,
+        "complete": 18,
+        "fields": 40,
+        "comparable": 40,
+        "match": 38,
+        "different": 2
+      },
+      "A": {
+        "cases": 20,
+        "complete": 17,
+        "fields": 40,
+        "comparable": 37,
+        "match": 37,
+        "unresolved reference": 3
+      }
+    },
+    "fields": {
+      "pmid": {
+        "cases": 40,
+        "complete": 40,
+        "fields": 40,
+        "comparable": 40,
+        "match": 40
+      },
+      "n": {
+        "cases": 40,
+        "complete": 38,
+        "fields": 40,
+        "comparable": 40,
+        "match": 38,
+        "different": 2
+      },
+      "us": {
+        "cases": 20,
+        "complete": 19,
+        "fields": 20,
+        "comparable": 19,
+        "match": 19,
+        "unresolved reference": 1
+      },
+      "eu": {
+        "cases": 20,
+        "complete": 18,
+        "fields": 20,
+        "comparable": 18,
+        "match": 18,
+        "unresolved reference": 2
+      }
+    },
+    "checks": [
+      {
+        "id": "M1.1",
+        "label": "SPRINT",
+        "field": "pmid",
+        "expected": "26551272",
+        "value": "26551272",
+        "status": "match"
+      },
+      {
+        "id": "M1.1",
+        "label": "SPRINT",
+        "field": "n",
+        "expected": 9361,
+        "value": 9361,
+        "status": "match"
+      },
+      {
+        "id": "M1.2",
+        "label": "ACCORD BP",
+        "field": "pmid",
+        "expected": "20228401",
+        "value": "20228401",
+        "status": "match"
+      },
+      {
+        "id": "M1.2",
+        "label": "ACCORD BP",
+        "field": "n",
+        "expected": 4733,
+        "value": 4733,
+        "status": "match"
+      },
+      {
+        "id": "M1.3",
+        "label": "HYVET",
+        "field": "pmid",
+        "expected": "18378519",
+        "value": "18378519",
+        "status": "match"
+      },
+      {
+        "id": "M1.3",
+        "label": "HYVET",
+        "field": "n",
+        "expected": 3845,
+        "value": 3845,
+        "status": "match"
+      },
+      {
+        "id": "M1.4",
+        "label": "STEP",
+        "field": "pmid",
+        "expected": "34491661",
+        "value": "34491661",
+        "status": "match"
+      },
+      {
+        "id": "M1.4",
+        "label": "STEP",
+        "field": "n",
+        "expected": 8511,
+        "value": 8511,
+        "status": "match"
+      },
+      {
+        "id": "M2.1",
+        "label": "IMPROVE-IT",
+        "field": "pmid",
+        "expected": "26039521",
+        "value": "26039521",
+        "status": "match"
+      },
+      {
+        "id": "M2.1",
+        "label": "IMPROVE-IT",
+        "field": "n",
+        "expected": 18144,
+        "value": 18144,
+        "status": "match"
+      },
+      {
+        "id": "M2.2",
+        "label": "CLEAR Outcomes",
+        "field": "pmid",
+        "expected": "36876740",
+        "value": "36876740",
+        "status": "match"
+      },
+      {
+        "id": "M2.2",
+        "label": "CLEAR Outcomes",
+        "field": "n",
+        "expected": 13970,
+        "value": 13970,
+        "status": "match"
+      },
+      {
+        "id": "M2.3",
+        "label": "REDUCE-IT",
+        "field": "pmid",
+        "expected": "30415628",
+        "value": "30415628",
+        "status": "match"
+      },
+      {
+        "id": "M2.3",
+        "label": "REDUCE-IT",
+        "field": "n",
+        "expected": 8179,
+        "value": 8179,
+        "status": "match"
+      },
+      {
+        "id": "M2.4",
+        "label": "STRENGTH",
+        "field": "pmid",
+        "expected": "33190147",
+        "value": "33190147",
+        "status": "match"
+      },
+      {
+        "id": "M2.4",
+        "label": "STRENGTH",
+        "field": "n",
+        "expected": 13078,
+        "value": 13078,
+        "status": "match"
+      },
+      {
+        "id": "M3.1",
+        "label": "RE-LY",
+        "field": "pmid",
+        "expected": "19717844",
+        "value": "19717844",
+        "status": "match"
+      },
+      {
+        "id": "M3.1",
+        "label": "RE-LY",
+        "field": "n",
+        "expected": 18113,
+        "value": 18113,
+        "status": "match"
+      },
+      {
+        "id": "M3.2",
+        "label": "ENGAGE AF–TIMI 48",
+        "field": "pmid",
+        "expected": "24251359",
+        "value": "24251359",
+        "status": "match"
+      },
+      {
+        "id": "M3.2",
+        "label": "ENGAGE AF–TIMI 48",
+        "field": "n",
+        "expected": 21105,
+        "value": 21105,
+        "status": "match"
+      },
+      {
+        "id": "M3.3",
+        "label": "AVERROES",
+        "field": "pmid",
+        "expected": "21309657",
+        "value": "21309657",
+        "status": "match"
+      },
+      {
+        "id": "M3.3",
+        "label": "AVERROES",
+        "field": "n",
+        "expected": 5599,
+        "value": 5599,
+        "status": "match"
+      },
+      {
+        "id": "M3.4",
+        "label": "ELDERCARE-AF",
+        "field": "pmid",
+        "expected": "32865374",
+        "value": "32865374",
+        "status": "match"
+      },
+      {
+        "id": "M3.4",
+        "label": "ELDERCARE-AF",
+        "field": "n",
+        "expected": 984,
+        "value": 984,
+        "status": "match"
+      },
+      {
+        "id": "M4.1",
+        "label": "PARADISE-MI",
+        "field": "pmid",
+        "expected": "34758252",
+        "value": "34758252",
+        "status": "match"
+      },
+      {
+        "id": "M4.1",
+        "label": "PARADISE-MI",
+        "field": "n",
+        "expected": 5661,
+        "value": 5661,
+        "status": "match"
+      },
+      {
+        "id": "M4.2",
+        "label": "DAPA-MI",
+        "field": "pmid",
+        "expected": "38320489",
+        "value": "38320489",
+        "status": "match"
+      },
+      {
+        "id": "M4.2",
+        "label": "DAPA-MI",
+        "field": "n",
+        "expected": 4017,
+        "value": 4017,
+        "status": "match"
+      },
+      {
+        "id": "M4.3",
+        "label": "EMPACT-MI",
+        "field": "pmid",
+        "expected": "38587237",
+        "value": "38587237",
+        "status": "match"
+      },
+      {
+        "id": "M4.3",
+        "label": "EMPACT-MI",
+        "field": "n",
+        "expected": 6522,
+        "value": 6522,
+        "status": "match"
+      },
+      {
+        "id": "M4.4",
+        "label": "SOLOIST-WHF",
+        "field": "pmid",
+        "expected": "33200892",
+        "value": "33200892",
+        "status": "match"
+      },
+      {
+        "id": "M4.4",
+        "label": "SOLOIST-WHF",
+        "field": "n",
+        "expected": 1222,
+        "value": 1222,
+        "status": "match"
+      },
+      {
+        "id": "M5.1",
+        "label": "ISCHEMIA",
+        "field": "pmid",
+        "expected": "32227755",
+        "value": "32227755",
+        "status": "match"
+      },
+      {
+        "id": "M5.1",
+        "label": "ISCHEMIA",
+        "field": "n",
+        "expected": 5179,
+        "value": 5179,
+        "status": "match"
+      },
+      {
+        "id": "M5.2",
+        "label": "COURAGE",
+        "field": "pmid",
+        "expected": "17387127",
+        "value": "17387127",
+        "status": "match"
+      },
+      {
+        "id": "M5.2",
+        "label": "COURAGE",
+        "field": "n",
+        "expected": 2287,
+        "value": 2287,
+        "status": "match"
+      },
+      {
+        "id": "M5.3",
+        "label": "ORBITA",
+        "field": "pmid",
+        "expected": "29103656",
+        "value": "29103656",
+        "status": "match"
+      },
+      {
+        "id": "M5.3",
+        "label": "ORBITA",
+        "field": "n",
+        "expected": 200,
+        "value": 200,
+        "status": "match"
+      },
+      {
+        "id": "M5.4",
+        "label": "ORBITA-2",
+        "field": "pmid",
+        "expected": "38015442",
+        "value": "38015442",
+        "status": "match"
+      },
+      {
+        "id": "M5.4",
+        "label": "ORBITA-2",
+        "field": "n",
+        "expected": 301,
+        "value": 301,
+        "status": "match"
+      },
+      {
+        "id": "R1.1",
+        "label": "SUPER-1",
+        "field": "pmid",
+        "expected": "16291984",
+        "value": "16291984",
+        "status": "match"
+      },
+      {
+        "id": "R1.1",
+        "label": "SUPER-1",
+        "field": "n",
+        "expected": 278,
+        "value": 278,
+        "status": "match"
+      },
+      {
+        "id": "R1.2",
+        "label": "PHIRST",
+        "field": "pmid",
+        "expected": "19470885",
+        "value": "19470885",
+        "status": "match"
+      },
+      {
+        "id": "R1.2",
+        "label": "PHIRST",
+        "field": "n",
+        "expected": 405,
+        "value": 405,
+        "status": "match"
+      },
+      {
+        "id": "R1.3",
+        "label": "PATENT-1",
+        "field": "pmid",
+        "expected": "23883378",
+        "value": "23883378",
+        "status": "match"
+      },
+      {
+        "id": "R1.3",
+        "label": "PATENT-1",
+        "field": "n",
+        "expected": 443,
+        "value": 443,
+        "status": "match"
+      },
+      {
+        "id": "R1.4",
+        "label": "CHEST-1",
+        "field": "pmid",
+        "expected": "23883377",
+        "value": "23883377",
+        "status": "match"
+      },
+      {
+        "id": "R1.4",
+        "label": "CHEST-1",
+        "field": "n",
+        "expected": 261,
+        "value": 261,
+        "status": "match"
+      },
+      {
+        "id": "R2.1",
+        "label": "NEURO-TTR",
+        "field": "pmid",
+        "expected": "29972757",
+        "value": "29972757",
+        "status": "match"
+      },
+      {
+        "id": "R2.1",
+        "label": "NEURO-TTR",
+        "field": "n",
+        "expected": 173,
+        "value": 173,
+        "status": "match"
+      },
+      {
+        "id": "R2.2",
+        "label": "HELIOS-A",
+        "field": "pmid",
+        "expected": "35875890",
+        "value": "35875890",
+        "status": "match"
+      },
+      {
+        "id": "R2.2",
+        "label": "HELIOS-A",
+        "field": "n",
+        "expected": 164,
+        "value": 164,
+        "status": "match"
+      },
+      {
+        "id": "R2.3",
+        "label": "ATTRibute-CM",
+        "field": "pmid",
+        "expected": "38197816",
+        "value": "38197816",
+        "status": "match"
+      },
+      {
+        "id": "R2.3",
+        "label": "ATTRibute-CM",
+        "field": "n",
+        "expected": 632,
+        "value": 632,
+        "status": "match"
+      },
+      {
+        "id": "R2.4",
+        "label": "HELIOS-B",
+        "field": "pmid",
+        "expected": "39213194",
+        "value": "39213194",
+        "status": "match"
+      },
+      {
+        "id": "R2.4",
+        "label": "HELIOS-B",
+        "field": "n",
+        "expected": 655,
+        "value": 655,
+        "status": "match"
+      },
+      {
+        "id": "R3.1",
+        "label": "FACETS",
+        "field": "pmid",
+        "expected": "27509102",
+        "value": "27509102",
+        "status": "match"
+      },
+      {
+        "id": "R3.1",
+        "label": "FACETS",
+        "field": "n",
+        "expected": 67,
+        "value": 67,
+        "status": "match"
+      },
+      {
+        "id": "R3.2",
+        "label": "ATTRACT",
+        "field": "pmid",
+        "expected": "27834756",
+        "value": "27834756",
+        "status": "match"
+      },
+      {
+        "id": "R3.2",
+        "label": "ATTRACT",
+        "field": "n",
+        "expected": 57,
+        "value": 60,
+        "status": "different"
+      },
+      {
+        "id": "R3.3",
+        "label": "ENGAGE",
+        "field": "pmid",
+        "expected": "25688781",
+        "value": "25688781",
+        "status": "match"
+      },
+      {
+        "id": "R3.3",
+        "label": "ENGAGE",
+        "field": "n",
+        "expected": 40,
+        "value": 40,
+        "status": "match"
+      },
+      {
+        "id": "R3.4",
+        "label": "ENCORE",
+        "field": "pmid",
+        "expected": "25819691",
+        "value": "25819691",
+        "status": "match"
+      },
+      {
+        "id": "R3.4",
+        "label": "ENCORE",
+        "field": "n",
+        "expected": 160,
+        "value": 160,
+        "status": "match"
+      },
+      {
+        "id": "R4.1",
+        "label": "SUSTAIN",
+        "field": "pmid",
+        "expected": "27959701",
+        "value": "27959701",
+        "status": "match"
+      },
+      {
+        "id": "R4.1",
+        "label": "SUSTAIN",
+        "field": "n",
+        "expected": 198,
+        "value": 198,
+        "status": "match"
+      },
+      {
+        "id": "R4.2",
+        "label": "HOPE",
+        "field": "pmid",
+        "expected": "31199090",
+        "value": "31199090",
+        "status": "match"
+      },
+      {
+        "id": "R4.2",
+        "label": "HOPE",
+        "field": "n",
+        "expected": 274,
+        "value": 274,
+        "status": "match"
+      },
+      {
+        "id": "R4.3",
+        "label": "Niihara L-glutamine",
+        "field": "pmid",
+        "expected": "30021096",
+        "value": "30021096",
+        "status": "match"
+      },
+      {
+        "id": "R4.3",
+        "label": "Niihara L-glutamine",
+        "field": "n",
+        "expected": 230,
+        "value": 230,
+        "status": "match"
+      },
+      {
+        "id": "R4.4",
+        "label": "TWiTCH",
+        "field": "pmid",
+        "expected": "26670617",
+        "value": "26670617",
+        "status": "match"
+      },
+      {
+        "id": "R4.4",
+        "label": "TWiTCH",
+        "field": "n",
+        "expected": 121,
+        "value": 159,
+        "status": "different"
+      },
+      {
+        "id": "R5.1",
+        "label": "PEGASUS",
+        "field": "pmid",
+        "expected": "33730455",
+        "value": "33730455",
+        "status": "match"
+      },
+      {
+        "id": "R5.1",
+        "label": "PEGASUS",
+        "field": "n",
+        "expected": 80,
+        "value": 80,
+        "status": "match"
+      },
+      {
+        "id": "R5.2",
+        "label": "APPLY-PNH and APPOINT-PNH",
+        "field": "pmid",
+        "expected": "38477987",
+        "value": "38477987",
+        "status": "match"
+      },
+      {
+        "id": "R5.2",
+        "label": "APPLY-PNH and APPOINT-PNH",
+        "field": "n",
+        "expected": 97,
+        "value": 97,
+        "status": "match"
+      },
+      {
+        "id": "R5.3",
+        "label": "TRIUMPH",
+        "field": "pmid",
+        "expected": "16990386",
+        "value": "16990386",
+        "status": "match"
+      },
+      {
+        "id": "R5.3",
+        "label": "TRIUMPH",
+        "field": "n",
+        "expected": 87,
+        "value": 87,
+        "status": "match"
+      },
+      {
+        "id": "R5.4",
+        "label": "Ravulizumab Study 301",
+        "field": "pmid",
+        "expected": "30510080",
+        "value": "30510080",
+        "status": "match"
+      },
+      {
+        "id": "R5.4",
+        "label": "Ravulizumab Study 301",
+        "field": "n",
+        "expected": 246,
+        "value": 246,
+        "status": "match"
+      },
+      {
+        "id": "A1.1",
+        "label": "Revatio",
+        "field": "us",
+        "expected": "2005-06-03",
+        "value": "2005-06-03",
+        "status": "match"
+      },
+      {
+        "id": "A1.1",
+        "label": "Revatio",
+        "field": "eu",
+        "expected": "2005-10-28",
+        "value": "2005-10-28",
+        "status": "match"
+      },
+      {
+        "id": "A1.2",
+        "label": "Adcirca",
+        "field": "us",
+        "expected": "2009-05-22",
+        "value": "2009-05-22",
+        "status": "match"
+      },
+      {
+        "id": "A1.2",
+        "label": "Adcirca",
+        "field": "eu",
+        "expected": "2009-11-30",
+        "value": "2009-11-30",
+        "status": "match"
+      },
+      {
+        "id": "A1.3",
+        "label": "Adempas",
+        "field": "us",
+        "expected": "2013-10-08",
+        "value": "2013-10-08",
+        "status": "match"
+      },
+      {
+        "id": "A1.3",
+        "label": "Adempas",
+        "field": "eu",
+        "expected": "2014-03-27",
+        "value": "2014-03-27",
+        "status": "match"
+      },
+      {
+        "id": "A1.4",
+        "label": "Winrevair",
+        "field": "us",
+        "expected": "2024-03-26",
+        "value": "2024-03-26",
+        "status": "match"
+      },
+      {
+        "id": "A1.4",
+        "label": "Winrevair",
+        "field": "eu",
+        "expected": "2024-08-22",
+        "value": "2024-08-22",
+        "status": "match"
+      },
+      {
+        "id": "A2.1",
+        "label": "Onpattro",
+        "field": "us",
+        "expected": "2018-08-10",
+        "value": "2018-08-10",
+        "status": "match"
+      },
+      {
+        "id": "A2.1",
+        "label": "Onpattro",
+        "field": "eu",
+        "expected": "2018-08-27",
+        "value": "2018-08-27",
+        "status": "match"
+      },
+      {
+        "id": "A2.2",
+        "label": "Tegsedi",
+        "field": "us",
+        "expected": "2018-10-05",
+        "value": "2018-10-05",
+        "status": "match"
+      },
+      {
+        "id": "A2.2",
+        "label": "Tegsedi",
+        "field": "eu",
+        "expected": "2018-07-06",
+        "value": "2018-07-06",
+        "status": "match"
+      },
+      {
+        "id": "A2.3",
+        "label": "Wainua / wainzua",
+        "field": "us",
+        "expected": "2023-12-21",
+        "value": "2023-12-21",
+        "status": "match"
+      },
+      {
+        "id": "A2.3",
+        "label": "Wainua / wainzua",
+        "field": "eu",
+        "expected": "2025-03-06",
+        "value": "2025-03-06",
+        "status": "match"
+      },
+      {
+        "id": "A2.4",
+        "label": "Attruby / beyonttra",
+        "field": "us",
+        "expected": "2024-11-22",
+        "value": "2024-11-22",
+        "status": "match"
+      },
+      {
+        "id": "A2.4",
+        "label": "Attruby / beyonttra",
+        "field": "eu",
+        "expected": "2025-02-10",
+        "value": "2025-02-10",
+        "status": "match"
+      },
+      {
+        "id": "A3.1",
+        "label": "Galafold",
+        "field": "us",
+        "expected": "2018-08-10",
+        "value": "2018-08-10",
+        "status": "match"
+      },
+      {
+        "id": "A3.1",
+        "label": "Galafold",
+        "field": "eu",
+        "expected": "2016-05-26",
+        "value": "2016-05-26",
+        "status": "match"
+      },
+      {
+        "id": "A3.2",
+        "label": "Cerdelga",
+        "field": "us",
+        "expected": "2014-08-19",
+        "value": "2014-08-19",
+        "status": "match"
+      },
+      {
+        "id": "A3.2",
+        "label": "Cerdelga",
+        "field": "eu",
+        "expected": "2015-01-19",
+        "value": "2015-01-19",
+        "status": "match"
+      },
+      {
+        "id": "A3.3",
+        "label": "Fabrazyme",
+        "field": "us",
+        "expected": "2003-04-24",
+        "value": "2003-04-24",
+        "status": "match"
+      },
+      {
+        "id": "A3.3",
+        "label": "Fabrazyme",
+        "field": "eu",
+        "expected": "2001-08-03",
+        "value": "2001-08-03",
+        "status": "match"
+      },
+      {
+        "id": "A3.4",
+        "label": "Elelyso",
+        "field": "us",
+        "expected": "2012-05-01",
+        "value": "2012-05-01",
+        "status": "match"
+      },
+      {
+        "id": "A3.4",
+        "label": "Elelyso",
+        "field": "eu",
+        "expected": null,
+        "value": null,
+        "status": "unresolved reference"
+      },
+      {
+        "id": "A4.1",
+        "label": "Adakveo",
+        "field": "us",
+        "expected": "2019-11-15",
+        "value": "2019-11-15",
+        "status": "match"
+      },
+      {
+        "id": "A4.1",
+        "label": "Adakveo",
+        "field": "eu",
+        "expected": "2020-10-28",
+        "value": "2020-10-28",
+        "status": "match"
+      },
+      {
+        "id": "A4.2",
+        "label": "Endari / xyndari",
+        "field": "us",
+        "expected": "2017-07-07",
+        "value": "2017-07-07",
+        "status": "match"
+      },
+      {
+        "id": "A4.2",
+        "label": "Endari / xyndari",
+        "field": "eu",
+        "expected": null,
+        "value": null,
+        "status": "unresolved reference"
+      },
+      {
+        "id": "A4.3",
+        "label": "Zynquista",
+        "field": "us",
+        "expected": null,
+        "value": null,
+        "status": "unresolved reference"
+      },
+      {
+        "id": "A4.3",
+        "label": "Zynquista",
+        "field": "eu",
+        "expected": "2019-04-26",
+        "value": "2019-04-26",
+        "status": "match"
+      },
+      {
+        "id": "A4.4",
+        "label": "Reblozyl",
+        "field": "us",
+        "expected": "2019-11-08",
+        "value": "2019-11-08",
+        "status": "match"
+      },
+      {
+        "id": "A4.4",
+        "label": "Reblozyl",
+        "field": "eu",
+        "expected": "2020-06-25",
+        "value": "2020-06-25",
+        "status": "match"
+      },
+      {
+        "id": "A5.1",
+        "label": "Jakafi / jakavi",
+        "field": "us",
+        "expected": "2011-11-16",
+        "value": "2011-11-16",
+        "status": "match"
+      },
+      {
+        "id": "A5.1",
+        "label": "Jakafi / jakavi",
+        "field": "eu",
+        "expected": "2012-08-23",
+        "value": "2012-08-23",
+        "status": "match"
+      },
+      {
+        "id": "A5.2",
+        "label": "Promacta / revolade",
+        "field": "us",
+        "expected": "2008-11-20",
+        "value": "2008-11-20",
+        "status": "match"
+      },
+      {
+        "id": "A5.2",
+        "label": "Promacta / revolade",
+        "field": "eu",
+        "expected": "2010-03-11",
+        "value": "2010-03-11",
+        "status": "match"
+      },
+      {
+        "id": "A5.3",
+        "label": "Doptelet",
+        "field": "us",
+        "expected": "2018-05-21",
+        "value": "2018-05-21",
+        "status": "match"
+      },
+      {
+        "id": "A5.3",
+        "label": "Doptelet",
+        "field": "eu",
+        "expected": "2019-06-20",
+        "value": "2019-06-20",
+        "status": "match"
+      },
+      {
+        "id": "A5.4",
+        "label": "Tavalisse / tavlesse",
+        "field": "us",
+        "expected": "2018-04-17",
+        "value": "2018-04-17",
+        "status": "match"
+      },
+      {
+        "id": "A5.4",
+        "label": "Tavalisse / tavlesse",
+        "field": "eu",
+        "expected": "2020-01-09",
+        "value": "2020-01-09",
+        "status": "match"
+      }
+    ]
+  },
+  "after": {
+    "all": {
+      "cases": 60,
+      "complete": 56,
+      "fields": 120,
+      "comparable": 117,
+      "match": 116,
+      "different": 1,
+      "unresolved reference": 3
+    },
+    "projects": {
+      "M": {
+        "cases": 20,
+        "complete": 20,
+        "fields": 40,
+        "comparable": 40,
+        "match": 40
+      },
+      "R": {
+        "cases": 20,
+        "complete": 19,
+        "fields": 40,
+        "comparable": 40,
+        "match": 39,
+        "different": 1
+      },
+      "A": {
+        "cases": 20,
+        "complete": 17,
+        "fields": 40,
+        "comparable": 37,
+        "match": 37,
+        "unresolved reference": 3
+      }
+    },
+    "fields": {
+      "pmid": {
+        "cases": 40,
+        "complete": 40,
+        "fields": 40,
+        "comparable": 40,
+        "match": 40
+      },
+      "n": {
+        "cases": 40,
+        "complete": 39,
+        "fields": 40,
+        "comparable": 40,
+        "match": 39,
+        "different": 1
+      },
+      "us": {
+        "cases": 20,
+        "complete": 19,
+        "fields": 20,
+        "comparable": 19,
+        "match": 19,
+        "unresolved reference": 1
+      },
+      "eu": {
+        "cases": 20,
+        "complete": 18,
+        "fields": 20,
+        "comparable": 18,
+        "match": 18,
+        "unresolved reference": 2
+      }
+    },
+    "checks": [
+      {
+        "id": "M1.1",
+        "label": "SPRINT",
+        "field": "pmid",
+        "expected": "26551272",
+        "value": "26551272",
+        "status": "match"
+      },
+      {
+        "id": "M1.1",
+        "label": "SPRINT",
+        "field": "n",
+        "expected": 9361,
+        "value": 9361,
+        "status": "match"
+      },
+      {
+        "id": "M1.2",
+        "label": "ACCORD BP",
+        "field": "pmid",
+        "expected": "20228401",
+        "value": "20228401",
+        "status": "match"
+      },
+      {
+        "id": "M1.2",
+        "label": "ACCORD BP",
+        "field": "n",
+        "expected": 4733,
+        "value": 4733,
+        "status": "match"
+      },
+      {
+        "id": "M1.3",
+        "label": "HYVET",
+        "field": "pmid",
+        "expected": "18378519",
+        "value": "18378519",
+        "status": "match"
+      },
+      {
+        "id": "M1.3",
+        "label": "HYVET",
+        "field": "n",
+        "expected": 3845,
+        "value": 3845,
+        "status": "match"
+      },
+      {
+        "id": "M1.4",
+        "label": "STEP",
+        "field": "pmid",
+        "expected": "34491661",
+        "value": "34491661",
+        "status": "match"
+      },
+      {
+        "id": "M1.4",
+        "label": "STEP",
+        "field": "n",
+        "expected": 8511,
+        "value": 8511,
+        "status": "match"
+      },
+      {
+        "id": "M2.1",
+        "label": "IMPROVE-IT",
+        "field": "pmid",
+        "expected": "26039521",
+        "value": "26039521",
+        "status": "match"
+      },
+      {
+        "id": "M2.1",
+        "label": "IMPROVE-IT",
+        "field": "n",
+        "expected": 18144,
+        "value": 18144,
+        "status": "match"
+      },
+      {
+        "id": "M2.2",
+        "label": "CLEAR Outcomes",
+        "field": "pmid",
+        "expected": "36876740",
+        "value": "36876740",
+        "status": "match"
+      },
+      {
+        "id": "M2.2",
+        "label": "CLEAR Outcomes",
+        "field": "n",
+        "expected": 13970,
+        "value": 13970,
+        "status": "match"
+      },
+      {
+        "id": "M2.3",
+        "label": "REDUCE-IT",
+        "field": "pmid",
+        "expected": "30415628",
+        "value": "30415628",
+        "status": "match"
+      },
+      {
+        "id": "M2.3",
+        "label": "REDUCE-IT",
+        "field": "n",
+        "expected": 8179,
+        "value": 8179,
+        "status": "match"
+      },
+      {
+        "id": "M2.4",
+        "label": "STRENGTH",
+        "field": "pmid",
+        "expected": "33190147",
+        "value": "33190147",
+        "status": "match"
+      },
+      {
+        "id": "M2.4",
+        "label": "STRENGTH",
+        "field": "n",
+        "expected": 13078,
+        "value": 13078,
+        "status": "match"
+      },
+      {
+        "id": "M3.1",
+        "label": "RE-LY",
+        "field": "pmid",
+        "expected": "19717844",
+        "value": "19717844",
+        "status": "match"
+      },
+      {
+        "id": "M3.1",
+        "label": "RE-LY",
+        "field": "n",
+        "expected": 18113,
+        "value": 18113,
+        "status": "match"
+      },
+      {
+        "id": "M3.2",
+        "label": "ENGAGE AF–TIMI 48",
+        "field": "pmid",
+        "expected": "24251359",
+        "value": "24251359",
+        "status": "match"
+      },
+      {
+        "id": "M3.2",
+        "label": "ENGAGE AF–TIMI 48",
+        "field": "n",
+        "expected": 21105,
+        "value": 21105,
+        "status": "match"
+      },
+      {
+        "id": "M3.3",
+        "label": "AVERROES",
+        "field": "pmid",
+        "expected": "21309657",
+        "value": "21309657",
+        "status": "match"
+      },
+      {
+        "id": "M3.3",
+        "label": "AVERROES",
+        "field": "n",
+        "expected": 5599,
+        "value": 5599,
+        "status": "match"
+      },
+      {
+        "id": "M3.4",
+        "label": "ELDERCARE-AF",
+        "field": "pmid",
+        "expected": "32865374",
+        "value": "32865374",
+        "status": "match"
+      },
+      {
+        "id": "M3.4",
+        "label": "ELDERCARE-AF",
+        "field": "n",
+        "expected": 984,
+        "value": 984,
+        "status": "match"
+      },
+      {
+        "id": "M4.1",
+        "label": "PARADISE-MI",
+        "field": "pmid",
+        "expected": "34758252",
+        "value": "34758252",
+        "status": "match"
+      },
+      {
+        "id": "M4.1",
+        "label": "PARADISE-MI",
+        "field": "n",
+        "expected": 5661,
+        "value": 5661,
+        "status": "match"
+      },
+      {
+        "id": "M4.2",
+        "label": "DAPA-MI",
+        "field": "pmid",
+        "expected": "38320489",
+        "value": "38320489",
+        "status": "match"
+      },
+      {
+        "id": "M4.2",
+        "label": "DAPA-MI",
+        "field": "n",
+        "expected": 4017,
+        "value": 4017,
+        "status": "match"
+      },
+      {
+        "id": "M4.3",
+        "label": "EMPACT-MI",
+        "field": "pmid",
+        "expected": "38587237",
+        "value": "38587237",
+        "status": "match"
+      },
+      {
+        "id": "M4.3",
+        "label": "EMPACT-MI",
+        "field": "n",
+        "expected": 6522,
+        "value": 6522,
+        "status": "match"
+      },
+      {
+        "id": "M4.4",
+        "label": "SOLOIST-WHF",
+        "field": "pmid",
+        "expected": "33200892",
+        "value": "33200892",
+        "status": "match"
+      },
+      {
+        "id": "M4.4",
+        "label": "SOLOIST-WHF",
+        "field": "n",
+        "expected": 1222,
+        "value": 1222,
+        "status": "match"
+      },
+      {
+        "id": "M5.1",
+        "label": "ISCHEMIA",
+        "field": "pmid",
+        "expected": "32227755",
+        "value": "32227755",
+        "status": "match"
+      },
+      {
+        "id": "M5.1",
+        "label": "ISCHEMIA",
+        "field": "n",
+        "expected": 5179,
+        "value": 5179,
+        "status": "match"
+      },
+      {
+        "id": "M5.2",
+        "label": "COURAGE",
+        "field": "pmid",
+        "expected": "17387127",
+        "value": "17387127",
+        "status": "match"
+      },
+      {
+        "id": "M5.2",
+        "label": "COURAGE",
+        "field": "n",
+        "expected": 2287,
+        "value": 2287,
+        "status": "match"
+      },
+      {
+        "id": "M5.3",
+        "label": "ORBITA",
+        "field": "pmid",
+        "expected": "29103656",
+        "value": "29103656",
+        "status": "match"
+      },
+      {
+        "id": "M5.3",
+        "label": "ORBITA",
+        "field": "n",
+        "expected": 200,
+        "value": 200,
+        "status": "match"
+      },
+      {
+        "id": "M5.4",
+        "label": "ORBITA-2",
+        "field": "pmid",
+        "expected": "38015442",
+        "value": "38015442",
+        "status": "match"
+      },
+      {
+        "id": "M5.4",
+        "label": "ORBITA-2",
+        "field": "n",
+        "expected": 301,
+        "value": 301,
+        "status": "match"
+      },
+      {
+        "id": "R1.1",
+        "label": "SUPER-1",
+        "field": "pmid",
+        "expected": "16291984",
+        "value": "16291984",
+        "status": "match"
+      },
+      {
+        "id": "R1.1",
+        "label": "SUPER-1",
+        "field": "n",
+        "expected": 278,
+        "value": 278,
+        "status": "match"
+      },
+      {
+        "id": "R1.2",
+        "label": "PHIRST",
+        "field": "pmid",
+        "expected": "19470885",
+        "value": "19470885",
+        "status": "match"
+      },
+      {
+        "id": "R1.2",
+        "label": "PHIRST",
+        "field": "n",
+        "expected": 405,
+        "value": 405,
+        "status": "match"
+      },
+      {
+        "id": "R1.3",
+        "label": "PATENT-1",
+        "field": "pmid",
+        "expected": "23883378",
+        "value": "23883378",
+        "status": "match"
+      },
+      {
+        "id": "R1.3",
+        "label": "PATENT-1",
+        "field": "n",
+        "expected": 443,
+        "value": 443,
+        "status": "match"
+      },
+      {
+        "id": "R1.4",
+        "label": "CHEST-1",
+        "field": "pmid",
+        "expected": "23883377",
+        "value": "23883377",
+        "status": "match"
+      },
+      {
+        "id": "R1.4",
+        "label": "CHEST-1",
+        "field": "n",
+        "expected": 261,
+        "value": 261,
+        "status": "match"
+      },
+      {
+        "id": "R2.1",
+        "label": "NEURO-TTR",
+        "field": "pmid",
+        "expected": "29972757",
+        "value": "29972757",
+        "status": "match"
+      },
+      {
+        "id": "R2.1",
+        "label": "NEURO-TTR",
+        "field": "n",
+        "expected": 173,
+        "value": 173,
+        "status": "match"
+      },
+      {
+        "id": "R2.2",
+        "label": "HELIOS-A",
+        "field": "pmid",
+        "expected": "35875890",
+        "value": "35875890",
+        "status": "match"
+      },
+      {
+        "id": "R2.2",
+        "label": "HELIOS-A",
+        "field": "n",
+        "expected": 164,
+        "value": 164,
+        "status": "match"
+      },
+      {
+        "id": "R2.3",
+        "label": "ATTRibute-CM",
+        "field": "pmid",
+        "expected": "38197816",
+        "value": "38197816",
+        "status": "match"
+      },
+      {
+        "id": "R2.3",
+        "label": "ATTRibute-CM",
+        "field": "n",
+        "expected": 632,
+        "value": 632,
+        "status": "match"
+      },
+      {
+        "id": "R2.4",
+        "label": "HELIOS-B",
+        "field": "pmid",
+        "expected": "39213194",
+        "value": "39213194",
+        "status": "match"
+      },
+      {
+        "id": "R2.4",
+        "label": "HELIOS-B",
+        "field": "n",
+        "expected": 655,
+        "value": 655,
+        "status": "match"
+      },
+      {
+        "id": "R3.1",
+        "label": "FACETS",
+        "field": "pmid",
+        "expected": "27509102",
+        "value": "27509102",
+        "status": "match"
+      },
+      {
+        "id": "R3.1",
+        "label": "FACETS",
+        "field": "n",
+        "expected": 67,
+        "value": 67,
+        "status": "match"
+      },
+      {
+        "id": "R3.2",
+        "label": "ATTRACT",
+        "field": "pmid",
+        "expected": "27834756",
+        "value": "27834756",
+        "status": "match"
+      },
+      {
+        "id": "R3.2",
+        "label": "ATTRACT",
+        "field": "n",
+        "expected": 60,
+        "value": 60,
+        "status": "match"
+      },
+      {
+        "id": "R3.3",
+        "label": "ENGAGE",
+        "field": "pmid",
+        "expected": "25688781",
+        "value": "25688781",
+        "status": "match"
+      },
+      {
+        "id": "R3.3",
+        "label": "ENGAGE",
+        "field": "n",
+        "expected": 40,
+        "value": 40,
+        "status": "match"
+      },
+      {
+        "id": "R3.4",
+        "label": "ENCORE",
+        "field": "pmid",
+        "expected": "25819691",
+        "value": "25819691",
+        "status": "match"
+      },
+      {
+        "id": "R3.4",
+        "label": "ENCORE",
+        "field": "n",
+        "expected": 160,
+        "value": 160,
+        "status": "match"
+      },
+      {
+        "id": "R4.1",
+        "label": "SUSTAIN",
+        "field": "pmid",
+        "expected": "27959701",
+        "value": "27959701",
+        "status": "match"
+      },
+      {
+        "id": "R4.1",
+        "label": "SUSTAIN",
+        "field": "n",
+        "expected": 198,
+        "value": 198,
+        "status": "match"
+      },
+      {
+        "id": "R4.2",
+        "label": "HOPE",
+        "field": "pmid",
+        "expected": "31199090",
+        "value": "31199090",
+        "status": "match"
+      },
+      {
+        "id": "R4.2",
+        "label": "HOPE",
+        "field": "n",
+        "expected": 274,
+        "value": 274,
+        "status": "match"
+      },
+      {
+        "id": "R4.3",
+        "label": "Niihara L-glutamine",
+        "field": "pmid",
+        "expected": "30021096",
+        "value": "30021096",
+        "status": "match"
+      },
+      {
+        "id": "R4.3",
+        "label": "Niihara L-glutamine",
+        "field": "n",
+        "expected": 230,
+        "value": 230,
+        "status": "match"
+      },
+      {
+        "id": "R4.4",
+        "label": "TWiTCH",
+        "field": "pmid",
+        "expected": "26670617",
+        "value": "26670617",
+        "status": "match"
+      },
+      {
+        "id": "R4.4",
+        "label": "TWiTCH",
+        "field": "n",
+        "expected": 121,
+        "value": 159,
+        "status": "different"
+      },
+      {
+        "id": "R5.1",
+        "label": "PEGASUS",
+        "field": "pmid",
+        "expected": "33730455",
+        "value": "33730455",
+        "status": "match"
+      },
+      {
+        "id": "R5.1",
+        "label": "PEGASUS",
+        "field": "n",
+        "expected": 80,
+        "value": 80,
+        "status": "match"
+      },
+      {
+        "id": "R5.2",
+        "label": "APPLY-PNH and APPOINT-PNH",
+        "field": "pmid",
+        "expected": "38477987",
+        "value": "38477987",
+        "status": "match"
+      },
+      {
+        "id": "R5.2",
+        "label": "APPLY-PNH and APPOINT-PNH",
+        "field": "n",
+        "expected": 97,
+        "value": 97,
+        "status": "match"
+      },
+      {
+        "id": "R5.3",
+        "label": "TRIUMPH",
+        "field": "pmid",
+        "expected": "16990386",
+        "value": "16990386",
+        "status": "match"
+      },
+      {
+        "id": "R5.3",
+        "label": "TRIUMPH",
+        "field": "n",
+        "expected": 87,
+        "value": 87,
+        "status": "match"
+      },
+      {
+        "id": "R5.4",
+        "label": "Ravulizumab Study 301",
+        "field": "pmid",
+        "expected": "30510080",
+        "value": "30510080",
+        "status": "match"
+      },
+      {
+        "id": "R5.4",
+        "label": "Ravulizumab Study 301",
+        "field": "n",
+        "expected": 246,
+        "value": 246,
+        "status": "match"
+      },
+      {
+        "id": "A1.1",
+        "label": "Revatio",
+        "field": "us",
+        "expected": "2005-06-03",
+        "value": "2005-06-03",
+        "status": "match"
+      },
+      {
+        "id": "A1.1",
+        "label": "Revatio",
+        "field": "eu",
+        "expected": "2005-10-28",
+        "value": "2005-10-28",
+        "status": "match"
+      },
+      {
+        "id": "A1.2",
+        "label": "Adcirca",
+        "field": "us",
+        "expected": "2009-05-22",
+        "value": "2009-05-22",
+        "status": "match"
+      },
+      {
+        "id": "A1.2",
+        "label": "Adcirca",
+        "field": "eu",
+        "expected": "2009-11-30",
+        "value": "2009-11-30",
+        "status": "match"
+      },
+      {
+        "id": "A1.3",
+        "label": "Adempas",
+        "field": "us",
+        "expected": "2013-10-08",
+        "value": "2013-10-08",
+        "status": "match"
+      },
+      {
+        "id": "A1.3",
+        "label": "Adempas",
+        "field": "eu",
+        "expected": "2014-03-27",
+        "value": "2014-03-27",
+        "status": "match"
+      },
+      {
+        "id": "A1.4",
+        "label": "Winrevair",
+        "field": "us",
+        "expected": "2024-03-26",
+        "value": "2024-03-26",
+        "status": "match"
+      },
+      {
+        "id": "A1.4",
+        "label": "Winrevair",
+        "field": "eu",
+        "expected": "2024-08-22",
+        "value": "2024-08-22",
+        "status": "match"
+      },
+      {
+        "id": "A2.1",
+        "label": "Onpattro",
+        "field": "us",
+        "expected": "2018-08-10",
+        "value": "2018-08-10",
+        "status": "match"
+      },
+      {
+        "id": "A2.1",
+        "label": "Onpattro",
+        "field": "eu",
+        "expected": "2018-08-27",
+        "value": "2018-08-27",
+        "status": "match"
+      },
+      {
+        "id": "A2.2",
+        "label": "Tegsedi",
+        "field": "us",
+        "expected": "2018-10-05",
+        "value": "2018-10-05",
+        "status": "match"
+      },
+      {
+        "id": "A2.2",
+        "label": "Tegsedi",
+        "field": "eu",
+        "expected": "2018-07-06",
+        "value": "2018-07-06",
+        "status": "match"
+      },
+      {
+        "id": "A2.3",
+        "label": "Wainua / wainzua",
+        "field": "us",
+        "expected": "2023-12-21",
+        "value": "2023-12-21",
+        "status": "match"
+      },
+      {
+        "id": "A2.3",
+        "label": "Wainua / wainzua",
+        "field": "eu",
+        "expected": "2025-03-06",
+        "value": "2025-03-06",
+        "status": "match"
+      },
+      {
+        "id": "A2.4",
+        "label": "Attruby / beyonttra",
+        "field": "us",
+        "expected": "2024-11-22",
+        "value": "2024-11-22",
+        "status": "match"
+      },
+      {
+        "id": "A2.4",
+        "label": "Attruby / beyonttra",
+        "field": "eu",
+        "expected": "2025-02-10",
+        "value": "2025-02-10",
+        "status": "match"
+      },
+      {
+        "id": "A3.1",
+        "label": "Galafold",
+        "field": "us",
+        "expected": "2018-08-10",
+        "value": "2018-08-10",
+        "status": "match"
+      },
+      {
+        "id": "A3.1",
+        "label": "Galafold",
+        "field": "eu",
+        "expected": "2016-05-26",
+        "value": "2016-05-26",
+        "status": "match"
+      },
+      {
+        "id": "A3.2",
+        "label": "Cerdelga",
+        "field": "us",
+        "expected": "2014-08-19",
+        "value": "2014-08-19",
+        "status": "match"
+      },
+      {
+        "id": "A3.2",
+        "label": "Cerdelga",
+        "field": "eu",
+        "expected": "2015-01-19",
+        "value": "2015-01-19",
+        "status": "match"
+      },
+      {
+        "id": "A3.3",
+        "label": "Fabrazyme",
+        "field": "us",
+        "expected": "2003-04-24",
+        "value": "2003-04-24",
+        "status": "match"
+      },
+      {
+        "id": "A3.3",
+        "label": "Fabrazyme",
+        "field": "eu",
+        "expected": "2001-08-03",
+        "value": "2001-08-03",
+        "status": "match"
+      },
+      {
+        "id": "A3.4",
+        "label": "Elelyso",
+        "field": "us",
+        "expected": "2012-05-01",
+        "value": "2012-05-01",
+        "status": "match"
+      },
+      {
+        "id": "A3.4",
+        "label": "Elelyso",
+        "field": "eu",
+        "expected": null,
+        "value": null,
+        "status": "unresolved reference"
+      },
+      {
+        "id": "A4.1",
+        "label": "Adakveo",
+        "field": "us",
+        "expected": "2019-11-15",
+        "value": "2019-11-15",
+        "status": "match"
+      },
+      {
+        "id": "A4.1",
+        "label": "Adakveo",
+        "field": "eu",
+        "expected": "2020-10-28",
+        "value": "2020-10-28",
+        "status": "match"
+      },
+      {
+        "id": "A4.2",
+        "label": "Endari / xyndari",
+        "field": "us",
+        "expected": "2017-07-07",
+        "value": "2017-07-07",
+        "status": "match"
+      },
+      {
+        "id": "A4.2",
+        "label": "Endari / xyndari",
+        "field": "eu",
+        "expected": null,
+        "value": null,
+        "status": "unresolved reference"
+      },
+      {
+        "id": "A4.3",
+        "label": "Zynquista",
+        "field": "us",
+        "expected": null,
+        "value": null,
+        "status": "unresolved reference"
+      },
+      {
+        "id": "A4.3",
+        "label": "Zynquista",
+        "field": "eu",
+        "expected": "2019-04-26",
+        "value": "2019-04-26",
+        "status": "match"
+      },
+      {
+        "id": "A4.4",
+        "label": "Reblozyl",
+        "field": "us",
+        "expected": "2019-11-08",
+        "value": "2019-11-08",
+        "status": "match"
+      },
+      {
+        "id": "A4.4",
+        "label": "Reblozyl",
+        "field": "eu",
+        "expected": "2020-06-25",
+        "value": "2020-06-25",
+        "status": "match"
+      },
+      {
+        "id": "A5.1",
+        "label": "Jakafi / jakavi",
+        "field": "us",
+        "expected": "2011-11-16",
+        "value": "2011-11-16",
+        "status": "match"
+      },
+      {
+        "id": "A5.1",
+        "label": "Jakafi / jakavi",
+        "field": "eu",
+        "expected": "2012-08-23",
+        "value": "2012-08-23",
+        "status": "match"
+      },
+      {
+        "id": "A5.2",
+        "label": "Promacta / revolade",
+        "field": "us",
+        "expected": "2008-11-20",
+        "value": "2008-11-20",
+        "status": "match"
+      },
+      {
+        "id": "A5.2",
+        "label": "Promacta / revolade",
+        "field": "eu",
+        "expected": "2010-03-11",
+        "value": "2010-03-11",
+        "status": "match"
+      },
+      {
+        "id": "A5.3",
+        "label": "Doptelet",
+        "field": "us",
+        "expected": "2018-05-21",
+        "value": "2018-05-21",
+        "status": "match"
+      },
+      {
+        "id": "A5.3",
+        "label": "Doptelet",
+        "field": "eu",
+        "expected": "2019-06-20",
+        "value": "2019-06-20",
+        "status": "match"
+      },
+      {
+        "id": "A5.4",
+        "label": "Tavalisse / tavlesse",
+        "field": "us",
+        "expected": "2018-04-17",
+        "value": "2018-04-17",
+        "status": "match"
+      },
+      {
+        "id": "A5.4",
+        "label": "Tavalisse / tavlesse",
+        "field": "eu",
+        "expected": "2020-01-09",
+        "value": "2020-01-09",
+        "status": "match"
+      }
+    ]
+  },
+  "attention": [
+    {
+      "id": "M1.3",
+      "project": "M",
+      "label": "HYVET",
+      "flags": [
+        "review note"
+      ],
+      "corrections": [],
+      "detail": "Restore the quantitative stroke comparison from PubMed. A mortality estimate would answer a different question.",
+      "hash": "3df472470cf2db2a8ebe0d4c6507bc2303799d7323aacfc23e0b22d089fbf885",
+      "spotCheck": false
+    },
+    {
+      "id": "M1.4",
+      "project": "M",
+      "label": "STEP",
+      "flags": [
+        "review note"
+      ],
+      "corrections": [],
+      "detail": "The primary report provides HR 0.74. Preserve the original trial result alongside the event counts.",
+      "hash": "beaed484c3818581cde6b0b7021882e49bdbd5320996c3834add7ea51952f6b5",
+      "spotCheck": false
+    },
+    {
+      "id": "M2.3",
+      "project": "M",
+      "label": "REDUCE-IT",
+      "flags": [
+        "review note"
+      ],
+      "corrections": [],
+      "detail": "The original abstract confirms the 17.2% and 22.0% rates.",
+      "hash": "01a6f5e4807333e7623fc4a7a00c36c70a2c1fa07785f55d68326e4fb76aa1ea",
+      "spotCheck": false
+    },
+    {
+      "id": "M3.2",
+      "project": "M",
+      "label": "ENGAGE AF–TIMI 48",
+      "flags": [
+        "review note"
+      ],
+      "corrections": [],
+      "detail": "Use the on-treatment rates for the noninferiority comparison. Do not substitute the separate intention-to-treat results.",
+      "hash": "e14a961e1726355e3a3268683dbbe6d4784613e908acdf6bf0881822a749d8b3",
+      "spotCheck": false
+    },
+    {
+      "id": "M3.4",
+      "project": "M",
+      "label": "ELDERCARE-AF",
+      "flags": [
+        "review note"
+      ],
+      "corrections": [],
+      "detail": "The original abstract gives annual rates 2.3% and 6.7%, HR 0.34.",
+      "hash": "1fa4ffd8a0a3b3ee4208ab9aa81d604cce4cb9f9d02af62d89d7b8a134bf1356",
+      "spotCheck": false
+    },
+    {
+      "id": "M4.4",
+      "project": "M",
+      "label": "SOLOIST-WHF",
+      "flags": [
+        "review note"
+      ],
+      "corrections": [],
+      "detail": "The primary comparison counts repeat events. Restore 51.0 vs 76.3 events per 100 patient-years from the abstract.",
+      "hash": "229f5f415ab5856adce2f40b5da33534d2c9387246c1aa8dcbba1bdbc11eed53",
+      "spotCheck": false
+    },
+    {
+      "id": "M5.2",
+      "project": "M",
+      "label": "COURAGE",
+      "flags": [],
+      "corrections": [],
+      "detail": null,
+      "hash": "3189adfc4e2b5567a8804a2d61c3809ed5d91cc2cd1039f84183682f18516579",
+      "spotCheck": true
+    },
+    {
+      "id": "R2.2",
+      "project": "R",
+      "label": "HELIOS-A",
+      "flags": [
+        "review note"
+      ],
+      "corrections": [],
+      "detail": "External placebo 77 from APOLLO must stay with the earlier group. Workbench lacked the numeric effect. The direct row uses a separate published analysis for the estimate.",
+      "hash": "63799f495d01bd3ab460b4839f973eb64b1d8ef21ddb8614c359f89a891d87ff",
+      "spotCheck": false
+    },
+    {
+      "id": "R2.4",
+      "project": "R",
+      "label": "HELIOS-B",
+      "flags": [],
+      "corrections": [],
+      "detail": null,
+      "hash": "128ccb621a0aea1f10c905f61401151fd1a903af8b4aaee06b50aa856a923914",
+      "spotCheck": true
+    },
+    {
+      "id": "R3.2",
+      "project": "R",
+      "label": "ATTRACT",
+      "flags": [
+        "value conflict",
+        "revised reference",
+        "review note"
+      ],
+      "corrections": [
+        {
+          "field": "n",
+          "from": 57,
+          "to": 60
+        }
+      ],
+      "detail": "The abstract reports 57 randomised. The full paper Results report 60 (36 and 24). Use 60 for allocation. Table data for GFR cover 34 and 18. Workbench correctly challenged the total but omitted the estimates.",
+      "hash": "124fe5f6afae418f10a4f8bf05985988eaefa1a74b958ae430ebc0d86b099dbe",
+      "spotCheck": false
+    },
+    {
+      "id": "R4.2",
+      "project": "R",
+      "label": "HOPE",
+      "flags": [
+        "review note"
+      ],
+      "corrections": [],
+      "detail": "Workbench omitted the numeric response comparison. Restore 51% vs 7% from the primary abstract. Historical research result only.",
+      "hash": "f4bc32dcad390672a115ef9a98523b070c171dfa40cdbc366165889853c1e5fa",
+      "spotCheck": false
+    },
+    {
+      "id": "R4.4",
+      "project": "R",
+      "label": "TWiTCH",
+      "flags": [
+        "value conflict",
+        "review note"
+      ],
+      "corrections": [],
+      "detail": "159 enrolled, 121 randomised. Both numbers appear in each extraction. Keep the direct randomised field and preserve the Workbench enrolment field separately.",
+      "hash": "4ce225dd016e992e94bb956c44bec132b5de215b29aea33e71afac4e783c675d",
+      "spotCheck": false
+    },
+    {
+      "id": "R5.2",
+      "project": "R",
+      "label": "APPLY-PNH and APPOINT-PNH",
+      "flags": [
+        "review note"
+      ],
+      "corrections": [],
+      "detail": "One paper contains two trials. The scored N is the first study only. Distinguish 97 randomised from 40 separately enrolled and 33 evaluable in APPOINT.",
+      "hash": "f5398300660c42e04aa50d1ec4b76b2ef20672c23e25867c63fede5ecb9e40bf",
+      "spotCheck": false
+    },
+    {
+      "id": "A1.2",
+      "project": "A",
+      "label": "Adcirca",
+      "flags": [
+        "review note"
+      ],
+      "corrections": [],
+      "detail": "Use the 2009 PAH decision. The 2008 original authorisation concerned erectile dysfunction under Tadalafil Lilly. Both dates appear in Workbench.",
+      "hash": "03fa44d61fc35fc5da0f3b2318b5a79dead6bedb941e5f73713a6bf49f74bb00",
+      "spotCheck": false
+    },
+    {
+      "id": "A3.1",
+      "project": "A",
+      "label": "Galafold",
+      "flags": [],
+      "corrections": [],
+      "detail": null,
+      "hash": "15383b142380d3d7690e74c5b1135f09287b9833b6675c794d0026122ea281f8",
+      "spotCheck": true
+    },
+    {
+      "id": "A3.4",
+      "project": "A",
+      "label": "Elelyso",
+      "flags": [
+        "source gap",
+        "review note"
+      ],
+      "corrections": [],
+      "detail": "An EU refusal does not supply an approval date.",
+      "hash": "c098671ff74f6a49066bbc6c4a2d03833745fdeb8e57da973b04625a444d27e2",
+      "spotCheck": false
+    },
+    {
+      "id": "A4.1",
+      "project": "A",
+      "label": "Adakveo",
+      "flags": [
+        "review note"
+      ],
+      "corrections": [],
+      "detail": "Retain the prior EU date. Commission revocation decision issued 2023-08-03.",
+      "hash": "0ddb9ae9a6a37f2d33d2efb7342dec1853b6b3676f2ad92c595de860698774ba",
+      "spotCheck": false
+    },
+    {
+      "id": "A4.2",
+      "project": "A",
+      "label": "Endari / xyndari",
+      "flags": [
+        "source gap",
+        "review note"
+      ],
+      "corrections": [],
+      "detail": "EU application withdrawn on 2019-09-18. Do not report that date as approval.",
+      "hash": "9aac56d90af1193465c92f60d0393371c62fa0e80b6cfa173cb6809f5a42b6de",
+      "spotCheck": false
+    },
+    {
+      "id": "A4.3",
+      "project": "A",
+      "label": "Zynquista",
+      "flags": [
+        "source gap",
+        "review note"
+      ],
+      "corrections": [],
+      "detail": "US complete response for diabetes. Do not substitute a different brand. Preserve historical EU authorisation despite withdrawal.",
+      "hash": "181aea6fc9c11ba31df610afee9209857171db6311aa32d425fdc3e5e55a2629",
+      "spotCheck": false
+    }
+  ],
+  "distinctRecords": 60,
+  "exceptions": 16,
+  "spotChecks": 3,
+  "note": "Matching two fields cannot establish primary endpoint, effect measure, eligible population, chronology or source quality."
+}

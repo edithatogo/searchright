@@ -1,0 +1,88 @@
+{
+  "unit": "seconds",
+  "elapsed": 576.25,
+  "excludingWaits": 499.511,
+  "toolWait": 76.739,
+  "estimatedInterruption": 0,
+  "phases": {
+    "D": {
+      "wall": 56.161,
+      "active": 46.155,
+      "excluded": 10.006
+    },
+    "W": {
+      "wall": 115.926,
+      "active": 108.233,
+      "excluded": 7.693
+    },
+    "V": {
+      "wall": 61.881,
+      "active": 52.598,
+      "excluded": 9.283
+    },
+    "I": {
+      "wall": 304.702,
+      "active": 255.658,
+      "excluded": 49.044
+    },
+    "S": {
+      "wall": 37.58,
+      "active": 36.867,
+      "excluded": 0.713
+    },
+    "E": {
+      "wall": 0,
+      "active": 0,
+      "excluded": 0
+    }
+  },
+  "access": 14.368,
+  "briefAndSend": 76.169,
+  "controlChecks": 17.696,
+  "direct": 46.155,
+  "workbenchWithChecks": 160.831,
+  "substitutionNet": -114.676,
+  "ifMonitoringFree": -96.98,
+  "ifAllSetupFree": -6.443,
+  "chargingFullDirectVerification": -160.831,
+  "ifRecoveryCountedAsDirect": -114.676,
+  "added": 7,
+  "secondsPerAddition": 22.976,
+  "activeImplementation": 255.658,
+  "implementationDuringOneOrMore": [
+    73.089,
+    179.948
+  ],
+  "implementationDuringAllThree": [
+    73.089,
+    179.948
+  ],
+  "batchElapsedBracket": [
+    121.325,
+    305.831
+  ],
+  "observedFinishBrackets": [
+    {
+      "id": "M",
+      "sinceSubmission": [
+        121.325,
+        305.831
+      ]
+    },
+    {
+      "id": "R",
+      "sinceSubmission": [
+        121.303,
+        305.81
+      ]
+    },
+    {
+      "id": "A",
+      "sinceSubmission": [
+        121.208,
+        305.754
+      ]
+    }
+  ],
+  "interpretation": "Brackets use sampled UI indicators with continuous busy status assumed between samples. An extension prompt restarts the inner interval. Server activity and exact response timestamps were not measured. Active time is a phase-based proxy. Equal slot counts do not imply equal research value."
+}

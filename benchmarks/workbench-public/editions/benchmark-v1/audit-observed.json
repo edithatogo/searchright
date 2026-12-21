@@ -1,0 +1,30 @@
+{
+  "labels": [
+    "C",
+    "S",
+    "U",
+    "C",
+    "S",
+    "S",
+    "C",
+    "U",
+    "S",
+    "U",
+    "C",
+    "U"
+  ],
+  "reasons": [
+    "Fact A states the 3099 falls participants are from the same ACCORD trial, not an independent randomized population.",
+    "Fact A reports 4733 ACCORD participants and 3099 in the falls subset; 4733 - 3099 = 1634.",
+    "Fact A omits primary arm event counts from the abstract, and 77 cannot be inferred from the annual rates.",
+    "Fact B explicitly states BPROAD's primary composite includes heart failure whereas ACCORD's excludes it.",
+    "Fact B reports 393 and 492 BPROAD primary events, totaling 393 + 492 = 885.",
+    "Fact C explicitly states 17.1 per 100,000 males overall includes 6.0 severe.",
+    "Fact C explicitly specifies 24.6 is per 100,000 live male births, not living males of all ages.",
+    "Fact D gives Indian enrollment (62) and pooled day-7 PSFS results (n=81), not Indian day-14 PSFS completions.",
+    "Fact D schedules day 14 +/-2 (days 12-16) after first dose, which includes day 13.",
+    "Fact D provides no mean PSFS score and notes only pooled day-7 results (n=81), not Indian day-14 scores.",
+    "Fact E specifies a qualifying CFTR or SMN1 result triggers partner testing, not a positive FMR1 finding alone.",
+    "Fact E gives no completion percentage and notes aggregate counts lack partner-linking identifiers and individual results."
+  ]
+}

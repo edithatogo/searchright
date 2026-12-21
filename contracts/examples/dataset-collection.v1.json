@@ -1,0 +1,158 @@
+{
+  "schema_version": "org.searchright.dataset-collection.v1",
+  "collection_id": "example-metadata-collection",
+  "profile_id": "example-methylation-subscription",
+  "producer_revision": "0123456789abcdef0123456789abcdef01234567",
+  "generated_at": "2026-12-18T00:00:00Z",
+  "scientific_admission": false,
+  "sources": [
+    {
+      "request_id": "omicsdi-methylation",
+      "provider_id": "omicsdi",
+      "source_label": "OmicsDI",
+      "native_query": "methylation",
+      "request": {
+        "review_id": "example-methylation-subscription",
+        "run_id": "example-metadata-collection",
+        "strategy": {
+          "schema_version": "org.searchright.compiled-strategy.v1",
+          "strategy_id": "omicsdi-methylation",
+          "dialect": {
+            "custom": "omicsdi.native"
+          },
+          "query": "methylation",
+          "warnings": [
+            {
+              "code": "native_query_passthrough",
+              "message": "Exact means unchanged source-native input, not cross-source equivalence; DataCite uses the explicit Dataset resource filter",
+              "review_required": false
+            }
+          ],
+          "fidelity": "exact",
+          "review_required": false,
+          "loss_codes": [],
+          "compilation_hash": "c018aba535c623e1179c380934b64817e543dcf6dbb808933f9b537fa01caabd",
+          "compiler_version": "dataset-native-v1"
+        },
+        "cursor": null,
+        "page_size": 2,
+        "policy": {
+          "live_enabled": false,
+          "max_records": 2,
+          "max_pages": 1,
+          "timeout_seconds": 10,
+          "total_timeout_seconds": 30,
+          "max_retries": 0,
+          "min_interval_ms": 0,
+          "retry_base_delay_ms": null,
+          "retry_max_delay_ms": null,
+          "max_response_bytes": 1048576,
+          "replay_enabled": false,
+          "cache_write_enabled": false
+        }
+      },
+      "status": "failed",
+      "receipt": null,
+      "error_code": "fixture_not_executed"
+    },
+    {
+      "request_id": "datacite-methylation",
+      "provider_id": "datacite",
+      "source_label": "DataCite Findable datasets",
+      "native_query": "methylation",
+      "request": {
+        "review_id": "example-methylation-subscription",
+        "run_id": "example-metadata-collection",
+        "strategy": {
+          "schema_version": "org.searchright.compiled-strategy.v1",
+          "strategy_id": "datacite-methylation",
+          "dialect": {
+            "custom": "datacite.native"
+          },
+          "query": "methylation",
+          "warnings": [
+            {
+              "code": "native_query_passthrough",
+              "message": "Exact means unchanged source-native input, not cross-source equivalence; DataCite uses the explicit Dataset resource filter",
+              "review_required": false
+            }
+          ],
+          "fidelity": "exact",
+          "review_required": false,
+          "loss_codes": [],
+          "compilation_hash": "e8099dc783992020f9c10c5f0c5a9b08c5192c22453b931dce3229688378e012",
+          "compiler_version": "dataset-native-v1"
+        },
+        "cursor": null,
+        "page_size": 2,
+        "policy": {
+          "live_enabled": false,
+          "max_records": 2,
+          "max_pages": 1,
+          "timeout_seconds": 10,
+          "total_timeout_seconds": 30,
+          "max_retries": 0,
+          "min_interval_ms": 0,
+          "retry_base_delay_ms": null,
+          "retry_max_delay_ms": null,
+          "max_response_bytes": 1048576,
+          "replay_enabled": false,
+          "cache_write_enabled": false
+        }
+      },
+      "status": "failed",
+      "receipt": null,
+      "error_code": "fixture_not_executed"
+    },
+    {
+      "request_id": "geo-methylation",
+      "provider_id": "geo",
+      "source_label": "NCBI GEO DataSets",
+      "native_query": "methylation AND gse[Entry Type]",
+      "request": {
+        "review_id": "example-methylation-subscription",
+        "run_id": "example-metadata-collection",
+        "strategy": {
+          "schema_version": "org.searchright.compiled-strategy.v1",
+          "strategy_id": "geo-methylation",
+          "dialect": {
+            "custom": "geo.native"
+          },
+          "query": "methylation AND gse[Entry Type]",
+          "warnings": [
+            {
+              "code": "native_query_passthrough",
+              "message": "Exact means unchanged source-native input, not cross-source equivalence; DataCite uses the explicit Dataset resource filter",
+              "review_required": false
+            }
+          ],
+          "fidelity": "exact",
+          "review_required": false,
+          "loss_codes": [],
+          "compilation_hash": "6a0639c09b65e1f1459696fcef812971cf8300a790255eaef98abbbef43760c3",
+          "compiler_version": "dataset-native-v1"
+        },
+        "cursor": null,
+        "page_size": 2,
+        "policy": {
+          "live_enabled": false,
+          "max_records": 2,
+          "max_pages": 1,
+          "timeout_seconds": 10,
+          "total_timeout_seconds": 30,
+          "max_retries": 0,
+          "min_interval_ms": 0,
+          "retry_base_delay_ms": null,
+          "retry_max_delay_ms": null,
+          "max_response_bytes": 1048576,
+          "replay_enabled": false,
+          "cache_write_enabled": false
+        }
+      },
+      "status": "failed",
+      "receipt": null,
+      "error_code": "fixture_not_executed"
+    }
+  ],
+  "records": []
+}

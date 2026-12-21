@@ -1,0 +1,17 @@
+{
+  "parent": 24,
+  "sets": [
+    {
+      "label": "R6-1 pivotal efficacy",
+      "n": 23
+    },
+    {
+      "label": "R6-5 matched motor analysis",
+      "n": 17
+    },
+    {
+      "label": "R6-2 extension completers",
+      "n": 17
+    }
+  ]
+}

@@ -1,0 +1,65 @@
+{
+  "comparisons": [
+    {
+      "id": "APOLLO",
+      "outcome": "Neuropathy impairment",
+      "left": "APOLLO patisiran",
+      "right": "APOLLO placebo",
+      "external": false,
+      "sourceStudies": [
+        "legacy/pairs:11"
+      ],
+      "sizes": [
+        148,
+        77
+      ]
+    },
+    {
+      "id": "HELIOS-A",
+      "outcome": "Neuropathy impairment",
+      "left": "HELIOS-A vutrisiran",
+      "right": "APOLLO placebo",
+      "external": true,
+      "sourceStudies": [
+        "current/R2.2",
+        "legacy/pairs:11"
+      ],
+      "sizes": [
+        122,
+        77
+      ]
+    }
+  ],
+  "repeated": [
+    {
+      "id": "APOLLO placebo",
+      "n": 77,
+      "study": "legacy/pairs:11",
+      "basis": "randomised",
+      "uses": [
+        "APOLLO",
+        "HELIOS-A"
+      ]
+    }
+  ],
+  "appearances": 424,
+  "countedOnce": 347,
+  "excess": 77,
+  "outside": [
+    {
+      "id": "HELIOS-A patisiran",
+      "n": 42,
+      "study": "current/R2.2",
+      "basis": "enrolled and randomised"
+    }
+  ],
+  "note": "Counts are arm memberships in the supplied comparisons. They may include repeated people. An external control does not become a concurrently randomised arm.",
+  "links": [
+    [
+      "current/R2.2",
+      "legacy/pairs:11",
+      "external comparator in HELIOS-A",
+      "group"
+    ]
+  ]
+}

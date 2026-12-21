@@ -1,0 +1,115 @@
+{
+  "projects": [
+    {
+      "project": "atlas",
+      "records": 16
+    },
+    {
+      "project": "methods",
+      "records": 57
+    },
+    {
+      "project": "rare",
+      "records": 20
+    }
+  ],
+  "editions": [
+    {
+      "input": "cohorts",
+      "packet": "Workbench-scale-test",
+      "row_count": 12,
+      "sha256": "acf721a4cb9054ed00c237aa94b8b4cd31ef4c9a67043faf67aef416d4ed4e08"
+    },
+    {
+      "input": "decisions",
+      "packet": "Workbench-parallel-research",
+      "row_count": 4,
+      "sha256": "8ab81b9aa8f2cc65a890d6b4cdf1e47cbf33f26b42637d877b8686d127a4b076"
+    },
+    {
+      "input": "families",
+      "packet": "Workbench-parallel-research",
+      "row_count": 6,
+      "sha256": "1a4a546713d2a74493e5c5ebbe41f6eea51ffef1ccb11165d314cb91fb64a58c"
+    },
+    {
+      "input": "mld",
+      "packet": "Workbench-parallel-research",
+      "row_count": 2,
+      "sha256": "e645da41b4c93fba4eef1c427d15aae3c9cb3ac34faeaa85258378c04bbbf88e"
+    },
+    {
+      "input": "pairs",
+      "packet": "Workbench-scale-test",
+      "row_count": 36,
+      "sha256": "fb6d41d90907d3bfe72996f8253b1af2ff98a70bbec18cc6d8bf7c8c63e0524c"
+    },
+    {
+      "input": "products",
+      "packet": "Workbench-scale-test",
+      "row_count": 12,
+      "sha256": "cb69246c55de83e2360e5435b50579b09bc7c2605dfcbf56b541e6978e1da6d8"
+    },
+    {
+      "input": "renal",
+      "packet": "Workbench-parallel-research",
+      "row_count": 3,
+      "sha256": "0f0fa4d220052a5d2cb33dd7c06ad61baf23c8504ef0a4127e4299013b2831ce"
+    },
+    {
+      "input": "sma",
+      "packet": "Workbench-parallel-research",
+      "row_count": 6,
+      "sha256": "d3f72e7d4f66286a3229f6de0981c81e2f47eeede0e7f79b1bbacba591cf7fc8"
+    },
+    {
+      "input": "trials",
+      "packet": "Workbench-scale-test",
+      "row_count": 12,
+      "sha256": "8424f0e0358e2e0f8ae20127ef2a89a810c2d16f8eb36e4a4b6ab808394f9a83"
+    }
+  ],
+  "citations": {
+    "total": 125,
+    "distinct_urls": 123
+  },
+  "review": [
+    {
+      "concern": "approximate denominator",
+      "records": 3
+    },
+    {
+      "concern": "date qualification",
+      "records": 2
+    },
+    {
+      "concern": "historical change",
+      "records": 2
+    },
+    {
+      "concern": "incomplete structured estimate",
+      "records": 40
+    },
+    {
+      "concern": "incorrect denominator risk",
+      "records": 6
+    },
+    {
+      "concern": "missing numerator",
+      "records": 3
+    },
+    {
+      "concern": "missing participant total",
+      "records": 3
+    },
+    {
+      "concern": "possible double counting",
+      "records": 15
+    },
+    {
+      "concern": "unresolved source discrepancy",
+      "records": 2
+    }
+  ],
+  "integrity": "ok"
+}

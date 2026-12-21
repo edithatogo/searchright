@@ -1,0 +1,127 @@
+// SPDX-License-Identifier: Apache-2.0
+import {test} from 'node:test'
+import assert from 'node:assert/strict'
+import {spawnSync} from 'node:child_process'
+import {mkdtempSync,rmSync,writeFileSync,appendFileSync,readFileSync,readdirSync,symlinkSync} from 'node:fs'
+import {tmpdir} from 'node:os'
+import {join} from 'node:path'
+import {fileURLToPath} from 'node:url'
+import {checkRelease,publish,trainingPack,studentFiles} from '../lib/workspace.mjs'
+import {json} from '../lib/core.mjs'
+const absolute=s=>fileURLToPath(new URL('../'+s,import.meta.url))
+const cli=absolute('bin/evidence.mjs')
+function invoke(args,expected=0,cwd=tmpdir()){
+ const x=spawnSync(process.execPath,[cli,...args],{encoding:'utf8',cwd})
+ assert.equal(x.status,expected,x.stderr)
+ if(expected){assert.equal(x.stdout,'');return x.stderr}
+ return JSON.parse(x.stdout)
+}
+function scratch(t){
+ const dir=mkdtempSync(join(tmpdir(),'review-check-'))
+ t.after(()=>rmSync(dir,{recursive:true,force:true}))
+ return name=>join(dir,name)
+}
+
+test('demo and historical source lookup work from another directory',()=>{
+ const x=invoke(['demo'])
+ assert.equal(x.earlierEvidence.groups,198)
+ assert.equal(x.teachingExample[0].admissionsOrDeath,.3)
+ const [r]=invoke(['search','HELIOS-A'])
+ assert.equal(r.id,'current/R2.2')
+ assert.ok(invoke(['lookup',r.links[0]]).ids.includes(r.id))
+ assert.equal(invoke(['show','A1']).id,'A1')
+ assert.equal(invoke(['trace','prior/M2.1','prior/M2.2']).path.length,2)
+ assert.equal(invoke(['policies']).length,4)
+ assert.equal(invoke(['partition','4']).splits.length,4)
+})
+test('standalone examples and witness verification',t=>{
+ const f=scratch(t)
+ const file=absolute('examples/sma-treated.json')
+ const answer=invoke(['bounds',file])
+ assert.equal(answer.status,'exact')
+ writeFileSync(f('w.json'),JSON.stringify(answer.max.incumbent))
+ assert.equal(invoke(['witness',file,f('w.json')]).feasible,true)
+ assert.equal(invoke(['matrix',absolute('examples/mitral.json')]).comparisons.length,10)
+ assert.equal(invoke(['timeline',absolute('examples/ohpc.json'),'2025-12-31']).length,2)
+ assert.equal(invoke(['historical','SIMPLIFY']).result.repeats[0],253)
+ assert.equal(invoke(['sensitivity',file]).omissions[0].change.extraAbove,13)
+ assert.equal(invoke(['compare','M1.1#1','M1.2#1']).decision,'resolve gaps')
+})
+test('export, replay, paired checks and immutable restarts',t=>{
+ const f=scratch(t)
+ const delivery=invoke(['student',f('student')])
+ const reviewer=invoke(['reviewer',f('reviewer')])
+ assert.equal(delivery.files,2)
+ assert.equal(reviewer.files,5)
+ assert.deepEqual(invoke(['check',f('student')]),delivery)
+ assert.deepEqual(readdirSync(f('student')).sort(),['SHA256SUMS','answers.json','questions.json'])
+ const original=readFileSync(f('student/answers.json'),'utf8')
+ assert.match(invoke(['student',f('student')],1),/EEXIST/)
+ assert.equal(readFileSync(f('student/answers.json'),'utf8'),original)
+ const a=f('student/answers.json')
+ const blank=invoke(['score','bundled',a])
+ const b=invoke(['score',f('reviewer/input.json'),a])
+ assert.deepEqual(blank,b)
+ assert.equal(invoke(['paired','bundled',a,a]).grounded.groupChange,0)
+ assert.equal(json(f('reviewer/fingerprints.json')).packet,blank.fingerprint)
+ appendFileSync(a,' ')
+ assert.match(invoke(['check',f('student')],1),/digest/)
+})
+test('atomic publication checks refuse extras, links and malformed names',t=>{
+ const f=scratch(t)
+ const files=studentFiles(trainingPack().model)
+ assert.throws(()=>publish(f('bad'),{'../other':'no'}))
+ publish(f('normal'),files)
+ writeFileSync(f('normal/other'),'unlisted')
+ assert.throws(()=>checkRelease(f('normal')),/Unexpected file/)
+ publish(f('also'),files)
+ symlinkSync(f('normal/other'),f('also/extra'))
+ assert.throws(()=>checkRelease(f('also')),/ordinary files/)
+})
+test('invalid argument counts and unqualified data fail with empty standard output',()=>{
+ assert.match(invoke(['show','../secret'],1),/Choose a case/)
+ assert.match(invoke(['reviewer'],1),/Usage/)
+ assert.match(invoke(['--bogus'],1),/Unknown command/)
+ assert.match(invoke(['compare','x','y'],1),/Choose two/)
+ assert.match(invoke(['partition','two'],1),/Invalid fold/)
+})
+test('repeatable offline reanalysis via the CLI, including nested endpoint constraints',t=>{
+ const f=scratch(t)
+ const data=name=>absolute('examples/'+name+'.json')
+ const input=data('denominators')
+ assert.equal(invoke(['denominators',input]).counts.complete,3)
+ const a=invoke(['denominators',input,f('audit')])
+ assert.deepEqual(a,invoke(['validateTraining']).audit)
+ assert.equal(invoke(['rounding',data('rounding')]).assigned.count,0)
+ assert.equal(invoke(['transport',data('transport')]).coverage,.75)
+ assert.equal(invoke(['tipping',data('tipping')]).scenarios[0].firstPositive,8)
+ const {treatment,control}=json(data('tipping'))
+ writeFileSync(f('arms.json'),JSON.stringify({treatment,control}))
+ assert.equal(invoke(['binary',f('arms.json')]).direction,'undetermined')
+ assert.equal(invoke(['events',data('events')]).A.n,100)
+ assert.equal(invoke(['events']).B.n,100)
+ const saved=invoke(['exercise',f('exercise.html')])
+ assert.equal(saved.sha256,invoke(['validateTraining']).exercise)
+ assert.match(invoke(['exercise',f('exercise.html')],1),/EEXIST/)
+})
+test('historical action gaps and a later information set are separate operations',t=>{
+ const f=scratch(t)
+ assert.equal(invoke(['dates']).rows.length,56)
+ writeFileSync(f('dates.json'),JSON.stringify({us:['2020-01-01','2020-01-06'],eu:['2020-01-02']}))
+ const x=invoke(['alternatives',f('dates.json')])
+ assert.deepEqual(x.range,[-4,1])
+ assert.equal(x.status,'direction sensitive')
+ const acts=absolute('examples/ohpc.json')
+ const early=invoke(['timeline',acts,'2023-04-06'])
+ const late=invoke(['timeline',acts,'2023-04-06','2025-12-31'])
+ assert.ok(early.every(x=>x.conclusion==='unobserved'))
+ assert.ok(late.some(x=>x.conclusion==='withdrawn'))
+})
+test('a self-comparison is not a second estimate and missing input is an error',()=>{
+ assert.match(invoke(['compare','M1.1#1','M1.1#1'],1),/two different/)
+ assert.match(invoke(['compare','M1.1#1','no-such-key'],1),/two different/)
+ assert.match(invoke(['compare','M1.1#1'],1),/Usage/)
+ const r=invoke(['profiles'])
+ assert.ok(r.some(s=>s.id==='M1.1#1'))
+ assert.equal(invoke(['compare','M1.1#1','M1.2#1']).decision,'resolve gaps')
+})
