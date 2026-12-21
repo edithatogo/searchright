@@ -1,0 +1,589 @@
+{
+  "date": "2026-12-18",
+  "phases": [
+    [
+      "03:46:41.000",
+      "W",
+      "Access qualification, prior test and CLI check",
+      4.3
+    ],
+    [
+      "03:47:16.288",
+      "W",
+      "Check internal browser access",
+      7.9
+    ],
+    [
+      "03:48:39.419",
+      "S",
+      "Prespecify identical research outputs and measurement",
+      0.12
+    ],
+    [
+      "03:49:17.134",
+      "I",
+      "Define public case inputs, provenance and source identity",
+      0.857
+    ],
+    [
+      "03:50:48.808",
+      "I",
+      "Define estimand dimensions, treatment deviations and outcome compatibility",
+      0.917
+    ],
+    [
+      "03:52:17.300",
+      "I",
+      "Build synthetic cohort illustration for competing events and recurrent admissions",
+      3.005
+    ],
+    [
+      "03:53:21.303",
+      "W",
+      "Status checkpoint for first investigations",
+      2.6
+    ],
+    [
+      "03:54:07.219",
+      "I",
+      "Implement exact bounds for report overlap with constructive witnesses",
+      0.195
+    ],
+    [
+      "03:54:40.946",
+      "X",
+      "Interrupted session",
+      0
+    ],
+    [
+      "03:59:57.000",
+      "E",
+      "Recover phase log and verify local files",
+      0.1
+    ],
+    [
+      "04:00:21.706",
+      "W",
+      "Observe generation after interruption",
+      5.225
+    ],
+    [
+      "04:01:27.747",
+      "I",
+      "Cohort solver, deterministic witness and infeasibility checks",
+      0.8560000000000001
+    ],
+    [
+      "04:02:30.466",
+      "W",
+      "Check internal browser reconnection",
+      0.174
+    ],
+    [
+      "04:02:37.289",
+      "I",
+      "Independent brute-force checks for cohort arithmetic and exclusion sensitivity",
+      0.269
+    ],
+    [
+      "04:03:19.285",
+      "W",
+      "Qualify exact in-app connection to project list",
+      0.17
+    ],
+    [
+      "04:03:29.727",
+      "I",
+      "Diagnose binding assumptions and identify the smallest contradictory set",
+      0.389
+    ],
+    [
+      "04:04:15.759",
+      "I",
+      "Build jurisdiction and evidence-date aware regulatory timelines",
+      0.702
+    ],
+    [
+      "04:05:29.224",
+      "W",
+      "Recheck internal connection before the public comparator",
+      2.4
+    ],
+    [
+      "04:05:53.134",
+      "D",
+      "M1 direct assessment of recurrent event endpoints and effect modification",
+      10.165000000000001
+    ],
+    [
+      "04:07:07.190",
+      "D",
+      "R1 public infantile SMA cohort and control linkage",
+      8.604
+    ],
+    [
+      "04:08:03.203",
+      "D",
+      "A1 regulatory timing and trial contrast using original records",
+      116.252
+    ],
+    [
+      "04:10:58.477",
+      "W",
+      "Restore internal browser using current task panel",
+      13.566
+    ],
+    [
+      "04:12:26.517",
+      "I",
+      "Link previous decisions to new action ledger and test date reconciliation",
+      379.474
+    ],
+    [
+      "04:19:20.818",
+      "W",
+      "Check resumed connection and new round status",
+      2.12
+    ],
+    [
+      "04:19:42.551",
+      "I",
+      "Compile and exercise curated model inputs for replication",
+      0.5529999999999999
+    ],
+    [
+      "04:20:43.570",
+      "W",
+      "Check remaining generation as implementation continues",
+      8.56
+    ],
+    [
+      "04:21:21.568",
+      "I",
+      "Construct a reproducible dependency graph and group-level benchmark splits",
+      0.672
+    ],
+    [
+      "04:23:02.173",
+      "W",
+      "Check for next research capacity",
+      0.231
+    ],
+    [
+      "04:23:12.100",
+      "I",
+      "Implement answer-blind question packets and missingness-aware scoring",
+      0.5
+    ],
+    [
+      "04:24:56.983",
+      "W",
+      "Check capacity for final round",
+      0.237
+    ],
+    [
+      "04:25:07.409",
+      "I",
+      "Implement paired reviewer evaluation across connected source groups",
+      0.382
+    ],
+    [
+      "04:25:59.561",
+      "I",
+      "Develop command-line evidence review, local export and validation workflow",
+      0.032
+    ],
+    [
+      "04:26:02.742",
+      "W",
+      "Check before dispatching final questions",
+      23.66
+    ],
+    [
+      "04:26:57.693",
+      "I",
+      "Package reusable offline review commands, output schemas and tests",
+      7.343
+    ],
+    [
+      "04:28:47.227",
+      "W",
+      "Record continuing intervals and check thread controls",
+      6.596
+    ],
+    [
+      "04:29:17.007",
+      "I",
+      "Build indexed evidence database with source links and deterministic verification",
+      0.669
+    ],
+    [
+      "04:30:47.943",
+      "W",
+      "Measure overlapping service intervals near last wave",
+      10.1
+    ],
+    [
+      "04:31:05.756",
+      "I",
+      "Expose index operations and prove recovery and tamper detection",
+      1.142
+    ],
+    [
+      "04:31:43.711",
+      "I",
+      "Add a self-contained interactive benchmark and visual review of research limitations",
+      1.0270000000000001
+    ],
+    [
+      "04:34:26.508",
+      "W",
+      "Check new answer state before local browser testing",
+      0.44
+    ],
+    [
+      "04:34:38.465",
+      "I",
+      "Render and test local exercise in internal browser, desktop and mobile",
+      18.712000000000003
+    ],
+    [
+      "04:36:23.846",
+      "W",
+      "Refresh final running states and duration bounds",
+      7.54
+    ],
+    [
+      "04:37:12.118",
+      "I",
+      "Test answer-key isolation, portability and browser response replay",
+      0.5960000000000001
+    ],
+    [
+      "04:37:41.890",
+      "I",
+      "Develop missing-outcome tipping points and population transport sensitivity",
+      3.024
+    ],
+    [
+      "04:38:33.359",
+      "S",
+      "Joint follow-up prompted by the implementation on recorded allocation versus evaluable denominators",
+      2.397
+    ],
+    [
+      "04:38:43.340",
+      "I",
+      "Integrate exact event denominators and expose reanalysis scenarios",
+      110.622
+    ],
+    [
+      "04:40:42.392",
+      "W",
+      "Check fourth round without reading answers",
+      0.279
+    ],
+    [
+      "04:40:54.680",
+      "I",
+      "Implement event count diagnostics, transport and robustness checks",
+      1.8130000000000002
+    ],
+    [
+      "04:43:03.679",
+      "I",
+      "Extend source index with denominator audits and build traceable evidence review exports",
+      1.355
+    ],
+    [
+      "04:43:44.312",
+      "W",
+      "Check fourth-wave stop controls during review interface development",
+      0.231
+    ],
+    [
+      "04:43:59.899",
+      "I",
+      "Implement local public evidence browser and readable source comparisons",
+      0.513
+    ],
+    [
+      "04:45:23.182",
+      "W",
+      "Check remaining fourth-wave controls before packaging the implementation",
+      0.215
+    ],
+    [
+      "04:45:34.136",
+      "I",
+      "Verify complete editions against source, student, reviewer, native comparison and database inputs",
+      5.369
+    ],
+    [
+      "04:47:28.242",
+      "I",
+      "Document CLI inspection, first use, immutable releases, sensitivity and evidence boundaries",
+      0.261
+    ],
+    [
+      "04:47:34.453",
+      "W",
+      "Check outstanding fourth round status near implementation milestone",
+      0.265
+    ],
+    [
+      "04:47:42.337",
+      "I",
+      "Qualify complete release commands and correct ambiguous usage and output names",
+      9.915
+    ],
+    [
+      "04:48:23.578",
+      "D",
+      "M2 direct analysis of stroke prevention versus screening policy",
+      4.474
+    ],
+    [
+      "04:48:50.777",
+      "D",
+      "R2 direct reconstruction of Pompe treated, extension and historical cohorts",
+      7.346000000000001
+    ],
+    [
+      "04:49:34.912",
+      "D",
+      "A2 direct reconstruction of Adakveo regulatory history",
+      4.469
+    ],
+    [
+      "04:50:02.155",
+      "D",
+      "M3 direct comparison of glucose trials and post-trial legacy effects",
+      10.616000000000001
+    ],
+    [
+      "04:50:45.504",
+      "D",
+      "R3 direct reconstruction of Duchenne trial history and external controls",
+      4.7
+    ],
+    [
+      "04:51:10.269",
+      "D",
+      "A3 direct reconstruction of indication-level bevacizumab actions",
+      6.8020000000000005
+    ],
+    [
+      "04:51:45.568",
+      "W",
+      "Confirm completion bounds for two long-running threads",
+      0.428
+    ],
+    [
+      "04:51:57.218",
+      "D",
+      "M4 direct assessment of ablation trial transport",
+      6.592
+    ],
+    [
+      "04:52:24.327",
+      "D",
+      "R4 direct reconstruction of presymptomatic SMA trials",
+      10.202000000000002
+    ],
+    [
+      "04:53:03.648",
+      "D",
+      "A4 direct separation of Oxbryta safety signals and regulatory effects",
+      9.382000000000001
+    ],
+    [
+      "04:53:44.789",
+      "V",
+      "Collect saved Workbench dispositions, read critical claims and compare all twelve paired cases",
+      1.881
+    ],
+    [
+      "04:54:53.436",
+      "V",
+      "Resolve disputed endpoints, denominators and extra claims against public records",
+      13.098999999999998
+    ],
+    [
+      "04:56:17.077",
+      "V",
+      "Review incremental European records and adjudicate quantitative and legal findings",
+      4.381
+    ],
+    [
+      "04:56:49.072",
+      "V",
+      "Record manual review, material fixes, source leads and remaining holds",
+      3.0279999999999996
+    ],
+    [
+      "04:58:05.805",
+      "I",
+      "Link supplemental source checks to the comparison table and qualify final offline views",
+      2.4
+    ],
+    [
+      "04:58:44.574",
+      "V",
+      "Review the final rendered corrections and verify source links and totals in the local edition",
+      8.854
+    ],
+    [
+      "04:59:29.515",
+      "E",
+      "End of paired field test. Timing analysis, release checks and delivery follow.",
+      0
+    ]
+  ],
+  "jobs": [
+    {
+      "id": "M1",
+      "url": "https://workbench.invalid/science/workbench/projects/00000000-0000-4000-8000-000000000003/threads/00000000-0000-4000-8000-000000000024",
+      "sent": "03:48:27.339",
+      "initialGenerating": "03:48:33.602",
+      "extensionPrompt": "03:53:24.690",
+      "preliminarySeconds": 80,
+      "continued": "03:53:54.682",
+      "live": "03:53:55.115",
+      "last": "03:53:59.943",
+      "done": "04:19:33.879",
+      "displaySeconds": 883
+    },
+    {
+      "id": "R1",
+      "url": "https://workbench.invalid/science/workbench/projects/00000000-0000-4000-8000-000000000005/threads/00000000-0000-4000-8000-000000000028",
+      "sent": "03:48:27.342",
+      "initialGenerating": "03:48:33.602",
+      "extensionPrompt": "03:53:24.651",
+      "preliminarySeconds": 73,
+      "continued": "03:53:54.624",
+      "live": "03:53:55.039",
+      "last": "03:53:59.911",
+      "done": "04:19:33.833",
+      "displaySeconds": 862
+    },
+    {
+      "id": "A1",
+      "url": "https://workbench.invalid/science/workbench/projects/00000000-0000-4000-8000-000000000001/threads/00000000-0000-4000-8000-000000000020",
+      "sent": "03:48:27.342",
+      "initialGenerating": "03:48:33.602",
+      "extensionPrompt": "03:53:24.650",
+      "preliminarySeconds": 82,
+      "continued": "03:53:54.642",
+      "live": "03:53:55.039",
+      "last": "03:53:59.911",
+      "done": "04:19:33.834",
+      "displaySeconds": 1329
+    },
+    {
+      "id": "M2",
+      "url": "https://workbench.invalid/science/workbench/projects/00000000-0000-4000-8000-000000000003/threads/00000000-0000-4000-8000-000000000025",
+      "sent": "04:12:16.061",
+      "live": "04:12:16.359",
+      "last": "04:34:29.705",
+      "done": "04:36:29.628"
+    },
+    {
+      "id": "R2",
+      "url": "https://workbench.invalid/science/workbench/projects/00000000-0000-4000-8000-000000000005/threads/00000000-0000-4000-8000-000000000029",
+      "sent": "04:12:16.045",
+      "live": "04:12:16.348",
+      "last": "04:29:03.984",
+      "done": "04:31:00.844"
+    },
+    {
+      "id": "A2",
+      "url": "https://workbench.invalid/science/workbench/projects/00000000-0000-4000-8000-000000000001/threads/00000000-0000-4000-8000-000000000021",
+      "sent": "04:12:16.071",
+      "live": "04:12:16.363",
+      "last": "04:31:00.846",
+      "done": "04:34:29.601"
+    },
+    {
+      "id": "M3",
+      "url": "https://workbench.invalid/science/workbench/projects/00000000-0000-4000-8000-000000000003/threads/00000000-0000-4000-8000-000000000026",
+      "sent": "04:26:49.499",
+      "live": "04:26:49.796",
+      "last": "04:34:29.735",
+      "done": "04:36:29.632"
+    },
+    {
+      "id": "R3",
+      "url": "https://workbench.invalid/science/workbench/projects/00000000-0000-4000-8000-000000000005/threads/00000000-0000-4000-8000-000000000030",
+      "sent": "04:26:49.479",
+      "live": "04:26:49.783",
+      "last": "04:31:00.816",
+      "done": "04:34:29.600"
+    },
+    {
+      "id": "A3",
+      "url": "https://workbench.invalid/science/workbench/projects/00000000-0000-4000-8000-000000000001/threads/00000000-0000-4000-8000-000000000022",
+      "sent": "04:26:49.465",
+      "live": "04:26:49.763",
+      "last": "04:31:00.804",
+      "done": "04:34:29.600"
+    },
+    {
+      "id": "M4",
+      "url": "https://workbench.invalid/science/workbench/projects/00000000-0000-4000-8000-000000000003/threads/00000000-0000-4000-8000-000000000027",
+      "sent": "04:37:03.137",
+      "live": "04:37:03.439",
+      "last": "04:51:48.632",
+      "done": "04:53:51.968"
+    },
+    {
+      "id": "R4",
+      "url": "https://workbench.invalid/science/workbench/projects/00000000-0000-4000-8000-000000000005/threads/00000000-0000-4000-8000-000000000031",
+      "sent": "04:37:03.117",
+      "live": "04:37:03.427",
+      "last": "04:54:40.748",
+      "done": "04:55:59.182"
+    },
+    {
+      "id": "A4",
+      "url": "https://workbench.invalid/science/workbench/projects/00000000-0000-4000-8000-000000000001/threads/00000000-0000-4000-8000-000000000023",
+      "sent": "04:37:03.145",
+      "live": "04:37:03.440",
+      "last": "04:40:48.512",
+      "done": "04:43:46.497"
+    }
+  ],
+  "gaps": [
+    [
+      "04:08:17.427",
+      "04:09:28.110",
+      "Pre-call gap between FDA search and regulator read, cause uncertain, omit entire span conservatively"
+    ],
+    [
+      "04:13:01.787",
+      "04:19:20.628",
+      "Long gap between the date audit and the test call. Exclude even though the workbench was generating."
+    ],
+    [
+      "04:38:43.340",
+      "04:40:33.962",
+      "Context recovery, exclude entire span from implementation"
+    ]
+  ],
+  "labels": {
+    "W": "Workbench operations",
+    "S": "Shared design and reference work",
+    "D": "Direct research",
+    "V": "Workbench review and corrections",
+    "I": "Local implementation",
+    "X": "Interruption",
+    "E": "Experiment-only work or end marker"
+  },
+  "notes": {
+    "clock": "UTC phase starts, label, task, seconds excluded from that interval. Terminal marker ends the field trial. Active time is an estimate of assistant effort using wall time net of measured tool waits and recorded gaps. Browser waits and some early timings are rounded or reconstructed. Gaps below are included in the interval exclusions.",
+    "order": "Direct files locked before substantive inspection. Outcome assessment is manual. Status and project controls were visible. Review could reuse knowledge gained during the direct route. Active work on timing analysis and packaging after this field trial is excluded.",
+    "jobs": "Times from public-only Workbench requests and rendered generation controls. Last means last observed running. Done means first recorded stop, not a service completion timestamp. For the initial three there was a separate request to proceed without the extension. Display labels are descriptive and are not used as timers.",
+    "boundary": "The last implementation phase added comparison-specific source links to the reusable software. Sensitivity charges it fully to assisted work. The final review includes rendered verification. Only verified decision-critical outputs count. No credit for extra length, independent implementation work, wait time or overlap.",
+    "subjects": "Fourth round extends the initial nine cases to ablation in heart failure, presymptomatic SMA and voxelotor safety and authorisation. Four threads per project."
+  }
+}

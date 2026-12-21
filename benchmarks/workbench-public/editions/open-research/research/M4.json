@@ -1,0 +1,44 @@
+{
+  "id": "M4",
+  "title": "Where would an ablation effect on survival be transportable?",
+  "decision": "Support a mortality signal in selected systolic or advanced heart failure populations. Withhold extrapolation to all atrial fibrillation, particularly preserved ejection fraction. The CABANA subgroup is nested. Device implantation, urgent transplant and heart failure events are different competing or composite components.",
+  "rival": "Control crossover dilutes assignment effects. Selective referral, devices, drug failure, early stopping and centre-specific access to transplantation may explain apparent effect heterogeneity. Symptom and ventricular improvement can coexist with uncertain mortality benefit.",
+  "test": "Use all-cause mortality by original assignment at common follow-up, counting deaths after advanced therapy. Standardise only within overlap in baseline ejection fraction, device and referral status. Predefine interactions, compare crossover-weighted sensitivity with assignment and require replication in unselected centres.",
+  "sources": [
+    {
+      "id": "M4-1",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/29385358/",
+      "kind": "trial",
+      "locator": "CASTLE-AF methods and results",
+      "finding": "Symptomatic, ejection fraction ≤35% and implanted defibrillator. Death or HF admission HR 0.62 (0.43–0.87). Mortality HR 0.53."
+    },
+    {
+      "id": "M4-2",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/30874766/",
+      "kind": "trial",
+      "locator": "CABANA ITT",
+      "finding": "Death, disabling stroke, serious bleeding or cardiac arrest HR 0.86 (0.65–1.15), mortality HR 0.85. 27.5% of drug arm received ablation."
+    },
+    {
+      "id": "M4-3",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/33554614/",
+      "kind": "analysis",
+      "locator": "CABANA heart failure subset",
+      "finding": "778, ejection fraction available for 571 and below 40% in only 9.3% of these. Mortality HR 0.57 (0.33–0.96)."
+    },
+    {
+      "id": "M4-4",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/35313733/",
+      "kind": "trial",
+      "locator": "RAFT-AF results",
+      "finding": "Rhythm vs rate strategy, death or HF event HR 0.71 (0.49–1.03)."
+    },
+    {
+      "id": "M4-5",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/37634135/",
+      "kind": "trial",
+      "locator": "CASTLE-HTx results",
+      "finding": "Transplant evaluation. Death, left ventricular assist device or urgent transplant HR 0.24. Death alone 6 vs 19, HR 0.29 (0.12–0.72)."
+    }
+  ]
+}

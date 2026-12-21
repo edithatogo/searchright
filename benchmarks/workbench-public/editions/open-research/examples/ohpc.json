@@ -1,0 +1,104 @@
+[
+  {
+    "id": "grant",
+    "type": "grant",
+    "date": "2011-02-03",
+    "known": "2023-05-15",
+    "scope": {
+      "jurisdiction": "US",
+      "product": "Makena NDA 021945",
+      "indication": "Prevention of recurrent preterm birth in indicated singleton pregnancies",
+      "authorityLevel": "federal"
+    },
+    "authority": "FDA",
+    "effective": "2011-02-03",
+    "url": "https://www.govinfo.gov/content/pkg/FR-2023-05-15/pdf/2023-10264.pdf",
+    "locator": "88 FR 30986–30987, Dates, Background and Table 1",
+    "note": "Original action as recounted in the notice. The notice knowledge date is deliberately conservative."
+  },
+  {
+    "id": "propose",
+    "type": "recommend",
+    "date": "2020-10-05",
+    "known": "2023-05-15",
+    "scope": {
+      "jurisdiction": "US",
+      "product": "Makena NDA 021945",
+      "indication": "Prevention of recurrent preterm birth in indicated singleton pregnancies",
+      "authorityLevel": "federal"
+    },
+    "authority": "CDER",
+    "effective": null,
+    "url": "https://www.govinfo.gov/content/pkg/FR-2023-05-15/pdf/2023-10264.pdf",
+    "locator": "88 FR 30986–30987, Dates, Background and Table 1",
+    "note": "Withdrawal proposal only."
+  },
+  {
+    "id": "withdraw",
+    "type": "withdraw",
+    "date": "2023-04-06",
+    "known": "2023-05-15",
+    "scope": {
+      "jurisdiction": "US",
+      "product": "Makena NDA 021945",
+      "indication": "Prevention of recurrent preterm birth in indicated singleton pregnancies",
+      "authorityLevel": "federal"
+    },
+    "authority": "FDA",
+    "effective": "2023-04-06",
+    "url": "https://www.govinfo.gov/content/pkg/FR-2023-05-15/pdf/2023-10264.pdf",
+    "locator": "88 FR 30986–30987, Dates, Background and Table 1",
+    "note": "Also covers eight ANDAs. This series is limited to the NDA."
+  },
+  {
+    "id": "review",
+    "type": "refer",
+    "date": "2023-05-12",
+    "known": "2024-06-28",
+    "scope": {
+      "jurisdiction": "EU",
+      "product": "17-OHPC medicines",
+      "indication": "Nationally authorised indications under the referral",
+      "authorityLevel": "coordination"
+    },
+    "authority": "EMA",
+    "effective": null,
+    "url": "https://www.ema.europa.eu/en/medicines/human/referrals/hydroxyprogesterone-caproate-containing-medicinal-products",
+    "locator": "Referral procedure dates, overview and more about the procedure",
+    "note": "Review opened."
+  },
+  {
+    "id": "recommend",
+    "type": "recommend",
+    "date": "2024-05-16",
+    "known": "2024-06-28",
+    "scope": {
+      "jurisdiction": "EU",
+      "product": "17-OHPC medicines",
+      "indication": "Nationally authorised indications under the referral",
+      "authorityLevel": "coordination"
+    },
+    "authority": "PRAC",
+    "effective": null,
+    "url": "https://www.ema.europa.eu/en/medicines/human/referrals/hydroxyprogesterone-caproate-containing-medicinal-products",
+    "locator": "Referral procedure dates, overview and more about the procedure",
+    "note": "Safety committee recommendation."
+  },
+  {
+    "id": "coordination",
+    "type": "coordination",
+    "date": "2024-06-26",
+    "known": "2024-06-28",
+    "scope": {
+      "jurisdiction": "EU",
+      "product": "17-OHPC medicines",
+      "indication": "Nationally authorised indications under the referral",
+      "authorityLevel": "coordination"
+    },
+    "authority": "CMDh",
+    "effective": null,
+    "url": "https://www.ema.europa.eu/en/medicines/human/referrals/hydroxyprogesterone-caproate-containing-medicinal-products",
+    "locator": "Referral procedure dates, overview and more about the procedure",
+    "note": "Consensus for national implementation. National effective dates are unobserved."
+  }
+]

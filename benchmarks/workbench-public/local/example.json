@@ -1,0 +1,47 @@
+{
+  "id": "M-example",
+  "publicOnly": true,
+  "cutoff": "2025-12-31",
+  "sources": [
+    {
+      "id": "excel",
+      "identifier": "31562798",
+      "family": "EXCEL",
+      "date": "2019-12-31",
+      "locator": "Methods and 5-year primary endpoint"
+    },
+    {
+      "id": "noble",
+      "identifier": "31879028",
+      "family": "NOBLE",
+      "date": "2020-12-31",
+      "locator": "Methods and 5-year Kaplan–Meier estimates"
+    }
+  ],
+  "rows": [
+    {
+      "row": "e0",
+      "ref": "excel",
+      "population": "EXCEL randomised",
+      "endpoint": "death stroke any MI",
+      "time": "5y",
+      "measure": "percent",
+      "analysis": "PCI",
+      "value": 22,
+      "n": 948
+    },
+    {
+      "row": "n0",
+      "ref": "noble",
+      "population": "NOBLE analysed",
+      "endpoint": "death stroke nonprocedural MI or repeat procedure",
+      "time": "5y",
+      "measure": "percent",
+      "analysis": "PCI",
+      "value": 28,
+      "n": 592
+    }
+  ],
+  "decision": "Separate endpoint definitions, analysis sets and survival estimators. EXCEL reported 22.0% for PCI. The crude 203/948 answers a different question. A between-trial mortality contrast alone cannot demonstrate heterogeneity.",
+  "history": []
+}

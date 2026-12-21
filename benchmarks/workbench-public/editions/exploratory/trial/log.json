@@ -1,0 +1,317 @@
+{
+  "date": "2026-12-18",
+  "phases": [
+    [
+      "07:27:16.541",
+      "W",
+      "Workbench access qualification, previous dispatch and ownership check",
+      2.6
+    ],
+    [
+      "07:27:50.523",
+      "S",
+      "Define the three public questions, novelty and comparison rules",
+      0.063
+    ],
+    [
+      "07:28:21.981",
+      "W",
+      "Prepare three web-search-only briefs and submit once per project",
+      8.389
+    ],
+    [
+      "07:29:25.605",
+      "I",
+      "Implement exact endpoint reconciliation for threshold and mean responses under bounded score distributions",
+      0.365
+    ],
+    [
+      "07:30:21.532",
+      "D",
+      "M search methods, primary results, dissenting analyses and earlier comparative evidence",
+      9.072
+    ],
+    [
+      "07:31:27.600",
+      "I",
+      "Exercise the threshold tool on published VAPOUR counts and build a joint missing-score sensitivity analysis",
+      0.362
+    ],
+    [
+      "07:32:01.493",
+      "D",
+      "R examine XLH surrogate validity, cohort overlap, temporality and negative outcomes",
+      109.379
+    ],
+    [
+      "07:34:06.634",
+      "W",
+      "Combined status check without reading results",
+      3.266
+    ],
+    [
+      "07:34:36.031",
+      "I",
+      "Bound person-level joint response with partial cross-measure overlap and test attainable endpoints",
+      0.321
+    ],
+    [
+      "07:35:03.083",
+      "D",
+      "R check paired adult histology, child pain trajectories and same-trial reanalyses",
+      4.236000000000001
+    ],
+    [
+      "07:35:46.530",
+      "D",
+      "A search trials, regulatory records and discordant observational evidence",
+      6.897
+    ],
+    [
+      "07:36:40.408",
+      "I",
+      "Implement fixed-horizon comparator imbalance scenarios with analytical inversion and guard against hazard-ratio substitution",
+      0.513
+    ],
+    [
+      "07:37:31.601",
+      "I",
+      "Build cross-project audit of reused cohorts, including pooled studies, extensions, nested subgroups and shared treated arms",
+      0.624
+    ],
+    [
+      "07:37:56.750",
+      "W",
+      "Batched readiness check, no answers read",
+      0.848
+    ],
+    [
+      "07:38:18.080",
+      "I",
+      "Create as-of regulatory event replay with cross-jurisdiction isolation and disputed-status checks",
+      5.122
+    ],
+    [
+      "07:39:46.986",
+      "I",
+      "Connect project examples to offline interactive sensitivity calculations and a dated regulatory replay",
+      0.5569999999999999
+    ],
+    [
+      "07:40:14.599",
+      "W",
+      "Batched readiness check, no answers read",
+      0.923
+    ],
+    [
+      "07:40:38.216",
+      "V",
+      "Check additional primary reports flagged in the three live research traces against the frozen baseline",
+      16.23
+    ],
+    [
+      "07:42:04.606",
+      "W",
+      "Batched readiness check, no answers read",
+      0.494
+    ],
+    [
+      "07:42:13.669",
+      "I",
+      "Add a reusable contradiction test for outcome definition and follow-up, with common-cohort flags and reason codes",
+      0.361
+    ],
+    [
+      "07:43:13.521",
+      "I",
+      "Build an offline scenario explorer and a linked contrast viewer, including evidence records and reproducible calculations",
+      0.21100000000000002
+    ],
+    [
+      "07:43:56.606",
+      "V",
+      "Classify native claims, cross-slot matches, checked additions and corrections",
+      15.381999999999998
+    ],
+    [
+      "07:46:11.549",
+      "V",
+      "A verify legal status, regulators, outcome coding, shared data and stage-specific hypotheses",
+      12.949
+    ],
+    [
+      "07:48:04.034",
+      "E",
+      "Implement timing replay separately from answer verification while RareBurden completes",
+      0.33
+    ],
+    [
+      "07:49:27.157",
+      "I",
+      "Estimate how much unknown within-cohort covariance changes apparent divergence between visits and test against synthetic edge cases",
+      0.9099999999999999
+    ],
+    [
+      "07:49:51.421",
+      "W",
+      "Batched readiness check, no answers read",
+      0.379
+    ],
+    [
+      "07:50:01.333",
+      "E",
+      "Build the offline review interface and machine-readable exports without charging either research route",
+      0.204
+    ],
+    [
+      "07:51:02.725",
+      "V",
+      "RareBurden native readback, extension overlap, patient outcomes and evidence adjudication",
+      15.639
+    ],
+    [
+      "07:53:33.927",
+      "E",
+      "End of paired field trial after checking all six dispositions in each of the three projects",
+      0
+    ]
+  ],
+  "jobs": [
+    {
+      "id": "M",
+      "url": "https://workbench.invalid/science/workbench/projects/00000000-0000-4000-8000-000000000003/threads/00000000-0000-4000-8000-000000000010",
+      "sent": "07:29:17.579",
+      "events": [
+        [
+          "07:29:18.030",
+          "running"
+        ],
+        [
+          "07:34:12.786",
+          "extension offer"
+        ],
+        [
+          "07:34:30.143",
+          "running"
+        ],
+        [
+          "07:38:03.741",
+          "running"
+        ],
+        [
+          "07:40:20.051",
+          "running"
+        ],
+        [
+          "07:42:08.304",
+          "running"
+        ],
+        [
+          "07:44:00.536",
+          "response"
+        ]
+      ]
+    },
+    {
+      "id": "R",
+      "url": "https://workbench.invalid/science/workbench/projects/00000000-0000-4000-8000-000000000005/threads/00000000-0000-4000-8000-000000000011",
+      "sent": "07:29:17.578",
+      "events": [
+        [
+          "07:29:18.010",
+          "running"
+        ],
+        [
+          "07:34:12.761",
+          "running"
+        ],
+        [
+          "07:38:03.710",
+          "running"
+        ],
+        [
+          "07:40:20.036",
+          "running"
+        ],
+        [
+          "07:42:08.282",
+          "running"
+        ],
+        [
+          "07:44:00.509",
+          "running"
+        ],
+        [
+          "07:45:48.205",
+          "running"
+        ],
+        [
+          "07:45:57.757",
+          "running"
+        ],
+        [
+          "07:47:57.606",
+          "running"
+        ],
+        [
+          "07:49:55.659",
+          "running"
+        ],
+        [
+          "07:51:18.450",
+          "running"
+        ],
+        [
+          "07:51:47.801",
+          "response"
+        ]
+      ]
+    },
+    {
+      "id": "A",
+      "url": "https://workbench.invalid/science/workbench/projects/00000000-0000-4000-8000-000000000001/threads/00000000-0000-4000-8000-000000000012",
+      "sent": "07:29:17.565",
+      "events": [
+        [
+          "07:29:17.856",
+          "running"
+        ],
+        [
+          "07:34:12.643",
+          "extension offer"
+        ],
+        [
+          "07:34:29.462",
+          "running"
+        ],
+        [
+          "07:38:03.510",
+          "running"
+        ],
+        [
+          "07:40:19.939",
+          "running"
+        ],
+        [
+          "07:42:08.174",
+          "running"
+        ],
+        [
+          "07:44:00.394",
+          "running"
+        ],
+        [
+          "07:45:48.132",
+          "response"
+        ]
+      ]
+    }
+  ],
+  "gaps": [
+    [
+      "07:32:13.000",
+      "07:33:57.971",
+      "Context recovery estimate"
+    ]
+  ]
+}

@@ -93,3 +93,17 @@ Implement lifecycle. Use adaptive UX, smart logical reversion and review-fix
 flows where the host exposes them. No undocumented experimental configuration
 flag is invented; newer upstream capabilities require an observed version bump
 and an update to `conductor/upstream.lock.json`.
+
+## Workspace skill compatibility
+
+Initialize the pinned workspace submodule with
+`git submodule update --init -- .agents/plugins/conductor`. Read the matching
+`skills/conductor-*/SKILL.md` inside it through the local workspace entrypoint
+in `.agents/skills/`. Apply the upstream context, implementation and review
+sequence using the repository-native registry, generated evidence checks,
+approval boundaries and in-place archive lifecycle above. Do not replace the
+v3 track metadata or move historical directories to satisfy the upstream
+generic format. A pre-approved track and explicit apply-fixes/archive request
+do not require repeated confirmation of the same scope; material changes
+remain subject to AGENTS.md. Record unrun native or live checks as pending,
+not as successful.

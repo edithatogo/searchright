@@ -1,0 +1,58 @@
+{
+  "id": "M1",
+  "title": "Which part of the mitral repair evidence can be compared?",
+  "decision": "Do not combine the three headline estimates. MITRA-FR counted a person once with death from any cause or an unplanned heart failure admission. COAPT counted repeated admissions. RESHAPE-HF2 also reported a recurrent composite with cardiovascular death. Trial-specific follow-up and therapy optimisation matter. A first-event analysis still favoured repair within COAPT, and longer follow-up did not resolve the MITRA-FR finding. This weakens explanations based only on counting or duration.",
+  "rival": "Relative regurgitation severity could modify benefit. A 56-person post hoc COAPT subset cannot identify a universal cut-point. Referral thresholds, which patients remained symptomatic after treatment optimisation, baseline disease severity, open-label admission decisions and chance can also separate trials. Later crossover selects survivors.",
+  "test": "Restrict to overlapping entry criteria. Compare assignment through 12 months for death from any cause or a first adjudicated unplanned heart failure admission. Check recurrent admissions at 24 months with death terminal, plus first admissions treating death as competing. Retain crossovers by assignment. Test continuous severity interactions within trials before comparing across them. Look for a parallel shift in unrelated unplanned admissions as a possible admission-bias signal. Reconsider if a predeclared interaction transports to an independent trial.",
+  "sources": [
+    {
+      "id": "M1-1",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/30145927/",
+      "kind": "trial",
+      "locator": "MITRA-FR abstract, methods and results",
+      "finding": "12 months. Repair 83/152 versus 78/152. Reported odds ratio 1.16 (0.73–1.84)."
+    },
+    {
+      "id": "M1-2",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/31476260/",
+      "kind": "follow-up",
+      "locator": "MITRA-FR 2 years, methods and results",
+      "finding": "Same 304. Death or unplanned heart failure admission in 97/152 versus 102/152. HR 1.01 (0.77–1.34). Entry LVEF 15–40%."
+    },
+    {
+      "id": "M1-3",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/30280640/",
+      "kind": "trial",
+      "locator": "COAPT abstract, methods and results",
+      "finding": "302 versus 312. Heart failure admissions through 24 months at 35.8 versus 67.9 per 100 patient-years. Reported HR 0.53 (0.40–0.70)."
+    },
+    {
+      "id": "M1-4",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/36357085/",
+      "kind": "analysis",
+      "locator": "COAPT hospitalisations, results",
+      "finding": "Time to first heart failure admission at two years, 34.8% versus 56.4%, HR 0.51. Reuses COAPT."
+    },
+    {
+      "id": "M1-5",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/33632476/",
+      "kind": "follow-up",
+      "locator": "COAPT 3 years, results and conclusions",
+      "finding": "58 control patients crossed to repair in this report. A comparison of survivors by treatment received loses randomisation."
+    },
+    {
+      "id": "M1-6",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/33533873/",
+      "kind": "analysis",
+      "locator": "COAPT orifice area and volume analysis, design and conclusions",
+      "finding": "56 MITRA-FR-like versus 492 other evaluable patients. The exploratory results weaken a single proportionality explanation."
+    },
+    {
+      "id": "M1-7",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/39216092/",
+      "kind": "trial",
+      "locator": "RESHAPE-HF2 abstract, methods and results",
+      "finding": "250 versus 255. At 24 months recurrent or first heart failure admissions plus cardiovascular death, 37.0 versus 58.9 per 100 patient-years, rate ratio 0.64. Admissions alone 26.9 versus 46.6."
+    }
+  ]
+}

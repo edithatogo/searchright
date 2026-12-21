@@ -1,0 +1,59 @@
+{
+  "id": "M7",
+  "question": "When does complete revascularisation help after STEMI? Reconcile PRAMI, CvLPRIT, COMPLETE, FLOWER-MI and CULPRIT-SHOCK. Identify the strategy contrast that changes in shock.",
+  "decision": "Evidence after successful culprit PCI supports a complete strategy in selected multivessel STEMI. It does not establish immediate treatment of every lesion during shock. FLOWER-MI tested how to guide completeness, so it cannot overturn COMPLETE.",
+  "rival": "A procedure-sensitive endpoint and unblinded retreatment decisions could inflate early benefits. In shock excess procedural burden might shift short-term death or renal outcomes. COMPLETE’s harder endpoint challenges a pure retreatment explanation.",
+  "test": "Align baseline shock status, timing of intended staged PCI and death/infarction definitions. Test mortality and renal replacement separately, accounting for deaths before staged procedures by assignment.",
+  "records": [
+    {
+      "id": "M7-1",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/23991625/",
+      "role": "trial",
+      "groups": [
+        "PRAMI"
+      ],
+      "locator": "PRAMI results",
+      "finding": "Preventive PCI HR 0.35 for cardiac death, nonfatal MI or refractory angina."
+    },
+    {
+      "id": "M7-2",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/25766941/",
+      "role": "trial",
+      "groups": [
+        "CVLPRIT"
+      ],
+      "locator": "CvLPRIT methods and results",
+      "finding": "12-month composite including heart failure and repeat revascularisation 10.0% vs 21.2%."
+    },
+    {
+      "id": "M7-3",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/31475795/",
+      "role": "trial",
+      "groups": [
+        "COMPLETE"
+      ],
+      "locator": "COMPLETE first co-primary",
+      "finding": "CV death or MI 7.8% vs 10.5% at median three years."
+    },
+    {
+      "id": "M7-4",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/33999545/",
+      "role": "trial",
+      "groups": [
+        "FLOWER"
+      ],
+      "locator": "FLOWER-MI results",
+      "finding": "Fractional flow reserve vs angiography guidance, one-year composite 5.5% vs 4.2%."
+    },
+    {
+      "id": "M7-5",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/29083953/",
+      "role": "trial",
+      "groups": [
+        "CULPRIT"
+      ],
+      "locator": "CULPRIT-SHOCK results",
+      "finding": "Shock complicating MI. Culprit-only initially vs immediate multivessel PCI. Death or renal replacement at 30 days 45.9% vs 55.4%."
+    }
+  ]
+}

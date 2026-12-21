@@ -1,0 +1,38 @@
+✔ shuffled submission, absent values and unavailable reference (3.31475ms)
+✔ known overlaps stay within fold, check leakage of labels and URLs (220.121542ms)
+✔ null, omission, type mismatch, duplicates and unknowns (85.501042ms)
+✔ all ratings and references can be traced to exact input rows (167.528334ms)
+✔ seeded errors are isolated, sources stay unchanged (166.064833ms)
+✔ portable command entry points (1473.666875ms)
+✔ argument errors produce no JSON output (686.325166ms)
+✔ never add a pooled denominator twice (14.458958ms)
+✔ rows, missing vs zero, escapes and Unicode survive input (1.375583ms)
+✔ invalid syntax and missing headers stop the import (0.176334ms)
+✔ spreadsheet exports escape formula prefixes but retain negative numbers (0.07275ms)
+✔ independent of row order, flags changed evidence, retains missingness (92.88925ms)
+✔ export validates data, fails closed on modification and refuses overwrite (387.869667ms)
+✔ unlinked records cannot increase completion beyond 100% (2.280708ms)
+✔ reproduce public example preserving distinct denominators (7.222917ms)
+✔ calendar arithmetic preserves sign, unknown and leap days (2.83625ms)
+✔ historical products include cross-market names and dated caveats (61.172667ms)
+✔ multiple reports from one cohort remain separate (48.75975ms)
+✔ paired outcome definitions do not create a new trial (40.054667ms)
+✔ prior releases are preserved by hash and row count (4.945708ms)
+✔ reject changed content, count, schema or duplicate paths (8.391ms)
+✔ raw records have a durable row locator and every citation is attached (9.451125ms)
+✔ a failed downstream check leaves nothing at destination (19.077167ms)
+✔ citations reject credentials and nonweb protocols (0.212917ms)
+✔ trial measure, enrolled population and independence checks (8.317291ms)
+✔ missing values stay missing and zero cases are valid (0.751792ms)
+✔ strict publication alignment and real dates (1.432209ms)
+✔ rates reproduce exact rational rounding and retain unknowns (0.541833ms)
+✔ limits include every observed fraction, including endpoints (4.531375ms)
+✔ approximate counts cannot silently gain precise limits (0.506458ms)
+ℹ tests 30
+ℹ suites 0
+ℹ pass 30
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2346.871042

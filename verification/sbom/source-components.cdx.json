@@ -254,7 +254,7 @@
       "version": "0.13.2"
     },
     {
-      "bom-ref": "cargo-requirement:rmcp@=3.9.0",
+      "bom-ref": "cargo-requirement:rmcp@=3.12.0",
       "name": "rmcp",
       "properties": [
         {
@@ -262,10 +262,10 @@
           "value": "version-requirement-not-resolved"
         }
       ],
-      "purl": "pkg:cargo/rmcp@=3.9.0",
+      "purl": "pkg:cargo/rmcp@=3.12.0",
       "scope": "required",
       "type": "library",
-      "version": "=3.9.0"
+      "version": "=3.12.0"
     },
     {
       "bom-ref": "cargo-requirement:rustls@0.23",
@@ -1302,7 +1302,7 @@
       "version": "29eef336d9b2848a0b548edc03f92a220660cdb8"
     },
     {
-      "bom-ref": "github-action:edithatogo/repository-standards/.github/actions/privacy-secrets@985503bc8eae58e7d6ef36a6e5427d0077e0193c",
+      "bom-ref": "github-action:edithatogo/repository-standards/.github/actions/privacy-secrets@15ec5996e45710bc0d22649b492fb1f7870cff93",
       "name": "edithatogo/repository-standards/.github/actions/privacy-secrets",
       "properties": [
         {
@@ -1311,11 +1311,11 @@
         }
       ],
       "type": "application",
-      "version": "985503bc8eae58e7d6ef36a6e5427d0077e0193c"
+      "version": "15ec5996e45710bc0d22649b492fb1f7870cff93"
     },
     {
-      "bom-ref": "github-action:github/codeql-action/analyze@5595ccaf912efad79be6eef63a5619ff05969be3",
-      "name": "github/codeql-action/analyze",
+      "bom-ref": "github-action:edithatogo/repository-standards/.github/workflows/reusable-ai-sec-pipeline.yml@36362fa872e4ce747266a6e795fcefa3dd343f67",
+      "name": "edithatogo/repository-standards/.github/workflows/reusable-ai-sec-pipeline.yml",
       "properties": [
         {
           "name": "searchright:component-kind",
@@ -1323,11 +1323,11 @@
         }
       ],
       "type": "application",
-      "version": "5595ccaf912efad79be6eef63a5619ff05969be3"
+      "version": "36362fa872e4ce747266a6e795fcefa3dd343f67"
     },
     {
-      "bom-ref": "github-action:github/codeql-action/autobuild@5595ccaf912efad79be6eef63a5619ff05969be3",
-      "name": "github/codeql-action/autobuild",
+      "bom-ref": "github-action:edithatogo/repository-standards/.github/workflows/reusable-merge-conflict-reconcile.yml@3723466f0686592669a08f1d5f0df8f0b5e0cfa0",
+      "name": "edithatogo/repository-standards/.github/workflows/reusable-merge-conflict-reconcile.yml",
       "properties": [
         {
           "name": "searchright:component-kind",
@@ -1335,11 +1335,11 @@
         }
       ],
       "type": "application",
-      "version": "5595ccaf912efad79be6eef63a5619ff05969be3"
+      "version": "3723466f0686592669a08f1d5f0df8f0b5e0cfa0"
     },
     {
-      "bom-ref": "github-action:github/codeql-action/init@5595ccaf912efad79be6eef63a5619ff05969be3",
-      "name": "github/codeql-action/init",
+      "bom-ref": "github-action:fair-software/howfairis-github-action@4c11146488125aa6e1531184eed51d781bcd5871",
+      "name": "fair-software/howfairis-github-action",
       "properties": [
         {
           "name": "searchright:component-kind",
@@ -1347,7 +1347,7 @@
         }
       ],
       "type": "application",
-      "version": "5595ccaf912efad79be6eef63a5619ff05969be3"
+      "version": "4c11146488125aa6e1531184eed51d781bcd5871"
     },
     {
       "bom-ref": "github-action:github/codeql-action/upload-sarif@5595ccaf912efad79be6eef63a5619ff05969be3",
@@ -1598,7 +1598,7 @@
         "cargo-requirement:blake3@1.8",
         "cargo-requirement:jsonwebtoken@11",
         "cargo-requirement:noyalib@=0.0.58",
-        "cargo-requirement:rmcp@=3.9.0",
+        "cargo-requirement:rmcp@=3.12.0",
         "cargo-requirement:serde@1.0",
         "cargo-requirement:serde_json@1.0",
         "cargo-requirement:sha2@0.11",
@@ -1780,7 +1780,7 @@
       },
       {
         "name": "searchright:schema-count",
-        "value": "74"
+        "value": "76"
       },
       {
         "name": "searchright:standard-pack-count",
@@ -1792,7 +1792,7 @@
       }
     ]
   },
-  "serialNumber": "urn:uuid:30f48542-06f8-563c-8b0f-80c60dcc6d32",
+  "serialNumber": "urn:uuid:fe659e4a-7326-5bb2-ac88-a6b461e62f29",
   "specVersion": "1.6",
   "version": 1
 }

@@ -1,0 +1,160 @@
+{
+  "overall": {
+    "slots": 18,
+    "added": 14,
+    "overlap": 4,
+    "held": 0,
+    "corrections": 9,
+    "addedWithCorrection": 8
+  },
+  "groups": [
+    {
+      "id": "M",
+      "label": "Research Methods Laboratory",
+      "slots": 6,
+      "added": 4,
+      "overlap": 2,
+      "held": 0,
+      "corrections": 2,
+      "addedWithCorrection": 2
+    },
+    {
+      "id": "R",
+      "label": "RareBurden Commons",
+      "slots": 6,
+      "added": 5,
+      "overlap": 1,
+      "held": 0,
+      "corrections": 3,
+      "addedWithCorrection": 3
+    },
+    {
+      "id": "A",
+      "label": "Global Medicines Atlas",
+      "slots": 6,
+      "added": 5,
+      "overlap": 1,
+      "held": 0,
+      "corrections": 4,
+      "addedWithCorrection": 3
+    },
+    {
+      "id": "H",
+      "label": "Hypothesis",
+      "slots": 6,
+      "added": 4,
+      "overlap": 2,
+      "held": 0,
+      "corrections": 2,
+      "addedWithCorrection": 2
+    },
+    {
+      "id": "C",
+      "label": "Contradiction",
+      "slots": 6,
+      "added": 5,
+      "overlap": 1,
+      "held": 0,
+      "corrections": 3,
+      "addedWithCorrection": 2
+    },
+    {
+      "id": "E",
+      "label": "Overlooked evidence",
+      "slots": 6,
+      "added": 5,
+      "overlap": 1,
+      "held": 0,
+      "corrections": 4,
+      "addedWithCorrection": 4
+    }
+  ],
+  "timing": {
+    "unit": "seconds",
+    "elapsed": 1577.386,
+    "excludingWaits": 1360.76,
+    "toolWait": 111.655,
+    "estimatedInterruption": 104.971,
+    "phases": {
+      "D": {
+        "wall": 288.534,
+        "active": 158.95,
+        "excluded": 129.584
+      },
+      "W": {
+        "wall": 190.925,
+        "active": 174.026,
+        "excluded": 16.899
+      },
+      "V": {
+        "wall": 485.02,
+        "active": 424.82,
+        "excluded": 60.2
+      },
+      "I": {
+        "wall": 436.934,
+        "active": 427.588,
+        "excluded": 9.346
+      },
+      "S": {
+        "wall": 31.458,
+        "active": 31.395,
+        "excluded": 0.063
+      },
+      "E": {
+        "wall": 144.515,
+        "active": 143.981,
+        "excluded": 0.534
+      }
+    },
+    "access": 31.382,
+    "briefAndSend": 55.235,
+    "controlChecks": 87.409,
+    "direct": 158.95,
+    "workbenchWithChecks": 598.846,
+    "substitutionNet": -439.896,
+    "ifMonitoringFree": -352.487,
+    "ifAllSetupFree": -265.87,
+    "chargingFullDirectVerification": -598.846,
+    "ifRecoveryCountedAsDirect": -334.925,
+    "added": 14,
+    "secondsPerAddition": 42.775,
+    "activeImplementation": 427.588,
+    "implementationDuringOneOrMore": [
+      427.588,
+      427.588
+    ],
+    "implementationDuringAllThree": [
+      212.776,
+      404.234
+    ],
+    "batchElapsedBracket": [
+      1320.885,
+      1350.236
+    ],
+    "observedFinishBrackets": [
+      {
+        "id": "M",
+        "sinceSubmission": [
+          770.725,
+          882.957
+        ]
+      },
+      {
+        "id": "R",
+        "sinceSubmission": [
+          1320.872,
+          1350.223
+        ]
+      },
+      {
+        "id": "A",
+        "sinceSubmission": [
+          882.829,
+          990.567
+        ]
+      }
+    ],
+    "interpretation": "Brackets use sampled UI indicators with continuous busy status assumed between samples. An extension prompt restarts the inner interval. Server activity and exact response timestamps were not measured. Active time is a phase-based proxy. Equal slot counts do not imply equal research value."
+  }
+}
