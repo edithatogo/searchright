@@ -49,5 +49,24 @@
     "review-fixes flow"
   ],
   "undocumented_experimental_flags_enabled": false,
-  "note": "The repository baseline remains Conductor 0.3.0 at the exact recorded commit. Fresh Gemini installations use that commit without auto-update; installers fail closed for existing installations and hosts without verified pin semantics. A separate newer Conductor 0.4.1 extension is installed and enabled in Gemini CLI; this observed host receipt does not silently redefine the baseline or prove compatibility beyond the verified repository context and workflow surfaces."
+  "note": "The repository baseline remains Conductor 0.3.0 at the exact recorded commit. Fresh Gemini installations use that commit without auto-update; installers fail closed for existing installations and hosts without verified pin semantics. A separate newer Conductor 0.4.1 extension is installed and enabled in Gemini CLI; this observed host receipt does not silently redefine the baseline or prove compatibility beyond the verified repository context and workflow surfaces.",
+  "workspace_skills": {
+    "repository": "https://github.com/gemini-cli-extensions/conductor.git",
+    "path": ".agents/plugins/conductor",
+    "commit": "6e8f9a860bcdd6a2c423473c12e745200688c633",
+    "observed_on": "2026-12-16",
+    "format": "SKILL.md",
+    "auto_update": false,
+    "license": "Apache-2.0",
+    "workspace_entrypoints": [
+      "conductor-implement",
+      "conductor-new-track",
+      "conductor-revert",
+      "conductor-review",
+      "conductor-setup",
+      "conductor-status"
+    ],
+    "compatibility": "Repository-native v3 numeric track IDs, evidence-aware states and in-place archival override generic upstream lifecycle representations. The legacy host installer pin and observed host receipts remain historical, separate from the workspace skills.",
+    "verification": "Upstream Git tree and implement/review/status skill contents inspected at the exact pin; checkout, host discovery and repository checks pending."
+  }
 }
