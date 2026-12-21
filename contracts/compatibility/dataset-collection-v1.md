@@ -48,3 +48,27 @@ BLAKE3 result digest. A supplied revision is a declaration, not cryptographic
 attestation of the executable. Fixture input and the static all-failed example
 are not live qualification evidence; candidate-specific live results and the
 pinned rare-venomics consumer test are recorded with the implementation PR.
+
+## Bounded relationship projection (20 December 2026)
+
+DataCite's optional relationship array permits zero or more entries. The adapter
+validates every entry within the unchanged response-byte limit, then retains at
+most the first 128 in source order. For a reported non-null array, two paired
+metadata fields record the projection: `related_identifiers_total` (unsigned
+64-bit source-array length) and `related_identifiers_truncated` (boolean).
+The retained length equals `min(total, 128)`; truncation is true exactly when
+the reported array exceeds that retained length. Missing/null source arrays
+keep the historical empty list without claiming a total or completeness.
+
+This is an additive provider-metadata extension, not a change to the collection
+envelope. Consumers with a closed metadata allowlist must receive and validate
+the paired fields before adopting this producer. Historical exports remain
+valid. DataCite dataset-query exhaustion and bounded relationship completeness
+are distinct: a complete query may contain truncated relationship projections.
+Neither an untruncated array nor a complete query establishes complete biological
+linkage, rights, cohort independence or scientific eligibility.
+
+OmicsDI uses its documented zero-based row offset directly as `start`.
+Its strict count/identity checks remain in force. A failed OmicsDI source
+qualification is retained independently of a qualified DataCite repair; required
+code checks and downstream compatibility still apply to the exact revision.

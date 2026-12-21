@@ -175,6 +175,29 @@ fn public_metadata(record: &BibliographicRecord, provider: &str) -> bool {
     {
         return false;
     }
+    // Relation projection is independent of dataset-query exhaustion. Legacy
+    // exports omit both fields; new markers must be paired and source-specific.
+    match (
+        metadata.get("related_identifiers_total"),
+        metadata.get("related_identifiers_truncated"),
+    ) {
+        (None, None) => {}
+        (Some(total), Some(truncated)) if provider == "datacite" => {
+            let (Some(total), Some(truncated), Some(relations)) = (
+                total.as_u64(),
+                truncated.as_bool(),
+                metadata
+                    .get("related_identifiers")
+                    .and_then(serde_json::Value::as_array),
+            ) else {
+                return false;
+            };
+            if relations.len() as u64 != total.min(128) || truncated != (total > 128) {
+                return false;
+            }
+        }
+        _ => return false,
+    }
     metadata.iter().all(|(key, value)| match key.as_str() {
         "source" | "accession" => safe_text(value, 2_048),
         "rights_status" | "file_availability" => value.as_str() == Some("unverified"),
@@ -196,7 +219,8 @@ fn public_metadata(record: &BibliographicRecord, provider: &str) -> bool {
         }
         "assay_type" | "organism_label" | "reported_platform_ids" => safe_text(value, 4_096),
         "source_query_translation" => safe_text(value, 16_384),
-        "reported_sample_count" => value.as_u64().is_some(),
+        "reported_sample_count" | "related_identifiers_total" => value.as_u64().is_some(),
+        "related_identifiers_truncated" => value.as_bool().is_some(),
         "sample_count_unit" => value.as_str() == Some("source_samples"),
         "related_identifiers" => value.as_array().is_some_and(|relations| {
             relations.len() <= 128
@@ -294,13 +318,43 @@ fn malformed_failure_code(provider: &str, message: &str) -> &'static str {
             | "first DataCite page ended before its reported total"
             | "empty DataCite page before exhaustion",
         ) => "invalid_response.datacite.page_count",
+        ("datacite", "missing or malformed DataCite record ID") => {
+            "invalid_response.datacite.identity.id"
+        }
+        ("datacite", "missing DOI attributes") => "invalid_response.datacite.identity.attributes",
+        ("datacite", "invalid DataCite row type") => "invalid_response.datacite.identity.row_type",
+        ("datacite", "DataCite DOI does not match record ID") => {
+            "invalid_response.datacite.identity.doi_binding"
+        }
+        ("datacite", "invalid DataCite DOI shape") => {
+            "invalid_response.datacite.identity.doi_format"
+        }
+        ("datacite", "duplicate DataCite DOI within page") => {
+            "invalid_response.datacite.identity.duplicate"
+        }
+        ("datacite", "DataCite resource is not a Dataset") => {
+            "invalid_response.datacite.identity.resource_type"
+        }
+        ("datacite", "DataCite record is not Findable") => {
+            "invalid_response.datacite.identity.state"
+        }
         (
             "datacite",
-            "missing DOI attributes"
-            | "invalid, duplicate or non-Findable dataset DOI"
+            "invalid, duplicate or non-Findable dataset DOI"
             | "record identity is missing or malformed",
         ) => "invalid_response.datacite.identity",
-        ("datacite", "missing dataset title") => "invalid_response.datacite.title",
+        ("datacite", "missing dataset title" | "missing or malformed DataCite title") => {
+            "invalid_response.datacite.title"
+        }
+        ("datacite", "missing or malformed DataCite relation type") => {
+            "invalid_response.datacite.related_identifier.relation_type"
+        }
+        ("datacite", "missing or malformed DataCite related identifier type") => {
+            "invalid_response.datacite.related_identifier.identifier_type"
+        }
+        ("datacite", "missing or malformed DataCite related identifier") => {
+            "invalid_response.datacite.related_identifier.identifier"
+        }
         ("datacite", "invalid related identifier collection") => {
             "invalid_response.datacite.related_identifier"
         }
@@ -322,6 +376,18 @@ fn failure_code(error: &ProviderError) -> String {
         ProviderError::HttpStatus { status, .. } => format!("http_status_{status}"),
         ProviderError::Timeout { .. } => "timeout".to_owned(),
         ProviderError::RateLimited { .. } => "rate_limited".to_owned(),
+        ProviderError::BudgetExceeded {
+            kind: "response_bytes",
+            ..
+        } => "budget_exceeded.response_bytes".to_owned(),
+        ProviderError::BudgetExceeded {
+            kind: "total_timeout_seconds",
+            ..
+        } => "budget_exceeded.total_timeout_seconds".to_owned(),
+        ProviderError::BudgetExceeded {
+            kind: "subrequests_per_page",
+            ..
+        } => "budget_exceeded.subrequests_per_page".to_owned(),
         ProviderError::BudgetExceeded { .. } => "budget_exceeded".to_owned(),
         ProviderError::LiveDisabled(_) => "live_disabled".to_owned(),
         ProviderError::NotRegistered(_) => "not_registered".to_owned(),
@@ -476,7 +542,7 @@ pub async fn collect_live_dataset_metadata(
 
 #[cfg(test)]
 mod failure_tests {
-    use super::{ProviderError, failure_code};
+    use super::{ProviderError, failure_code, public_metadata};
     use searchright_connectors::{DataCiteRequest, parse_datacite_page, parse_omicsdi_page};
     use serde_json::json;
 
@@ -536,8 +602,7 @@ mod failure_tests {
     }
 
     #[test]
-    fn field_and_relationship_budget_failures_are_distinguishable()
-    -> Result<(), Box<dyn std::error::Error>> {
+    fn malformed_omicsdi_fields_have_distinct_codes() -> Result<(), Box<dyn std::error::Error>> {
         for (row, expected) in [
             (
                 json!({"source":"geo","id":"SYNTH","title":""}),
@@ -562,6 +627,12 @@ mod failure_tests {
                 .ok_or("invalid field was accepted")?;
             assert_eq!(failure_code(&error), expected);
         }
+        Ok(())
+    }
+
+    #[test]
+    fn related_identifier_projection_markers_require_a_consistent_pair()
+    -> Result<(), Box<dyn std::error::Error>> {
         let request = DataCiteRequest {
             query: "synthetic".to_owned(),
             cursor: None,
@@ -582,14 +653,239 @@ mod failure_tests {
             }}],
             "links":{"next":null}
         });
-        let error = parse_datacite_page(&payload, &request)
-            .err()
-            .ok_or("oversized related identifier array was accepted")?;
+        let page = parse_datacite_page(&payload, &request)?;
+        let record = page.records.first().ok_or("missing projected dataset")?;
+        assert!(public_metadata(record, "datacite"));
         assert_eq!(
-            failure_code(&error),
-            "invalid_response.datacite.related_identifier_budget"
+            record.provider_metadata.get("related_identifiers_total"),
+            Some(&json!(129))
         );
+        assert_eq!(
+            record
+                .provider_metadata
+                .get("related_identifiers_truncated"),
+            Some(&json!(true))
+        );
+        for (key, value) in [
+            ("related_identifiers_total", json!(true)),
+            ("related_identifiers_total", json!(-1)),
+            ("related_identifiers_total", json!(128)),
+            ("related_identifiers_total", json!("129")),
+            ("related_identifiers_truncated", json!(false)),
+            ("related_identifiers_truncated", json!("true")),
+            ("related_identifiers", json!([])),
+        ] {
+            let mut invalid = record.clone();
+            let metadata = invalid
+                .provider_metadata
+                .as_object_mut()
+                .ok_or("metadata is not an object")?;
+            metadata.insert(key.to_owned(), value);
+            assert!(!public_metadata(&invalid, "datacite"));
+        }
+        for field in ["related_identifiers_total", "related_identifiers_truncated"] {
+            let mut invalid = record.clone();
+            invalid
+                .provider_metadata
+                .as_object_mut()
+                .ok_or("metadata is not an object")?
+                .remove(field);
+            assert!(!public_metadata(&invalid, "datacite"));
+        }
+        let mut legacy = record.clone();
+        let metadata = legacy
+            .provider_metadata
+            .as_object_mut()
+            .ok_or("metadata is not an object")?;
+        metadata.remove("related_identifiers_total");
+        metadata.remove("related_identifiers_truncated");
+        assert!(public_metadata(&legacy, "datacite"));
+
+        let mut omics = parse_omicsdi_page(
+            &json!({"count": 1, "datasets": [{
+                "source": "geo", "id": "SYNTH", "title": "Synthetic"
+            }]}),
+            0,
+            1,
+        )?
+        .records
+        .pop()
+        .ok_or("missing OmicsDI record")?;
+        let metadata = omics
+            .provider_metadata
+            .as_object_mut()
+            .ok_or("metadata is not an object")?;
+        metadata.insert("related_identifiers".to_owned(), json!([]));
+        metadata.insert("related_identifiers_total".to_owned(), json!(0));
+        metadata.insert("related_identifiers_truncated".to_owned(), json!(false));
+        assert!(!public_metadata(&omics, "omicsdi"));
         Ok(())
+    }
+
+    #[test]
+    fn datacite_identity_diagnostics_are_field_specific_and_redacted()
+    -> Result<(), Box<dyn std::error::Error>> {
+        let request = DataCiteRequest {
+            query: "synthetic".to_owned(),
+            cursor: None,
+            page_size: 2,
+        };
+        let payload = json!({
+            "meta": {"total": 1},
+            "data": [{"id": "10.1234/private-marker", "type": "dois", "attributes": {
+                "doi": "10.1234/private-marker", "state": "findable",
+                "types": {"resourceTypeGeneral": "Dataset"},
+                "titles": [{"title": "private-marker"}],
+                "relatedIdentifiers": [{
+                    "relationType": "HasPart", "relatedIdentifierType": "DOI",
+                    "relatedIdentifier": "10.1234/private-marker-part"
+                }]
+            }}],
+            "links": {"next": null}
+        });
+        let check =
+            |value: &serde_json::Value, expected: &str| -> Result<(), Box<dyn std::error::Error>> {
+                let error = parse_datacite_page(value, &request)
+                    .err()
+                    .ok_or("malformed synthetic source was accepted")?;
+                assert_eq!(
+                    failure_code(&error),
+                    format!("invalid_response.datacite.{expected}")
+                );
+                assert!(!error.to_string().contains("private-marker"));
+                assert!(!failure_code(&error).contains("private-marker"));
+                Ok(())
+            };
+        for (pointer, value, expected) in [
+            ("/data/0/id", json!(null), "identity.id"),
+            ("/data/0/id", json!(true), "identity.id"),
+            ("/data/0/id", json!(" "), "identity.id"),
+            ("/data/0/attributes", json!(null), "identity.attributes"),
+            ("/data/0/type", json!("unexpected"), "identity.row_type"),
+            (
+                "/data/0/attributes/doi",
+                json!("10.1234/other"),
+                "identity.doi_binding",
+            ),
+            (
+                "/data/0/attributes/types/resourceTypeGeneral",
+                json!("Text"),
+                "identity.resource_type",
+            ),
+            (
+                "/data/0/attributes/state",
+                json!("registered"),
+                "identity.state",
+            ),
+            ("/data/0/attributes/titles/0/title", json!(null), "title"),
+            ("/data/0/attributes/titles/0/title", json!(" "), "title"),
+            (
+                "/data/0/attributes/relatedIdentifiers/0/relationType",
+                json!(null),
+                "related_identifier.relation_type",
+            ),
+            (
+                "/data/0/attributes/relatedIdentifiers/0/relatedIdentifierType",
+                json!(true),
+                "related_identifier.identifier_type",
+            ),
+            (
+                "/data/0/attributes/relatedIdentifiers/0/relatedIdentifier",
+                json!(true),
+                "related_identifier.identifier",
+            ),
+            (
+                "/data/0/attributes/relatedIdentifiers/0/relatedIdentifier",
+                json!(" "),
+                "related_identifier.identifier",
+            ),
+            (
+                "/data/0/attributes/titles/0/title",
+                json!("x".repeat(16_385)),
+                "metadata_text",
+            ),
+            (
+                "/data/0/attributes/titles/0/title",
+                json!("private-marker\u{0000}"),
+                "metadata_text",
+            ),
+        ] {
+            let mut invalid = payload.clone();
+            *invalid
+                .pointer_mut(pointer)
+                .ok_or("missing fixture field")? = value;
+            check(&invalid, expected)?;
+        }
+
+        let mut invalid = payload.clone();
+        for pointer in ["/data/0/id", "/data/0/attributes/doi"] {
+            *invalid
+                .pointer_mut(pointer)
+                .ok_or("missing fixture field")? = json!("private-marker");
+        }
+        check(&invalid, "identity.doi_format")?;
+
+        let mut duplicate = payload.clone();
+        let row = duplicate.pointer("/data/0").ok_or("missing row")?.clone();
+        duplicate
+            .get_mut("data")
+            .and_then(serde_json::Value::as_array_mut)
+            .ok_or("missing rows")?
+            .push(row);
+        *duplicate
+            .pointer_mut("/meta/total")
+            .ok_or("missing total")? = json!(2);
+        check(&duplicate, "identity.duplicate")?;
+
+        let mut beyond_limit = payload.clone();
+        let relation = payload
+            .pointer("/data/0/attributes/relatedIdentifiers/0")
+            .ok_or("missing relation")?
+            .clone();
+        let mut relations = vec![relation; 128];
+        relations.push(json!({
+            "relationType": "HasPart", "relatedIdentifierType": "DOI",
+            "relatedIdentifier": true
+        }));
+        *beyond_limit
+            .pointer_mut("/data/0/attributes/relatedIdentifiers")
+            .ok_or("missing relations")? = json!(relations);
+        check(&beyond_limit, "related_identifier.identifier")?;
+
+        let mut optional = payload;
+        let attributes = optional
+            .pointer_mut("/data/0/attributes")
+            .and_then(serde_json::Value::as_object_mut)
+            .ok_or("missing attributes")?;
+        for field in ["relatedIdentifiers", "version", "created", "updated"] {
+            attributes.insert(field.to_owned(), json!(null));
+        }
+        assert!(parse_datacite_page(&optional, &request).is_ok());
+        Ok(())
+    }
+
+    #[test]
+    fn budget_categories_do_not_export_unknown_kinds_or_limits() {
+        for (kind, expected) in [
+            ("response_bytes", "budget_exceeded.response_bytes"),
+            (
+                "total_timeout_seconds",
+                "budget_exceeded.total_timeout_seconds",
+            ),
+            (
+                "subrequests_per_page",
+                "budget_exceeded.subrequests_per_page",
+            ),
+            ("untrusted-secret-marker", "budget_exceeded"),
+        ] {
+            let error = ProviderError::BudgetExceeded {
+                kind,
+                limit: 123_456,
+            };
+            assert_eq!(failure_code(&error), expected);
+            assert!(!failure_code(&error).contains("123456"));
+            assert!(!failure_code(&error).contains("secret-marker"));
+        }
     }
 
     #[test]
