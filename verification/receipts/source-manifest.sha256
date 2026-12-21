@@ -5,7 +5,6 @@
 35f870b9710cd89e3ad4706b611e7c2ae80e4d2337d90dbb85d64cd4eb9553f5  ./.github/ISSUE_TEMPLATE/bug.yml
 ed52073385e93f7d864e262070366de5c2d7b0496fda20541ba4819fa92d074b  ./.github/ISSUE_TEMPLATE/feature.yml
 4d7959b2ccfbfd01e913e1d10db9dd52b243c3d257ffd2e301eb4c023ea5ce82  ./.github/copilot-instructions.md
-5f2586e3fc3c921c49a1870f8e2d3d73879ff9de9215231c3bd65f2358f60b67  ./.github/dependabot.yml
 981a0e128be8e3b7c190935d1680264e9a854d1ee1339627287d7cd57eb9f350  ./.github/pull_request_template.md
 ed885101114ecd525ee170babaf5a4e479ea8a1cbdd2f24659fd2dd5dc736f88  ./.github/workflows/ci.yml
 455bb5a1bdcb1a09914fd9fcb56da4f4e2e8496e76f9932a425eb7c72be499fc  ./.github/workflows/clean-room.yml
