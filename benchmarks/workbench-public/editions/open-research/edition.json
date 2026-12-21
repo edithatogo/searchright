@@ -1,0 +1,39 @@
+{
+  "runtime": "v26.15.0",
+  "study": {
+    "packet": "9faa471dd3f2ae338c320e61e1a44db294255d3f36a2e72e0de78c08e88ee4cc",
+    "exercise": "47e40e465671e55e95b36deef1e7fd6adf1a8a25dd59a3552369bbd51dd0822f",
+    "student": {
+      "files": 2,
+      "manifest": "dc2601844e4bacc179c15b3ff20484c99e810c260530ca1128e1fe5cef808012"
+    },
+    "reviewer": {
+      "files": 5,
+      "manifest": "edcccd0494d0b99a5196a1b827650081a884a558cba9997ffd1dab41d60af106"
+    },
+    "audit": {
+      "files": 3,
+      "manifest": "dcfa10b3fd55c4e99143fd541886062c7cee7514b0b7beb2d85ad19d87578c23"
+    }
+  },
+  "review": {
+    "files": 5,
+    "manifest": "9fd9fb0c173dce27e233ca496cc0eb0c27984f340ecceb8fb7bcdee7784a49de"
+  },
+  "counts": {
+    "questions": 12,
+    "projects": 3,
+    "anchors": 73,
+    "checked": 65,
+    "additional": 11,
+    "documents": 73,
+    "totals": {
+      "retained": 4,
+      "qualified": 5,
+      "corrected": 3,
+      "unresolved": 0
+    }
+  },
+  "database": "9a69eebf01e083f0396275fb6e0eee867180b732c3898de8bfe4e8273f3dc653",
+  "boundary": "Checks release files against saved inputs and executable code. Does not query live services or independently verify research."
+}

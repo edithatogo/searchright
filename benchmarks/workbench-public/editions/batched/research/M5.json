@@ -1,0 +1,59 @@
+{
+  "id": "M5",
+  "question": "Do apparent early TAVR advantages in low-risk aortic stenosis persist? Separate PARTNER 3 and Evolut Low Risk early versus five-year outcomes, plus NOTION ten years.",
+  "decision": "The early balloon-expandable composite advantage was less certain by year five. The self-expanding trial tested a narrower endpoint for noninferiority. Neither establishes durable mortality superiority or equivalence. Five reports describe three randomised families.",
+  "rival": "Recovery and readmission differences can dominate early composite outcomes. Later convergence could also reflect competing mortality, incomplete follow-up or device generation.",
+  "test": "Estimate assigned-arm mortality and disabling stroke separately at identical horizons. Contrast first-year and subsequent absolute risks, accounting for attrition and death before valve failure. Replication across devices would change the judgement.",
+  "records": [
+    {
+      "id": "M5-1",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/30883058/",
+      "role": "trial",
+      "groups": [
+        "PARTNER3"
+      ],
+      "locator": "PARTNER 3, methods and results",
+      "finding": "One-year death, stroke or rehospitalisation 8.5% vs 15.1%, as treated, transcatheter first."
+    },
+    {
+      "id": "M5-2",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/37874020/",
+      "role": "extension",
+      "groups": [
+        "PARTNER3"
+      ],
+      "locator": "PARTNER 3 five years",
+      "finding": "22.8% vs 27.2%, reported difference −4.3 points (95% CI −9.9 to 1.3)."
+    },
+    {
+      "id": "M5-3",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/30883053/",
+      "role": "trial",
+      "groups": [
+        "EVOLUT"
+      ],
+      "locator": "Evolut Low Risk primary endpoint",
+      "finding": "Two-year death or disabling stroke 5.3% vs 6.7%. Bayesian noninferiority probability >0.999."
+    },
+    {
+      "id": "M5-4",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/40158212/",
+      "role": "extension",
+      "groups": [
+        "EVOLUT"
+      ],
+      "locator": "Evolut five years",
+      "finding": "Death or disabling stroke 15.5% vs 16.4%, p=0.47."
+    },
+    {
+      "id": "M5-5",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/38321820/",
+      "role": "trial",
+      "groups": [
+        "NOTION"
+      ],
+      "locator": "NOTION ten years",
+      "finding": "280 randomised. Death, stroke or myocardial infarction 65.5% in each arm, HR 1.0 (0.7–1.3)."
+    }
+  ]
+}

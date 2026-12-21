@@ -1,0 +1,58 @@
+{
+  "project": "R",
+  "sources": [
+    {
+      "id": "R1",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/24795390/",
+      "locator": "Gordon 2014 survival analysis"
+    },
+    {
+      "id": "R2",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/29710166/",
+      "locator": "Gordon 2018 primary and combined analyses"
+    },
+    {
+      "id": "R3",
+      "url": "https://www.accessdata.fda.gov/drugsatfda_docs/nda/2020/213969Orig1s000IntegratedR.pdf",
+      "locator": "FDA integrated review, survival follow-up"
+    },
+    {
+      "id": "R4",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/27400896/",
+      "locator": "Combination therapy trial, 2016"
+    }
+  ],
+  "leads": [
+    {
+      "id": "R1",
+      "title": "Changes in mortality estimates",
+      "observation": "The 2014 matched analysis reported HR 0.13 at median follow-up 5.3 years. In 2018 the primary and combined analyses reported 0.12 and 0.23 respectively.",
+      "decision": "Separate regimens, follow-up and matched comparisons. The combined estimate includes the primary group. Do not count these as three independent confirmations.",
+      "refs": [
+        "R1",
+        "R2"
+      ]
+    },
+    {
+      "id": "R2",
+      "title": "Survival gains vary with horizon",
+      "observation": "The 2014 report estimated 1.6 years. FDA reported about three months through three years, with uncertainty crossing zero, and 2.5 years through eleven years.",
+      "decision": "Compare restricted survival over the same horizon and risk sets. Long follow-up reuses earlier trial experience and does not estimate a uniform lifetime gain.",
+      "refs": [
+        "R1",
+        "R3"
+      ]
+    },
+    {
+      "id": "R3",
+      "title": "What combination therapy adds",
+      "observation": "The 2016 three-drug study described additional bone density benefit and little evidence of additional cardiovascular benefit. The earlier survival report pooled inhibitor exposure.",
+      "decision": "Track previous exposure and avoid attributing survival to the added drugs without an appropriate comparison. Separate intermediate measures from survival.",
+      "refs": [
+        "R4",
+        "R1",
+        "R2"
+      ]
+    }
+  ]
+}

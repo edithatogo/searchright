@@ -1,0 +1,56 @@
+{
+  "project": "M",
+  "sources": [
+    {
+      "id": "M4",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/40278966/",
+      "locator": "Instrumental variable reanalysis"
+    },
+    {
+      "id": "M5",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/22723185/",
+      "locator": "Trial protocol and interim analysis plan"
+    },
+    {
+      "id": "M6",
+      "url": "https://www.worldendo.org/assets-craft/pdf/committee/colorectal-cancer/CRC-Berlin-2025/Plenary-preentations/Session-1_1_Castells_Plenary.pdf",
+      "locator": "Castells, 2025 investigator presentation, per-protocol analysis"
+    }
+  ],
+  "leads": [
+    {
+      "id": "M1",
+      "status": "added",
+      "proposal": "An instrumental variable analysis estimates a smaller attendance association.",
+      "decision": "Mortality RRs of 0.71 to 0.79 are separate point estimates. Both intervals include one. Compare identification assumptions and uncertainty before interpreting the 0.50 estimate. The data are still NordICC.",
+      "refs": [
+        "M1",
+        "M2",
+        "M4"
+      ],
+      "correction": false
+    },
+    {
+      "id": "M2",
+      "status": "added",
+      "proposal": "Ten-year results were interim under the protocol.",
+      "decision": "The protocol planned 15 years of follow-up and an interim analysis at ten. Tag maturity explicitly. A delayed mortality effect remains a possibility, not a finding.",
+      "refs": [
+        "M1",
+        "M5"
+      ],
+      "correction": false
+    },
+    {
+      "id": "M3",
+      "status": "added",
+      "proposal": "COLONPREV per-protocol mortality appears more favourable for colonoscopy than the invitation comparison.",
+      "decision": "The investigator presentation reports RR 0.17 (0.02–0.64). Separate adherence selection and crossover from random allocation. Do not use this to overturn programme noninferiority. Exact crossover count and longer-term claims were not retained.",
+      "refs": [
+        "M3",
+        "M6"
+      ],
+      "correction": true
+    }
+  ]
+}

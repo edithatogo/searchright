@@ -1,8 +1,11 @@
 from __future__ import annotations
 
 import importlib.util
+import json
+import tempfile
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -133,6 +136,79 @@ class TrackArchivalTests(unittest.TestCase):
         self.assertIn("  - [x] Review fix: A new nested review fix.", rendered)
         entry["review_fixes"].append("Another nested fix.")
         self.assertEqual(SYNC.task_counts(entry)[4], 6)
+
+
+class RefinedTrackPlanTests(unittest.TestCase):
+    def setUp(self) -> None:
+        self.directory = tempfile.TemporaryDirectory()
+        self.addCleanup(self.directory.cleanup)
+        self.root = Path(self.directory.name)
+        self.root_patch = patch.object(SYNC, "ROOT", self.root)
+        self.root_patch.start()
+        self.addCleanup(self.root_patch.stop)
+        self.tasks = [
+            {"id": "38.1", "action": "Preserve exact inputs", "prerequisites": "fixture input",
+             "acceptance": "cargo test --locked -p evidence-search-core"},
+            {"id": "38.2", "action": "Independently replay", "prerequisites": "38.1 and retained receipt",
+             "acceptance": "./scripts/verify.sh"},
+        ]
+        self.ledger = {"schema_version": "org.searchright.conductor-scope-reconciliation.v1",
+                       "tracks": [{"id": "38", "dir": "38-runtime", "title": "Runtime",
+                                   "tasks": self.tasks}]}
+        self.entry = dict(TrackArchivalTests().archived_entry(), track_id="38", slug="runtime",
+                          title="Runtime", lifecycle="active", status="scaffolded",
+                          implementation_state="scaffolded", evidence_level="source_verified",
+                          deliverables=[], checks=[], review_completed=False,
+                          higher_evidence_completed=False, closeout_completed=False,
+                          completed_higher_evidence_gates=[], phase_3_task_count=2,
+                          blockers=[f"{t['id']}: {t['action']}" for t in self.tasks],
+                          refinement_ledger="refinement.json")
+        self.write_ledger()
+
+    def write_ledger(self) -> None:
+        (self.root / "refinement.json").write_text(json.dumps(self.ledger), encoding="utf-8")
+
+    def test_refined_plan_keeps_commands_separate_from_verified_results(self) -> None:
+        rendered = SYNC.render_plan(self.entry)
+        self.assertIn("**38.1 — Preserve exact inputs**", rendered)
+        self.assertIn("Acceptance command: `cargo test --locked", rendered)
+        self.assertIn("Verification: pending", rendered)
+        self.assertNotIn("undefined", rendered)
+        self.assertEqual(SYNC.task_counts(self.entry), {1: 1, 2: 2, 3: 2, 4: 3})
+
+    def test_completed_gate_keeps_identity_and_still_requires_evidence_flag(self) -> None:
+        before = SYNC.issue_keys("38", self.entry)
+        gate = self.entry["blockers"].pop(0)
+        self.entry["completed_higher_evidence_gates"] = [gate]
+        with self.assertRaises(ValueError):
+            SYNC.render_plan(self.entry)
+        self.entry["higher_evidence_completed"] = True
+        rendered = SYNC.render_plan(self.entry)
+        self.assertIn("- [x] **38.1", rendered)
+        self.assertEqual(SYNC.issue_keys("38", self.entry), before)
+
+    def test_rejects_changed_identity_missing_gate_and_duplicate_track(self) -> None:
+        self.tasks[0]["id"] = "38.2"
+        self.write_ledger()
+        with self.assertRaises(ValueError):
+            SYNC.render_plan(self.entry)
+        self.tasks[0]["id"] = "38.1"
+        self.write_ledger()
+        with self.assertRaises(ValueError):
+            SYNC.render_plan(dict(self.entry, blockers=self.entry["blockers"][:1]))
+        self.ledger["tracks"].append(self.ledger["tracks"][0])
+        self.write_ledger()
+        with self.assertRaises(ValueError):
+            SYNC.render_plan(self.entry)
+
+    def test_rejects_missing_acceptance_and_path_escape(self) -> None:
+        del self.tasks[0]["acceptance"]
+        self.write_ledger()
+        with self.assertRaises(ValueError):
+            SYNC.render_plan(self.entry)
+        for value in ("../outside.json", str(self.root / "refinement.json")):
+            with self.subTest(path=value), self.assertRaises(ValueError):
+                SYNC.render_plan(dict(self.entry, refinement_ledger=value))
 
 
 if __name__ == "__main__":

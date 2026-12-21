@@ -1,0 +1,82 @@
+[
+  {
+    "pmid": "pmid:37291210",
+    "doi": "doi:10.1038/s41591-023-02398-1",
+    "title": "Trofinetide for the treatment of Rett syndrome: a randomized phase 3 study.",
+    "date": "2023 Jun",
+    "accessed": "2026-12-18",
+    "abstractSHA256": "e6098d2d9cf233cc6ad5c20f00841664ac583941fc494fe000661157c7135413",
+    "anchors": [
+      {
+        "row": "rsbq",
+        "value": 0.37,
+        "measure": "d",
+        "n": null,
+        "occurrences": [
+          685
+        ],
+        "denominatorOccurrences": null
+      },
+      {
+        "row": "cgi",
+        "value": 0.47,
+        "measure": "d",
+        "n": null,
+        "occurrences": [
+          795
+        ],
+        "denominatorOccurrences": null
+      },
+      {
+        "row": "treated",
+        "value": -0.1,
+        "measure": "points",
+        "n": null,
+        "occurrences": [
+          1003
+        ],
+        "denominatorOccurrences": null
+      },
+      {
+        "row": "placebo",
+        "value": -1.1,
+        "measure": "points",
+        "n": null,
+        "occurrences": [
+          1015
+        ],
+        "denominatorOccurrences": null
+      }
+    ]
+  },
+  {
+    "pmid": "pmid:38917793",
+    "doi": "doi:10.1016/j.medj.2024.05.018",
+    "title": "Trofinetide for the treatment of Rett syndrome: Results from the open-label extension LILAC study.",
+    "date": "2024 Sep 13",
+    "accessed": "2026-12-18",
+    "abstractSHA256": "497543122d58f29474f351a772e52309da7968f03ddbb5f778749e621400542e",
+    "anchors": [
+      {
+        "row": "continued",
+        "value": -7.3,
+        "measure": "points",
+        "n": null,
+        "occurrences": [
+          1096
+        ],
+        "denominatorOccurrences": null
+      },
+      {
+        "row": "switched",
+        "value": -7,
+        "measure": "points",
+        "n": null,
+        "occurrences": [
+          1112
+        ],
+        "denominatorOccurrences": null
+      }
+    ]
+  }
+]

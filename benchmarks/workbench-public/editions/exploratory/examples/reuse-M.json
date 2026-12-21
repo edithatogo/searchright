@@ -1,0 +1,49 @@
+{
+  "label": "Direct source records and contrasts for M. Conservative grouping by named cohort or trial. The legal decisions are outside the patient evidence set.",
+  "rows": [
+    {
+      "id": "M1",
+      "cohorts": [
+        "VAPOUR"
+      ]
+    },
+    {
+      "id": "M2",
+      "cohorts": [
+        "VAPOUR"
+      ]
+    },
+    {
+      "id": "M3",
+      "cohorts": [
+        "VERTOS IV"
+      ]
+    },
+    {
+      "id": "M4",
+      "cohorts": [
+        "VAPOUR"
+      ]
+    },
+    {
+      "id": "M5",
+      "cohorts": [
+        "INVEST",
+        "Buchbinder 2009"
+      ]
+    },
+    {
+      "id": "M6",
+      "cohorts": [
+        "INVEST",
+        "LABEL"
+      ]
+    },
+    {
+      "id": "M7",
+      "cohorts": [
+        "VERTOS V"
+      ]
+    }
+  ]
+}

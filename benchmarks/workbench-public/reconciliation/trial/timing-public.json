@@ -1,0 +1,350 @@
+{
+  "phases": [
+    [
+      "10:29:53.000",
+      "W",
+      "Locate supported Workbench access and prior project identities",
+      3.182
+    ],
+    [
+      "10:30:07.696",
+      "I",
+      "Check ownership, prior subjects and reusable code",
+      2.7039999999999997
+    ],
+    [
+      "10:30:36.481",
+      "S",
+      "Specify nine matched slots and credit rules",
+      0.053
+    ],
+    [
+      "10:30:50.923",
+      "W",
+      "Open projects and dispatch one batch with three contributions per project",
+      7.56
+    ],
+    [
+      "10:31:54.457",
+      "I",
+      "Implement evidence matching and exception detection on synthetic controls",
+      0.381
+    ],
+    [
+      "10:32:50.043",
+      "W",
+      "Single intermediate status sample without reading generated answers",
+      0.439
+    ],
+    [
+      "10:32:56.956",
+      "D",
+      "Independent public evidence retrieval and direct decisions",
+      16.994999999999997
+    ],
+    [
+      "10:35:03.449",
+      "I",
+      "Test matching and bind independent evidence to source integrity checks",
+      0.819
+    ],
+    [
+      "10:35:51.504",
+      "W",
+      "Batch readiness check",
+      2.103
+    ],
+    [
+      "10:36:20.414",
+      "I",
+      "Exercise typed comparisons, measure reconciliation errors and preserve pauses",
+      1.004
+    ],
+    [
+      "10:37:05.534",
+      "W",
+      "Check combined status after extension prompts",
+      0.454
+    ],
+    [
+      "10:37:17.701",
+      "V",
+      "Batch provider retrieval for citation verification including the unsuccessful Europe PMC route",
+      18.095
+    ],
+    [
+      "10:38:09.359",
+      "I",
+      "Implement and check DOI aliases and abstract indexing",
+      0.7
+    ],
+    [
+      "10:38:40.862",
+      "W",
+      "Check completion for all three",
+      0.395
+    ],
+    [
+      "10:38:57.270",
+      "I",
+      "Add replay, negative controls, and project-level automation",
+      0.638
+    ],
+    [
+      "10:39:30.326",
+      "W",
+      "Batch response readiness check",
+      0.391
+    ],
+    [
+      "10:39:40.004",
+      "I",
+      "Install offline reconciliation tools into three isolated project branches",
+      1.995
+    ],
+    [
+      "10:40:14.136",
+      "W",
+      "Check the two outstanding jobs and final response controls",
+      0.384
+    ],
+    [
+      "10:40:16.258",
+      "V",
+      "Read, normalise and verify DANISH estimates",
+      4.293
+    ],
+    [
+      "10:41:01.022",
+      "W",
+      "Collect remaining job status",
+      0.402
+    ],
+    [
+      "10:41:10.171",
+      "I",
+      "Add scope overrides for different follow-up and automatic ingestion of rendered claims",
+      2.918
+    ],
+    [
+      "10:41:52.334",
+      "W",
+      "Check remaining two threads",
+      0.777
+    ],
+    [
+      "10:42:02.570",
+      "V",
+      "Extract and verify Atlas claims against official dated decisions",
+      5.484
+    ],
+    [
+      "10:42:57.190",
+      "W",
+      "Final RareBurden readiness check",
+      0.363
+    ],
+    [
+      "10:43:07.272",
+      "I",
+      "Test single-source reuse and automated denominator extraction against known adjudications",
+      2.298
+    ],
+    [
+      "10:43:57.735",
+      "W",
+      "Sample last outstanding response",
+      0.479
+    ],
+    [
+      "10:44:09.058",
+      "I",
+      "Implement scorecard and frozen experiment replay",
+      0.536
+    ],
+    [
+      "10:44:43.179",
+      "W",
+      "Check remaining source extraction",
+      0.403
+    ],
+    [
+      "10:44:48.757",
+      "V",
+      "Reconcile trofinetide reporting, sources and final scores",
+      5.185999999999999
+    ],
+    [
+      "10:45:29.432",
+      "E",
+      "End of comparison after nine verified judgements and replay tests",
+      0
+    ]
+  ],
+  "jobs": [
+    {
+      "id": "M",
+      "sent": "10:31:45.601",
+      "events": [
+        [
+          "10:31:45.951",
+          "running"
+        ],
+        [
+          "10:32:53.584",
+          "running"
+        ],
+        [
+          "10:35:57.009",
+          "extension offer"
+        ],
+        [
+          "10:36:12.884",
+          "running"
+        ],
+        [
+          "10:37:09.386",
+          "running"
+        ],
+        [
+          "10:38:45.711",
+          "running"
+        ],
+        [
+          "10:39:32.593",
+          "response"
+        ]
+      ],
+      "resume": "10:36:12.411"
+    },
+    {
+      "id": "R",
+      "sent": "10:31:45.601",
+      "events": [
+        [
+          "10:31:45.951",
+          "running"
+        ],
+        [
+          "10:32:53.558",
+          "running"
+        ],
+        [
+          "10:35:56.989",
+          "extension offer"
+        ],
+        [
+          "10:36:12.864",
+          "running"
+        ],
+        [
+          "10:37:09.350",
+          "running"
+        ],
+        [
+          "10:38:45.689",
+          "running"
+        ],
+        [
+          "10:39:32.591",
+          "running"
+        ],
+        [
+          "10:40:16.236",
+          "running"
+        ],
+        [
+          "10:41:03.457",
+          "running"
+        ],
+        [
+          "10:42:07.492",
+          "running"
+        ],
+        [
+          "10:43:02.790",
+          "running"
+        ],
+        [
+          "10:44:02.818",
+          "running"
+        ],
+        [
+          "10:44:48.757",
+          "response"
+        ]
+      ],
+      "resume": "10:36:12.411"
+    },
+    {
+      "id": "A",
+      "sent": "10:31:45.599",
+      "events": [
+        [
+          "10:31:45.951",
+          "running"
+        ],
+        [
+          "10:32:53.486",
+          "running"
+        ],
+        [
+          "10:35:56.936",
+          "extension offer"
+        ],
+        [
+          "10:36:12.788",
+          "running"
+        ],
+        [
+          "10:37:09.271",
+          "running"
+        ],
+        [
+          "10:38:45.610",
+          "running"
+        ],
+        [
+          "10:39:32.492",
+          "running"
+        ],
+        [
+          "10:40:16.159",
+          "running"
+        ],
+        [
+          "10:41:03.371",
+          "running"
+        ],
+        [
+          "10:41:54.623",
+          "running"
+        ],
+        [
+          "10:42:02.570",
+          "response"
+        ]
+      ],
+      "resume": "10:36:12.411"
+    }
+  ],
+  "date": "2026-12-18",
+  "gaps": [],
+  "finalCitationReview": {
+    "start": "10:47:56.008",
+    "end": "10:48:36.805",
+    "wait": 8.5,
+    "note": "After scoring, rechecked links for DANISH and included the original subgroup reference in M2. Scores unchanged. Charge the whole interval less approximate tool waits to verification. Reporting, distribution and further development are separate."
+  },
+  "allocation": {
+    "start": "10:37:17.701",
+    "end": "10:38:40.862",
+    "observed": [
+      "10:37:17.701",
+      "I",
+      "Implement reusable public metadata lookup, evidence checks and CLI packaging",
+      18.795
+    ],
+    "description": "Mixed lookup and coding interval split retrospectively at transition to index implementation. Approximate wait allocation retains all 18.795 seconds. Give the retrieval to verification even though this tooling was reused."
+  }
+}
