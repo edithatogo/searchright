@@ -32,6 +32,7 @@ a568e0bbcfbce5a848f154e0485453981054e051a315a1b4359f952bd686f943  ./.github/work
 1e48bc62ad1aba1910929f477815dd9793c201f17645177f99e8f30b77bab26b  ./.github/workflows/release-candidate.yml
 0c784c5a44198e1a8953b17ef434010a0740c8c1da0e2232923660b34aaca9cd  ./.github/workflows/release.yml
 0c53e108c6b7d1231cf2b744fc2520544674564e7beeb169fa092773f875d3c4  ./.github/workflows/resilience.yml
+67b3f34eba2b46a43668696a7237605a65ce15ac27dc63cbef834fb80a9bb7ac  ./.github/workflows/rmcp-chrono-poc.yml
 5ff94abdc3581966969acd2c2556c5114a8ef1f157fe763ed89e9cea154854f7  ./.github/workflows/security.yml
 8a6c385c390a2316e0aeaf69a300e2656a05e6247881f12e6201a4bd114a7318  ./.gitignore
 ed5f8c3a259fbdfb99d06d519b5dd72f7838bcc0fb0e810545683725d6b6b0b7  ./.gitleaks.toml
