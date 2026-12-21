@@ -16,9 +16,9 @@ d621b202cac6771726ea2b77313c2e820d2e9a93a910f021a91aa470a7b7d7f4  ./.github/work
 cce714669169df331306081360d5d495e972a1278bb5afdd4b4056bf74fa249a  ./.github/workflows/integration-drift.yml
 3eecaf638e0d04618c3931fdd0ed68f25eee1af352963a3c0481f990059e45d8  ./.github/workflows/integration-release-train.yml
 49502be90d24abcf52e8a6b8891bb1532fc7786c48f9a422cd9e197bfc45776a  ./.github/workflows/issue-sync.yml
-d6ec97cf783f14cc3a0e465631a846fed9db5ba48e5254d6a7ecfee9b1da3d1e  ./.github/workflows/merge-conflict-reconcile.yml
+89a4d6e5b9f1801507fe5dcc61616ba7c5312b22da2c8e0e99aa67c840ac5cda  ./.github/workflows/merge-conflict-reconcile.yml
 a568e0bbcfbce5a848f154e0485453981054e051a315a1b4359f952bd686f943  ./.github/workflows/nightly.yml
-ec14e7236b2ba4dc5a675b23426bfd4da7b39d0e5a5aae926eca5c31257c610f  ./.github/workflows/offline-ai-security.yml
+8f4c1c5b6b67f816cdec4afe70aa7fbf04dbe25c6e495dc427d318d82aaa41c2  ./.github/workflows/offline-ai-security.yml
 db2ae4c7fe4ab2749d425fe617678241c71962b8948ef94a696addbf7b099026  ./.github/workflows/omicsdi-focused.yml
 73318e5deed92dbb0e10eb9a76327b25b138a949e74d3cd39fccfbf78b502111  ./.github/workflows/pr-delivery.yml
 5f71581713713528210e56dd91dd603934ea95701b5388f4a564d8ecf1c9c2c2  ./.github/workflows/privacy-secrets.yml
@@ -1556,6 +1556,7 @@ b169439598c97baf697f3a71d144eb4843ec65fe510e1fd516fa8f682f6a327d  ./conductor/tr
 ff5942b758810cce28753d2b3d76758af4f49e1863c1bbe21e79194d4fa913ac  ./conductor/tracks/16-quality-security-harness/nightly-layout-repair-20261220.md
 792280bddfcabf92f2cb5dfdaf3d6092cdd721a3474c7515d3870df39299dad8  ./conductor/tracks/16-quality-security-harness/plan.md
 79d5ba6bd03c4d1981a7c44e77d94a1ca59b66bd7d1e8d2e550c6c7a6620988a  ./conductor/tracks/16-quality-security-harness/privacy-ci-repair-20261217.md
+7cd2b4354c0dd976eebb08757d723ad86cb230a45567301fa3a24d53eb6cb404  ./conductor/tracks/16-quality-security-harness/reusable-workflow-policy-20261220.md
 fdd3390b055ba87236827435afc023436c258956f3ecb7d8bd8775fa00c7f6cf  ./conductor/tracks/16-quality-security-harness/rustdoc-output-collision-20261220.md
 6d7700d8f2da36e675eefb742bf03f7a4bad6bd2d85c2d7eb6c0c2f57292a5c7  ./conductor/tracks/16-quality-security-harness/spec.md
 5b2ceca94827c8a00a571a9d6773f58c9e4825e081c2366ad45c1a2fa98c0117  ./conductor/tracks/16-quality-security-harness/traceability.json
@@ -2353,7 +2354,7 @@ fec6d7a8299eb1162ec4a6cdc04c7119ffbe438d123e7b942c91e6bc5889daf6  ./scripts/chec
 f15ee0861db7e03f220ffe749b1401acdfaef50f6ea7b75e9399050647e6b242  ./scripts/check_traceability.py
 a8c11d4969ef20bce415793dabe61b9ff6bc4123e0639c278b432c8e4abfc1d0  ./scripts/check_track_archival.py
 fe79df466a1b891ee1d270ffa55dac8f26d7a71418dc067a108dd1c1d6d6e6a9  ./scripts/check_vertical_slice.py
-06f428273dce50ab02102d5e58b5be320177142c90e9b37345ac269eac165e6b  ./scripts/check_workflow_hardening.py
+04140b52fed17040f289f0d3b69d696b18512a1485b5afd0030f77292dc3db5e  ./scripts/check_workflow_hardening.py
 497610cec4695c957f6244168accf3adc0e1aff978bbab7c9c7aa4255d722fea  ./scripts/conductor_status.py
 92b46ed898e4fa735df9c17670deee7bd62751c4be7b49748bf434b7d53425fc  ./scripts/coverage_sprint.py
 0ddaf2d5b97a4b30488288bc473c275ad79cf482e4670740c4d3fc16ea603c27  ./scripts/fetch_regulatory_record.py
@@ -2500,7 +2501,7 @@ d60434562916fdb6851b29f1452c685649eac2f0b9d806d9014253eea5b7aabc  ./tests/test_s
 e4c6048b261082661cd7f94445fff7695bf731273ca884155e297daec4441f5d  ./tests/test_track_archival.py
 7620051ca4f775933fc294cb2ffef64782ebddd6cf86a1ea65fce3a60fe74c65  ./tests/test_url_security_lock.py
 3d40e75bcbbe700ef0de82282ae37d55ff8b6169d0249c7d566e93e689144074  ./tests/test_wasi_http_scale_governance.py
-ea3aecf1966f6506d473b9d308546fb5467c654a162c79ecaa27ab246f9dd99a  ./tests/test_workflow_hardening.py
+5069c7f2a790bfe5210d63771fded98ebd2b157c0f062d268e5af2b06d038f3a  ./tests/test_workflow_hardening.py
 4aadcb49a899ade93825544e752212623674c8af567e0c4559cefb5333a5b96e  ./third_party/noyalib/.cargo_vcs_info.json
 1467017dc3de3cd755ddabe1350e917fe7177deb5922243376d801129cf143e9  ./third_party/noyalib/Cargo.lock
 14b118e8e26ebcce0f80c6ea5410a59a423714e9fb10ae232eba4bd2bfa91f26  ./third_party/noyalib/Cargo.toml
@@ -3455,4 +3456,8 @@ d3fbe3c21aac0c0d1e8baa26989ba9167b54faa8d7ef96f469f24d2821518a01  ./verification
 c511ace5eda3be3c253e80549755a5e30c9b6a6af0ab2a9189a27fd6a92be697  ./verification/vertical-slice/expected.json
 fe6dbcb84dcaa093aa28ce84c1a42236875498d4b04f1f1a4658d43fa456b525  ./verification/vertical-slice/receipts.json
 0214906cf463077962f775ce87bbed0bd9793c878b94e98492b7273bfdc6de62  ./verification/vertical-slice/records.json
+17924a313cf0807dfb8b6d5c42550dc5e4d1d59c30e5c6f5005a13a61d2677bc  ./verification/workflows/reusable-ai-sec-pipeline-36362fa.yml.txt
+f7e2539e59e03f4bc36a1b938f8119f77a83b626ac57523f093657d493338c58  ./verification/workflows/reusable-callees.json
+742ec8df3eca6ccb9685eab3995240d61cd003f0597d277c05e56e9ebff90653  ./verification/workflows/reusable-merge-conflict-reconcile-3723466.yml.txt
+a7e63d8f8da8fa50e020f1d623ff8c15fb44c1207bd6a2989d000a50ce0b2367  ./verification/workflows/searchright-merge-conflict-caller-8327fab.yml.txt
 03cb350e6c1e3418b6e4950651f0107b8d9711db528ebf8c05329ebfecf790e1  ./verification/worktree-snapshots/2026-11-06/tests/test_coverage_sprint.py
