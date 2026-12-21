@@ -1,0 +1,4 @@
+"trial","endpoint","HR","low95","high95","source","locator","interpretation"
+"EMPEROR-Reduced","Original kidney composite with sustained eGFR decline of at least 40%","0.51","0.33","0.79","https://www.nejm.org/doi/full/10.1056/NEJMc2112411","Figure 1","Trial-specific estimate"
+"EMPEROR-Preserved","Original kidney composite with sustained eGFR decline of at least 40%","0.95","0.73","1.24","https://www.nejm.org/doi/full/10.1056/NEJMc2112411","Figure 1","Interval includes 1"
+"EMPEROR-Preserved","Alternative with sustained eGFR decline of at least 50% and renal death","0.78","0.54","1.13","https://pmc.ncbi.nlm.nih.gov/articles/PMC9291539/","Figure 1","Same participants. Interval includes 1. Multiple components changed."

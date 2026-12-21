@@ -1,0 +1,21 @@
+{
+  "halfUnit": 0.05,
+  "arms": [
+    {
+      "p": "p0",
+      "u": "u0",
+      "protocol": 34,
+      "universal": 37
+    },
+    {
+      "p": "p1",
+      "u": "u1",
+      "protocol": 56,
+      "universal": 20
+    }
+  ],
+  "locator": "PMID 33004126, results, same treated groups under both definitions",
+  "question": "How many people could change classification if all we know is the two marginal counts per group?",
+  "limit": "Logical bounds with the same procedure denominators. No patient-level cross-tabulation is reconstructed.",
+  "direct": "b27300f1f8a5d96931d53fb58fa2166eb6820ad2dfe260e5b2a9a204755dcd83"
+}

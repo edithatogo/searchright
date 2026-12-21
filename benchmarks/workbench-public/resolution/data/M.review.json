@@ -1,0 +1,136 @@
+{
+  "project": "M",
+  "index": "49267219c4627dd9483367b3cb959569df4a858e1a103dcd55f5159164b3688f",
+  "direct": "b27300f1f8a5d96931d53fb58fa2166eb6820ad2dfe260e5b2a9a204755dcd83",
+  "reply": "63a2363be7c54df462ff48532127532b1030ad9b43fcb84dd0d98ce7788d1722",
+  "additional": [
+    [
+      "registry",
+      "https://clinicaltrials.gov/study/NCT01205776",
+      "EXCEL",
+      "2020-04-07",
+      "NCT01205776 results, outcomes 1 and 25"
+    ]
+  ],
+  "decisions": [
+    {
+      "id": "M1",
+      "status": "added",
+      "repair": true,
+      "reason": "The registry confirms 203 and 176 primary events and 119 and 89 deaths. Keep the event counts separate from the time-to-event estimates. For example, 203/948 is 21.4%, while EXCEL reported 22.0%. The contrast with NOBLE mortality justifies harmonised vital status follow-up, without inferring heterogeneity from separate P values.",
+      "refs": [
+        "excel",
+        "noble",
+        "registry"
+      ],
+      "checks": [
+        [
+          "e0",
+          "percent",
+          22,
+          948
+        ],
+        [
+          "e1",
+          "percent",
+          19.2,
+          957
+        ],
+        [
+          "n0",
+          "percent",
+          28,
+          592
+        ],
+        [
+          "n1",
+          "percent",
+          19,
+          592
+        ]
+      ]
+    },
+    {
+      "id": "M2",
+      "status": "added",
+      "repair": false,
+      "reason": "Beyond the reversal, the association between universal procedural MI and cardiovascular death differed by procedure (interaction P=0.004 versus 0.86 for protocol MI). This is prognostic evidence with wide uncertainty. It supports standardising ascertainment before re-estimating composites. It does not prove mediation.",
+      "refs": [
+        "pmi"
+      ],
+      "checks": [
+        [
+          "p0",
+          "percent",
+          3.6,
+          935
+        ],
+        [
+          "p1",
+          "percent",
+          6.1,
+          923
+        ],
+        [
+          "u0",
+          "percent",
+          4,
+          935
+        ],
+        [
+          "u1",
+          "percent",
+          2.2,
+          923
+        ]
+      ]
+    },
+    {
+      "id": "M3",
+      "status": "overlap",
+      "repair": false,
+      "reason": "The pooled endpoints, direction and four source trials were already represented. A ten-year linkage from infarction to death is an untested hypothesis. It needs participant-level event times, competing events and a causal design. No supporting ten-year result was supplied.",
+      "refs": [
+        "ipd"
+      ],
+      "checks": [
+        [
+          "h0",
+          "HR",
+          1.1,
+          4394
+        ],
+        [
+          "h1",
+          "HR",
+          2.35,
+          4394
+        ],
+        [
+          "s0",
+          "percent",
+          6.2,
+          2197
+        ],
+        [
+          "s1",
+          "percent",
+          2.6,
+          2197
+        ],
+        [
+          "d0",
+          "percent",
+          11.2,
+          2197
+        ],
+        [
+          "d1",
+          "percent",
+          10.2,
+          2197
+        ]
+      ]
+    }
+  ]
+}

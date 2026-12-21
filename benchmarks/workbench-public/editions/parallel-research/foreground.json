@@ -1,0 +1,121 @@
+{
+  "methods": {
+    "columns": [
+      "report",
+      "pmid",
+      "N",
+      "drug",
+      "placebo",
+      "HR",
+      "lower",
+      "upper",
+      "endpoint"
+    ],
+    "data": [
+      [
+        "EMPEROR-Reduced",
+        32865377,
+        3730,
+        361,
+        462,
+        0.75,
+        0.65,
+        0.86,
+        "CV death or HF hospitalisation"
+      ],
+      [
+        "EMPEROR-Preserved",
+        34449189,
+        5988,
+        415,
+        511,
+        0.79,
+        0.69,
+        0.9,
+        "CV death or HF hospitalisation"
+      ],
+      [
+        "EMPEROR pooled",
+        34449179,
+        9718,
+        138,
+        170,
+        null,
+        null,
+        null,
+        "major adverse renal outcomes"
+      ]
+    ],
+    "note": "Two parent trials. The renal paper combines them with a different outcome. Primary trials, PubMed Methods and Results. NEJM DOI 10.1056/NEJMc2112411 results and Figure 1. Renal HR in Reduced 0.51 (0.33–0.79), in Preserved 0.95 (0.73–1.24), interaction p=0.016. Avoid a single inferred pooled HR."
+  },
+  "burden": {
+    "columns": [
+      "pilot",
+      "pmid",
+      "period",
+      "screened",
+      "identified",
+      "per 100000",
+      "basis"
+    ],
+    "data": [
+      [
+        "Australia",
+        34839535,
+        "2018-08-01 to 2021-01-31",
+        252081,
+        21,
+        8.33,
+        "diagnostically confirmed, abstract Results"
+      ],
+      [
+        "Germany",
+        33789695,
+        "January 2018 to January 2020",
+        297163,
+        43,
+        14.47,
+        "pilot detections, PMC8011100 Results"
+      ]
+    ],
+    "note": "German pilot includes selected areas and only 87% opted in. Treat yields as programme estimates. Australian PMID 36669516 reports a selected outcomes cohort with 15 screen-identified children, not a separate screening denominator."
+  },
+  "atlas": {
+    "columns": [
+      "brand",
+      "generic",
+      "route",
+      "US",
+      "EU",
+      "original US population",
+      "regulatory category",
+      "US source",
+      "EU source"
+    ],
+    "data": [
+      [
+        "Evrysdi",
+        "risdiplam",
+        "oral",
+        "2020-08-07",
+        "2021-03-26",
+        "SMA at least two months old",
+        "FDA NDA approval, EU marketing authorisation",
+        "https://www.fda.gov/news-events/press-announcements/fda-approves-oral-treatment-spinal-muscular-atrophy",
+        "https://www.ema.europa.eu/en/medicines/human/EPAR/evrysdi"
+      ],
+      [
+        "Qalsody",
+        "tofersen",
+        "intrathecal",
+        "2023-04-25",
+        "2024-05-29",
+        "adults with SOD1-mutated ALS",
+        "FDA accelerated, EU exceptional circumstances",
+        "https://www.fda.gov/drugs/drug-trials-snapshots/drug-trials-snapshots-qalsody",
+        "https://www.ema.europa.eu/en/medicines/human/EPAR/qalsody"
+      ]
+    ],
+    "note": "Qalsody is an ALS comparator. Keep separate from SMA. FDA initial decisions and EMA first authorisations do not prove reimbursement."
+  }
+}

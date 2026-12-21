@@ -1,0 +1,124 @@
+{
+  "unit": "seconds",
+  "date": "2026-12-18",
+  "startUTC": "05:09:49.158",
+  "endUTC": "05:32:24.088",
+  "elapsed": 1354.93,
+  "categorySeconds": {
+    "W": {
+      "wall": 206.007,
+      "excludedWithin": 23.811,
+      "activeCredited": 182.196
+    },
+    "D": {
+      "wall": 366.714,
+      "excludedWithin": 76.893,
+      "activeCredited": 289.821
+    },
+    "V": {
+      "wall": 112.813,
+      "excludedWithin": 12.11,
+      "activeCredited": 100.703
+    },
+    "S": {
+      "wall": 37.704,
+      "excludedWithin": 0.167,
+      "activeCredited": 37.537
+    },
+    "I": {
+      "wall": 631.692,
+      "excludedWithin": 115.014,
+      "activeCredited": 516.678
+    }
+  },
+  "operations": {
+    "preparation": 21.435,
+    "batchDispatch": 68.174,
+    "statusPermissionsAndRecovery": 92.587,
+    "extensionSkips": 3,
+    "pubmedApprovals": 1
+  },
+  "activeBothRoutesAndSharedWork": 1126.935,
+  "toolLatency": 121.033,
+  "estimatedGaps": 106.962,
+  "paired": {
+    "direct": 289.821,
+    "assisted": 282.899,
+    "netSaved": 6.922,
+    "percentDirectSaved": 2.388,
+    "directPlusCommon": 844.036,
+    "assistedPlusCommon": 837.114,
+    "secondsSavedPerQuestion": 0.577
+  },
+  "sensitivity": {
+    "allCommonDesignToAssistedNetSaved": -30.615,
+    "fractionOfDirectRecheckThatExhaustsSaving": 0.024,
+    "extraCheckingPerQuestionToBreakEven": 0.577,
+    "reviewSoftwareAlsoToAssistedNetSaved": -88.828,
+    "extraTenSecondsOfCheckingNetSaved": -3.078,
+    "repeatingDirectSearchInFullForVerificationNetSaved": -282.899,
+    "maxVerificationToBreakEven": 107.625,
+    "maxOperationsToBreakEven": 189.118,
+    "excludeAllOperationsNetSaved": 189.118,
+    "withSynchronousToolWaitNetSaved": 47.894,
+    "note": "Separate alternatives. The full repeat adds D to the observed assisted cost. The software case adds both review interface development phases. The synchronous case measures occupied intervals, excluding time between them."
+  },
+  "previous": {
+    "threads": 12,
+    "questions": 12,
+    "operations": 563.574,
+    "verification": 274.714,
+    "direct": 415.3,
+    "assisted": 838.288,
+    "netSaved": -422.988,
+    "fewerOperationsSeconds": 381.378,
+    "operationsPercentReduction": 67.671,
+    "verificationChange": -174.011,
+    "directChange": -125.479,
+    "changeInNetSaved": 429.91,
+    "interpretation": "Different questions and work sessions. These differences cannot isolate a batching effect."
+  },
+  "parallel": {
+    "threads": 3,
+    "questions": 12,
+    "byProject": {
+      "M": {
+        "directSeconds": 86.155,
+        "secondsFromSendToLastRunning": 755.291,
+        "secondsFromSendToFirstStopped": 1002.487
+      },
+      "R": {
+        "directSeconds": 94.078,
+        "secondsFromSendToLastRunning": 626.033,
+        "secondsFromSendToFirstStopped": 755.308
+      },
+      "A": {
+        "directSeconds": 109.588,
+        "secondsFromSendToLastRunning": 1186.721,
+        "secondsFromSendToFirstStopped": 1195.095
+      }
+    },
+    "firstDispatchToFinalStopWindow": [
+      1186.722,
+      1195.096
+    ],
+    "implementationDuringAnyJob": [
+      470.453,
+      516.678
+    ],
+    "implementationDuringAtLeastTwoProjects": [
+      243.01,
+      412.376
+    ],
+    "implementationDuringAllThreeProjects": [
+      60.481,
+      289.235
+    ],
+    "directControlDuringAnyJob": [
+      203.666,
+      289.821
+    ],
+    "assumption": "Running between observed live markers, excluding known prompts. Wider intervals extend to the next observed pause or stop. A single live observation has zero inner width. Unknown stalls remain possible. Count each millisecond once."
+  },
+  "method": "Net assistant active-time proxy equals D minus W and V. Shared work cancels. All checking, corrections, recovery in the field and link tests are included. End at the last review check. Later experimental analysis and package integrity checks are excluded. The direct review supplied the verification reference. The same assistant performed both routes. Independent verification from scratch may take longer."
+}

@@ -77,7 +77,7 @@ jobs:
       - name: Run documentation tests
         run: cargo test --workspace --all-features --doc --locked
       - name: Build documentation
-        run: cargo doc --workspace --all-features --no-deps --locked
+        run: python scripts/build_rust_docs.py
 
   msrv:
     name: Declared Rust version
