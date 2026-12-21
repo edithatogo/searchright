@@ -1,0 +1,249 @@
+{
+  "unit": "seconds",
+  "clock": "UTC",
+  "metrics": {
+    "W": {
+      "wall": 373.045,
+      "wait": 29.553,
+      "active": 343.492
+    },
+    "S": {
+      "wall": 58.124,
+      "wait": 0.12,
+      "active": 58.004
+    },
+    "I": {
+      "wall": 508.68,
+      "wait": 21.174,
+      "active": 487.506
+    },
+    "D": {
+      "wall": 334.714,
+      "wait": 85.553,
+      "active": 249.161
+    },
+    "E": {
+      "wall": 36.441,
+      "wait": 0.025,
+      "active": 0
+    }
+  },
+  "setup": 72.906,
+  "coordination": 33.822,
+  "verification": 236.764,
+  "directIncludingCommon": 794.671,
+  "assistedIncludingCommon": 889.002,
+  "netActiveSaved": -94.331,
+  "ifSetupWereFree": -21.425,
+  "previousNet": -276.031,
+  "changeInNet": 181.7,
+  "lessCoordinationAndSetup": 259.958,
+  "serviceWindowFromFirstSend": [
+    1102.056,
+    1142.756
+  ],
+  "observedElapsed": 1311.004,
+  "implementationAlongsideAny": 478.227,
+  "allLower": 273.11,
+  "allUpper": 370.994,
+  "directSequentialReconstruction": 901.518,
+  "assistedOccupiedWall": 939.849,
+  "byPhase": [
+    {
+      "start": "07:07:01.976",
+      "label": "W:check access",
+      "wall": 14.675,
+      "wait": 2.922,
+      "active": 11.753
+    },
+    {
+      "start": "07:07:16.651",
+      "label": "S:choose new matched tasks and specify evidence requirements",
+      "wall": 58.124,
+      "wait": 0.12,
+      "active": 58.004
+    },
+    {
+      "start": "07:08:14.775",
+      "label": "W:launch three briefs",
+      "wall": 67.963,
+      "wait": 6.81,
+      "active": 61.153
+    },
+    {
+      "start": "07:09:22.738",
+      "label": "I:prepare release and baseline source integration",
+      "wall": 186.01,
+      "wait": 5.886,
+      "active": 180.124
+    },
+    {
+      "start": "07:12:28.748",
+      "label": "W:check concurrent generation without opening results",
+      "wall": 8.58,
+      "wait": 0.463,
+      "active": 8.117
+    },
+    {
+      "start": "07:12:37.328",
+      "label": "I:SQLite integration, filtering and case drill down",
+      "wall": 96.248,
+      "wait": 3.262,
+      "active": 92.986
+    },
+    {
+      "start": "07:14:13.576",
+      "label": "W:record five-minute status",
+      "wall": 7.032,
+      "wait": 0.423,
+      "active": 6.609
+    },
+    {
+      "start": "07:14:20.608",
+      "label": "I:implement evidence review queue and compatibility checks",
+      "wall": 103.885,
+      "wait": 6.001,
+      "active": 97.884
+    },
+    {
+      "start": "07:16:04.493",
+      "label": "W:record status before starting independent comparator",
+      "wall": 7.97,
+      "wait": 0.411,
+      "active": 7.559
+    },
+    {
+      "start": "07:16:12.463",
+      "label": "D:find and check trial reports",
+      "wall": 183.048,
+      "wait": 38.378,
+      "active": 144.67
+    },
+    {
+      "start": "07:19:15.511",
+      "label": "W:check remaining briefs without reading answers",
+      "wall": 11.951,
+      "wait": 0.414,
+      "active": 11.537
+    },
+    {
+      "start": "07:19:27.462",
+      "label": "D:rare disease adjudication and regulatory records",
+      "wall": 151.666,
+      "wait": 47.175,
+      "active": 104.491
+    },
+    {
+      "start": "07:21:59.128",
+      "label": "W:collect, reconcile and verify Workbench outputs",
+      "wall": 47.357,
+      "wait": 2.422,
+      "active": 44.935
+    },
+    {
+      "start": "07:22:46.485",
+      "label": "W:verify regulator exceptions and transcribe Atlas",
+      "wall": 13.169,
+      "wait": 2.687,
+      "active": 10.482
+    },
+    {
+      "start": "07:22:59.654",
+      "label": "I:improve study lineage and exclusion accounting",
+      "wall": 49.309,
+      "wait": 1.982,
+      "active": 47.327
+    },
+    {
+      "start": "07:23:48.963",
+      "label": "W:confirm source reuse and verify trial outputs",
+      "wall": 44.688,
+      "wait": 4.114,
+      "active": 40.574
+    },
+    {
+      "start": "07:24:33.651",
+      "label": "W:verify trial exceptions",
+      "wall": 11.511,
+      "wait": 4.168,
+      "active": 7.343
+    },
+    {
+      "start": "07:24:45.162",
+      "label": "I:apply cross-project links to the combined database",
+      "wall": 25.56,
+      "wait": 0.267,
+      "active": 25.293
+    },
+    {
+      "start": "07:25:10.722",
+      "label": "W:read methods brief and cross-check main results",
+      "wall": 10.992,
+      "wait": 0.269,
+      "active": 10.723
+    },
+    {
+      "start": "07:25:21.714",
+      "label": "W:record corrected evidence for finished projects",
+      "wall": 15.184,
+      "wait": 0.029,
+      "active": 15.155
+    },
+    {
+      "start": "07:25:36.898",
+      "label": "I:produce traceable comparative exports and release checks",
+      "wall": 36.385,
+      "wait": 1.772,
+      "active": 34.613
+    },
+    {
+      "start": "07:26:13.283",
+      "label": "W:check final outcome and extract methods data",
+      "wall": 34.766,
+      "wait": 0.958,
+      "active": 33.808
+    },
+    {
+      "start": "07:26:48.049",
+      "label": "W:verify omitted or ambiguous endpoint data",
+      "wall": 9.025,
+      "wait": 0,
+      "active": 9.025
+    },
+    {
+      "start": "07:26:57.074",
+      "label": "E:assemble measurement replay without charging either route",
+      "wall": 36.441,
+      "wait": 0.025,
+      "active": 0
+    },
+    {
+      "start": "07:27:33.515",
+      "label": "W:verify final rows and thread completion",
+      "wall": 18.762,
+      "wait": 0.404,
+      "active": 18.358
+    },
+    {
+      "start": "07:27:52.277",
+      "label": "W:close effect gaps and compare all 60 targets",
+      "wall": 8.203,
+      "wait": 0.253,
+      "active": 7.95
+    },
+    {
+      "start": "07:28:00.480",
+      "label": "I:validate and ship combined evidence database",
+      "wall": 11.283,
+      "wait": 2.004,
+      "active": 9.279
+    },
+    {
+      "start": "07:28:11.763",
+      "label": "W:completion and final native readback",
+      "wall": 41.217,
+      "wait": 2.806,
+      "active": 38.411
+    }
+  ]
+}

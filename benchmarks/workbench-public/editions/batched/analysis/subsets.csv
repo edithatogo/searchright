@@ -1,0 +1,5 @@
+"parent","question","left","nLeft","leftSource","right","nRight","rightSource","assumption","low","high","rosterEquality","note"
+"24","CLN2 efficacy and extension","Pivotal efficacy","23","R6-1","Extension entrants","23","R6-2","unknown","22","23","possible","Separate enrolment margins. A documented exclusion or eligibility rule could narrow this range."
+"24","CLN2 two different counts of 17","FDA matched treated children","17","R6-5","Extension completers","17","R6-2","unknown","10","17","possible","Conditional on both being subsets of the same 24 pivotal participants. The number of historical controls is outside this calculation."
+"94","ENVISION crossover","Originally assigned placebo","46","R8-3","Entered the extension from either arm","93","R8-4","left-within-right","46","46","excluded","The reported crossover accounts for all 46 placebo recipients."
+"121","Vosoritide follow-up","Phase 3 completers","119","R5-2","Longer-term extension population","119","R5-5","unknown","117","119","possible","Count-only stress test. Check eligibility rules and linkage to establish the actual intersection."

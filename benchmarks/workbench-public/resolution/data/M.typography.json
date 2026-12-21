@@ -1,0 +1,55 @@
+[
+  {
+    "pmid": "pmid:31562798",
+    "original": "9a56459beac86fdd2a033251dffbb019453756728dbc2842bd0eb947847fa604",
+    "normalised": "9a56459beac86fdd2a033251dffbb019453756728dbc2842bd0eb947847fa604",
+    "added": [],
+    "removed": []
+  },
+  {
+    "pmid": "pmid:31879028",
+    "original": "3f276485bff7dfed48ad8e05cccdce5fb36ee71bad5fa999a829830fc7f00bcc",
+    "normalised": "973ba53eef9ddef6affe5c50ffce0ba367cf7f4a447d1cf6aa5d9e7b7aca418a",
+    "added": [],
+    "removed": []
+  },
+  {
+    "pmid": "pmid:33004126",
+    "original": "a99e5e91856d7bccc96fbaf3abb663936b9b232d4d128c91c3d97407b879bb55",
+    "normalised": "a99e5e91856d7bccc96fbaf3abb663936b9b232d4d128c91c3d97407b879bb55",
+    "added": [],
+    "removed": []
+  },
+  {
+    "pmid": "pmid:34793745",
+    "original": "d582b48dcabacaca68ede73a922ebe7c8d2a5b91dce1fa1e37bb88e43770c341",
+    "normalised": "2f7df8b5d701c2813fb9a5fe07bc996f58e3a7cf4f1c39312522a13cb730bad1",
+    "added": [
+      [
+        "h0",
+        1915
+      ],
+      [
+        "h1",
+        2432
+      ],
+      [
+        "d0",
+        1837
+      ],
+      [
+        "d1",
+        1874
+      ],
+      [
+        "s0",
+        2375
+      ],
+      [
+        "s1",
+        2399
+      ]
+    ],
+    "removed": []
+  }
+]

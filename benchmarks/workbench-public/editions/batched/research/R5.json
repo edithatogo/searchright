@@ -1,0 +1,70 @@
+{
+  "id": "R5",
+  "question": "Can vosoritide growth velocity establish adult height or functional benefit in achondroplasia? Link phase 2, phase 3, extensions, younger children and any natural-history comparator.",
+  "decision": "There is a randomised one-year growth velocity effect. Three-year height differences and reported physical or social improvements warrant follow-up but cannot establish final height or durable functional benefit. The extension papers share a trial family.",
+  "rival": "Puberty timing, selection of continuers, growth reference and expectations could explain some of the uncontrolled differences. The infant dose-finding population is a separate question.",
+  "test": "Compare attained height at skeletal maturity and prespecified everyday function with untreated age-, sex- and maturity-aligned controls. Track both original arms, including discontinuers, and test sensitivity to unmeasured maturity imbalance.",
+  "records": [
+    {
+      "id": "R5-1",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/31269546/",
+      "role": "trial",
+      "groups": [
+        "VOX-P2"
+      ],
+      "locator": "Dose-finding methods",
+      "finding": "35 children in four sequential cohorts."
+    },
+    {
+      "id": "R5-2",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/32891212/",
+      "role": "trial",
+      "groups": [
+        "VOX-P3"
+      ],
+      "locator": "Phase 3 findings",
+      "finding": "121 randomised, 119 completed. Adjusted 52-week velocity difference +1.57 cm/year (95% CI 1.22–1.93)."
+    },
+    {
+      "id": "R5-3",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/34341520/",
+      "role": "extension",
+      "groups": [
+        "VOX-P3"
+      ],
+      "locator": "Open-label extension results",
+      "finding": "Continuous treatment 5.52 cm/year at week 104. Original placebo participants crossed over."
+    },
+    {
+      "id": "R5-4",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/37984383/",
+      "role": "trial",
+      "groups": [
+        "VOX-INF"
+      ],
+      "locator": "3–59 month trial findings",
+      "finding": "75 enrolled, 11 sentinels and 64 randomised. Height Z-score change contrast 0.25 (−0.02 to 0.53)."
+    },
+    {
+      "id": "R5-5",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/39740666/",
+      "role": "extension",
+      "groups": [
+        "VOX-P3",
+        "CLARITY"
+      ],
+      "locator": "Growth extension and CLARITY reference",
+      "finding": "119 in extension analysis. Three-year height contrast 5.75 cm against untreated external comparison."
+    },
+    {
+      "id": "R5-6",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/39305160/",
+      "role": "analysis",
+      "groups": [
+        "VOX-P3"
+      ],
+      "locator": "Quality-of-life study methods and findings",
+      "finding": "Physical and social findings in the phase 3 extension."
+    }
+  ]
+}

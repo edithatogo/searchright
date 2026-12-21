@@ -1,0 +1,7 @@
+"jurisdiction","evidence_scope","period","screened_exact","screened_approx","screen_positive_or_out_of_range","confirmed_or_identified","yield_per_100000","precision","source","locator_and_limit"
+"New York","abstract","First 3 years from October 2018",,"650000","34",,,"unknown","https://pubmed.ncbi.nlm.nih.gov/35835557/","Results. Nearly 650000. Screen-positive referrals only."
+"Massachusetts","abstract",,"179467",,,"9","5.01","rounded","https://pubmed.ncbi.nlm.nih.gov/34071063/","Nine referred and confirmed. All initial positives unknown."
+"New York","full text","2018-10-01 to 2021-09-30",,"650000","34","34","5.23","approximate","https://pmc.ncbi.nlm.nih.gov/articles/PMC9576300/","Results. Same sample as abstract. Rate uses rounded denominator."
+"Massachusetts","full text","2018-01-27 to 2021-01-31","179467",,"10","9","5.01","rounded","https://pmc.ncbi.nlm.nih.gov/articles/PMC8162354/#IJNS-07-00026-t001","Table 1. One false positive. Exclude ten unrelated in-range hybrid results."
+"Australia","abstract","2018-08-01 to 2021-01-31","252081",,,"21","8.33","rounded","https://pubmed.ncbi.nlm.nih.gov/34839535/","Results. PMID 36669516 is an outcomes subset, with no extra screening denominator."
+"Germany","pilot report","January 2018 to January 2020","297163",,,"43","14.47","rounded","https://pubmed.ncbi.nlm.nih.gov/33789695/","PMC8011100 Results. Selected areas and 87% participation."

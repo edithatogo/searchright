@@ -1,0 +1,58 @@
+{
+  "id": "R6",
+  "question": "How robust is the estimated cerliponase alfa benefit in CLN2? Trace pivotal enrolment, analysed sample, matched natural-history controls, long-term and real-world follow-up.",
+  "decision": "There is consistent evidence of slower motor-language decline against historical controls. The extension follows the same children. The motor-only regulatory subset differs from the journal comparison. The independent size of the external comparison base remains uncertain.",
+  "rival": "Matching on age and baseline score can leave genotype, disease phase, visit density and calendar-era bias. Six early discontinuations could also distort longer-term outcomes.",
+  "test": "Audit comparator identities and prior trial participation. Re-score by common motor definitions at 96 weeks, align pre-index decline and account for loss and death. Replication against an independent contemporary comparator would strengthen inference.",
+  "records": [
+    {
+      "id": "R6-1",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/29688815/",
+      "role": "trial",
+      "groups": [
+        "CLN2-201"
+      ],
+      "locator": "Pivotal results",
+      "finding": "24 enrolled, 23 efficacy, 42 historical controls. Mean motor-language decline per 48 weeks 0.27 vs 2.12."
+    },
+    {
+      "id": "R6-2",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/38101904/",
+      "role": "extension",
+      "groups": [
+        "CLN2-201"
+      ],
+      "locator": "Extension findings",
+      "finding": "23 entered from the 24, 17 completed. HR 0.14 (0.06–0.33) for sustained two-point loss or zero."
+    },
+    {
+      "id": "R6-3",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/40162009/",
+      "role": "observational",
+      "groups": [
+        "CLN2-RW"
+      ],
+      "locator": "Real-world study results",
+      "finding": "24 treated eligible, 21 matched. Motor-language decline 0.46 vs 1.88 points per 48 weeks."
+    },
+    {
+      "id": "R6-4",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/30119717/",
+      "role": "observational",
+      "groups": [
+        "DEM-CHILD",
+        "WCMC"
+      ],
+      "locator": "Natural history findings",
+      "finding": "74 in DEM-CHILD, 41 with whole-course assessments. Decline 1.81 units per year in that subset."
+    },
+    {
+      "id": "R6-5",
+      "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2024/761052s016lbl.pdf#page=16",
+      "role": "document",
+      "groups": [],
+      "locator": "FDA label, clinical studies",
+      "finding": "96-week analysis of 17 matched pairs based on the motor domain. This 17 is a matching count."
+    }
+  ]
+}

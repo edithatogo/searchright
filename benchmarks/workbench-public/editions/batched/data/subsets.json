@@ -1,0 +1,67 @@
+[
+  {
+    "id": "CLN2 efficacy and extension",
+    "parent": 24,
+    "left": {
+      "label": "Pivotal efficacy",
+      "n": 23,
+      "source": "R6-1"
+    },
+    "right": {
+      "label": "Extension entrants",
+      "n": 23,
+      "source": "R6-2"
+    },
+    "assumption": "unknown",
+    "note": "Separate enrolment margins. A documented exclusion or eligibility rule could narrow this range."
+  },
+  {
+    "id": "CLN2 two different counts of 17",
+    "parent": 24,
+    "left": {
+      "label": "FDA matched treated children",
+      "n": 17,
+      "source": "R6-5"
+    },
+    "right": {
+      "label": "Extension completers",
+      "n": 17,
+      "source": "R6-2"
+    },
+    "assumption": "unknown",
+    "note": "Conditional on both being subsets of the same 24 pivotal participants. The number of historical controls is outside this calculation."
+  },
+  {
+    "id": "ENVISION crossover",
+    "parent": 94,
+    "left": {
+      "label": "Originally assigned placebo",
+      "n": 46,
+      "source": "R8-3"
+    },
+    "right": {
+      "label": "Entered the extension from either arm",
+      "n": 93,
+      "source": "R8-4"
+    },
+    "assumption": "left-within-right",
+    "evidence": "R8-4 reports 46 of 46 switched.",
+    "note": "The reported crossover accounts for all 46 placebo recipients."
+  },
+  {
+    "id": "Vosoritide follow-up",
+    "parent": 121,
+    "left": {
+      "label": "Phase 3 completers",
+      "n": 119,
+      "source": "R5-2"
+    },
+    "right": {
+      "label": "Longer-term extension population",
+      "n": 119,
+      "source": "R5-5"
+    },
+    "assumption": "unknown",
+    "note": "Count-only stress test. Check eligibility rules and linkage to establish the actual intersection."
+  }
+]

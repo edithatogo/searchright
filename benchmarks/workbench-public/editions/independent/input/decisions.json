@@ -1,0 +1,59 @@
+[
+  {
+    "id": "A1W",
+    "date": "2020-12-18",
+    "scope": "Osimertinib after resection in adults with NSCLC and an EGFR exon 19 deletion or exon 21 L858R mutation confirmed by an FDA-approved test.",
+    "url": "https://www.accessdata.fda.gov/drugsatfda_docs/appletter/2020/208065Orig1s021ltr.pdf",
+    "locator": "Indication on first page and signature on final page"
+  },
+  {
+    "id": "A1D",
+    "date": "2023-10-16",
+    "scope": "Pembrolizumab plus platinum-containing chemotherapy before surgery, then single-agent pembrolizumab after surgery, for resectable NSCLC at least 4 cm or node positive.",
+    "url": "https://www.fda.gov/drugs/cancer-approvals/fda-approves-neoadjuvant-adjuvant-pembrolizumab-resectable-non-small-cell-lung-cancer",
+    "locator": "Approval announcement, first paragraph"
+  },
+  {
+    "id": "A2W",
+    "date": "2021-12-03",
+    "scope": "Adjuvant pembrolizumab from age 12 after complete resection of stage IIB or IIC melanoma.",
+    "url": "https://www.accessdata.fda.gov/drugsatfda_docs/appletter/2021/125514Orig1s112ltr.pdf",
+    "locator": "Indication on first page and signature on final page"
+  },
+  {
+    "id": "A2D",
+    "date": "2021-10-12",
+    "scope": "Adjuvant abemaciclib plus endocrine therapy for high-risk node-positive HR-positive HER2-negative early breast cancer with Ki-67 at least 20% at initial approval. The 2023 expansion removed the Ki-67 requirement.",
+    "url": "https://www.accessdata.fda.gov/drugsatfda_docs/appletter/2021/208716Orig1s006%2Cs007%2Cs008ltr.pdf",
+    "related": "https://www.fda.gov/drugs/cancer-approvals/fda-expands-early-breast-cancer-indication-abemaciclib-endocrine-therapy",
+    "locator": "Indication on first page and signature on final page"
+  },
+  {
+    "id": "A3W",
+    "date": "2021-11-17",
+    "scope": "Adjuvant pembrolizumab for intermediate-high or high recurrence risk after nephrectomy for renal cell carcinoma, including nephrectomy and resection of metastases.",
+    "url": "https://www.accessdata.fda.gov/drugsatfda_docs/appletter/2021/125514Orig1s113ltr.pdf",
+    "locator": "Indication on first page and signature on final page"
+  },
+  {
+    "id": "A3D",
+    "date": "2021-08-19",
+    "scope": "Adjuvant nivolumab for high recurrence risk after radical urothelial carcinoma resection.",
+    "url": "https://www.accessdata.fda.gov/drugsatfda_docs/appletter/2021/125554Orig1s097ltr.pdf",
+    "locator": "Indication on first page and signature on final page"
+  },
+  {
+    "id": "A4W",
+    "date": "2024-06-17",
+    "scope": "Pembrolizumab with carboplatin and paclitaxel followed by single-agent pembrolizumab in adults with primary advanced or recurrent endometrial carcinoma.",
+    "url": "https://www.fda.gov/drugs/cancer-approvals/fda-approves-pembrolizumab-chemotherapy-primary-advanced-or-recurrent-endometrial-carcinoma",
+    "locator": "Approval announcement, first paragraph"
+  },
+  {
+    "id": "A4D",
+    "date": "2018-12-19",
+    "scope": "Maintenance olaparib after complete or partial first-line platinum response in adults with advanced ovarian epithelial, tubal or primary peritoneal cancer and deleterious or suspected deleterious germline or somatic BRCA mutation.",
+    "url": "https://www.fda.gov/drugs/fda-approved-olaparib-lynparza-astrazeneca-pharmaceuticals-lp-maintenance-treatment-adult-patients",
+    "locator": "Approval announcement, first paragraph"
+  }
+]
