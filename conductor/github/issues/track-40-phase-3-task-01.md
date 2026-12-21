@@ -7,7 +7,11 @@ Canonical task state: **open evidence or implementation task**.
 
 ## Canonical task
 
-- [ ] Define StoppingConfig, MartingaleStep, and StoppingCertificate contracts in crates/searchright-contracts/src/screening.rs.
+- [ ] **40.1 — Canonical CSL-JSON ID/order/field-preservation and content-revision primitive**
+  - Prerequisite: Existing serde_json/blake3, no new deps, adversarial unit tests.
+  - Acceptance command: `cargo test --locked -p searchright-interchange csl_corpus`.
+  - Verification: pending exact-head acceptance and any applicable live, consumer or external evidence.
+  - Preserve tested input/output revisions, outcomes and blockers; source presence does not establish live or external evidence.
 
 ## Completion and evidence contract
 
