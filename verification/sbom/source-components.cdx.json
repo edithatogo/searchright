@@ -1362,18 +1362,6 @@
       "version": "5595ccaf912efad79be6eef63a5619ff05969be3"
     },
     {
-      "bom-ref": "github-action:gitleaks/gitleaks-action@e0c47f4f8be36e29cdc102c57e68cb5cbf0e8d1e",
-      "name": "gitleaks/gitleaks-action",
-      "properties": [
-        {
-          "name": "searchright:component-kind",
-          "value": "github-action"
-        }
-      ],
-      "type": "application",
-      "version": "e0c47f4f8be36e29cdc102c57e68cb5cbf0e8d1e"
-    },
-    {
       "bom-ref": "github-action:model-checking/kani-github-action@69d357bade1eb7b32bc3fc3d5c3d173c5bfa5237",
       "name": "model-checking/kani-github-action",
       "properties": [
@@ -1792,7 +1780,7 @@
       }
     ]
   },
-  "serialNumber": "urn:uuid:fe659e4a-7326-5bb2-ac88-a6b461e62f29",
+  "serialNumber": "urn:uuid:a538f3a7-bd08-5903-92b0-c0aa649d0eb9",
   "specVersion": "1.6",
   "version": 1
 }

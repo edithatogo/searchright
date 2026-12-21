@@ -33,7 +33,7 @@ a568e0bbcfbce5a848f154e0485453981054e051a315a1b4359f952bd686f943  ./.github/work
 0c784c5a44198e1a8953b17ef434010a0740c8c1da0e2232923660b34aaca9cd  ./.github/workflows/release.yml
 0c53e108c6b7d1231cf2b744fc2520544674564e7beeb169fa092773f875d3c4  ./.github/workflows/resilience.yml
 67b3f34eba2b46a43668696a7237605a65ce15ac27dc63cbef834fb80a9bb7ac  ./.github/workflows/rmcp-chrono-poc.yml
-5ff94abdc3581966969acd2c2556c5114a8ef1f157fe763ed89e9cea154854f7  ./.github/workflows/security.yml
+a1215d82ed47ff42199278f00306cc0c40bf0aa63d17cbffff634b3de5ba3461  ./.github/workflows/security.yml
 0e5f23a874074afbc47b5065d157db3561b520be054214ec2b64c5cd4bfb06a7  ./.github/workflows/standardflow-analytical.yml
 8a6c385c390a2316e0aeaf69a300e2656a05e6247881f12e6201a4bd114a7318  ./.gitignore
 ed5f8c3a259fbdfb99d06d519b5dd72f7838bcc0fb0e810545683725d6b6b0b7  ./.gitleaks.toml
@@ -3485,7 +3485,7 @@ b24e136202659c3a75512e621400f7f3ba2b1968166839c3f419fe7abd21db48  ./verification
 7602b331629a6d0f7e3352005c30b449b27358b76c42efa0281ef7bbc746ff06  ./verification/reviews/track-16-rustls-native-certs-0.8.4/security_safety.md
 0acf33c9f2412b8842e1568f0b01c4ab9aa3d7df5f55e1e7244e5cd3ba27db22  ./verification/reviews/track-16-rustls-native-certs-0.8.4/source-manifest.json
 3c80d96641b9cb0c62ab8911e670058ccae332cf22a3231c180dd7bc26c45a9a  ./verification/reviews/track-16-rustls-native-certs-0.8.4/testing.md
-4375b81bde596c259404f90339e0019370b7b24b124f9cbc6d70b5a659b7b5f6  ./verification/sbom/source-components.cdx.json
+56f9777fa5e83621c9acfb2737fe3c0e2873fa4f0b0bb6cf867d3040762cf2f8  ./verification/sbom/source-components.cdx.json
 d3fbe3c21aac0c0d1e8baa26989ba9167b54faa8d7ef96f469f24d2821518a01  ./verification/vertical-slice/README.md
 70d7370a20bb7ff9a0f3972ebd318d3f465ac74b3cdc75b8402fee236d685ec2  ./verification/vertical-slice/decisions.json
 c511ace5eda3be3c253e80549755a5e30c9b6a6af0ab2a9189a27fd6a92be697  ./verification/vertical-slice/expected.json
