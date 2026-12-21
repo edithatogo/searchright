@@ -1,0 +1,32 @@
+{
+  "population": "Fictional target",
+  "outcome": "First event by a fixed date",
+  "horizon": "1 year",
+  "basis": "Fictional sample for checking strata with no comparable evidence",
+  "strata": [
+    {
+      "id": "one",
+      "weight": 750,
+      "treatment": {
+        "assigned": 10,
+        "known": 10,
+        "events": 1
+      },
+      "control": {
+        "assigned": 10,
+        "known": 10,
+        "events": 3
+      }
+    },
+    {
+      "id": "two",
+      "weight": 250,
+      "treatment": null,
+      "control": {
+        "assigned": 10,
+        "known": 10,
+        "events": 2
+      }
+    }
+  ]
+}

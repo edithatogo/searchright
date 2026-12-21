@@ -1,0 +1,76 @@
+{
+  "direct": "86cee3251278829e645dd7dc344251103d65ccc44db5989f920cbb8b64e099d8",
+  "sources": {
+    "centaur": {
+      "design": "randomised",
+      "origins": [
+        "CENTAUR"
+      ],
+      "treated": [
+        "CENTAUR PB"
+      ],
+      "controls": [
+        "CENTAUR placebo"
+      ],
+      "note": "See source locator in direct packet"
+    },
+    "phoenix": {
+      "design": "randomised",
+      "origins": [
+        "PHOENIX"
+      ],
+      "treated": [
+        "PHOENIX PB"
+      ],
+      "controls": [
+        "PHOENIX placebo"
+      ],
+      "note": "See source locator in direct packet"
+    },
+    "initial": {
+      "design": "randomised",
+      "origins": [
+        "CENTAUR"
+      ],
+      "treated": [
+        "CENTAUR PB"
+      ],
+      "controls": [
+        "CENTAUR placebo"
+      ],
+      "note": "See source locator in direct packet"
+    },
+    "adjusted": {
+      "design": "randomised",
+      "origins": [
+        "CENTAUR"
+      ],
+      "treated": [
+        "CENTAUR PB"
+      ],
+      "controls": [
+        "CENTAUR placebo"
+      ],
+      "note": "See source locator in direct packet"
+    },
+    "matched": {
+      "design": "external",
+      "origins": [
+        "CENTAUR",
+        "PRO-ACT"
+      ],
+      "treated": [
+        "CENTAUR PB"
+      ],
+      "controls": [
+        "PRO-ACT controls"
+      ],
+      "note": "See source locator in direct packet"
+    }
+  },
+  "override": {
+    "surv2": {
+      "design": "adjusted"
+    }
+  }
+}

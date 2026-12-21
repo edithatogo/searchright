@@ -1,0 +1,46 @@
+[
+  {
+    "id": "R1W",
+    "first": "REGAIN counted 126 assignments, including one in error, with 125 treated. Eculizumab vs placebo at week 26 gave a worst-rank MG-ADL difference of −11.7 (−24.3 to 0.96).",
+    "second": "ADAPT assigned 167 and analysed 129 antibody-positive patients for the primary contrast. First-cycle MG-ADL response was 68% vs 30% for efgartigimod vs placebo, OR 4.95 (2.21–11.53).",
+    "decision": "Refractory status, time and outcome definition preclude ranking.",
+    "rival": "Rescue penalties and measurement near peak response may move the estimates differently.",
+    "test": "Compare time-averaged scores and rescue over 26 weeks in the same eligible group.",
+    "disposition": "qualified",
+    "review": "The 126/125 discrepancy is real and reconciled by the disposition record. State the ADAPT rule precisely. Improvement had to begin within one week after the final infusion and persist for at least four weeks.",
+    "identity": "29066163 34146511"
+  },
+  {
+    "id": "R2W",
+    "first": "SERAPHIN randomised 742. First morbidity or mortality event on macitentan 10 mg vs placebo had HR 0.55 (97.5% CI 0.39–0.76) with median follow-up of 115 weeks.",
+    "second": "GRIPHON randomised 1,156. First complication or death on selexipag vs placebo had HR 0.60 (99% CI 0.46–0.78) with median follow-up of 98.1 weeks. Progression and admissions accounted for 81.9% of events.",
+    "decision": "The composites support a morbidity benefit. They cannot establish longer survival alone.",
+    "rival": "Switching after a first event and few deaths could obscure a survival effect.",
+    "test": "Obtain vital status beyond first events and bound effects of treatment switching separately.",
+    "disposition": "retained",
+    "review": "Both event contrasts and their confidence levels agree. Keep mortality analyses separate from the primary composites.",
+    "identity": "23984728 26699168"
+  },
+  {
+    "id": "R3W",
+    "first": "HELP randomised 125. Over 26 weeks, the 300 mg every-two-week lanadelumab arm had 0.26 vs 1.97 monthly attacks with placebo, difference −1.71 (−2.09 to −1.33).",
+    "second": "APeX-2 randomised 121, of whom 120 received treatment. Over 24 weeks, berotralstat 150 mg vs placebo gave 1.31 vs 2.35 attacks per month (P<0.001).",
+    "decision": "Separate placebo rates and run-in populations preclude an unadjusted ranking.",
+    "rival": "Different underlying attack rates or true differences in drug effect could produce the contrast.",
+    "test": "Use a common run-in, blinded adjudication and a double-dummy head-to-head comparison.",
+    "disposition": "retained",
+    "review": "Primary rates and allocation counts agree. The network comparison and additional confidence limits were outside the check.",
+    "identity": "30480729 33098856"
+  },
+  {
+    "id": "R4W",
+    "first": "MOXIe assigned 103 and used 82 for the primary analysis. Omaveloxolone vs placebo gave a week-48 mFARS change difference of −2.40 (P=0.014).",
+    "second": "IONIA assigned 70 children. At week 24 idebenone and placebo improved ICARS by 2.5 and 1.3 points. The between-group difference was nonsignificant. The abstract gives no interval.",
+    "decision": "Different scales, ages, durations and analysis sets preclude comparative disease-modification claims.",
+    "rival": "A symptomatic response or a short observation period could explain the divergence.",
+    "test": "Compare longitudinal trajectories with common assessments and a prespecified delayed-start contrast.",
+    "disposition": "retained",
+    "review": "The randomised and analysed totals and main outcomes agree. Preserve the missing IONIA confidence interval.",
+    "identity": "33068037 20697044"
+  }
+]

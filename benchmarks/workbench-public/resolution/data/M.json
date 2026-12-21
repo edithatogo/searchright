@@ -1,0 +1,208 @@
+{
+  "project": "M",
+  "cutoff": "2025-12-31",
+  "sources": [
+    [
+      "excel",
+      "31562798",
+      "EXCEL",
+      "2019-12-31",
+      "Methods and 5-year primary endpoint"
+    ],
+    [
+      "noble",
+      "31879028",
+      "NOBLE",
+      "2020-12-31",
+      "Methods and 5-year Kaplan–Meier estimates"
+    ],
+    [
+      "pmi",
+      "33004126",
+      "EXCEL",
+      "2020-12-31",
+      "Methods and results by procedural MI definition"
+    ],
+    [
+      "ipd",
+      "34793745",
+      "Left main pooled trials",
+      "2021-12-31",
+      "Findings, four trials and 5-year estimates"
+    ]
+  ],
+  "slots": [
+    {
+      "id": "M1",
+      "decision": "EXCEL randomised 1905. Its death, stroke or MI difference was 2.8 percentage points (95% CI −0.9 to 6.5). NOBLE analysed 1184 of 1201, added repeat revascularisation and excluded procedural MI. Kaplan–Meier percentages are not simple event fractions. Reconstruct a common endpoint with first events and censoring before comparing.",
+      "facts": [
+        [
+          "e0",
+          "excel",
+          "EXCEL randomised",
+          "death stroke any MI",
+          "5y",
+          "percent",
+          "PCI",
+          22,
+          948
+        ],
+        [
+          "e1",
+          "excel",
+          "EXCEL randomised",
+          "death stroke any MI",
+          "5y",
+          "percent",
+          "CABG",
+          19.2,
+          957
+        ],
+        [
+          "n0",
+          "noble",
+          "NOBLE analysed",
+          "death stroke nonprocedural MI or repeat procedure",
+          "5y",
+          "percent",
+          "PCI",
+          28,
+          592
+        ],
+        [
+          "n1",
+          "noble",
+          "NOBLE analysed",
+          "death stroke nonprocedural MI or repeat procedure",
+          "5y",
+          "percent",
+          "CABG",
+          19,
+          592
+        ]
+      ]
+    },
+    {
+      "id": "M2",
+      "decision": "Direction reverses in the same 1858 treated patients. Protocol MI required a common large CK-MB rise. Third Universal MI required ischaemic evidence with procedure-specific rules. Troponins were available for only 49.5%. Do not transfer the reversal to the whole composite.",
+      "facts": [
+        [
+          "p0",
+          "pmi",
+          "EXCEL procedures",
+          "protocol MI",
+          "procedural",
+          "percent",
+          "PCI",
+          3.6,
+          935
+        ],
+        [
+          "p1",
+          "pmi",
+          "EXCEL procedures",
+          "protocol MI",
+          "procedural",
+          "percent",
+          "CABG",
+          6.1,
+          923
+        ],
+        [
+          "u0",
+          "pmi",
+          "EXCEL procedures",
+          "third universal MI",
+          "procedural",
+          "percent",
+          "PCI",
+          4,
+          935
+        ],
+        [
+          "u1",
+          "pmi",
+          "EXCEL procedures",
+          "third universal MI",
+          "procedural",
+          "percent",
+          "CABG",
+          2.2,
+          923
+        ]
+      ]
+    },
+    {
+      "id": "M3",
+      "decision": "The four-trial analysis reuses EXCEL and NOBLE alongside PRECOMBAT and SYNTAX. Death HR 1.10 (0.91–1.32) permits small harm. Posterior probability 85.7% of higher mortality with PCI does not establish magnitude. Spontaneous MI HR 2.35 (1.71–3.23) is a separate outcome.",
+      "facts": [
+        [
+          "h0",
+          "ipd",
+          "pooled randomised",
+          "death",
+          "5y",
+          "HR",
+          "PCI vs CABG",
+          1.1,
+          4394
+        ],
+        [
+          "h1",
+          "ipd",
+          "pooled randomised",
+          "spontaneous MI",
+          "5y",
+          "HR",
+          "PCI vs CABG",
+          2.35,
+          4394
+        ],
+        [
+          "d0",
+          "ipd",
+          "pooled randomised",
+          "death",
+          "5y",
+          "percent",
+          "PCI",
+          11.2,
+          2197
+        ],
+        [
+          "d1",
+          "ipd",
+          "pooled randomised",
+          "death",
+          "5y",
+          "percent",
+          "CABG",
+          10.2,
+          2197
+        ],
+        [
+          "s0",
+          "ipd",
+          "pooled randomised",
+          "spontaneous MI",
+          "5y",
+          "percent",
+          "PCI",
+          6.2,
+          2197
+        ],
+        [
+          "s1",
+          "ipd",
+          "pooled randomised",
+          "spontaneous MI",
+          "5y",
+          "percent",
+          "CABG",
+          2.6,
+          2197
+        ]
+      ]
+    }
+  ]
+}

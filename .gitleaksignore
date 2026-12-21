@@ -1,0 +1,7 @@
+# Exact historical synthetic fixtures independently reviewed on 2026-12-17.
+# Each entry is bound to a commit, path, rule and line; future occurrences still fail.
+# Evidence: conductor/tracks/16-quality-security-harness/privacy-ci-repair-20261217.md
+
+b6f14a5fb35ec5bbc7a158248b5d495b980c4b6a:tests/test_institutional_governance_privacy_collaboration.py:generic-api-key:110
+cc288fe52baff18f3eda0e87c41ec270acae3bef:scripts/review_bundle.py:generic-api-key:380
+fe0a7daaf67539a54af9a16c68f1e3e284b16118:scripts/check_redaction_policy.py:generic-api-key:28

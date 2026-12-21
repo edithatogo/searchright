@@ -1,0 +1,59 @@
+{
+  "id": "R8",
+  "question": "Does givosiran produce durable benefit beyond the blinded ENVISION period in acute hepatic porphyria? Reconcile porphyria types, phase 1, extensions, crossover and safety.",
+  "decision": "The six-month randomised contrast supports fewer attacks in acute intermittent porphyria. Low rates persisted on treatment. Once placebo participants crossed over there was no concurrent untreated group. Do not assign the subgroup effect to every subtype.",
+  "rival": "Regression after high pre-entry attack frequency, changing hemin use and selective continuation could sustain low observed rates. Crossover improvement supports a treatment effect without identifying a long-term untreated trajectory.",
+  "test": "Use original randomisation for a delayed-start contrast, harmonise attack definitions and person-time, and bound outcomes in losses. Independently assess other subtypes and longer-term hepatic and renal safety.",
+  "records": [
+    {
+      "id": "R8-1",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/30726693/",
+      "role": "trial",
+      "groups": [
+        "GIVO-P1"
+      ],
+      "locator": "Phase 1 results",
+      "finding": "23 randomised across A/B and 17 in part C."
+    },
+    {
+      "id": "R8-2",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/39363243/",
+      "role": "extension",
+      "groups": [
+        "GIVO-P1"
+      ],
+      "locator": "Early-phase extension",
+      "finding": "16 participants, up to 48 months. This extension cannot stand in for a new concurrent control."
+    },
+    {
+      "id": "R8-3",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/32521132/",
+      "role": "trial",
+      "groups": [
+        "ENVISION"
+      ],
+      "locator": "Phase 3 results",
+      "finding": "94 randomised. In 89 with acute intermittent porphyria, mean annualised attack rate 3.2 vs 12.5, 74% lower. More liver enzyme, renal and injection-site events."
+    },
+    {
+      "id": "R8-4",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/34717041/",
+      "role": "extension",
+      "groups": [
+        "ENVISION"
+      ],
+      "locator": "24-month interim extension",
+      "finding": "47/48 continued and 46/46 crossed from placebo. Crossover median attack rates 10.7 to 1.4."
+    },
+    {
+      "id": "R8-5",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/37479139/",
+      "role": "extension",
+      "groups": [
+        "ENVISION"
+      ],
+      "locator": "Final 36-month report",
+      "finding": "Median annualised attack rate on treatment 0.4. End-of-extension attack freedom is a different summary."
+    }
+  ]
+}

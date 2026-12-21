@@ -1,0 +1,47 @@
+{
+  "label": "Direct source records and contrasts for R. Conservative grouping by named cohort or trial. The legal decisions are outside the patient evidence set.",
+  "rows": [
+    {
+      "id": "R1",
+      "cohorts": [
+        "CL303"
+      ]
+    },
+    {
+      "id": "R2",
+      "cohorts": [
+        "CL303"
+      ]
+    },
+    {
+      "id": "R3",
+      "cohorts": [
+        "CL301"
+      ]
+    },
+    {
+      "id": "R4",
+      "cohorts": [
+        "CL301"
+      ]
+    },
+    {
+      "id": "R5",
+      "cohorts": [
+        "CL301"
+      ]
+    },
+    {
+      "id": "R6",
+      "cohorts": [
+        "CL304"
+      ]
+    },
+    {
+      "id": "R7",
+      "cohorts": [
+        "CL303"
+      ]
+    }
+  ]
+}

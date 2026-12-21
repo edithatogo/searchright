@@ -1,0 +1,9 @@
+stage,direct_seconds,workbench_seconds,direct_minus_workbench_seconds
+Methods extraction,7.457,64.387,-56.930
+RareBurden extraction,9.769,54.862,-45.093
+Medicines extraction,10.897,57.193,-46.296
+Extraction,28.123,64.387,-36.264
+First verification interval,4.510,12.298,-7.788
+Elapsed through first check,41.005,81.504,-40.499
+Elapsed including repair and final check,41.005,225.591,-184.586
+Methods correction only,,49.773,

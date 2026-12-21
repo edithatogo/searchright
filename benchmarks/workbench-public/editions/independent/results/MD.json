@@ -1,0 +1,34 @@
+[
+  {
+    "id": "M1D",
+    "first": "CLASSIC randomised 1,554 after ≥1 L in ICU septic shock. Restrictive vs standard 90-day mortality was 42.3% vs 42.1% among 1,545 assessed, adjusted difference 0.1 points (95% CI −4.7 to 4.9).",
+    "second": "CLOVERS assigned 1,563 after 1–3 L. Earlier pressors and restriction vs liberal fluids gave 14.0% vs 14.9% death before discharge home by day 90, difference −0.9 points (−4.4 to 2.6).",
+    "decision": "The two contrasts begin after initial fluids. The mortality definitions and care phases differ. Neither establishes interchangeability from presentation.",
+    "rival": "Benefit in a fluid-responsive subgroup could cancel harm with congestion.",
+    "test": "Randomise early and ICU decisions separately, with baseline congestion strata, a common 90-day outcome and a prespecified equivalence margin."
+  },
+  {
+    "id": "M2D",
+    "first": "PROSEVA allocated 466 to prolonged prone positioning or supine care in severe ARDS. Day-28 mortality was 16.0% vs 32.8%, HR 0.39 (0.25–0.63).",
+    "second": "EOLIA assigned 249 in very severe ARDS. Early ECMO vs conventional care with rescue gave day-60 mortality 35% vs 46%, RR 0.76 (0.55–1.04). Of 125 controls, 35 crossed to ECMO.",
+    "decision": "These trials address different stages and comparators. They cannot rank proning against ECMO.",
+    "rival": "Rescue in controls could narrow the early ECMO contrast despite a clinically meaningful benefit.",
+    "test": "Compare early ECMO against defined rescue criteria after the same ventilation and prone protocol. Use assigned-arm day-60 mortality."
+  },
+  {
+    "id": "M3D",
+    "first": "ANDROMEDA-SHOCK randomised 424. Peripheral perfusion vs lactate targets gave 28-day mortality 34.9% vs 43.4%, HR 0.75 (0.55–1.02).",
+    "second": "CENSER allocated 310. Early norepinephrine vs standard care improved six-hour shock control, 76.1% vs 48.4% (P<0.001). Secondary day-28 mortality was 15.5% vs 21.9% (P=0.15).",
+    "decision": "Early shock control improved in CENSER. Survival remains uncertain, and the trials tested different interventions.",
+    "rival": "A real survival effect may have been missed in small cohorts.",
+    "test": "Test vasopressor timing and perfusion targets factorially, with mortality prespecified and joint assessment of early control."
+  },
+  {
+    "id": "M4D",
+    "first": "TTM2 assigned 1,900 comatose adults after out-of-hospital arrest. Among 1,850 evaluated, six-month mortality was 50% with cooling vs 48% with targeted normothermia, RR 1.04 (0.94–1.14).",
+    "second": "HYPERION randomised 584 after nonshockable arrest, with 581 analysed. At day 90, 10.2% vs 5.7% were alive with CPC 1–2 at 33°C vs 37°C, difference 4.5 points (0.1–8.9).",
+    "decision": "A survival conclusion from TTM2 does not resolve functional recovery after nonshockable arrest across both locations.",
+    "rival": "The day-90 signal is compatible with few favourable outcomes and a different mix of causes.",
+    "test": "Use a single functional endpoint and prespecified rhythm-by-location interactions under the same fever protocol."
+  }
+]
