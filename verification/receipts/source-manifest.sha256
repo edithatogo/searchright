@@ -152,10 +152,10 @@ f8ea949b25ee43dcee41e4f8769f309065f284c889ce8810b51915116181016a  ./benchmarks/w
 fd813681be77ad3e0645ee1dcfcd9e18999e349bc1dd05c24ab8db2d2ce156d3  ./benchmarks/workbench-public/editions/benchmark-v1/SHA256SUMS
 fc4d59189667f91b7e2f1faae4a2d7ccc77874ef600b80116d5311356f29ba42  ./benchmarks/workbench-public/editions/benchmark-v1/audit-key.json
 94da3be3f11287c3d2ca5b6d7562e3a5fb3b91dd32ee51c46a7dc7d0b7189793  ./benchmarks/workbench-public/editions/benchmark-v1/audit-observed.json
-f35fa146cdf54cb1ac0924b86658ac63dd7df2dbeec3499ccbd917dc23bd2dee  ./benchmarks/workbench-public/editions/benchmark-v1/audit-question.txt
+0a32cca7c5598d8d4f4b26c08434f5b5a23f9c7d2077b6a83e091e3b5e12f2ab  ./benchmarks/workbench-public/editions/benchmark-v1/audit-question.txt
 8de02ec94a7bc0f5e9eb542063eafc203657ab6d1ddba469b7a1c6d152f0b3f3  ./benchmarks/workbench-public/editions/benchmark-v1/audit-time.json
 87af2ddfccfeaf6ca2f44e281df17cebb5da60fd7f902f0b69432b7d9b7b9d9d  ./benchmarks/workbench-public/editions/benchmark-v1/clock-utc.json
-57930b79e346b3973d4d94858125f337e708f16b8f5408a11b963a6167e0389d  ./benchmarks/workbench-public/editions/benchmark-v1/correction.txt
+8d33fe699ac0d0cc2aeb6d176a05f3c9063fd321144b638b8894714918064518  ./benchmarks/workbench-public/editions/benchmark-v1/correction.txt
 b01b460224a4c5532ec6247f89d0bae552a7b7a7ec68c8a8c783f8d996168fe3  ./benchmarks/workbench-public/editions/benchmark-v1/first-pass.json
 1d8b37332f111e27ca5954367813648be3398373f0031c9e2f177114d14a13e6  ./benchmarks/workbench-public/editions/benchmark-v1/reference.json
 e7abf5da7c0775f1918869c1b3ef7e47bcc460f2903312ad76d2c315c49f2640  ./benchmarks/workbench-public/editions/benchmark-v1/replay-requests.json
@@ -1564,7 +1564,7 @@ fdd3390b055ba87236827435afc023436c258956f3ecb7d8bd8775fa00c7f6cf  ./conductor/tr
 7abb45027f668a6d60a1d9c91f01a17254d96437ace2e77724490c0604e0e0d9  ./conductor/tracks/17-benchmarks-calibration/plan.md
 1051e8a030213d03e8160f419bcc82736e6f9de07fb57eeb82d4358b377a1662  ./conductor/tracks/17-benchmarks-calibration/spec.md
 9d6de5c5ffb77683b62489c1b4e46373a2d47e2edee39c024d8dca44010e6ae9  ./conductor/tracks/17-benchmarks-calibration/traceability.json
-203799efa86f72ba970297ab9fd82c96c459af414b681ccd400ff8f1eea961c0  ./conductor/tracks/17-benchmarks-calibration/workbench-ci-repair-20261220.md
+7a805f34e4c7264be5a763d93afe84f89330a25549fc3144a7b40c4e0d055664  ./conductor/tracks/17-benchmarks-calibration/workbench-ci-repair-20261220.md
 5e9d8eb9df52d2d21a0be14cd3b93c4cc66e02b68d8d14b84d4385a52d92c459  ./conductor/tracks/18-alpha-release/evidence.json
 939f5d4b9d028b63a2709ef5c0518502b99d0ca7cfea409cb86dac2488209d75  ./conductor/tracks/18-alpha-release/metadata.json
 65a7d6446b693457b17bdc7dae63bd62ca12fbc3947c4618e697f51d6fbe6cab  ./conductor/tracks/18-alpha-release/plan.md

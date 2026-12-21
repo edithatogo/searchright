@@ -54,3 +54,20 @@ evidence remains tied to its original revision; native documentation, the
 complete verifier and required receiving checks remain pending for the new
 candidate. This merge does not adopt a new shared privacy producer or qualify
 the outstanding Workbench findings.
+
+## Restore recorded inputs after main reception — 21 December 2026
+
+The main reception at `1768a2ac01ff81770779f259ffcc9cd6e720ae27` appended one
+newline to each of the two recorded input files. Three frozen-text regressions
+failed in [CI run 50719017063](https://github.com/edithatogo/searchright/actions/runs/50719017063),
+and the Reliability policy rejected the same changed identities. The repair
+restores the original 2,323-byte question and 800-byte correction. The validator,
+its eight regressions and the archive checksum declarations remain unchanged.
+
+All 667 other current archive blobs and modes are preserved, including ten
+later received changes that distinguish this tree from the original export.
+The resulting Workbench subtree is `0d74026dc37b92926427ab437cccf71ffe9ae4c6`.
+No historical answer was used to construct a new evaluation baseline. The
+candidate record and receiving checks remain attached to
+[PR 872](https://github.com/edithatogo/searchright/pull/872); earlier verification
+receipts retain their original source scope.
