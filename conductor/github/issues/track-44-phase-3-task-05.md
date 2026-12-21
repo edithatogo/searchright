@@ -1,13 +1,17 @@
-<!-- searchright-issue-key: track-44-phase-4-task-04 -->
-# Track 44 / Phase 4 / Task 04
+<!-- searchright-issue-key: track-44-phase-3-task-05 -->
+# Track 44 / Phase 3 / Task 05
 
-Parent phase key: `track-44-phase-4`
+Parent phase key: `track-44-phase-3`
 Conductor plan: `conductor/tracks/44-tobac-living-evidence-transport/plan.md`
 Canonical task state: **open evidence or implementation task**.
 
 ## Canonical task
 
-- [ ] Close the track only when all applicable live, downstream, human and external gates are evidenced.
+- [ ] **44.5 — Reproducible package and versioned API release once exact-head gates pass**
+  - Prerequisite: 44.4; no publication/registry acceptance claim.
+  - Acceptance command: `./scripts/verify.sh`.
+  - Verification: pending exact-head acceptance and any applicable live, consumer or external evidence.
+  - Preserve tested input/output revisions, outcomes and blockers; source presence does not establish live or external evidence.
 
 ## Completion and evidence contract
 

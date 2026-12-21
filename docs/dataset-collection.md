@@ -154,11 +154,23 @@ workflow-dispatch input. The diagnostic report preserves each source status,
 redacted error code and available receipt evidence. Producing the report does
 not qualify a failed or partial source, and the report is not an archive release.
 
-OmicsDI's logical cursor is a zero-based row offset. The adapter's page-index
-candidate translates an aligned offset to the wire start parameter using the
-fixed request page size. The published interface paper describes page numbers,
-while the help page describes offsets; live two-page qualification is required
-before treating this translation as accepted. Unaligned resume offsets fail
-rather than round down. Page counts and uniqueness checks remain unchanged.
-Specific redacted source, accession, title, taxonomy and relationship-budget
-failures distinguish metadata limitations from malformed response shapes.
+OmicsDI's logical cursor and wire `start` both use the zero-based row offset
+described by the [current API documentation](https://omicsdi.readthedocs.io/en/latest/ws.html#pagination).
+The earlier page-index hypothesis was contradicted by a bounded live observation
+that repeated the preceding page's last identity. Strict page-count and
+uniqueness checks remain unchanged; the observed source inconsistency remains
+held until a matching live receipt establishes complete pagination.
+
+DataCite's [relationship field](https://datacite-metadata-schema.readthedocs.io/en/4.7/properties/relatedidentifier/)
+allows zero or more entries. The bounded projection validates every entry, keeps
+the first 128 in source order, and records `related_identifiers_total` and
+`related_identifiers_truncated` together when an array was actually reported.
+The facade rejects lone markers, inconsistent counts, wrong types and markers
+on other providers. Missing/null source fields retain an empty list with unknown
+projection completeness. A complete dataset query can contain an explicitly
+truncated relationship list; absence from that list cannot establish an absent
+relationship. Consumers must retain this distinction before updating their pin.
+
+Budget failures use fixed categories for response bytes, total duration and
+subrequests per page. Unknown budget kinds retain `budget_exceeded`; neither
+the raw kind nor configured limit is exported. No budget is increased.
