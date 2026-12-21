@@ -7,7 +7,11 @@ Canonical task state: **open evidence or implementation task**.
 
 ## Canonical task
 
-- [ ] Implement transitive retraction and expression-of-concern poisoning across Report-to-Study-to-Synthesis graphs in crates/searchright-study/src/lib.rs and crates/searchright-living/src/lib.rs.
+- [ ] **42.3 — Correction, withdrawal and retraction notices, without changing downstream conclusions**
+  - Prerequisite: 42.2; notification propagation tests.
+  - Acceptance command: `cargo test --locked -p searchright-living`.
+  - Verification: pending exact-head acceptance and any applicable live, consumer or external evidence.
+  - Preserve tested input/output revisions, outcomes and blockers; source presence does not establish live or external evidence.
 
 ## Completion and evidence contract
 

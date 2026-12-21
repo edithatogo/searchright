@@ -7,7 +7,11 @@ Canonical task state: **open evidence or implementation task**.
 
 ## Canonical task
 
-- [ ] Implement IncrementalReviewDag with content-addressed early cutoff and selective criterion-amendment invalidation in crates/searchright-living/src/lib.rs.
+- [ ] **41.2 — New, changed, withdrawn, corrected and delayed-index source observations**
+  - Prerequisite: 41.1; three-wave delta fixtures.
+  - Acceptance command: `cargo test --locked -p searchright-living`.
+  - Verification: pending exact-head acceptance and any applicable live, consumer or external evidence.
+  - Preserve tested input/output revisions, outcomes and blockers; source presence does not establish live or external evidence.
 
 ## Completion and evidence contract
 

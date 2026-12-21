@@ -1,0 +1,1036 @@
+{
+  "all": {
+    "cases": 60,
+    "complete": 53,
+    "fields": 120,
+    "comparable": 115,
+    "match": 113,
+    "unresolved reference": 5,
+    "no value": 1,
+    "different": 1
+  },
+  "projects": {
+    "M": {
+      "cases": 20,
+      "complete": 17,
+      "fields": 40,
+      "comparable": 38,
+      "match": 37,
+      "unresolved reference": 2,
+      "no value": 1
+    },
+    "R": {
+      "cases": 20,
+      "complete": 17,
+      "fields": 40,
+      "comparable": 38,
+      "match": 37,
+      "different": 1,
+      "unresolved reference": 2
+    },
+    "A": {
+      "cases": 20,
+      "complete": 19,
+      "fields": 40,
+      "comparable": 39,
+      "match": 39,
+      "unresolved reference": 1
+    }
+  },
+  "fields": {
+    "pmid": {
+      "cases": 40,
+      "complete": 40,
+      "fields": 40,
+      "comparable": 40,
+      "match": 40
+    },
+    "n": {
+      "cases": 40,
+      "complete": 34,
+      "fields": 40,
+      "comparable": 36,
+      "match": 34,
+      "unresolved reference": 4,
+      "no value": 1,
+      "different": 1
+    },
+    "us": {
+      "cases": 20,
+      "complete": 20,
+      "fields": 20,
+      "comparable": 20,
+      "match": 20
+    },
+    "eu": {
+      "cases": 20,
+      "complete": 19,
+      "fields": 20,
+      "comparable": 19,
+      "match": 19,
+      "unresolved reference": 1
+    }
+  },
+  "checks": [
+    {
+      "id": "M1.1",
+      "label": "EMPA-REG OUTCOME",
+      "field": "pmid",
+      "expected": "26378978",
+      "value": "26378978",
+      "status": "match"
+    },
+    {
+      "id": "M1.1",
+      "label": "EMPA-REG OUTCOME",
+      "field": "n",
+      "expected": null,
+      "value": null,
+      "status": "unresolved reference"
+    },
+    {
+      "id": "M1.2",
+      "label": "CANVAS Program",
+      "field": "pmid",
+      "expected": "28605608",
+      "value": "28605608",
+      "status": "match"
+    },
+    {
+      "id": "M1.2",
+      "label": "CANVAS Program",
+      "field": "n",
+      "expected": 10142,
+      "value": 10142,
+      "status": "match"
+    },
+    {
+      "id": "M1.3",
+      "label": "DECLARE–TIMI 58",
+      "field": "pmid",
+      "expected": "30415602",
+      "value": "30415602",
+      "status": "match"
+    },
+    {
+      "id": "M1.3",
+      "label": "DECLARE–TIMI 58",
+      "field": "n",
+      "expected": 17160,
+      "value": null,
+      "status": "no value"
+    },
+    {
+      "id": "M1.4",
+      "label": "VERTIS CV",
+      "field": "pmid",
+      "expected": "32966714",
+      "value": "32966714",
+      "status": "match"
+    },
+    {
+      "id": "M1.4",
+      "label": "VERTIS CV",
+      "field": "n",
+      "expected": 8246,
+      "value": 8246,
+      "status": "match"
+    },
+    {
+      "id": "M2.1",
+      "label": "FIDELIO-DKD",
+      "field": "pmid",
+      "expected": "33264825",
+      "value": "33264825",
+      "status": "match"
+    },
+    {
+      "id": "M2.1",
+      "label": "FIDELIO-DKD",
+      "field": "n",
+      "expected": 5734,
+      "value": 5734,
+      "status": "match"
+    },
+    {
+      "id": "M2.2",
+      "label": "FIGARO-DKD",
+      "field": "pmid",
+      "expected": "34449181",
+      "value": "34449181",
+      "status": "match"
+    },
+    {
+      "id": "M2.2",
+      "label": "FIGARO-DKD",
+      "field": "n",
+      "expected": 7437,
+      "value": 7437,
+      "status": "match"
+    },
+    {
+      "id": "M2.3",
+      "label": "FIDELITY",
+      "field": "pmid",
+      "expected": "35023547",
+      "value": "35023547",
+      "status": "match"
+    },
+    {
+      "id": "M2.3",
+      "label": "FIDELITY",
+      "field": "n",
+      "expected": null,
+      "value": null,
+      "status": "unresolved reference"
+    },
+    {
+      "id": "M2.4",
+      "label": "FINE-ONE",
+      "field": "pmid",
+      "expected": "41780000",
+      "value": "41780000",
+      "status": "match"
+    },
+    {
+      "id": "M2.4",
+      "label": "FINE-ONE",
+      "field": "n",
+      "expected": 242,
+      "value": 242,
+      "status": "match"
+    },
+    {
+      "id": "M3.1",
+      "label": "CHANCE",
+      "field": "pmid",
+      "expected": "23803136",
+      "value": "23803136",
+      "status": "match"
+    },
+    {
+      "id": "M3.1",
+      "label": "CHANCE",
+      "field": "n",
+      "expected": 5170,
+      "value": 5170,
+      "status": "match"
+    },
+    {
+      "id": "M3.2",
+      "label": "POINT",
+      "field": "pmid",
+      "expected": "29766750",
+      "value": "29766750",
+      "status": "match"
+    },
+    {
+      "id": "M3.2",
+      "label": "POINT",
+      "field": "n",
+      "expected": 4881,
+      "value": 4881,
+      "status": "match"
+    },
+    {
+      "id": "M3.3",
+      "label": "THALES",
+      "field": "pmid",
+      "expected": "32668111",
+      "value": "32668111",
+      "status": "match"
+    },
+    {
+      "id": "M3.3",
+      "label": "THALES",
+      "field": "n",
+      "expected": 11016,
+      "value": 11016,
+      "status": "match"
+    },
+    {
+      "id": "M3.4",
+      "label": "INSPIRES",
+      "field": "pmid",
+      "expected": "38157499",
+      "value": "38157499",
+      "status": "match"
+    },
+    {
+      "id": "M3.4",
+      "label": "INSPIRES",
+      "field": "n",
+      "expected": 6100,
+      "value": 6100,
+      "status": "match"
+    },
+    {
+      "id": "M4.1",
+      "label": "DAWN",
+      "field": "pmid",
+      "expected": "29129157",
+      "value": "29129157",
+      "status": "match"
+    },
+    {
+      "id": "M4.1",
+      "label": "DAWN",
+      "field": "n",
+      "expected": 206,
+      "value": 206,
+      "status": "match"
+    },
+    {
+      "id": "M4.2",
+      "label": "DEFUSE 3",
+      "field": "pmid",
+      "expected": "29364767",
+      "value": "29364767",
+      "status": "match"
+    },
+    {
+      "id": "M4.2",
+      "label": "DEFUSE 3",
+      "field": "n",
+      "expected": 182,
+      "value": 182,
+      "status": "match"
+    },
+    {
+      "id": "M4.3",
+      "label": "SELECT2",
+      "field": "pmid",
+      "expected": "36762865",
+      "value": "36762865",
+      "status": "match"
+    },
+    {
+      "id": "M4.3",
+      "label": "SELECT2",
+      "field": "n",
+      "expected": 352,
+      "value": 352,
+      "status": "match"
+    },
+    {
+      "id": "M4.4",
+      "label": "ANGEL-ASPECT",
+      "field": "pmid",
+      "expected": "36762852",
+      "value": "36762852",
+      "status": "match"
+    },
+    {
+      "id": "M4.4",
+      "label": "ANGEL-ASPECT",
+      "field": "n",
+      "expected": 456,
+      "value": 456,
+      "status": "match"
+    },
+    {
+      "id": "M5.1",
+      "label": "STEP 3",
+      "field": "pmid",
+      "expected": "33625476",
+      "value": "33625476",
+      "status": "match"
+    },
+    {
+      "id": "M5.1",
+      "label": "STEP 3",
+      "field": "n",
+      "expected": 611,
+      "value": 611,
+      "status": "match"
+    },
+    {
+      "id": "M5.2",
+      "label": "STEP 4",
+      "field": "pmid",
+      "expected": "33755728",
+      "value": "33755728",
+      "status": "match"
+    },
+    {
+      "id": "M5.2",
+      "label": "STEP 4",
+      "field": "n",
+      "expected": 803,
+      "value": 803,
+      "status": "match"
+    },
+    {
+      "id": "M5.3",
+      "label": "SURMOUNT-3",
+      "field": "pmid",
+      "expected": "37840095",
+      "value": "37840095",
+      "status": "match"
+    },
+    {
+      "id": "M5.3",
+      "label": "SURMOUNT-3",
+      "field": "n",
+      "expected": 579,
+      "value": 579,
+      "status": "match"
+    },
+    {
+      "id": "M5.4",
+      "label": "SURMOUNT-4",
+      "field": "pmid",
+      "expected": "38078870",
+      "value": "38078870",
+      "status": "match"
+    },
+    {
+      "id": "M5.4",
+      "label": "SURMOUNT-4",
+      "field": "n",
+      "expected": 670,
+      "value": 670,
+      "status": "match"
+    },
+    {
+      "id": "R1.1",
+      "label": "TRAFFIC and TRANSPORT",
+      "field": "pmid",
+      "expected": "25981758",
+      "value": "25981758",
+      "status": "match"
+    },
+    {
+      "id": "R1.1",
+      "label": "TRAFFIC and TRANSPORT",
+      "field": "n",
+      "expected": 1108,
+      "value": 1122,
+      "status": "different"
+    },
+    {
+      "id": "R1.2",
+      "label": "EVOLVE",
+      "field": "pmid",
+      "expected": "29099344",
+      "value": "29099344",
+      "status": "match"
+    },
+    {
+      "id": "R1.2",
+      "label": "EVOLVE",
+      "field": "n",
+      "expected": 510,
+      "value": 510,
+      "status": "match"
+    },
+    {
+      "id": "R1.3",
+      "label": "EXPAND",
+      "field": "pmid",
+      "expected": "29099333",
+      "value": "29099333",
+      "status": "match"
+    },
+    {
+      "id": "R1.3",
+      "label": "EXPAND",
+      "field": "n",
+      "expected": 248,
+      "value": 248,
+      "status": "match"
+    },
+    {
+      "id": "R1.4",
+      "label": "SIMPLIFY",
+      "field": "pmid",
+      "expected": "36343646",
+      "value": "36343646",
+      "status": "match"
+    },
+    {
+      "id": "R1.4",
+      "label": "SIMPLIFY",
+      "field": "n",
+      "expected": 594,
+      "value": 594,
+      "status": "match"
+    },
+    {
+      "id": "R2.1",
+      "label": "ASCEND",
+      "field": "pmid",
+      "expected": "24836312",
+      "value": "24836312",
+      "status": "match"
+    },
+    {
+      "id": "R2.1",
+      "label": "ASCEND",
+      "field": "n",
+      "expected": 555,
+      "value": 555,
+      "status": "match"
+    },
+    {
+      "id": "R2.2",
+      "label": "CAPACITY",
+      "field": "pmid",
+      "expected": "21571362",
+      "value": "21571362",
+      "status": "match"
+    },
+    {
+      "id": "R2.2",
+      "label": "CAPACITY",
+      "field": "n",
+      "expected": 779,
+      "value": 779,
+      "status": "match"
+    },
+    {
+      "id": "R2.3",
+      "label": "INPULSIS",
+      "field": "pmid",
+      "expected": "24836310",
+      "value": "24836310",
+      "status": "match"
+    },
+    {
+      "id": "R2.3",
+      "label": "INPULSIS",
+      "field": "n",
+      "expected": 1066,
+      "value": 1066,
+      "status": "match"
+    },
+    {
+      "id": "R2.4",
+      "label": "INBUILD",
+      "field": "pmid",
+      "expected": "31566307",
+      "value": "31566307",
+      "status": "match"
+    },
+    {
+      "id": "R2.4",
+      "label": "INBUILD",
+      "field": "n",
+      "expected": null,
+      "value": null,
+      "status": "unresolved reference"
+    },
+    {
+      "id": "R3.1",
+      "label": "FAST-1 and FAST-2",
+      "field": "pmid",
+      "expected": "20818888",
+      "value": "20818888",
+      "status": "match"
+    },
+    {
+      "id": "R3.1",
+      "label": "FAST-1 and FAST-2",
+      "field": "n",
+      "expected": 130,
+      "value": 130,
+      "status": "match"
+    },
+    {
+      "id": "R3.2",
+      "label": "FAST-3",
+      "field": "pmid",
+      "expected": "22123383",
+      "value": "22123383",
+      "status": "match"
+    },
+    {
+      "id": "R3.2",
+      "label": "FAST-3",
+      "field": "n",
+      "expected": 93,
+      "value": 93,
+      "status": "match"
+    },
+    {
+      "id": "R3.3",
+      "label": "COMPACT",
+      "field": "pmid",
+      "expected": "28328347",
+      "value": "28328347",
+      "status": "match"
+    },
+    {
+      "id": "R3.3",
+      "label": "COMPACT",
+      "field": "n",
+      "expected": 90,
+      "value": 90,
+      "status": "match"
+    },
+    {
+      "id": "R3.4",
+      "label": "VANGUARD",
+      "field": "pmid",
+      "expected": "36868261",
+      "value": "36868261",
+      "status": "match"
+    },
+    {
+      "id": "R3.4",
+      "label": "VANGUARD",
+      "field": "n",
+      "expected": 65,
+      "value": 65,
+      "status": "match"
+    },
+    {
+      "id": "R4.1",
+      "label": "REGAIN",
+      "field": "pmid",
+      "expected": "29066163",
+      "value": "29066163",
+      "status": "match"
+    },
+    {
+      "id": "R4.1",
+      "label": "REGAIN",
+      "field": "n",
+      "expected": 125,
+      "value": 125,
+      "status": "match"
+    },
+    {
+      "id": "R4.2",
+      "label": "ADAPT",
+      "field": "pmid",
+      "expected": "34146511",
+      "value": "34146511",
+      "status": "match"
+    },
+    {
+      "id": "R4.2",
+      "label": "ADAPT",
+      "field": "n",
+      "expected": 167,
+      "value": 167,
+      "status": "match"
+    },
+    {
+      "id": "R4.3",
+      "label": "CHAMPION MG",
+      "field": "pmid",
+      "expected": "38319212",
+      "value": "38319212",
+      "status": "match"
+    },
+    {
+      "id": "R4.3",
+      "label": "CHAMPION MG",
+      "field": "n",
+      "expected": 175,
+      "value": 175,
+      "status": "match"
+    },
+    {
+      "id": "R4.4",
+      "label": "MycarinG",
+      "field": "pmid",
+      "expected": "37059507",
+      "value": "37059507",
+      "status": "match"
+    },
+    {
+      "id": "R4.4",
+      "label": "MycarinG",
+      "field": "n",
+      "expected": 200,
+      "value": 200,
+      "status": "match"
+    },
+    {
+      "id": "R5.1",
+      "label": "A-LONG",
+      "field": "pmid",
+      "expected": "24227821",
+      "value": "24227821",
+      "status": "match"
+    },
+    {
+      "id": "R5.1",
+      "label": "A-LONG",
+      "field": "n",
+      "expected": 165,
+      "value": 165,
+      "status": "match"
+    },
+    {
+      "id": "R5.2",
+      "label": "B-LONG",
+      "field": "pmid",
+      "expected": "24304002",
+      "value": "24304002",
+      "status": "match"
+    },
+    {
+      "id": "R5.2",
+      "label": "B-LONG",
+      "field": "n",
+      "expected": 123,
+      "value": 123,
+      "status": "match"
+    },
+    {
+      "id": "R5.3",
+      "label": "XTEND-1",
+      "field": "pmid",
+      "expected": "36720133",
+      "value": "36720133",
+      "status": "match"
+    },
+    {
+      "id": "R5.3",
+      "label": "XTEND-1",
+      "field": "n",
+      "expected": null,
+      "value": 159,
+      "status": "unresolved reference"
+    },
+    {
+      "id": "R5.4",
+      "label": "ATLAS-INH",
+      "field": "pmid",
+      "expected": "37003287",
+      "value": "37003287",
+      "status": "match"
+    },
+    {
+      "id": "R5.4",
+      "label": "ATLAS-INH",
+      "field": "n",
+      "expected": 57,
+      "value": 57,
+      "status": "match"
+    },
+    {
+      "id": "A1.1",
+      "label": "repatha",
+      "field": "us",
+      "expected": "2015-08-27",
+      "value": "2015-08-27",
+      "status": "match"
+    },
+    {
+      "id": "A1.1",
+      "label": "repatha",
+      "field": "eu",
+      "expected": "2015-07-17",
+      "value": "2015-07-17",
+      "status": "match"
+    },
+    {
+      "id": "A1.2",
+      "label": "praluent",
+      "field": "us",
+      "expected": "2015-07-24",
+      "value": "2015-07-24",
+      "status": "match"
+    },
+    {
+      "id": "A1.2",
+      "label": "praluent",
+      "field": "eu",
+      "expected": "2015-09-23",
+      "value": "2015-09-23",
+      "status": "match"
+    },
+    {
+      "id": "A1.3",
+      "label": "leqvio",
+      "field": "us",
+      "expected": "2021-12-22",
+      "value": "2021-12-22",
+      "status": "match"
+    },
+    {
+      "id": "A1.3",
+      "label": "leqvio",
+      "field": "eu",
+      "expected": "2020-12-09",
+      "value": "2020-12-09",
+      "status": "match"
+    },
+    {
+      "id": "A1.4",
+      "label": "evkeeza",
+      "field": "us",
+      "expected": "2021-02-11",
+      "value": "2021-02-11",
+      "status": "match"
+    },
+    {
+      "id": "A1.4",
+      "label": "evkeeza",
+      "field": "eu",
+      "expected": "2021-06-17",
+      "value": "2021-06-17",
+      "status": "match"
+    },
+    {
+      "id": "A2.1",
+      "label": "jardiance",
+      "field": "us",
+      "expected": "2014-08-01",
+      "value": "2014-08-01",
+      "status": "match"
+    },
+    {
+      "id": "A2.1",
+      "label": "jardiance",
+      "field": "eu",
+      "expected": "2014-05-22",
+      "value": "2014-05-22",
+      "status": "match"
+    },
+    {
+      "id": "A2.2",
+      "label": "farxiga / forxiga",
+      "field": "us",
+      "expected": "2014-01-08",
+      "value": "2014-01-08",
+      "status": "match"
+    },
+    {
+      "id": "A2.2",
+      "label": "farxiga / forxiga",
+      "field": "eu",
+      "expected": "2012-11-12",
+      "value": "2012-11-12",
+      "status": "match"
+    },
+    {
+      "id": "A2.3",
+      "label": "kerendia",
+      "field": "us",
+      "expected": "2021-07-09",
+      "value": "2021-07-09",
+      "status": "match"
+    },
+    {
+      "id": "A2.3",
+      "label": "kerendia",
+      "field": "eu",
+      "expected": "2022-02-16",
+      "value": "2022-02-16",
+      "status": "match"
+    },
+    {
+      "id": "A2.4",
+      "label": "ozempic",
+      "field": "us",
+      "expected": "2017-12-05",
+      "value": "2017-12-05",
+      "status": "match"
+    },
+    {
+      "id": "A2.4",
+      "label": "ozempic",
+      "field": "eu",
+      "expected": "2018-02-08",
+      "value": "2018-02-08",
+      "status": "match"
+    },
+    {
+      "id": "A3.1",
+      "label": "soliris",
+      "field": "us",
+      "expected": "2007-03-16",
+      "value": "2007-03-16",
+      "status": "match"
+    },
+    {
+      "id": "A3.1",
+      "label": "soliris",
+      "field": "eu",
+      "expected": "2007-06-20",
+      "value": "2007-06-20",
+      "status": "match"
+    },
+    {
+      "id": "A3.2",
+      "label": "ultomiris",
+      "field": "us",
+      "expected": "2018-12-21",
+      "value": "2018-12-21",
+      "status": "match"
+    },
+    {
+      "id": "A3.2",
+      "label": "ultomiris",
+      "field": "eu",
+      "expected": "2019-07-02",
+      "value": "2019-07-02",
+      "status": "match"
+    },
+    {
+      "id": "A3.3",
+      "label": "empaveli / aspaveli",
+      "field": "us",
+      "expected": "2021-05-14",
+      "value": "2021-05-14",
+      "status": "match"
+    },
+    {
+      "id": "A3.3",
+      "label": "empaveli / aspaveli",
+      "field": "eu",
+      "expected": "2021-12-13",
+      "value": "2021-12-13",
+      "status": "match"
+    },
+    {
+      "id": "A3.4",
+      "label": "fabhalta",
+      "field": "us",
+      "expected": "2023-12-05",
+      "value": "2023-12-05",
+      "status": "match"
+    },
+    {
+      "id": "A3.4",
+      "label": "fabhalta",
+      "field": "eu",
+      "expected": "2024-05-17",
+      "value": "2024-05-17",
+      "status": "match"
+    },
+    {
+      "id": "A4.1",
+      "label": "vyvgart",
+      "field": "us",
+      "expected": "2021-12-17",
+      "value": "2021-12-17",
+      "status": "match"
+    },
+    {
+      "id": "A4.1",
+      "label": "vyvgart",
+      "field": "eu",
+      "expected": "2022-08-10",
+      "value": "2022-08-10",
+      "status": "match"
+    },
+    {
+      "id": "A4.2",
+      "label": "rystiggo",
+      "field": "us",
+      "expected": "2023-06-26",
+      "value": "2023-06-26",
+      "status": "match"
+    },
+    {
+      "id": "A4.2",
+      "label": "rystiggo",
+      "field": "eu",
+      "expected": "2024-01-05",
+      "value": "2024-01-05",
+      "status": "match"
+    },
+    {
+      "id": "A4.3",
+      "label": "zilbrysq",
+      "field": "us",
+      "expected": "2023-10-17",
+      "value": "2023-10-17",
+      "status": "match"
+    },
+    {
+      "id": "A4.3",
+      "label": "zilbrysq",
+      "field": "eu",
+      "expected": "2023-12-01",
+      "value": "2023-12-01",
+      "status": "match"
+    },
+    {
+      "id": "A4.4",
+      "label": "amvuttra",
+      "field": "us",
+      "expected": "2022-06-13",
+      "value": "2022-06-13",
+      "status": "match"
+    },
+    {
+      "id": "A4.4",
+      "label": "amvuttra",
+      "field": "eu",
+      "expected": "2022-09-15",
+      "value": "2022-09-15",
+      "status": "match"
+    },
+    {
+      "id": "A5.1",
+      "label": "hemlibra",
+      "field": "us",
+      "expected": "2017-11-16",
+      "value": "2017-11-16",
+      "status": "match"
+    },
+    {
+      "id": "A5.1",
+      "label": "hemlibra",
+      "field": "eu",
+      "expected": "2018-02-23",
+      "value": "2018-02-23",
+      "status": "match"
+    },
+    {
+      "id": "A5.2",
+      "label": "Altuviiio / Altuvoct",
+      "field": "us",
+      "expected": "2023-02-22",
+      "value": "2023-02-22",
+      "status": "match"
+    },
+    {
+      "id": "A5.2",
+      "label": "Altuviiio / Altuvoct",
+      "field": "eu",
+      "expected": "2024-06-17",
+      "value": "2024-06-17",
+      "status": "match"
+    },
+    {
+      "id": "A5.3",
+      "label": "hympavzi",
+      "field": "us",
+      "expected": "2024-10-11",
+      "value": "2024-10-11",
+      "status": "match"
+    },
+    {
+      "id": "A5.3",
+      "label": "hympavzi",
+      "field": "eu",
+      "expected": "2024-11-18",
+      "value": "2024-11-18",
+      "status": "match"
+    },
+    {
+      "id": "A5.4",
+      "label": "qfitlia",
+      "field": "us",
+      "expected": "2025-03-28",
+      "value": "2025-03-28",
+      "status": "match"
+    },
+    {
+      "id": "A5.4",
+      "label": "qfitlia",
+      "field": "eu",
+      "expected": null,
+      "value": null,
+      "status": "unresolved reference"
+    }
+  ]
+}

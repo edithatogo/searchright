@@ -1,53 +1,66 @@
-# Plan: 38 Verifiable live two-source execution and zkTLS provenance receipts
+# Plan: 38 Bounded live search, recovery and source receipts
 
 Current status: **scaffolded**. Implementation state: **scaffolded**. Evidence level: **source_verified**.
 
-GitHub issue key: `track-38`. Each numbered phase maps to the same-numbered native subissue.
-
-## Active forward plan
-
-[Agent-led frontier programme](../../../conductor/frontier-plan.md) defines current milestones and optional operating/release profiles. The legacy phases below retain their evidence history; no new phase/task hierarchy is required for the programme.
+GitHub issue key: `track-38`. Task identities are retained from `conductor/refinements/38-44-search-scope-20261110.json`.
 
 ## Phase 1: Source implementation
 
 <!-- github-subissue-key: track-38-phase-1 -->
 
-- [ ] Complete every acceptance assertion; existing paths are scaffolding or partial implementation only.
-  - [x] Present source path: `conductor/tracks/38-zktls-verifiable-live-execution/spec.md`
-  - [x] Present source path: `crates/evidence-search-contracts/src/lib.rs`
-  - [x] Present source path: `crates/evidence-search-core/src/lib.rs`
-  - [x] Present source path: `crates/searchright-connectors/src/lib.rs`
-  - [x] Present source path: `crates/searchright-provenance/src/lib.rs`
-  - [x] Present source path: `crates/searchright/src/engine.rs`
-  - [x] Present source path: `crates/searchright-cli/src/main.rs`
-  - [x] Present source path: `crates/searchright-mcp/src/lib.rs`
-  - [x] Assertion ledger: `conductor/tracks/38-zktls-verifiable-live-execution/traceability.json`
+- [ ] Implement every acceptance assertion with source symbols, tests and explicit evidence boundaries.
 
 ## Phase 2: Source-level verification
 
 <!-- github-subissue-key: track-38-phase-2 -->
 
-- [x] Run deterministic, network-free contract and policy checks.
-  - [x] `python scripts/validate_repository.py`
-  - [x] `python scripts/check_roadmap_coverage.py`
-  - [x] `python scripts/check_traceability.py`
-- [x] Record machine-readable evidence without promoting compiler, live or external claims.
+- [x] Historical network-free source validation exists; it does not prove the revised behaviour.
+- [ ] Re-run the static source/evidence validators on the exact revised head.
 
 ## Phase 3: Higher-evidence gates
 
 <!-- github-subissue-key: track-38-phase-3 -->
 
-- [ ] Define TlsTranscriptCommitment and redacted header byte-range contracts in crates/evidence-search-contracts/src/lib.rs and crates/searchright-contracts/src/lib.rs with unit validation tests.
-- [ ] Implement PaginationCheckpoint, deterministic HTTP 429 Retry-After backoff, and duplicate-emission prevention on resume in crates/evidence-search-core/src/lib.rs.
-- [ ] Implement 4 KiB chunk SHA-256 Merkle root computation, secret-preserving byte redaction, and atomic checkpoint persistence in crates/searchright-connectors/src/lib.rs and crates/searchright-store/src/lib.rs.
-- [ ] Wire explicit LiveExecutionAuthorization and two-source PubMed + Europe PMC execution through crates/searchright/src/engine.rs, crates/searchright-cli/src/main.rs, and crates/searchright-mcp/src/lib.rs.
-- [ ] Implement offline .srpack zkTLS transcript Merkle verification in crates/searchright-provenance/src/lib.rs and record authorised redacted live receipts.
+- [ ] **38.1 — Authorised provider contracts and explicit query/source/budget policy**
+  - Prerequisite: Provider contract fixtures; fail-closed unauthorized requests.
+  - Acceptance command: `cargo test --locked -p evidence-search-core`.
+  - Verification: pending exact-head acceptance and any applicable live, consumer or external evidence.
+  - Preserve tested input/output revisions, outcomes and blockers; source presence does not establish live or external evidence.
+
+- [ ] **38.2 — PubMed and Europe PMC cursor paging through the existing shared runtime**
+  - Prerequisite: 38.1; retry/429, failed-page, duplicate-page fixtures.
+  - Acceptance command: `cargo test --locked -p searchright-connectors`.
+  - Verification: pending exact-head acceptance and any applicable live, consumer or external evidence.
+  - Preserve tested input/output revisions, outcomes and blockers; source presence does not establish live or external evidence.
+
+- [ ] **38.3 — Atomic checkpoints, resume and idempotent record emission**
+  - Prerequisite: 38.2; crash/restart and cancellation fixture.
+  - Acceptance command: `cargo test --locked -p evidence-search-core -p searchright-store`.
+  - Verification: pending exact-head acceptance and any applicable live, consumer or external evidence.
+  - Preserve tested input/output revisions, outcomes and blockers; source presence does not establish live or external evidence.
+
+- [ ] **38.4 — CLI/MCP parity with denied-by-default consequential operations**
+  - Prerequisite: 38.3; same query, source, identity and approval semantics.
+  - Acceptance command: `cargo test --locked -p searchright-cli -p searchright-mcp`.
+  - Verification: pending exact-head acceptance and any applicable live, consumer or external evidence.
+  - Preserve tested input/output revisions, outcomes and blockers; source presence does not establish live or external evidence.
+
+- [ ] **38.5 — Canonical CSL export plus source-record retention and loss receipts**
+  - Prerequisite: 38.4 and 40.1; no dropped/native source records.
+  - Acceptance command: `cargo test --locked -p searchright-interchange`.
+  - Verification: pending exact-head acceptance and any applicable live, consumer or external evidence.
+  - Preserve tested input/output revisions, outcomes and blockers; source presence does not establish live or external evidence.
+
+- [ ] **38.6 — Authorised two-source live run and independent retained-input replay**
+  - Prerequisite: 38.5, rights and access; externally checked redacted receipts.
+  - Acceptance command: `./scripts/verify.sh`.
+  - Verification: pending exact-head acceptance and any applicable live, consumer or external evidence.
+  - Preserve tested input/output revisions, outcomes and blockers; source presence does not establish live or external evidence.
 
 ## Phase 4: Review and closeout
 
 <!-- github-subissue-key: track-38-phase-4 -->
 
-- [x] Reconcile source paths, requirements, interface effects and claim boundaries.
-- [x] Record unresolved blockers in `evidence.json` and the roadmap coverage ledger.
-- [ ] Run compiler-backed Conductor review and append review fixes after Cargo gates execute.
-- [ ] Close the track only when all applicable live, downstream, human and external gates are evidenced.
+- [ ] Follow the installed Conductor review skill, recording findings and verification limits.
+- [ ] Apply findings and pass exact-head compiler, security and applicable live/consumer acceptance checks.
+- [ ] Archive only after every applicable assertion, provenance and external gate is evidenced; otherwise retain active status.

@@ -1,0 +1,67 @@
+{
+  "direct": "b27300f1f8a5d96931d53fb58fa2166eb6820ad2dfe260e5b2a9a204755dcd83",
+  "sources": {
+    "excel": {
+      "design": "randomised",
+      "origins": [
+        "EXCEL"
+      ],
+      "treated": [
+        "EXCEL PCI"
+      ],
+      "controls": [
+        "EXCEL CABG"
+      ],
+      "note": "See source locator in direct packet"
+    },
+    "noble": {
+      "design": "randomised",
+      "origins": [
+        "NOBLE"
+      ],
+      "treated": [
+        "NOBLE PCI"
+      ],
+      "controls": [
+        "NOBLE CABG"
+      ],
+      "note": "See source locator in direct packet"
+    },
+    "pmi": {
+      "design": "randomised",
+      "origins": [
+        "EXCEL"
+      ],
+      "treated": [
+        "EXCEL PCI"
+      ],
+      "controls": [
+        "EXCEL CABG"
+      ],
+      "note": "See source locator in direct packet"
+    },
+    "ipd": {
+      "design": "pooled",
+      "origins": [
+        "EXCEL",
+        "NOBLE",
+        "PRECOMBAT",
+        "SYNTAX"
+      ],
+      "treated": [
+        "EXCEL PCI",
+        "NOBLE PCI",
+        "PRECOMBAT PCI",
+        "SYNTAX PCI"
+      ],
+      "controls": [
+        "EXCEL CABG",
+        "NOBLE CABG",
+        "PRECOMBAT CABG",
+        "SYNTAX CABG"
+      ],
+      "note": "See source locator in direct packet"
+    }
+  },
+  "override": {}
+}

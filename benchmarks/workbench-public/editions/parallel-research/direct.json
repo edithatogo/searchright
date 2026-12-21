@@ -1,0 +1,121 @@
+{
+  "methods": {
+    "columns": [
+      "report",
+      "pmid",
+      "N",
+      "drug",
+      "placebo",
+      "HR",
+      "lower",
+      "upper",
+      "endpoint"
+    ],
+    "data": [
+      [
+        "DAPA-HF",
+        31535829,
+        4744,
+        386,
+        502,
+        0.74,
+        0.65,
+        0.85,
+        "worsening HF or CV death"
+      ],
+      [
+        "DELIVER",
+        36027570,
+        6263,
+        512,
+        610,
+        0.82,
+        0.73,
+        0.92,
+        "worsening HF or CV death"
+      ],
+      [
+        "Jhund pooled",
+        36030328,
+        11007,
+        null,
+        null,
+        0.86,
+        0.76,
+        0.97,
+        "CV death"
+      ]
+    ],
+    "note": "Two independent trials. Pooled analysis contains both. PubMed abstracts Methods and Results, pooled abstract endpoints and estimates."
+  },
+  "burden": {
+    "columns": [
+      "site",
+      "pmid",
+      "period",
+      "screened",
+      "screen positive or referred",
+      "confirmed",
+      "confirmed per 100000"
+    ],
+    "data": [
+      [
+        "New York",
+        35835557,
+        "Three years from Oct 2018",
+        "nearly 650000",
+        34,
+        null,
+        null
+      ],
+      [
+        "Massachusetts",
+        34071063,
+        "unknown from abstract",
+        179467,
+        9,
+        9,
+        5.01
+      ]
+    ],
+    "note": "NY Results gives referrals and an approximate denominator, no explicit confirmed total. MA abstract confirms nine referred infants. Do not assume a three-year window or compare unaligned measures."
+  },
+  "atlas": {
+    "columns": [
+      "brand",
+      "generic",
+      "route",
+      "US",
+      "EU",
+      "US initial scope",
+      "initial EU conditional",
+      "US source",
+      "EU source"
+    ],
+    "data": [
+      [
+        "Spinraza",
+        "nusinersen",
+        "intrathecal",
+        "2016-12-23",
+        "2017-05-30",
+        "SMA paediatric and adult",
+        false,
+        "https://www.accessdata.fda.gov/drugsatfda_docs/nda/2016/209531Orig1s000Approv.pdf",
+        "https://www.ema.europa.eu/en/medicines/human/EPAR/spinraza"
+      ],
+      [
+        "Zolgensma",
+        "onasemnogene abeparvovec-xioi",
+        "intravenous",
+        "2019-05-24",
+        "2020-05-18",
+        "SMA under two years with biallelic SMN1 mutations",
+        true,
+        "https://www.fda.gov/media/126130/download",
+        "https://www.ema.europa.eu/en/medicines/human/EPAR/zolgensma"
+      ]
+    ],
+    "note": "FDA approval letters. EMA overview authorisation. Zolgensma converted on 2022-05-17. Reimbursement unknown."
+  }
+}

@@ -1,0 +1,34 @@
+[
+  {
+    "id": "R1D",
+    "first": "PREVENT randomised 143 aquaporin-4-positive adults. First adjudicated relapse occurred in 3/96 with eculizumab vs 20/47 on placebo, HR 0.06 (0.02–0.20). It stopped at 23 events. Background immunosuppression continued in 76%.",
+    "second": "N-MOmentum randomised and dosed 230 across serostatus groups. First attack by 28 weeks or study exit occurred in 21/174 with inebilizumab vs 22/56 on placebo, HR 0.272 (0.150–0.496). Enrolment stopped early.",
+    "decision": "Both comparisons favour active treatment. Differences in serostatus and concomitant care prevent ranking drugs from the hazard ratios.",
+    "rival": "A high baseline relapse risk and combined immunosuppression could amplify apparent separation.",
+    "test": "Use common relapse adjudication, time and background treatment in a head-to-head comparison stratified by antibody status."
+  },
+  {
+    "id": "R2D",
+    "first": "STELLAR randomised 323 in WHO class II–III. On background therapy the 24-week Hodges–Lehmann contrast in walk-distance change was +40.8 m (27.5–54.1) for sotatercept vs placebo.",
+    "second": "ZENITH included 172 high-risk class III–IV participants. At early stopping, death, lung transplant or worsening-related admission of ≥24 h occurred in 15/86 vs 47/86 with added sotatercept vs placebo, HR 0.24 (0.13–0.43).",
+    "decision": "The second trial directly supports the composite in high-risk disease. The first cannot validate walk distance as its surrogate.",
+    "rival": "Hospitalisation may explain much of the composite result without a proportionate mortality change.",
+    "test": "Validate prediction using multiple independent trials measuring both outcomes at comparable horizons, with separate deaths and admissions by initial risk."
+  },
+  {
+    "id": "R3D",
+    "first": "HAVEN 1 enrolled 109 with inhibitors. Among 53 randomised, annualised bleeding was 2.9 on prophylaxis vs 23.3 without prophylaxis, 87% lower (P<0.001). Prior bypassing prophylaxis was assessed within 24 individuals.",
+    "second": "HAVEN 3 enrolled 152 without inhibitors. Among 89 randomised, annualised treated bleeds were 1.5 and 1.3 on two schedules vs 38.2 without prophylaxis (both P<0.001). The previous factor VIII comparison involved 48.",
+    "decision": "No-prophylaxis controls support prophylaxis efficacy. Prior regimens were compared within people, leaving the active comparison uncertain.",
+    "rival": "Changes in adherence and bleed recording could explain part of the historical contrast.",
+    "test": "Randomise contemporaneous active prophylaxis within each eligible inhibitor stratum using common treated-bleed rules."
+  },
+  {
+    "id": "R4D",
+    "first": "EXIST-1 assigned 117. Confirmed ≥50% target brain tumour volume response by the analysis cutoff occurred in 27/78 with everolimus vs 0/39 with placebo, difference 35 points (15–52).",
+    "second": "EXIST-2 assigned 118 with renal angiomyolipoma associated with tuberous sclerosis or sporadic lymphangioleiomyomatosis. At cutoff, ≥50% volume response was 33/79 vs 0/39, difference 42 points (24–58).",
+    "decision": "Separate lesion responses cannot establish improved cognition or preserved renal function. The renal study includes a second disease.",
+    "rival": "Shrinkage could prevent later complications without reversing existing damage.",
+    "test": "Compare longitudinal function, interventions and complications by assigned arm, organ and diagnosis."
+  }
+]

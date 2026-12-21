@@ -149,7 +149,19 @@ fn string_field<'a>(
     provider: &str,
     maximum: usize,
 ) -> Result<&'a str, ProviderError> {
-    let text = identity(value, field, provider)?;
+    let text = identity(value, field, provider).map_err(|error| {
+        let message = match (provider, field) {
+            ("datacite", "id") => "missing or malformed DataCite record ID",
+            ("datacite", "title") => "missing or malformed DataCite title",
+            ("datacite", "relationType") => "missing or malformed DataCite relation type",
+            ("datacite", "relatedIdentifierType") => {
+                "missing or malformed DataCite related identifier type"
+            }
+            ("datacite", "relatedIdentifier") => "missing or malformed DataCite related identifier",
+            _ => return error,
+        };
+        malformed(provider, message)
+    })?;
     if !bounded(text, maximum) {
         return Err(malformed(
             provider,
@@ -169,22 +181,21 @@ fn related_identifiers(attributes: &Value) -> Result<Vec<Value>, ProviderError> 
     let relations = relations
         .as_array()
         .ok_or_else(|| malformed("datacite", "invalid related identifier collection"))?;
-    if relations.len() > 128 {
-        return Err(malformed(
-            "datacite",
-            "related identifier collection exceeds metadata budget",
-        ));
+    let mut projected = Vec::with_capacity(relations.len().min(128));
+    // Validate every entry; the cap bounds storage, not response validation.
+    for relation in relations {
+        let relation_type = string_field(relation, "relationType", "datacite", 128)?;
+        let identifier_type = string_field(relation, "relatedIdentifierType", "datacite", 128)?;
+        let identifier = string_field(relation, "relatedIdentifier", "datacite", 2_048)?;
+        if projected.len() < 128 {
+            projected.push(json!({
+                "relation_type": relation_type,
+                "identifier_type": identifier_type,
+                "identifier": identifier,
+            }));
+        }
     }
-    relations
-        .iter()
-        .map(|relation| {
-            Ok(json!({
-                "relation_type":string_field(relation,"relationType","datacite",128)?,
-                "identifier_type":string_field(relation,"relatedIdentifierType","datacite",128)?,
-                "identifier":string_field(relation,"relatedIdentifier","datacite",2_048)?,
-            }))
-        })
-        .collect()
+    Ok(projected)
 }
 
 /// Parse a `DataCite` cursor page, retaining dataset DOI and declared relationship semantics.
@@ -231,21 +242,30 @@ pub fn parse_datacite_page(
             .get("attributes")
             .filter(|value| value.is_object())
             .ok_or_else(|| malformed("datacite", "missing DOI attributes"))?;
-        if row.get("type").and_then(Value::as_str) != Some("dois")
-            || attributes.get("doi").and_then(Value::as_str) != Some(id)
-            || !id.starts_with("10.")
-            || !id.contains('/')
-            || !seen.insert(id)
-            || attributes
-                .pointer("/types/resourceTypeGeneral")
-                .and_then(Value::as_str)
-                != Some("Dataset")
-            || attributes.get("state").and_then(Value::as_str) != Some("findable")
-        {
+        if row.get("type").and_then(Value::as_str) != Some("dois") {
+            return Err(malformed("datacite", "invalid DataCite row type"));
+        }
+        if attributes.get("doi").and_then(Value::as_str) != Some(id) {
             return Err(malformed(
                 "datacite",
-                "invalid, duplicate or non-Findable dataset DOI",
+                "DataCite DOI does not match record ID",
             ));
+        }
+        if !id.starts_with("10.") || !id.contains('/') {
+            return Err(malformed("datacite", "invalid DataCite DOI shape"));
+        }
+        if !seen.insert(id) {
+            return Err(malformed("datacite", "duplicate DataCite DOI within page"));
+        }
+        if attributes
+            .pointer("/types/resourceTypeGeneral")
+            .and_then(Value::as_str)
+            != Some("Dataset")
+        {
+            return Err(malformed("datacite", "DataCite resource is not a Dataset"));
+        }
+        if attributes.get("state").and_then(Value::as_str) != Some("findable") {
+            return Err(malformed("datacite", "DataCite record is not Findable"));
         }
         let title_row = attributes
             .get("titles")
@@ -259,10 +279,21 @@ pub fn parse_datacite_page(
             .provider_metadata
             .as_object_mut()
             .ok_or_else(|| malformed("datacite", "invalid normalized metadata object"))?;
-        metadata.insert(
-            "related_identifiers".to_owned(),
-            Value::Array(related_identifiers(attributes)?),
-        );
+        let relations = related_identifiers(attributes)?;
+        if let Some(reported) = attributes
+            .get("relatedIdentifiers")
+            .and_then(Value::as_array)
+        {
+            metadata.insert(
+                "related_identifiers_total".to_owned(),
+                json!(reported.len()),
+            );
+            metadata.insert(
+                "related_identifiers_truncated".to_owned(),
+                json!(reported.len() > relations.len()),
+            );
+        }
+        metadata.insert("related_identifiers".to_owned(), Value::Array(relations));
         for (input, output) in [
             ("version", "version"),
             ("updated", "metadata_updated_at"),

@@ -1,0 +1,51 @@
+{
+  "project": "M",
+  "sources": [
+    {
+      "id": "M1",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/36214590/",
+      "locator": "NordICC ten-year publication"
+    },
+    {
+      "id": "M2",
+      "url": "https://www.nejm.org/doi/10.1056/NEJMoa2208375",
+      "locator": "NordICC Table S4 and Figure S4"
+    },
+    {
+      "id": "M3",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/40158525/",
+      "locator": "COLONPREV ten-year results"
+    }
+  ],
+  "leads": [
+    {
+      "id": "M1",
+      "title": "Invitation versus attendance",
+      "observation": "NordICC achieved 42% uptake. Colorectal mortality risk ratios were 0.90 (95% CI 0.64–1.16) for invitation and 0.50 (0.27–0.77) in adjusted per-protocol analysis.",
+      "decision": "Preserve the randomised invitation contrast. The modelled adherence effect reuses the trial and depends on adjustment for selection.",
+      "refs": [
+        "M1",
+        "M2"
+      ]
+    },
+    {
+      "id": "M2",
+      "title": "Incidence versus mortality",
+      "observation": "At ten years NordICC incidence was 0.98% versus 1.20%, RR 0.82 (0.70–0.93). Disease-specific death was 0.28% versus 0.31%.",
+      "decision": "Separate endpoints within one trial. Fewer incident cases need not produce a detectable mortality difference at the same horizon. Retain uncertainty.",
+      "refs": [
+        "M1"
+      ]
+    },
+    {
+      "id": "M3",
+      "title": "A different comparator",
+      "observation": "COLONPREV invited participants to colonoscopy or repeated faecal testing. Participation was 31.8% versus 39.9%. Death risks were 0.22% versus 0.24%, difference −0.02 percentage points (−0.10 to 0.06).",
+      "decision": "The faecal testing programme met the 0.16-point margin. This separate trial compares invitation strategies, leaving equality of test performance unresolved.",
+      "refs": [
+        "M3",
+        "M1"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,486 @@
+[
+  {
+    "id": "R1.1",
+    "label": "SUPER-1",
+    "pmid": "16291984",
+    "n": 278,
+    "basis": "randomised PAH",
+    "result": "Sildenafil 20, 40 and 80 mg vs placebo. Week 12 six-minute walk differences +45, +46 and +50 m.",
+    "source": "https://pubmed.ncbi.nlm.nih.gov/16291984/",
+    "locator": "Original report. Abstract methods and results or findings. Additional links identify supplementary checks."
+  },
+  {
+    "id": "R1.2",
+    "label": "PHIRST",
+    "pmid": "19470885",
+    "n": 405,
+    "basis": "randomised PAH, background bosentan allowed",
+    "result": "Tadalafil 40 mg vs placebo week 16 six-minute walk distance +33 m (15–50). Lower doses did not meet prespecified significance.",
+    "source": "https://pubmed.ncbi.nlm.nih.gov/19470885/",
+    "locator": "Original report. Abstract methods and results or findings. Additional links identify supplementary checks."
+  },
+  {
+    "id": "R1.3",
+    "label": "PATENT-1",
+    "pmid": "23883378",
+    "n": 443,
+    "basis": "randomised PAH including exploratory 1.5 mg cap",
+    "result": "Riociguat up to 2.5 mg vs placebo at 12 weeks. Six-minute walk +36 m (20–52).",
+    "source": "https://pubmed.ncbi.nlm.nih.gov/23883378/",
+    "locator": "Original report. Abstract methods and results or findings. Additional links identify supplementary checks."
+  },
+  {
+    "id": "R1.4",
+    "label": "CHEST-1",
+    "pmid": "23883377",
+    "n": 261,
+    "basis": "randomised CTEPH",
+    "result": "Riociguat vs placebo at 16 weeks. Six-minute walk +46 m (25–67).",
+    "source": "https://pubmed.ncbi.nlm.nih.gov/23883377/",
+    "locator": "Original report. Abstract methods and results or findings. Additional links identify supplementary checks."
+  },
+  {
+    "id": "R2.1",
+    "label": "NEURO-TTR",
+    "pmid": "29972757",
+    "n": 173,
+    "basis": "randomised, 172 received at least one dose",
+    "result": "Inotersen vs placebo at week 66. mNIS+7 difference −19.7 points and Norfolk QoL-DN −11.7 points.",
+    "source": "https://pubmed.ncbi.nlm.nih.gov/29972757/",
+    "locator": "Original report. Abstract methods and results or findings. Additional links identify supplementary checks.",
+    "additionalSources": [
+      "https://pmc.ncbi.nlm.nih.gov/articles/PMC12611561/"
+    ]
+  },
+  {
+    "id": "R2.2",
+    "label": "HELIOS-A",
+    "pmid": "35875890",
+    "n": 164,
+    "basis": "122 vutrisiran plus 42 patisiran reference. External APOLLO placebo 77 excluded from N",
+    "result": "Vutrisiran vs external placebo, month 9 mNIS+7 difference −17.00 points. Primary abstract P=3.54 × 10^-12. Numeric difference checked in companion analysis.",
+    "source": "https://pubmed.ncbi.nlm.nih.gov/35875890/",
+    "locator": "Original report. Abstract methods and results or findings. Additional links identify supplementary checks.",
+    "additionalSources": [
+      "https://pmc.ncbi.nlm.nih.gov/articles/PMC13172095/",
+      "https://pubmed.ncbi.nlm.nih.gov/29972753/"
+    ],
+    "review": "External placebo 77 from APOLLO must stay with the earlier group. Workbench lacked the numeric effect. The direct row uses a separate published analysis for the estimate."
+  },
+  {
+    "id": "R2.3",
+    "label": "ATTRibute-CM",
+    "pmid": "38197816",
+    "n": 632,
+    "basis": "randomised, 611 modified ITT for efficacy with renal function restriction",
+    "result": "Acoramidis vs placebo, four-step hierarchy at 30 months. Win ratio 1.8 (1.4–2.2).",
+    "source": "https://pubmed.ncbi.nlm.nih.gov/38197816/",
+    "locator": "Original report. Abstract methods and results or findings. Additional links identify supplementary checks.",
+    "additionalSources": [
+      "https://www.accessdata.fda.gov/drugsatfda_docs/nda/2024/216540Orig1s000IntegratedR.pdf#page=54"
+    ]
+  },
+  {
+    "id": "R2.4",
+    "label": "HELIOS-B",
+    "pmid": "39213194",
+    "n": 655,
+    "basis": "randomised overall, monotherapy subgroup separate",
+    "result": "Vutrisiran vs placebo. All-cause death and recurrent CV events HR 0.72 overall and 0.67 monotherapy.",
+    "source": "https://pubmed.ncbi.nlm.nih.gov/39213194/",
+    "locator": "Original report. Abstract methods and results or findings. Additional links identify supplementary checks."
+  },
+  {
+    "id": "R3.1",
+    "label": "FACETS",
+    "pmid": "27509102",
+    "n": 67,
+    "basis": "randomised, 64 biopsy-evaluable in primary analysis, 50 later classified amenable",
+    "result": "Migalastat vs placebo. At least 50% renal inclusion reduction at six months 13/32 vs 9/32, P=0.30.",
+    "source": "https://pubmed.ncbi.nlm.nih.gov/27509102/",
+    "locator": "Original report. Abstract methods and results or findings. Additional links identify supplementary checks."
+  },
+  {
+    "id": "R3.2",
+    "label": "ATTRACT",
+    "pmid": "27834756",
+    "n": 60,
+    "basis": "60 randomised in Results. 57 treated and 52 represented in the renal estimates table.",
+    "result": "Migalastat vs enzyme replacement at 18 months. Annual eGFR CKD-EPI change −0.40 vs −1.03 and measured GFR −4.35 vs −3.24 mL/min/1.73 m²/year.",
+    "source": "https://pubmed.ncbi.nlm.nih.gov/27834756/",
+    "locator": "Original report. Abstract methods and results or findings. Additional links identify supplementary checks.",
+    "additionalSources": [
+      "https://jmg.bmj.com/content/jmedgenet/early/2016/11/10/jmedgenet-2016-104178.full.pdf#page=5",
+      "https://jmg.bmj.com/content/54/4/288"
+    ],
+    "review": "The abstract reports 57 randomised. The full paper Results report 60 (36 and 24). Use 60 for allocation. Table data for GFR cover 34 and 18. Workbench correctly challenged the total but omitted the estimates."
+  },
+  {
+    "id": "R3.3",
+    "label": "ENGAGE",
+    "pmid": "25688781",
+    "n": 40,
+    "basis": "randomised untreated Gaucher type 1",
+    "result": "Eliglustat vs placebo. Nine-month percent change in spleen volume difference −30.03 percentage points.",
+    "source": "https://pubmed.ncbi.nlm.nih.gov/25688781/",
+    "locator": "Original report. Abstract methods and results or findings. Additional links identify supplementary checks."
+  },
+  {
+    "id": "R3.4",
+    "label": "ENCORE",
+    "pmid": "25819691",
+    "n": 160,
+    "basis": "randomised, 146 per protocol, previously stable on enzyme replacement",
+    "result": "Eliglustat vs imiglucerase at 12 months. Stable composite 84/99 vs 44/47. Noninferiority.",
+    "source": "https://pubmed.ncbi.nlm.nih.gov/25819691/",
+    "locator": "Original report. Abstract methods and results or findings. Additional links identify supplementary checks."
+  },
+  {
+    "id": "R4.1",
+    "label": "SUSTAIN",
+    "pmid": "27959701",
+    "n": 198,
+    "basis": "randomised, three arms",
+    "result": "High-dose crizanlizumab vs placebo median pain crises per year 1.63 vs 2.98. Historical trial result.",
+    "source": "https://pubmed.ncbi.nlm.nih.gov/27959701/",
+    "locator": "Original report. Abstract methods and results or findings. Additional links identify supplementary checks."
+  },
+  {
+    "id": "R4.2",
+    "label": "HOPE",
+    "pmid": "31199090",
+    "n": 274,
+    "basis": "randomised three arms",
+    "result": "Voxelotor 1500 mg vs placebo. Haemoglobin increase >1 g/dL at week 24 in 51% vs 7%. Historical result.",
+    "source": "https://pubmed.ncbi.nlm.nih.gov/31199090/",
+    "locator": "Original report. Abstract methods and results or findings. Additional links identify supplementary checks.",
+    "review": "Workbench omitted the numeric response comparison. Restore 51% vs 7% from the primary abstract. Historical research result only.",
+    "additionalSources": []
+  },
+  {
+    "id": "R4.3",
+    "label": "Niihara L-glutamine",
+    "pmid": "30021096",
+    "n": 230,
+    "basis": "randomised 152 and 78",
+    "result": "L-glutamine vs placebo median pain crises 3 vs 4 over 48 weeks.",
+    "source": "https://pubmed.ncbi.nlm.nih.gov/30021096/",
+    "locator": "Original report. Abstract methods and results or findings. Additional links identify supplementary checks."
+  },
+  {
+    "id": "R4.4",
+    "label": "TWiTCH",
+    "pmid": "26670617",
+    "n": 121,
+    "basis": "randomised, 159 enrolled before screening",
+    "result": "Transfusion vs hydroxycarbamide. Final modelled transcranial Doppler velocity 143 vs 138 cm/s, difference 4.54 cm/s. Noninferiority.",
+    "source": "https://pubmed.ncbi.nlm.nih.gov/26670617/",
+    "locator": "Original report. Abstract methods and results or findings. Additional links identify supplementary checks.",
+    "review": "159 enrolled, 121 randomised. Both numbers appear in each extraction. Keep the direct randomised field and preserve the Workbench enrolment field separately.",
+    "additionalSources": []
+  },
+  {
+    "id": "R5.1",
+    "label": "PEGASUS",
+    "pmid": "33730455",
+    "n": 80,
+    "basis": "randomised after four-week combination run-in",
+    "result": "Pegcetacoplan vs eculizumab. Week 16 haemoglobin change difference +3.84 g/dL.",
+    "source": "https://pubmed.ncbi.nlm.nih.gov/33730455/",
+    "locator": "Original report. Abstract methods and results or findings. Additional links identify supplementary checks."
+  },
+  {
+    "id": "R5.2",
+    "label": "APPLY-PNH and APPOINT-PNH",
+    "pmid": "38477987",
+    "n": 97,
+    "basis": "APPLY randomised 62 and 35. APPOINT separately enrolled 40, single arm",
+    "result": "Haemoglobin increase ≥2 g/dL without transfusions. APPLY 51/60 iptacopan vs 0/35 anti-C5 and ≥12 g/dL 42/60 vs 0/35. APPOINT 31/33 with ≥2 g/dL increase.",
+    "source": "https://pubmed.ncbi.nlm.nih.gov/38477987/",
+    "locator": "Original report. Abstract methods and results or findings. Additional links identify supplementary checks.",
+    "additionalSources": [
+      "https://www.nejm.org/doi/full/10.1056/NEJMoa2308695"
+    ],
+    "review": "One paper contains two trials. The scored N is the first study only. Distinguish 97 randomised from 40 separately enrolled and 33 evaluable in APPOINT."
+  },
+  {
+    "id": "R5.3",
+    "label": "TRIUMPH",
+    "pmid": "16990386",
+    "n": 87,
+    "basis": "43 and 44 assigned",
+    "result": "Eculizumab vs placebo haemoglobin stabilisation 21/43 vs 0/44, median red cell units 0 vs 10.",
+    "source": "https://pubmed.ncbi.nlm.nih.gov/16990386/",
+    "locator": "Original report. Abstract methods and results or findings. Additional links identify supplementary checks."
+  },
+  {
+    "id": "R5.4",
+    "label": "Ravulizumab Study 301",
+    "pmid": "30510080",
+    "n": 246,
+    "basis": "randomised complement-inhibitor naive",
+    "result": "Ravulizumab vs eculizumab noninferiority. Transfusion avoidance 73.6 vs 66.1% and LDH normalisation 53.6 vs 49.4%.",
+    "source": "https://pubmed.ncbi.nlm.nih.gov/30510080/",
+    "locator": "Original report. Abstract methods and results or findings. Additional links identify supplementary checks."
+  },
+  {
+    "id": "A1.1",
+    "label": "Revatio",
+    "us": "2005-06-03",
+    "eu": "2005-10-28",
+    "substance": "sildenafil citrate",
+    "original_US": "Pulmonary arterial hypertension",
+    "application": "NDA021845",
+    "FDA": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=021845",
+    "EMA": "https://www.ema.europa.eu/en/medicines/human/EPAR/revatio",
+    "locator": "Earliest FDA original action and EMA product details or overview for target indication. Exclude Viagra."
+  },
+  {
+    "id": "A1.2",
+    "label": "Adcirca",
+    "us": "2009-05-22",
+    "eu": "2009-11-30",
+    "substance": "tadalafil",
+    "original_US": "Pulmonary arterial hypertension",
+    "application": "NDA022332",
+    "FDA": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=022332",
+    "EMA": "https://www.ema.europa.eu/en/medicines/human/EPAR/adcirca",
+    "locator": "Earliest FDA original action and EMA product details or overview for target indication. Adcirca PAH decision on 30 November 2009, variation report p12. Prior Tadalafil Lilly authorisation on 1 October 2008 was for erectile dysfunction.",
+    "additionalSources": [
+      "https://www.ema.europa.eu/en/documents/variation-report/adcirca-h-c-1021-x-0035-g-epar-assessment-report-variation_en.pdf#page=12"
+    ],
+    "review": "Use the 2009 PAH decision. The 2008 original authorisation concerned erectile dysfunction under Tadalafil Lilly. Both dates appear in Workbench."
+  },
+  {
+    "id": "A1.3",
+    "label": "Adempas",
+    "us": "2013-10-08",
+    "eu": "2014-03-27",
+    "substance": "riociguat",
+    "original_US": "CTEPH and PAH",
+    "application": "NDA204819",
+    "FDA": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=204819",
+    "EMA": "https://www.ema.europa.eu/en/medicines/human/EPAR/adempas",
+    "locator": "Earliest FDA original action and EMA product details or overview for target indication. "
+  },
+  {
+    "id": "A1.4",
+    "label": "Winrevair",
+    "us": "2024-03-26",
+    "eu": "2024-08-22",
+    "substance": "sotatercept-csrk",
+    "original_US": "Adults with PAH",
+    "application": "BLA761363",
+    "FDA": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=761363",
+    "EMA": "https://www.ema.europa.eu/en/medicines/human/EPAR/winrevair",
+    "locator": "Earliest FDA original action and EMA product details or overview for target indication. "
+  },
+  {
+    "id": "A2.1",
+    "label": "Onpattro",
+    "us": "2018-08-10",
+    "eu": "2018-08-27",
+    "substance": "patisiran sodium",
+    "original_US": "Hereditary ATTR polyneuropathy adults",
+    "application": "NDA210922",
+    "FDA": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=210922",
+    "EMA": "https://www.ema.europa.eu/en/medicines/human/EPAR/onpattro",
+    "locator": "Earliest FDA original action and EMA product details or overview for target indication. "
+  },
+  {
+    "id": "A2.2",
+    "label": "Tegsedi",
+    "us": "2018-10-05",
+    "eu": "2018-07-06",
+    "substance": "inotersen sodium",
+    "original_US": "Hereditary ATTR polyneuropathy adults",
+    "application": "NDA211172",
+    "FDA": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=211172",
+    "EMA": "https://www.ema.europa.eu/en/medicines/human/EPAR/tegsedi",
+    "locator": "Earliest FDA original action and EMA product details or overview for target indication. "
+  },
+  {
+    "id": "A2.3",
+    "label": "Wainua / wainzua",
+    "us": "2023-12-21",
+    "eu": "2025-03-06",
+    "substance": "eplontersen sodium",
+    "original_US": "Hereditary ATTR polyneuropathy adults",
+    "application": "NDA217388",
+    "FDA": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=217388",
+    "EMA": "https://www.ema.europa.eu/en/medicines/human/EPAR/wainzua",
+    "locator": "Earliest FDA original action and EMA product details or overview for target indication. "
+  },
+  {
+    "id": "A2.4",
+    "label": "Attruby / beyonttra",
+    "us": "2024-11-22",
+    "eu": "2025-02-10",
+    "substance": "acoramidis hydrochloride",
+    "original_US": "Wild-type or variant ATTR cardiomyopathy",
+    "application": "NDA216540",
+    "FDA": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=216540",
+    "EMA": "https://www.ema.europa.eu/en/medicines/human/EPAR/beyonttra",
+    "locator": "Earliest FDA original action and EMA product details or overview for target indication. "
+  },
+  {
+    "id": "A3.1",
+    "label": "Galafold",
+    "us": "2018-08-10",
+    "eu": "2016-05-26",
+    "substance": "migalastat hydrochloride",
+    "original_US": "Fabry disease amenable GLA mutation",
+    "application": "NDA208623",
+    "FDA": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=208623",
+    "EMA": "https://www.ema.europa.eu/en/medicines/human/EPAR/galafold",
+    "locator": "Earliest FDA original action and EMA product details or overview for target indication. "
+  },
+  {
+    "id": "A3.2",
+    "label": "Cerdelga",
+    "us": "2014-08-19",
+    "eu": "2015-01-19",
+    "substance": "eliglustat tartrate",
+    "original_US": "Gaucher type 1 adults specified CYP2D6 phenotypes",
+    "application": "NDA205494",
+    "FDA": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=205494",
+    "EMA": "https://www.ema.europa.eu/en/medicines/human/EPAR/cerdelga",
+    "locator": "Earliest FDA original action and EMA product details or overview for target indication. "
+  },
+  {
+    "id": "A3.3",
+    "label": "Fabrazyme",
+    "us": "2003-04-24",
+    "eu": "2001-08-03",
+    "substance": "agalsidase beta",
+    "original_US": "Fabry disease",
+    "application": "BLA103979",
+    "FDA": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=103979",
+    "EMA": "https://www.ema.europa.eu/en/medicines/human/EPAR/fabrazyme",
+    "locator": "Earliest FDA original action and EMA product details or overview for target indication. "
+  },
+  {
+    "id": "A3.4",
+    "label": "Elelyso",
+    "us": "2012-05-01",
+    "eu": null,
+    "substance": "taliglucerase alfa",
+    "original_US": "Type 1 Gaucher adults",
+    "application": "BLA022458",
+    "FDA": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=022458",
+    "EMA": "https://www.ema.europa.eu/en/medicines/human/EPAR/elelyso",
+    "locator": "Earliest FDA original action and EMA product details or overview for target indication. EMA refusal, no EU approval date credited.",
+    "additionalSources": [
+      "https://www.accessdata.fda.gov/drugsatfda_docs/nda/2012/022458Orig1s000lbl.pdf#page=2"
+    ],
+    "review": "An EU refusal does not supply an approval date."
+  },
+  {
+    "id": "A4.1",
+    "label": "Adakveo",
+    "us": "2019-11-15",
+    "eu": "2020-10-28",
+    "substance": "crizanlizumab-tmca",
+    "original_US": "Sickle cell vaso-occlusive crises age 16+",
+    "application": "BLA761128",
+    "FDA": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=761128",
+    "EMA": "https://www.ema.europa.eu/en/medicines/human/EPAR/adakveo",
+    "locator": "Earliest FDA original action and EMA product details or overview for target indication. Conditional EU authorisation later revoked, retain historical date.",
+    "additionalSources": [
+      "https://www.ema.europa.eu/en/documents/product-information/adakveo-epar-product-information_en.pdf#page=14",
+      "https://www.ema.europa.eu/en/medicines/human/referrals/adakveo"
+    ],
+    "review": "Retain the prior EU date. Commission revocation decision issued 2023-08-03."
+  },
+  {
+    "id": "A4.2",
+    "label": "Endari / xyndari",
+    "us": "2017-07-07",
+    "eu": null,
+    "substance": "l-glutamine",
+    "original_US": "Acute complications of sickle cell disease age 5+",
+    "application": "NDA208587",
+    "FDA": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=208587",
+    "EMA": "https://www.ema.europa.eu/en/medicines/human/EPAR/xyndari",
+    "locator": "Earliest FDA original action and EMA product details or overview for target indication. Xyndari application withdrawn before authorisation.",
+    "review": "EU application withdrawn on 2019-09-18. Do not report that date as approval.",
+    "additionalSources": []
+  },
+  {
+    "id": "A4.3",
+    "label": "Zynquista",
+    "us": null,
+    "eu": "2019-04-26",
+    "substance": "sotagliflozin",
+    "original_US": "No US original action established for Zynquista. EU type 1 diabetes adjunct to insulin.",
+    "application": "NDA210934",
+    "FDA": "https://www.accessdata.fda.gov/drugsatfda_docs/nda/2023/216203Orig1s000IntegratedR.pdf#page=93",
+    "EMA": "https://www.ema.europa.eu/en/medicines/human/EPAR/zynquista",
+    "locator": "Earliest FDA original action and EMA product details or overview for target indication. US complete response for diabetes, exclude Inpefa. EU authorisation subsequently withdrawn 22 March 2022.",
+    "review": "US complete response for diabetes. Do not substitute a different brand. Preserve historical EU authorisation despite withdrawal.",
+    "additionalSources": []
+  },
+  {
+    "id": "A4.4",
+    "label": "Reblozyl",
+    "us": "2019-11-08",
+    "eu": "2020-06-25",
+    "substance": "luspatercept-aamt",
+    "original_US": "Transfusion-dependent beta thalassaemia anaemia adults",
+    "application": "BLA761136",
+    "FDA": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=761136",
+    "EMA": "https://www.ema.europa.eu/en/medicines/human/EPAR/reblozyl",
+    "locator": "Earliest FDA original action and EMA product details or overview for target indication. Do not backdate later US MDS indication.",
+    "additionalSources": [
+      "https://www.accessdata.fda.gov/drugsatfda_docs/nda/2019/761136Orig1s000Approv.pdf#page=4"
+    ]
+  },
+  {
+    "id": "A5.1",
+    "label": "Jakafi / jakavi",
+    "us": "2011-11-16",
+    "eu": "2012-08-23",
+    "substance": "ruxolitinib phosphate",
+    "original_US": "Intermediate or high-risk myelofibrosis",
+    "application": "NDA202192",
+    "FDA": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=202192",
+    "EMA": "https://www.ema.europa.eu/en/medicines/human/EPAR/jakavi",
+    "locator": "Earliest FDA original action and EMA product details or overview for target indication. Exclude newer formulation."
+  },
+  {
+    "id": "A5.2",
+    "label": "Promacta / revolade",
+    "us": "2008-11-20",
+    "eu": "2010-03-11",
+    "substance": "eltrombopag olamine",
+    "original_US": "Chronic immune thrombocytopenia after insufficient response",
+    "application": "NDA022291",
+    "FDA": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=022291",
+    "EMA": "https://www.ema.europa.eu/en/medicines/human/EPAR/revolade",
+    "locator": "Earliest FDA original action and EMA product details or overview for target indication. Do not substitute later dosage form."
+  },
+  {
+    "id": "A5.3",
+    "label": "Doptelet",
+    "us": "2018-05-21",
+    "eu": "2019-06-20",
+    "substance": "avatrombopag maleate",
+    "original_US": "Thrombocytopenia with chronic liver disease before procedure",
+    "application": "NDA210238",
+    "FDA": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=210238",
+    "EMA": "https://www.ema.europa.eu/en/medicines/human/EPAR/doptelet",
+    "locator": "Earliest FDA original action and EMA product details or overview for target indication. "
+  },
+  {
+    "id": "A5.4",
+    "label": "Tavalisse / tavlesse",
+    "us": "2018-04-17",
+    "eu": "2020-01-09",
+    "substance": "fostamatinib disodium",
+    "original_US": "Chronic immune thrombocytopenia with insufficient prior response",
+    "application": "NDA209299",
+    "FDA": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=209299",
+    "EMA": "https://www.ema.europa.eu/en/medicines/human/EPAR/tavlesse",
+    "locator": "Earliest FDA original action and EMA product details or overview for target indication. "
+  }
+]

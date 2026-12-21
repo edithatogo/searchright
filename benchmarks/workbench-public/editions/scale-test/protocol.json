@@ -1,0 +1,89 @@
+{
+  "tasks": [
+    [
+      "M1",
+      "Kidney composites",
+      "CREDENCE, DAPA-CKD, EMPA-KIDNEY",
+      "Compare kidney trial primary composites. Identify the filtration decline or creatinine criterion for each and why effect sizes cannot rank drugs."
+    ],
+    [
+      "R1",
+      "SCID screening",
+      "Kwan US 11-program JAMA, Amatuni California, Hale Massachusetts",
+      "For SCID report study window, screened, confirmed SCID, yield per 100000. Assess overlaps and separate other T-cell lymphopenia."
+    ],
+    [
+      "A1",
+      "CF modulators",
+      "Kalydeco, Orkambi, Trikafta (Kaftrio in EU)",
+      "Compare first regulatory milestones in cystic fibrosis."
+    ],
+    [
+      "M2",
+      "Incretin outcomes",
+      "LEADER, SUSTAIN-6, REWIND",
+      "Compare three-point major cardiovascular events. Preserve superiority versus noninferiority testing."
+    ],
+    [
+      "R2",
+      "Pompe screening",
+      "Illinois initial statewide Burton et al. lysosomal screening report, Missouri 6-year Lessons Learned, California first year",
+      "For Pompe report screened, total confirmed, infantile and late-onset or suspected counts separately, yield per 100000 and ascertainment caveat."
+    ],
+    [
+      "A2",
+      "Pompe therapies",
+      "Myozyme, Nexviazyme (Nexviadyme in EU), Pombiliti",
+      "Compare first regulatory milestones for Pompe disease. Identify any required combination for Pombiliti."
+    ],
+    [
+      "M3",
+      "Heart failure event types",
+      "TOPCAT, PARAGON-HF, FINEARTS-HF",
+      "Distinguish first events from recurrent events and affected people. Why avoid combining their effect estimates directly?"
+    ],
+    [
+      "R3",
+      "X-ALD screening",
+      "Minnesota first year Wiens, Pennsylvania four years data review, California first four years",
+      "For X-linked adrenoleukodystrophy report screened, males identified, female carriers or heterozygotes and male cases per 100000 of ALL screened. Contrast this with a male denominator."
+    ],
+    [
+      "A3",
+      "Gene therapy milestones",
+      "Luxturna, Hemgenix, Roctavian",
+      "Compare first authorisations, identifying any initially conditional EU authorisations."
+    ],
+    [
+      "M4",
+      "Weight outcomes",
+      "STEP 1, SURMOUNT-1, SURMOUNT-5",
+      "Instead of events give randomised N, weeks, mean percent weight change for every arm in dose order with active comparator or placebo identified. Separate direct and indirect comparisons."
+    ],
+    [
+      "R4",
+      "Couples and carriers",
+      "Australian Mackenzie’s Mission NEJM, Australian 12,000 individual CF FXS SMA screening Archibald, US tandem reflex vs sequential carrier screening study",
+      "Identify units and quantitative results for uptake or partner completion or at-risk couples per study. Show any explicit denominator. Can a claims ratio estimate partner completion?"
+    ],
+    [
+      "A4",
+      "Blood disorders",
+      "Casgevy, Zynteglo, Oxbryta",
+      "Compare first approvals. Flag any subsequent EU withdrawals or suspension separately."
+    ]
+  ],
+  "common": [
+    "Find the original trial reports on PubMed. Give PMID, randomised N and unless overridden primary endpoint events by arm (active first), effect measure with estimate and 95% CI. Use the abstracts.",
+    "Use original PubMed or PMC reports. Give PMID or PMCID.",
+    "Use FDA originals or records and EMA EPARs. Give exact first US approval and first EU marketing authorisation dates (YYYY-MM-DD), active substance and indication for each. Separate US and EU brands. No coverage inference."
+  ],
+  "end": " Use only public web sources. No project library, previous chats, uploads, extension, private content, code, files, other agents, payments, outreach or advice. Use ordinary web search rather than the literature tool. Provide precise source URLs with locators. Keep unknowns explicit. Return a concise inline table and interpretation, under 340 words.",
+  "design": [
+    "Four threads per project. Each has three research targets. Submit each once in a new chat. Respect service limits. Record pauses, partials and missing evidence. Answers from the timed direct pass withheld.",
+    "Same briefs in both arms. Compare on prespecified fields and primary sources. Accept the verified subset. Track shortcomings. Independently verify Workbench core claims using cited public records or frozen direct sources. Retain fixes.",
+    "Use timestamped contiguous phases. Active session time is wall time in work phases less explicitly timed blocking waits. This estimates occupied Codex time, not human time or CPU. Retain uninstrumented short tool latency as active. Compare active and elapsed using the direct research plus same productive work once against assisted setup through review. Count route setup and naming. Count common planning and common output work on both sides. Log experimental bookkeeping separately.",
+    "Foreground task is a reusable evidence validator. Add support for denominator checks, cohort overlap, endpoint mismatches and authorisation history. Test with public records and changed fixtures from the earlier exercises. Do not use these 12 answers as foreground work.",
+    "Avoid attributing raw summed task durations as savings. Each direct and assisted interval counted once. A single within-session test with order effects. Direct time first may speed later verification. Include a sensitivity with immediate waits counted as active."
+  ]
+}

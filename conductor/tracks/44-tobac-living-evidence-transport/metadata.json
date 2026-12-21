@@ -2,15 +2,13 @@
   "schema_version": "conductor.track-metadata.v3",
   "track_id": "44",
   "slug": "tobac-living-evidence-transport",
-  "title": "Living systematic review to VOI and bias-transport handoff for tobac",
+  "title": "Generic versioned corpus and downstream-research handoff",
   "status": "scaffolded",
   "implementation_state": "scaffolded",
   "created": "2026-08-08",
-  "updated": "2026-08-09",
+  "updated": "2026-12-16",
   "dependencies": [
-    "12",
-    "22",
-    "25",
+    "40",
     "41",
     "42"
   ],
@@ -36,10 +34,10 @@
       "track-44-phase-3-task-02",
       "track-44-phase-3-task-03",
       "track-44-phase-3-task-04",
+      "track-44-phase-3-task-05",
       "track-44-phase-4-task-01",
       "track-44-phase-4-task-02",
-      "track-44-phase-4-task-03",
-      "track-44-phase-4-task-04"
+      "track-44-phase-4-task-03"
     ],
     "remote_issue_number": null,
     "remote_phase_issue_numbers": [],
