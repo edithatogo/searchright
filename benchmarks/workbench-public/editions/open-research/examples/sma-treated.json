@@ -1,0 +1,40 @@
+{
+  "reports": [
+    {
+      "id": "start",
+      "n": 15,
+      "basis": "Enrolled at either dose",
+      "source": "R1-1"
+    },
+    {
+      "id": "returning",
+      "n": 13,
+      "basis": "START extension entrants",
+      "source": "R1-2"
+    },
+    {
+      "id": "us",
+      "n": 22,
+      "basis": "Treated",
+      "source": "R1-3"
+    },
+    {
+      "id": "eu",
+      "n": 33,
+      "basis": "All treated",
+      "source": "R1-4"
+    }
+  ],
+  "links": [
+    {
+      "type": "subset",
+      "sets": [
+        "returning",
+        "start"
+      ],
+      "basis": "Extension drawn from START",
+      "source": "R1-2"
+    }
+  ],
+  "note": "Conservative bounds. Use the separate scenario to assume no cross-trial overlap."
+}

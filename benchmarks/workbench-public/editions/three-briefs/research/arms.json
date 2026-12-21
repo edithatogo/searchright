@@ -1,0 +1,52 @@
+{
+  "trials": [
+    {
+      "id": "legacy/pairs:11",
+      "basis": "randomised",
+      "n": 225,
+      "source": "https://pubmed.ncbi.nlm.nih.gov/29972753/",
+      "arms": [
+        {
+          "id": "APOLLO patisiran",
+          "n": 148
+        },
+        {
+          "id": "APOLLO placebo",
+          "n": 77
+        }
+      ]
+    },
+    {
+      "id": "current/R2.2",
+      "basis": "enrolled and randomised",
+      "n": 164,
+      "source": "https://pubmed.ncbi.nlm.nih.gov/35875890/",
+      "arms": [
+        {
+          "id": "HELIOS-A vutrisiran",
+          "n": 122
+        },
+        {
+          "id": "HELIOS-A patisiran",
+          "n": 42
+        }
+      ]
+    }
+  ],
+  "comparisons": [
+    {
+      "id": "APOLLO",
+      "outcome": "Neuropathy impairment",
+      "left": "APOLLO patisiran",
+      "right": "APOLLO placebo",
+      "external": false
+    },
+    {
+      "id": "HELIOS-A",
+      "outcome": "Neuropathy impairment",
+      "left": "HELIOS-A vutrisiran",
+      "right": "APOLLO placebo",
+      "external": true
+    }
+  ]
+}

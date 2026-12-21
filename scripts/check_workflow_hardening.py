@@ -75,7 +75,11 @@ def check_caller(label: str, job: dict, permissions: object, qualifications: dic
     if qualification is None:
         errors.append(f"{label}: no exact reusable qualification for {uses}")
         return
-    if job.get("with", {}) != qualification["fixed_inputs"]:
+    inputs = job.get("with", {})
+    fixed = qualification["fixed_inputs"]
+    if (not isinstance(inputs, dict) or set(inputs) != set(fixed)
+            or any(type(inputs[name]) is not type(value) or inputs[name] != value
+                   for name, value in fixed.items())):
         errors.append(f"{label}: caller inputs differ from the fixed qualification")
     if not (permissions == "read-all" or (
         isinstance(permissions, dict)
@@ -118,8 +122,8 @@ def check_workflow(label: str, text: str, qualifications: dict, errors: list[str
                 errors.append(f"{job_label}: nested reusable calls are not qualified")
             else:
                 check_caller(job_label, job, effective_permissions, qualifications, errors)
-        elif not isinstance(job.get("timeout-minutes"), int):
-            errors.append(f"{job_label}: timeout-minutes is required")
+        elif type(job.get("timeout-minutes")) is not int or job["timeout-minutes"] <= 0:
+            errors.append(f"{job_label}: a positive integer timeout-minutes is required")
         if has_write(effective_permissions):
             if not job.get("environment"):
                 errors.append(f"{job_label}: write-capable job requires a protected environment")

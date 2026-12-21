@@ -1,0 +1,36 @@
+[
+  {
+    "id": "paper 1",
+    "trials": [
+      "demo"
+    ],
+    "sources": [
+      "fictional paper 1"
+    ],
+    "population": "P",
+    "comparator": "placebo",
+    "outcome": "hospitalisation",
+    "horizon": "6 months",
+    "measure": "hazard ratio",
+    "analysis": "randomised",
+    "background": "standard",
+    "design": "parallel"
+  },
+  {
+    "id": "paper 2",
+    "trials": [
+      "demo"
+    ],
+    "sources": [
+      "fictional report 2"
+    ],
+    "population": "P",
+    "comparator": "placebo",
+    "outcome": "hospitalisation or death",
+    "horizon": "12 months",
+    "measure": "hazard ratio",
+    "analysis": "randomised",
+    "background": "standard",
+    "design": "parallel"
+  }
+]

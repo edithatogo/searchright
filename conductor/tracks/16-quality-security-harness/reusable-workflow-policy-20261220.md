@@ -73,3 +73,54 @@ its reviewable diff remains the reusable-policy delivery unit. The inherited
 verifier's documentation step; an earlier full-verifier result cannot qualify
 this merged candidate. Native rustdoc, complete verification and exact-head
 required hosted checks remain receiving gates.
+
+## Current-base reception — 21 December 2026
+
+The receiving merge retains PR 869 head
+`74b73742dd492b985f0cbf5b60c78efa1242732b` and PR 872 head
+`1bbd6838c425d1970e0af42af3d849644558bfef` as its two parents. The shared
+ancestor is `6fd5371d308094ba70dc08118702a5748e9d79af`. Since that ancestor,
+main's received changes made both the reconciliation and offline security
+callers active and strengthened executable-job timeout validation. The source
+checker, tests and generated manifest therefore need combined resolutions.
+
+The receiving plan preserves the source-bound qualification catalogue and all
+24 original regressions, retains the five received timeout/caller regressions,
+and rejects boolean, zero and negative executable-job timeouts. The original
+qualification receipt and inert reconciliation snapshots remain historical
+evidence. A distinct inert snapshot and catalogue entry qualify the already
+active offline callee at
+`edithatogo/repository-standards/.github/workflows/reusable-ai-sec-pipeline.yml@36362fa872e4ce747266a6e795fcefa3dd343f67`.
+Its one `offline-security` job retains its 45-minute timeout and fixed
+`enforce_ai: false` input. Its 2,686-byte source is Git blob
+`42a67cb5bef00c408f35af54db4beb80cfc99ac5`, SHA-256
+`17924a313cf0807dfb8b6d5c42550dc5e4d1d59c30e5c6f5005a13a61d2677bc`.
+The self-hosted runner labels, runner-provided image digest, offline container
+controls, policy revision and input contract remain the exact reviewed source.
+
+Both active caller jobs receive `cache-mode: none`, preserving the original
+qualification's explicit cache restriction. GitHub's
+[supported reusable-job keywords](https://docs.github.com/en/actions/reference/workflows-and-actions/reusing-workflow-configurations#supported-keywords-for-jobs-that-call-a-reusable-workflow)
+and [job cache-mode syntax](https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax#jobsjob_idcache-mode),
+rechecked on 21 December 2026, explicitly support this field on reusable jobs and
+accept `none`. Permissions stay read-only and no secrets are forwarded.
+
+The fixture catalogue explicitly isolates the callee under test. Eight added
+offline-callee regressions cover its exact pin, boolean input, source identity,
+timeout and authority restrictions. This source receiving does not qualify the
+installed runner image/model or execute either shared workflow. Full native
+verification and exact-head hosted admission remain required.
+
+The new boolean-input fixture exposed Python's equality between `false`, integer
+zero and floating-point zero. Fixed caller inputs now require the same literal
+types as well as values, so numeric values cannot stand in for the qualified
+`enforce_ai: false` input. The failing integer/float regressions are retained.
+
+The 37 focused workflow-policy tests pass. Repository Python discovery passes
+467 tests with the existing native MCP property test skipped because Hypothesis
+is not installed in this validation environment. The real workflow checker
+accepts both exact qualifications across 21 workflows and 39 runner/caller
+jobs, with no errors. The regenerated source manifest verifies 3,463 files.
+The original qualification receipt, reconciliation snapshots and first catalogue
+entry remain identical to PR 869's first parent. These local results do not
+replace the full candidate verifier or required hosted checks.

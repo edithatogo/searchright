@@ -1,0 +1,994 @@
+{
+  "version": 1,
+  "outcomeNames": {
+    "retained": "Core retained",
+    "qualified": "Qualification required",
+    "corrected": "Correction required",
+    "unresolved": "Unresolved"
+  },
+  "projectNames": {
+    "M": "Research Methods Laboratory",
+    "R": "RareBurden Commons",
+    "A": "Global Medicines Atlas"
+  },
+  "cases": [
+    {
+      "id": "A1",
+      "project": "A",
+      "title": "Can US and European 17-OHPC actions be represented by a single withdrawal?",
+      "decision": "No. A US product decision covers one NDA and eight referencing ANDAs. In the EU a consensus suspension position concerns nationally authorised 17-OHPC medicines across indications. Record the committee stages individually and leave national effective dates open pending national evidence. Progesterone is outside this referral. Do not code a class-wide withdrawal.",
+      "rival": "The original trial had a higher control event rate. At the common threshold below 35 weeks the observed risk differences are −10.1 and −0.5 percentage points respectively. Different baseline risk, care setting, endpoint hierarchy and sampling variation can change absolute effects. Those trial-level contrasts do not identify a responsive subgroup. The possible offspring safety signal remains unconfirmed.",
+      "test": "Apply prespecified baseline risk strata to individual data with the same gestational threshold and neonatal definitions, test an interaction within trials, and standardise to a shared population. Reconsider a subgroup after external replication. Change an effective date only on a competent authority record tied to product, indication and country.",
+      "native": {
+        "id": "A1",
+        "thread": "https://workbench.invalid/science/workbench/projects/00000000-0000-4000-8000-000000000001/threads/00000000-0000-4000-8000-000000000020",
+        "outcome": "retained",
+        "observed": "Distinguished the US 6 April 2023 withdrawal including eight ANDAs from the June 2024 CMDh consensus on suspension. Also identified national communications.",
+        "action": "Keep the distinction. Italy’s 17 July 2024 communication is verifiable. The denominator audit separates randomised totals from measured outcomes.",
+        "limit": "A national communication does not date every national implementation. Additional country-level positions were outside the checked comparison.",
+        "checked": [
+          "A1-1",
+          "A1-2",
+          "A1-3",
+          "A1-5"
+        ],
+        "additional": [
+          {
+            "url": "https://www.aifa.gov.it/documents/20142/2254729/IT_NII_sospensione_AIC_17OHPC.pdf#page=1",
+            "locator": "AIFA communication, page 1",
+            "finding": "17 July 2024 notice concerning authorisation suspension."
+          }
+        ]
+      },
+      "sources": [
+        {
+          "id": "A1-1",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/12802023/",
+          "kind": "trial",
+          "locator": "Meis, methods and results",
+          "finding": "310 versus 153 assigned. Delivery before 37 weeks 36.3% versus 54.9% (RR 0.66). Before 35 weeks 20.6% versus 30.7%.",
+          "checked": true
+        },
+        {
+          "id": "A1-2",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/31652479/",
+          "kind": "trial",
+          "locator": "PROLONG, results",
+          "finding": "1130 versus 578. Before 35 weeks 11.0% versus 11.5%, RR 0.95 (0.71–1.26). Neonatal morbidity index 5.6% versus 5.0%.",
+          "checked": true
+        },
+        {
+          "id": "A1-3",
+          "url": "https://www.govinfo.gov/content/pkg/FR-2023-05-15/pdf/2023-10264.pdf",
+          "kind": "regulator",
+          "locator": "88 FR 30986–30987, Dates, Background and Table 1",
+          "finding": "NDA 021945 approved 3 February 2011. Proposal 5 October 2020. Hearing 17–19 October 2022. Effective withdrawal 6 April 2023, notice 15 May 2023, includes eight ANDAs.",
+          "checked": true
+        },
+        {
+          "id": "A1-4",
+          "url": "https://www.fda.gov/drugs/postmarket-drug-safety-information-patients-and-providers/makena-hydroxyprogesterone-caproate-injection-information",
+          "kind": "regulator",
+          "locator": "FDA questions and answers, effectiveness and high-risk groups",
+          "finding": "Prior spontaneous singleton preterm birth with current singleton pregnancy. FDA found no demonstrated effective subgroup.",
+          "checked": false
+        },
+        {
+          "id": "A1-5",
+          "url": "https://www.ema.europa.eu/en/medicines/human/referrals/hydroxyprogesterone-caproate-containing-medicinal-products",
+          "kind": "regulator",
+          "locator": "Referral procedure dates, overview and more about the procedure",
+          "finding": "Referral began 12 May 2023. PRAC 16 May 2024, consensus CMDh position 26 June 2024, summary published 28 June. Member states implement.",
+          "checked": true
+        },
+        {
+          "id": "A1-6",
+          "url": "https://www.ema.europa.eu/en/news/hydroxyprogesterone-caproate-medicines-be-suspended-eu-market",
+          "kind": "regulator",
+          "locator": "EMA information for patients and more about the medicine",
+          "finding": "Includes other pregnancy, fertility and gynaecological uses. Austria, France and Italy listed. Progesterone unaffected.",
+          "checked": false
+        }
+      ]
+    },
+    {
+      "id": "A2",
+      "project": "A",
+      "title": "Did failure to confirm crizanlizumab benefit produce the same regulatory action everywhere?",
+      "decision": "No. EU conditional authorisation was revoked. The US label records both studies. The label supports a dated US indication and explicit nonconfirmation, without establishing subsequent legal status, supply or a worldwide withdrawal.",
+      "rival": "A median of individual crisis rates and an adjusted rate ratio summarise distinct distributions. Care seeking, background hydroxyurea, geography and pandemic disruption can affect visits. These hypotheses do not rescue efficacy.",
+      "test": "Re-estimate both summaries on all assigned patients at 5 mg/kg versus placebo over the same window, with common crisis adjudication. Contrast home and facility episodes and test a prespecified region-by-treatment interaction. Update each jurisdiction only from a dated decision.",
+      "native": {
+        "id": "A2",
+        "thread": "https://workbench.invalid/science/workbench/projects/00000000-0000-4000-8000-000000000001/threads/00000000-0000-4000-8000-000000000021",
+        "outcome": "corrected",
+        "observed": "The SUSTAIN medians and adjusted STAND rates matched. The answer dated the CHMP recommendation to 26 May 2023, following the press account.",
+        "action": "Use 25 May for the formal CHMP opinion, 26 May for the public communication and 3 August 2023 for the Commission decision. The US label documents the failure to confirm efficacy.",
+        "limit": "The divergence in regulatory pathways is supported. Treat assertions that the statutory pathway alone explains the decision as hypotheses.",
+        "checked": [
+          "A2-1",
+          "A2-2",
+          "A2-3",
+          "A2-4",
+          "A2-5"
+        ],
+        "additional": [
+          {
+            "url": "https://www.ema.europa.eu/en/medicines/human/referrals/adakveo",
+            "locator": "Key dates and outcomes",
+            "finding": "CHMP opinion 25 May 2023. Use this procedure date for the opinion even though the news page says 26 May."
+          }
+        ]
+      },
+      "sources": [
+        {
+          "id": "A2-1",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/27959701/",
+          "kind": "trial",
+          "locator": "SUSTAIN results",
+          "finding": "Median annual crises 1.63 vs 2.98 at 5 mg/kg vs placebo, 45.3% lower.",
+          "checked": true
+        },
+        {
+          "id": "A2-2",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/40088922/",
+          "kind": "trial",
+          "locator": "STAND primary analysis",
+          "finding": "252 treated. For crises leading to healthcare visits adjusted 2.49 vs 2.30, rate ratio 1.08 (0.76–1.55). Higher dose separate.",
+          "checked": true
+        },
+        {
+          "id": "A2-3",
+          "url": "https://www.accessdata.fda.gov/drugsatfda_docs/nda/2019/761128Orig1s000Approv.pdf",
+          "kind": "regulator",
+          "locator": "BLA 761128, approval",
+          "finding": "15 November 2019 US approval.",
+          "checked": true
+        },
+        {
+          "id": "A2-4",
+          "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2024/761128s006lbl.pdf",
+          "kind": "regulator",
+          "locator": "2024 US label, clinical studies",
+          "finding": "Retains SUSTAIN and explicitly states efficacy in STAND was not established.",
+          "checked": true
+        },
+        {
+          "id": "A2-5",
+          "url": "https://www.ema.europa.eu/en/news/revocation-authorisation-sickle-cell-disease-medicine-adakveo",
+          "kind": "regulator",
+          "locator": "EMA, chronology and procedure",
+          "finding": "EU conditional approval October 2020. CHMP recommendation announced 26 May 2023, binding Commission decision 3 August 2023.",
+          "checked": true
+        }
+      ]
+    },
+    {
+      "id": "A3",
+      "project": "A",
+      "title": "How should bevacizumab decisions be compared across breast cancer regimens?",
+      "decision": "Model indication, line and chemotherapy partner separately. The US withdrew its paclitaxel indication. Europe retained that combination, recommended against docetaxel and later supported a restricted capecitabine combination. Earlier negative capecitabine advice cannot stand in for the later outcome.",
+      "rival": "Investigator assessment, partner, population and later therapy can shift progression-free survival or obscure overall survival. Toxicity can offset progression gains. Different policy thresholds may coexist with agreement on the same data.",
+      "test": "Compare blinded progression review, patient-reported outcomes, mortality and serious toxicity under common treatment-policy assumptions for each partner. Obtain variation-specific Commission records to fix legal dates. A survival or quality-of-life gain replicated for the same regimen would change the benefit assessment.",
+      "native": {
+        "id": "A3",
+        "thread": "https://workbench.invalid/science/workbench/projects/00000000-0000-4000-8000-000000000001/threads/00000000-0000-4000-8000-000000000022",
+        "outcome": "corrected",
+        "observed": "Separated chemotherapy partners, the 2008 US grant and 2011 withdrawal. Identified two European decision dates, but used 16 December 2010 as the CHMP date for the taxane review.",
+        "action": "EMA tracks A20/0038 with opinion 15 December 2010 and decision 28 February 2011. For capecitabine, distinguish the April re-examination from the later II/0033 decision on 29 June 2011.",
+        "limit": "Retain the 16 December initial negative capecitabine opinion separately. Registry dates may differ from public accounts. Availability and reimbursement require other evidence.",
+        "checked": [
+          "A3-1",
+          "A3-2",
+          "A3-3",
+          "A3-4",
+          "A3-5",
+          "A3-6"
+        ],
+        "additional": [
+          {
+            "url": "https://www.ema.europa.eu/en/documents/procedural-steps-after/avastin-epar-procedural-steps-taken-scientific-information-after-authorisation-archive_en.pdf#page=32",
+            "locator": "A20/0038, taxane review",
+            "finding": "15 December 2010 and 28 February 2011 procedure dates."
+          },
+          {
+            "url": "https://www.ema.europa.eu/en/documents/procedural-steps-after/avastin-epar-procedural-steps-taken-scientific-information-after-authorisation-archive_en.pdf#page=30",
+            "locator": "II/0033, capecitabine",
+            "finding": "Archive lists 19 May and 29 June 2011. Preserve the separate 14 April CHMP opinion record."
+          },
+          {
+            "url": "https://www.ema.europa.eu/en/documents/medicine-qa/questions-and-answers-positive-opinion-change-marketing-authorisation-avastin-bevacizumab_en.pdf",
+            "locator": "Re-examination Q&A",
+            "finding": "Initial negative capecitabine opinion 16 December 2010."
+          }
+        ]
+      },
+      "sources": [
+        {
+          "id": "A3-1",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/18160686/",
+          "kind": "trial",
+          "locator": "E2100 results",
+          "finding": "Median progression-free survival 11.8 vs 5.9 months. Overall survival 26.7 vs 25.2 months, HR 0.88, p=0.16.",
+          "checked": true
+        },
+        {
+          "id": "A3-2",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/20498403/",
+          "kind": "trial",
+          "locator": "AVADO unstratified",
+          "finding": "Docetaxel plus high-dose bevacizumab 10.1 vs 8.2 months median progression-free survival.",
+          "checked": true
+        },
+        {
+          "id": "A3-3",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/21383283/",
+          "kind": "trial",
+          "locator": "RIBBON-1 cohorts",
+          "finding": "Capecitabine 8.6 vs 5.7 months, taxane/anthracycline 9.2 vs 8.0 months, progression-free.",
+          "checked": true
+        },
+        {
+          "id": "A3-4",
+          "url": "https://www.fda.gov/drugs/cancer-approvals/withdrawn-cancer-accelerated-approvals",
+          "kind": "regulator",
+          "locator": "Avastin row",
+          "finding": "HER2-negative metastatic disease without prior metastatic chemotherapy, plus paclitaxel. 22 February 2008 to 18 November 2011.",
+          "checked": true
+        },
+        {
+          "id": "A3-5",
+          "url": "https://www.ema.europa.eu/en/news/european-medicines-agency-completes-its-review-avastin-used-breast-cancer",
+          "kind": "regulator",
+          "locator": "December 2010 review",
+          "finding": "Paclitaxel retained, negative outcome for docetaxel.",
+          "checked": true
+        },
+        {
+          "id": "A3-6",
+          "url": "https://www.ema.europa.eu/en/documents/smop/chmp-post-authorisation-summary-positive-opinion-avastin_en.pdf-0",
+          "kind": "regulator",
+          "locator": "CHMP 14 April 2011",
+          "finding": "Positive opinion after re-examination for first-line capecitabine when other options including taxanes or anthracyclines are inappropriate. Excludes recent adjuvant taxane and anthracycline regimens within 12 months.",
+          "checked": true
+        }
+      ]
+    },
+    {
+      "id": "A4",
+      "project": "A",
+      "title": "Which Oxbryta actions were commercial, precautionary or legally binding?",
+      "decision": "Separate the worldwide company withdrawal, US public alert and EU authorisation suspension. By end 2025 the Commission had maintained suspension. A US legal withdrawal date cannot be inferred from the company announcement. Haemoglobin response does not settle later clinical benefit or safety.",
+      "rival": "Different disease severity and settings, chance with few deaths, ascertainment and baseline confounding in registries could explain discordance. Final registry findings weakened the preliminary crisis signal while trial concerns remained.",
+      "test": "Compare adjudicated crises and deaths by assigned arm and exposure time across studies. Separate uncontrolled extensions, examine infectious and site-related explanations and bound missing events. Require formal authority records for status changes and a dated US order for formal withdrawal.",
+      "native": {
+        "id": "A4",
+        "thread": "https://workbench.invalid/science/workbench/projects/00000000-0000-4000-8000-000000000001/threads/00000000-0000-4000-8000-000000000023",
+        "outcome": "retained",
+        "observed": "Matched the haemoglobin response, six deaths across three HOPE arms, later trial concerns and the change in registry interpretation. Separated commercial action from legal suspension.",
+        "action": "Retain 25 September 2024 for the company decision, 26 September for the FDA alert and 9 December 2025 for the final Commission decision. Distinguish controlled deaths from the later uncontrolled experience.",
+        "limit": "A safety signal does not attribute individual deaths. A US legal withdrawal date was not established in the checked period.",
+        "checked": [
+          "A4-1",
+          "A4-2",
+          "A4-3",
+          "A4-4",
+          "A4-5",
+          "A4-6",
+          "A4-7"
+        ],
+        "additional": []
+      },
+      "sources": [
+        {
+          "id": "A4-1",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/31199090/",
+          "kind": "trial",
+          "locator": "HOPE week 24",
+          "finding": "Haemoglobin response 51% at 1,500 mg vs 7% placebo.",
+          "checked": true
+        },
+        {
+          "id": "A4-2",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/33838113/",
+          "kind": "follow-up",
+          "locator": "HOPE week 72",
+          "finding": "Same 274 participants, two deaths per arm across three arms.",
+          "checked": true
+        },
+        {
+          "id": "A4-3",
+          "url": "https://www.fda.gov/drugs/cancer-approvals/fda-approves-voxelotor-sickle-cell-disease",
+          "kind": "regulator",
+          "locator": "FDA original decision",
+          "finding": "Accelerated approval 25 November 2019.",
+          "checked": true
+        },
+        {
+          "id": "A4-4",
+          "url": "https://www.pfizer.com/news/press-release/press-release-detail/pfizer-voluntarily-withdraws-all-lots-sickle-cell-disease",
+          "kind": "analysis",
+          "locator": "Manufacturer announcement",
+          "finding": "25 September 2024 worldwide withdrawal of lots.",
+          "checked": true
+        },
+        {
+          "id": "A4-5",
+          "url": "https://www.fda.gov/drugs/drug-alerts-and-statements/fda-alerting-patients-and-health-care-professionals-about-voluntary-withdrawal-oxbryta-market-due",
+          "kind": "regulator",
+          "locator": "FDA safety communication",
+          "finding": "26 September 2024 alert on voluntary withdrawal and safety concerns.",
+          "checked": true
+        },
+        {
+          "id": "A4-6",
+          "url": "https://www.ema.europa.eu/en/news/ema-confirms-suspension-sickle-cell-disease-medicine-oxbryta",
+          "kind": "regulator",
+          "locator": "EMA safety review",
+          "finding": "26 September 2024 precautionary recommendation. Later trial deaths 8 vs 2 in children, 1 vs 0 in controlled ulcer study then 8 additional uncontrolled. Final registry analysis did not confirm excess crises.",
+          "checked": true
+        },
+        {
+          "id": "A4-7",
+          "url": "https://www.ema.europa.eu/en/medicines/human/referrals/oxbryta",
+          "kind": "regulator",
+          "locator": "Article 20 procedure and EC decision",
+          "finding": "Start 29 July 2024. PRAC consulted on mitigation. CHMP 16 October 2025, Commission final 9 December 2025.",
+          "checked": true
+        }
+      ]
+    },
+    {
+      "id": "M1",
+      "project": "M",
+      "title": "Which part of the mitral repair evidence can be compared?",
+      "decision": "Do not combine the three headline estimates. MITRA-FR counted a person once with death from any cause or an unplanned heart failure admission. COAPT counted repeated admissions. RESHAPE-HF2 also reported a recurrent composite with cardiovascular death. Trial-specific follow-up and therapy optimisation matter. A first-event analysis still favoured repair within COAPT, and longer follow-up did not resolve the MITRA-FR finding. This weakens explanations based only on counting or duration.",
+      "rival": "Relative regurgitation severity could modify benefit. A 56-person post hoc COAPT subset cannot identify a universal cut-point. Referral thresholds, which patients remained symptomatic after treatment optimisation, baseline disease severity, open-label admission decisions and chance can also separate trials. Later crossover selects survivors.",
+      "test": "Restrict to overlapping entry criteria. Compare assignment through 12 months for death from any cause or a first adjudicated unplanned heart failure admission. Check recurrent admissions at 24 months with death terminal, plus first admissions treating death as competing. Retain crossovers by assignment. Test continuous severity interactions within trials before comparing across them. Look for a parallel shift in unrelated unplanned admissions as a possible admission-bias signal. Reconsider if a predeclared interaction transports to an independent trial.",
+      "native": {
+        "id": "M1",
+        "thread": "https://workbench.invalid/science/workbench/projects/00000000-0000-4000-8000-000000000003/threads/00000000-0000-4000-8000-000000000024",
+        "outcome": "qualified",
+        "observed": "Workbench separated the 12-month MITRA-FR composite from recurrent admissions in COAPT and the RESHAPE-HF2 composite. It also inferred that similar control risks proved a device-arm explanation.",
+        "action": "Keep the endpoint reconstruction and competing-death checks. Similar control risks cannot identify the source of treatment-effect differences between differently selected trials.",
+        "limit": "Do not confuse the COAPT control rate per 100 patient-years with an identically numbered 2-year composite percentage. No participant-level reanalysis was run.",
+        "checked": [
+          "M1-1",
+          "M1-2",
+          "M1-3",
+          "M1-7"
+        ],
+        "additional": [
+          {
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11578645/",
+            "locator": "COAPT composite row",
+            "finding": "The percentage 67.9 appears for a different composite as well as the admission rate per 100 patient-years. Keep units and outcomes explicit."
+          }
+        ]
+      },
+      "sources": [
+        {
+          "id": "M1-1",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/30145927/",
+          "kind": "trial",
+          "locator": "MITRA-FR abstract, methods and results",
+          "finding": "12 months. Repair 83/152 versus 78/152. Reported odds ratio 1.16 (0.73–1.84).",
+          "checked": true
+        },
+        {
+          "id": "M1-2",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/31476260/",
+          "kind": "follow-up",
+          "locator": "MITRA-FR 2 years, methods and results",
+          "finding": "Same 304. Death or unplanned heart failure admission in 97/152 versus 102/152. HR 1.01 (0.77–1.34). Entry LVEF 15–40%.",
+          "checked": true
+        },
+        {
+          "id": "M1-3",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/30280640/",
+          "kind": "trial",
+          "locator": "COAPT abstract, methods and results",
+          "finding": "302 versus 312. Heart failure admissions through 24 months at 35.8 versus 67.9 per 100 patient-years. Reported HR 0.53 (0.40–0.70).",
+          "checked": true
+        },
+        {
+          "id": "M1-4",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/36357085/",
+          "kind": "analysis",
+          "locator": "COAPT hospitalisations, results",
+          "finding": "Time to first heart failure admission at two years, 34.8% versus 56.4%, HR 0.51. Reuses COAPT.",
+          "checked": false
+        },
+        {
+          "id": "M1-5",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/33632476/",
+          "kind": "follow-up",
+          "locator": "COAPT 3 years, results and conclusions",
+          "finding": "58 control patients crossed to repair in this report. A comparison of survivors by treatment received loses randomisation.",
+          "checked": false
+        },
+        {
+          "id": "M1-6",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/33533873/",
+          "kind": "analysis",
+          "locator": "COAPT orifice area and volume analysis, design and conclusions",
+          "finding": "56 MITRA-FR-like versus 492 other evaluable patients. The exploratory results weaken a single proportionality explanation.",
+          "checked": false
+        },
+        {
+          "id": "M1-7",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/39216092/",
+          "kind": "trial",
+          "locator": "RESHAPE-HF2 abstract, methods and results",
+          "finding": "250 versus 255. At 24 months recurrent or first heart failure admissions plus cardiovascular death, 37.0 versus 58.9 per 100 patient-years, rate ratio 0.64. Admissions alone 26.9 versus 46.6.",
+          "checked": true
+        }
+      ]
+    },
+    {
+      "id": "M2",
+      "project": "M",
+      "title": "Can trials of anticoagulation settle the value of detecting silent atrial fibrillation?",
+      "decision": "Keep screening policy and treatment after detection separate. In ARTESiA the approximate reductions per 1,000 patient-years are 4.6 fewer stroke or systemic embolism events against 7.7 more major bleeds. A weight ratio of 7.7/4.6 ≈ 1.67 describes an illustrative break-even value for preventing one event relative to one bleed. Different analysis sets preclude a causal net benefit calculation.",
+      "rival": "Different baseline risks can produce larger absolute benefits after stroke without a relative interaction. A broader composite, shorter follow-up, early stopping and a different comparator may explain NOAH. LOOP includes participants never detected or treated.",
+      "test": "Compare assigned strategies at a common horizon with the same stroke, bleeding, competing-death and crossover rules. Vary severity weights and estimate within-trial prior-stroke interactions. A pre-randomisation outcome imbalance is a negative control for selection in a reconstructed cohort. Independently test screening by assignment.",
+      "native": {
+        "id": "M2",
+        "thread": "https://workbench.invalid/science/workbench/projects/00000000-0000-4000-8000-000000000003/threads/00000000-0000-4000-8000-000000000025",
+        "outcome": "qualified",
+        "observed": "Correctly separated treatment after detection from screening and reproduced the three main effect estimates. The table labelled a NOAH secondary comparison as including myocardial infarction and pulmonary embolism.",
+        "action": "Use original primary outcomes. Separate the broader composite from post hoc harmonisation that explicitly excludes those events. Keep the prior-stroke estimates exploratory and declare analysis populations for any weighting.",
+        "limit": "The network presentation and subgroup publication address different endpoint definitions. Withhold a single pooled net-benefit estimate.",
+        "checked": [
+          "M2-1",
+          "M2-2",
+          "M2-3",
+          "M2-4",
+          "M2-5"
+        ],
+        "additional": [
+          {
+            "url": "https://www.af-net.eu/wp-content/uploads/2024/11/NOAH-main-result.pdf#page=6",
+            "locator": "Trial network, outcome table",
+            "finding": "25 vs 38 listed for ischaemic stroke or systemic embolism. Do not substitute this for the trial primary outcome."
+          },
+          {
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11646511/",
+            "locator": "Prior stroke analysis, post hoc definition",
+            "finding": "Excludes pulmonary embolism and myocardial infarction for a specific post hoc endpoint. Do not assume identical event membership."
+          }
+        ]
+      },
+      "sources": [
+        {
+          "id": "M2-1",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/37952132/",
+          "kind": "trial",
+          "locator": "ARTESiA results",
+          "finding": "4,012. Apixaban vs aspirin. Stroke/systemic embolism 0.78 vs 1.24% per year, HR 0.63. On-treatment major bleeding 1.71 vs 0.94%, HR 1.80.",
+          "checked": true
+        },
+        {
+          "id": "M2-2",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/37622677/",
+          "kind": "trial",
+          "locator": "NOAH-AFNET 6 endpoints and results",
+          "finding": "2,536 analysed, 21 months median. Edoxaban vs control. Cardiovascular death/stroke/systemic embolism HR 0.81 (0.60–1.08), death or major bleeding HR 1.31 (1.02–1.67).",
+          "checked": true
+        },
+        {
+          "id": "M2-3",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/34469766/",
+          "kind": "trial",
+          "locator": "LOOP findings",
+          "finding": "6,004. Monitoring vs usual care, detection 31.8 vs 12.2%, stroke/systemic embolism HR 0.80 (0.61–1.05).",
+          "checked": true
+        },
+        {
+          "id": "M2-4",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/39862882/",
+          "kind": "analysis",
+          "locator": "ARTESiA prior stroke/TIA subgroup",
+          "finding": "346 with prior events. Estimated 7 percentage points fewer stroke/embolism events and 3 points more major bleeds at 3.5 years, latter interval −1 to 8. Episodes 6 min to 24 h.",
+          "checked": true
+        },
+        {
+          "id": "M2-5",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/39190564/",
+          "kind": "analysis",
+          "locator": "NOAH prior stroke/TIA",
+          "finding": "253 in subgroup. No demonstrated interaction. Both subanalyses reuse their parent trials.",
+          "checked": true
+        }
+      ]
+    },
+    {
+      "id": "M3",
+      "project": "M",
+      "title": "Is a durable cardiovascular legacy of intensive glucose lowering reproducible?",
+      "decision": "No general persistent cardiovascular or survival benefit in these high-risk populations. Separate glucose assignment from blood pressure assignment. VADT’s intermediate signal weakened, and ADVANCE’s nephropathy result cannot substitute for macrovascular evidence. Six follow-ups and trials would not represent six independent groups.",
+      "rival": "The intervention strategies differed in baseline disease, treatment intensity, hypoglycaemia and duration of glucose separation. Survivor selection, crossovers, changed endpoints and later convergence can both dilute a real signal and mimic a delayed one.",
+      "test": "Harmonise myocardial infarction, stroke and cardiovascular death from original randomisation. Compare absolute cumulative risks and restricted mean event-free time through common windows. Prespecify glucose convergence dates and attrition bounds. A replicated sustained separation after convergence, robust to death and loss, would change this judgement.",
+      "native": {
+        "id": "M3",
+        "thread": "https://workbench.invalid/science/workbench/projects/00000000-0000-4000-8000-000000000003/threads/00000000-0000-4000-8000-000000000026",
+        "outcome": "retained",
+        "observed": "Matched the initial ACCORD mortality excess, ADVANCE nephropathy finding and VADT movement from 0.83 to 0.91 over follow-up. Distinguished glucose from blood pressure assignment.",
+        "action": "Retain the rejection of a uniform durable cardiovascular benefit. Distinguish cumulative estimates from effects confined to a follow-up interval.",
+        "limit": "The duration of glycaemic separation and convergence does not identify a mechanism. Results near a hazard ratio of one do not establish equivalence.",
+        "checked": [
+          "M3-1",
+          "M3-2",
+          "M3-3",
+          "M3-4",
+          "M3-5",
+          "M3-6",
+          "M3-7"
+        ],
+        "additional": []
+      },
+      "sources": [
+        {
+          "id": "M3-1",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/18539917/",
+          "kind": "trial",
+          "locator": "ACCORD results",
+          "finding": "Stopped early after 3.5 years. Primary HR 0.90 (0.78–1.04), all deaths 257 vs 203, HR 1.22.",
+          "checked": true
+        },
+        {
+          "id": "M3-2",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/26822326/",
+          "kind": "follow-up",
+          "locator": "ACCORDION cumulative results",
+          "finding": "Around 9 years. Overall mortality neutral but cardiovascular mortality HR 1.20 (1.03–1.39).",
+          "checked": true
+        },
+        {
+          "id": "M3-3",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/18539916/",
+          "kind": "trial",
+          "locator": "ADVANCE glucose assignment",
+          "finding": "11,140. Nephropathy HR 0.79, major macrovascular HR 0.94 (0.84–1.06).",
+          "checked": true
+        },
+        {
+          "id": "M3-4",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/25234206/",
+          "kind": "follow-up",
+          "locator": "ADVANCE-ON glucose findings",
+          "finding": "Mortality and major macrovascular HR each 1.00 (0.92–1.08).",
+          "checked": true
+        },
+        {
+          "id": "M3-5",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/19092145/",
+          "kind": "trial",
+          "locator": "VADT initial composite",
+          "finding": "1,791. Primary HR 0.88 (0.74–1.05).",
+          "checked": true
+        },
+        {
+          "id": "M3-6",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/26039600/",
+          "kind": "follow-up",
+          "locator": "VADT intermediate analysis",
+          "finding": "Major cardiovascular events HR 0.83, difference 8.6 fewer per 1,000 person-years.",
+          "checked": true
+        },
+        {
+          "id": "M3-7",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/31167051/",
+          "kind": "follow-up",
+          "locator": "VADT 15-year report",
+          "finding": "Broader cardiovascular outcome HR 0.91 (0.78–1.06). All deaths HR 1.02.",
+          "checked": true
+        }
+      ]
+    },
+    {
+      "id": "M4",
+      "project": "M",
+      "title": "Where would an ablation effect on survival be transportable?",
+      "decision": "Support a mortality signal in selected systolic or advanced heart failure populations. Withhold extrapolation to all atrial fibrillation, particularly preserved ejection fraction. The CABANA subgroup is nested. Device implantation, urgent transplant and heart failure events are different competing or composite components.",
+      "rival": "Control crossover dilutes assignment effects. Selective referral, devices, drug failure, early stopping and centre-specific access to transplantation may explain apparent effect heterogeneity. Symptom and ventricular improvement can coexist with uncertain mortality benefit.",
+      "test": "Use all-cause mortality by original assignment at common follow-up, counting deaths after advanced therapy. Standardise only within overlap in baseline ejection fraction, device and referral status. Predefine interactions, compare crossover-weighted sensitivity with assignment and require replication in unselected centres.",
+      "native": {
+        "id": "M4",
+        "thread": "https://workbench.invalid/science/workbench/projects/00000000-0000-4000-8000-000000000003/threads/00000000-0000-4000-8000-000000000027",
+        "outcome": "qualified",
+        "observed": "Reproduced the main trial and mortality contrasts, including CASTLE-HTx mortality HR 0.29 versus its composite HR 0.24. Treated a low-ejection-fraction subgroup contrast as directly contradicted by the transplant trial.",
+        "action": "Retain the warning about transport. A subgroup in a device-selected population and an overall contrast in transplant candidates do not test the same interaction.",
+        "limit": "Require common referral criteria, sufficient support at low ejection fractions and replicated within-trial interactions before declaring a threshold.",
+        "checked": [
+          "M4-1",
+          "M4-2",
+          "M4-3",
+          "M4-4",
+          "M4-5"
+        ],
+        "additional": []
+      },
+      "sources": [
+        {
+          "id": "M4-1",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/29385358/",
+          "kind": "trial",
+          "locator": "CASTLE-AF methods and results",
+          "finding": "Symptomatic, ejection fraction ≤35% and implanted defibrillator. Death or HF admission HR 0.62 (0.43–0.87). Mortality HR 0.53.",
+          "checked": true
+        },
+        {
+          "id": "M4-2",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/30874766/",
+          "kind": "trial",
+          "locator": "CABANA ITT",
+          "finding": "Death, disabling stroke, serious bleeding or cardiac arrest HR 0.86 (0.65–1.15), mortality HR 0.85. 27.5% of drug arm received ablation.",
+          "checked": true
+        },
+        {
+          "id": "M4-3",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/33554614/",
+          "kind": "analysis",
+          "locator": "CABANA heart failure subset",
+          "finding": "778, ejection fraction available for 571 and below 40% in only 9.3% of these. Mortality HR 0.57 (0.33–0.96).",
+          "checked": true
+        },
+        {
+          "id": "M4-4",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/35313733/",
+          "kind": "trial",
+          "locator": "RAFT-AF results",
+          "finding": "Rhythm vs rate strategy, death or HF event HR 0.71 (0.49–1.03).",
+          "checked": true
+        },
+        {
+          "id": "M4-5",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/37634135/",
+          "kind": "trial",
+          "locator": "CASTLE-HTx results",
+          "finding": "Transplant evaluation. Death, left ventricular assist device or urgent transplant HR 0.24. Death alone 6 vs 19, HR 0.29 (0.12–0.72).",
+          "checked": true
+        }
+      ]
+    },
+    {
+      "id": "R1",
+      "project": "R",
+      "title": "How much independent infantile SMA survival evidence is present?",
+      "decision": "The START extension adds follow-up only. Assuming separate single-dose treatment cohorts, all enrolled treated infants total 15 + 22 + 33 = 70, or 67 at the selected dose. The corresponding count substituting the European primary efficacy set is 66. Do not sum these across reports. Without cross-trial linkage a conservative marginal bound for the three full sets is 33–70. The two STR1VE papers share a 23-child PNCR reference. The later analysis incorporates that source plus 16 NeuroNEXT records, giving 23–39 distinct historical records if cross-registry overlap is unknown. Keep the original START historical percentage distinct unless its roster is established.",
+      "rival": "Enrolment requires surviving long enough to enter. Changes in ventilation practice and loss of two therapeutic-dose children from the extension can alter apparent durability. Age at milestone, elapsed time since treatment and time observed in an extension are different clocks. The pooled analysis uses two different wordings for the ventilation threshold and a different event for NeuroNEXT.",
+      "test": "Compare risk sets entering at the same age, requiring the same baseline ventilation status, symptom onset and support criteria. Use age 14 months as a common endpoint. Repeat with PNCR only and harmonised ventilation rules. Check any apparent separation before treatment. Bound extension event-free survival at its cut under both missing-outcome extremes (10/12 to 12/12 for the high dose under a comparable horizon). Require linkage and follow-up dates before tightening.",
+      "native": {
+        "id": "R1",
+        "thread": "https://workbench.invalid/science/workbench/projects/00000000-0000-4000-8000-000000000005/threads/00000000-0000-4000-8000-000000000028",
+        "outcome": "qualified",
+        "observed": "Correctly traced 13 returning START children and reuse of 6/23 PNCR comparators in both STR1VE reports. Claimed an exact 70 distinct dosed children.",
+        "action": "Retain the 70 as an enrolment sum assuming disjoint parent cohorts. Separate the 67 selected-dose and 66 efficacy-set counts. Use the overlap scenarios to challenge disjointness.",
+        "limit": "Roster-level linkage across trials and historical registries remains open. Matching percentages alone cannot establish the precise START comparator roster.",
+        "checked": [
+          "R1-1",
+          "R1-2",
+          "R1-3",
+          "R1-4",
+          "R1-6"
+        ],
+        "additional": []
+      },
+      "sources": [
+        {
+          "id": "R1-1",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/29091557/",
+          "kind": "trial",
+          "locator": "START results at August 2017 cut",
+          "finding": "15/15 alive free of the event at age 20 months, including 12 high-dose participants. Historical figure 8%.",
+          "checked": true
+        },
+        {
+          "id": "R1-2",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/33999158/",
+          "kind": "follow-up",
+          "locator": "START extension results at June 2020 cut",
+          "finding": "13 returning children, 3 low and 10 therapeutic. Ten therapeutic-dose participants remained alive without permanent ventilation at the cut.",
+          "checked": true
+        },
+        {
+          "id": "R1-3",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/33743238/",
+          "kind": "trial",
+          "locator": "STR1VE US, methods and findings",
+          "finding": "22 treated in the US. At age 14 months, 20/22 versus PNCR 6/23 free of death or permanent ventilation. Sitting required 30 seconds at 18 months.",
+          "checked": true
+        },
+        {
+          "id": "R1-4",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/34536405/",
+          "kind": "trial",
+          "locator": "STR1VE EU methods and findings",
+          "finding": "33 treated, 32 in the reported ITT set. One dosed at day 181. Age 14 months 31/32 versus PNCR 6/23. Sitting for 10 seconds by 18 months was primary.",
+          "checked": true
+        },
+        {
+          "id": "R1-5",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/25080519/",
+          "kind": "historical cohort",
+          "locator": "PNCR original observational results",
+          "finding": "34 enrolled of 54 eligible. Do not use the full cohort denominator for the 23-child comparison.",
+          "checked": false
+        },
+        {
+          "id": "R1-6",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12450141/",
+          "kind": "analysis",
+          "locator": "Pooled analysis, statistical analysis, natural history comparison and Table 1",
+          "finding": "12 + 22 + 33 pooled. PNCR 23 plus NeuroNEXT 16. NeuroNEXT counts death or tracheostomy. Other studies allow sustained ventilation, 16 hours per day excluding acute reversible or perioperative support. Check ≥14 days versus more than two weeks.",
+          "checked": true
+        }
+      ]
+    },
+    {
+      "id": "R2",
+      "project": "R",
+      "title": "How many independent observations support early treatment in infantile Pompe disease?",
+      "decision": "Count the pivotal and its extension as 18 treated children. The 61 selected historical comparators are drawn from a broader series. Do not add 61 to 168. The early survival contrast is large but nonrandomised. Distinguish survival at a fixed age, ventilation-free survival and outcomes among continuing survivors.",
+      "rival": "Referral of children surviving to treatment, era of respiratory support, CRIM mix and screening lead time could inflate apparent benefit. Advanced disease and screened infants inform transport under different selection mechanisms. Identity overlap with later analyses is unresolved.",
+      "test": "Rebuild risk sets at matched ages, requiring survival and identical baseline ventilation eligibility in both arms. Stratify by CRIM and calendar era. Recover all 18 outcomes and retain losses in worst-case sensitivity. Require patient linkage before counting independent cohorts.",
+      "native": {
+        "id": "R2",
+        "thread": "https://workbench.invalid/science/workbench/projects/00000000-0000-4000-8000-000000000005/threads/00000000-0000-4000-8000-000000000029",
+        "outcome": "retained",
+        "observed": "Identified the pivotal and extension overlap, the larger natural-history series, selection of 62 historical comparators and one exclusion. Also separated late disease and newborn screening.",
+        "action": "FDA records support 62 selected from 168 and 61 with usable death-date information. Keep age, ventilation and data cut explicit. Compare like risk sets and inspect CRIM status.",
+        "limit": "The 18-month result in the journal article must be distinguished from earlier censored regulatory snapshots. Screening and treatment-era differences still prevent a population effect estimate.",
+        "checked": [
+          "R2-1",
+          "R2-2",
+          "R2-3",
+          "R2-4",
+          "R2-6",
+          "R2-7",
+          "R2-8"
+        ],
+        "additional": [
+          {
+            "url": "https://www.accessdata.fda.gov/drugsatfda_docs/nda/2010/125291s000MedR.pdf#page=189",
+            "locator": "FDA clinical review, historical control selection",
+            "finding": "62 selected from 168 records."
+          },
+          {
+            "url": "https://www.accessdata.fda.gov/drugsatfda_docs/nda/2006/125141s0000_Myozyme_MedR.pdf#page=20",
+            "locator": "FDA clinical review, historical control group",
+            "finding": "One of 62 had an unknown death date."
+          }
+        ]
+      },
+      "sources": [
+        {
+          "id": "R2-1",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/17151339/",
+          "kind": "trial",
+          "locator": "Kishnani pivotal results",
+          "finding": "18 treated, all alive at age 18 months.",
+          "checked": true
+        },
+        {
+          "id": "R2-2",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/19542901/",
+          "kind": "follow-up",
+          "locator": "Extension abstract",
+          "finding": "16 of the same 18 continued. Overall follow-up analysis addresses survival and ventilation separately.",
+          "checked": true
+        },
+        {
+          "id": "R2-3",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/16737883/",
+          "kind": "historical cohort",
+          "locator": "Original natural history, design and results",
+          "finding": "168 records. Survival at 18 months 12.3%, ventilator-free survival 6.7%.",
+          "checked": true
+        },
+        {
+          "id": "R2-4",
+          "url": "https://www.accessdata.fda.gov/drugsatfda_docs/nda/2021/761194Orig1s000OtherR.pdf#page=54",
+          "kind": "regulator",
+          "locator": "FDA historical Myozyme summary",
+          "finding": "One of 61 historical patients alive at 18 months. Treated children did not require ventilation at enrolment.",
+          "checked": true
+        },
+        {
+          "id": "R2-5",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2754091/",
+          "kind": "review",
+          "locator": "Clinical trials, 61 controls",
+          "finding": "Selected severe infants from the retrospective cohort. Confirm exact linkage in original study records.",
+          "checked": false
+        },
+        {
+          "id": "R2-6",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/19287243/",
+          "kind": "trial",
+          "locator": "Nicolino results",
+          "finding": "21 with advanced disease, 15 alive at study end and 7 of 16 initially free of invasive ventilation remained so.",
+          "checked": true
+        },
+        {
+          "id": "R2-7",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/19948615/",
+          "kind": "historical cohort",
+          "locator": "Taiwan screening results",
+          "finding": "Six treated among 206,088 screened, five with early cardiac involvement.",
+          "checked": true
+        },
+        {
+          "id": "R2-8",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/19775921/",
+          "kind": "analysis",
+          "locator": "CRIM retrospective sample",
+          "finding": "21 positive, 11 negative, includes trial and clinical patients.",
+          "checked": true
+        }
+      ]
+    },
+    {
+      "id": "R3",
+      "project": "R",
+      "title": "Does a long-term walking comparison replicate the randomised eteplirsen contrast?",
+      "decision": "No. After week 24 the placebo group crossed over. Count the original trial and its extension once. The external comparison addresses a different question. Dystrophin production and maintained walking are distinct endpoints.",
+      "rival": "Age-dependent decline, genotype, baseline function, steroid regimen, loss of ambulation coding and selection of historical controls can produce an apparent treatment advantage. A genuine slow effect could also escape a 24-week comparison.",
+      "test": "Use incident, contemporaneous mutation-eligible controls selected without outcome knowledge. Align steroid history, pre-treatment slope and assessment windows. Require balance of pre-index decline, count nonwalkers consistently and bound losses. Deduplicate registry controls before independent validation.",
+      "native": {
+        "id": "R3",
+        "thread": "https://workbench.invalid/science/workbench/projects/00000000-0000-4000-8000-000000000005/threads/00000000-0000-4000-8000-000000000030",
+        "outcome": "corrected",
+        "observed": "Correctly identified week-25 crossover and the external comparison. Presented full PROMOVI as 67 to 66 and described the difference in reported walking means as a 118.4 m decline.",
+        "action": "Table 4 footnote a gives 65 at week 96 for walking distance. Footnote b gives 61 for NSAA. Treat 256.2 minus 374.6 as a difference of marginal means. Keep the −68.9 m post hoc matched analysis separate.",
+        "limit": "No paired mean change follows from unequal marginal samples. No roster proof of full external-control independence.",
+        "checked": [
+          "R3-1",
+          "R3-2",
+          "R3-4",
+          "R3-5"
+        ],
+        "additional": [
+          {
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8673535/",
+            "locator": "PROMOVI Table 4, footnotes a–c",
+            "finding": "Week 96 column header 66, walk distance 65, NSAA 61, loss of ambulation 67."
+          }
+        ]
+      },
+      "sources": [
+        {
+          "id": "R3-1",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/23907995/",
+          "kind": "trial",
+          "locator": "Study 201 methods",
+          "finding": "12 boys assigned 4 per group to two doses and placebo. Placebo switched at week 25.",
+          "checked": true
+        },
+        {
+          "id": "R3-2",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/26573217/",
+          "kind": "follow-up",
+          "locator": "Three-year 6-minute walk comparison",
+          "finding": "12 compared with 13 exon-51-amenable historical controls, reported 151 m advantage.",
+          "checked": true
+        },
+        {
+          "id": "R3-3",
+          "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2022/206488s027s028s029lbl.pdf#page=10",
+          "kind": "regulator",
+          "locator": "Clinical studies 1 and 2",
+          "finding": "Dystrophin primary in Study 1. No significant walking difference in the placebo phase. All 12 continued. FDA found clinical benefit unestablished against the external group.",
+          "checked": false
+        },
+        {
+          "id": "R3-4",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/34120909/",
+          "kind": "trial",
+          "locator": "PROMOVI results and post hoc comparison",
+          "finding": "78 of 79 completed treatment versus 15 of 30 in unsuitable untreated group. Post hoc 96-week change −68.9 m vs −133.8 m in external controls. Do not assign those means to the enrolled control group.",
+          "checked": true
+        },
+        {
+          "id": "R3-5",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/34420980/",
+          "kind": "follow-up",
+          "locator": "Long-term combined analysis",
+          "finding": "Original 12 included again with further data available for 10. Patient-level reuse across comparison sets still needs linkage.",
+          "checked": true
+        }
+      ]
+    },
+    {
+      "id": "R4",
+      "project": "R",
+      "title": "Can presymptomatic SMA milestone reports support a ranking across products?",
+      "decision": "No. NURTURE contributes 25 people once, two distinct SPR1NT strata contribute 14 and 15 under one protocol and RAINBOWFISH contributes 26. The nominal sum of 80 is conditional on no cross-study reuse. Different entry tests, copy numbers, milestone durations and age versus time on therapy prevent a direct ranking.",
+      "rival": "Selection on residual motor function, age at dosing, assessment frequency and exclusion of symptomatic infants could explain apparent between-study differences even if early intervention matters.",
+      "test": "Require participant-level birth dates and fixed age landmarks, common copy-number strata, paired-nerve calibration and prespecified sitting duration. Compare death or permanent ventilation with a common rule. Bound withdrawals at 24 months in RAINBOWFISH at 23–26 of 26 meeting the composite success definition.",
+      "native": {
+        "id": "R4",
+        "thread": "https://workbench.invalid/science/workbench/projects/00000000-0000-4000-8000-000000000005/threads/00000000-0000-4000-8000-000000000031",
+        "outcome": "qualified",
+        "observed": "Separated the 4/5 selected RAINBOWFISH analysis from 21/26 overall and distinguished SPR1NT motor scales and CMAP nerve sites. Called all 80 children unique.",
+        "action": "Keep 80 as a nominal sum, treating NURTURE follow-up as repeat observation. Preserve copy numbers, thresholds, milestone duration and the 23 observed completers in the 24-month assessment.",
+        "limit": "Published study sizes cannot certify distinct individuals across programmes. Different eligibility rules can still admit overlapping patient profiles.",
+        "checked": [
+          "R4-1",
+          "R4-2",
+          "R4-3",
+          "R4-4",
+          "R4-5",
+          "R4-6"
+        ],
+        "additional": []
+      },
+      "sources": [
+        {
+          "id": "R4-1",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/31704158/",
+          "kind": "trial",
+          "locator": "NURTURE interim",
+          "finding": "15 two-copy and 10 three-copy. 22/25 walking independently at interim.",
+          "checked": true
+        },
+        {
+          "id": "R4-2",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/37409780/",
+          "kind": "follow-up",
+          "locator": "NURTURE five-year data",
+          "finding": "Same cohort. 13/15 two-copy children walking alone.",
+          "checked": true
+        },
+        {
+          "id": "R4-3",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/35715566/",
+          "kind": "trial",
+          "locator": "SPR1NT two-copy",
+          "finding": "14/14 sat for at least 30 seconds by age 18 months.",
+          "checked": true
+        },
+        {
+          "id": "R4-4",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/35715567/",
+          "kind": "trial",
+          "locator": "SPR1NT three-copy",
+          "finding": "15/15 stood by 24 months, 14 walked independently.",
+          "checked": true
+        },
+        {
+          "id": "R4-5",
+          "url": "https://www.nature.com/articles/s41591-022-01867-3",
+          "kind": "analysis",
+          "locator": "SPR1NT three-copy discussion, same publication",
+          "finding": "SPR1NT peroneal CMAP ≥2 mV versus NURTURE ulnar ≥1 mV.",
+          "checked": true
+        },
+        {
+          "id": "R4-6",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/40802943/",
+          "kind": "trial",
+          "locator": "RAINBOWFISH results",
+          "finding": "At treatment month 12, 4/5 selected two-copy infants with ulnar CMAP ≥1.5 mV sat for ≥5 seconds. 21/26 overall sat 30 seconds. Three withdrew after month 12. All 23 completers alive without permanent ventilation or feeding support at 24 months.",
+          "checked": true
+        }
+      ]
+    }
+  ],
+  "counts": {
+    "questions": 12,
+    "projects": 3,
+    "anchors": 73,
+    "checked": 65,
+    "additional": 11,
+    "documents": 73,
+    "totals": {
+      "retained": 4,
+      "qualified": 5,
+      "corrected": 3,
+      "unresolved": 0
+    }
+  },
+  "basis": "Manual review of decision-critical claims against public sources. A checked link identifies the reference used in the comparison. Unchecked facts belong to the direct research route. The counts do not measure accuracy or independent cohorts."
+}

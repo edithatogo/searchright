@@ -1,0 +1,28 @@
+{
+  "edition": "Public research scaling exercise, 17 December 2026 Brisbane",
+  "read_first": "Use the four research CSV files and threads.csv. The original direct.json is retained only as an experimental comparison and contains superseded values. Use verified.json for the corrected first batch and pairs.json for the second.",
+  "timing": [
+    "The reported comparison includes question design, initial setup, research, other productive work, ordinary thread naming, checking and repair through final review. The two routes share the same briefing and foreground intervals. They are constructed from measured components in a fixed order. No three-way or eighteen-way durations are summed within a concurrent batch.",
+    "The direct searches were batched. Workbench received no reference answers. The same operator had already seen the sources and reused them for checking. Both the familiarity effect and mistakes in the initial direct reference limit interpretation. No inference to human labour, hardware utilisation or other workloads.",
+    "Phases are UTC. B covers the Workbench route, D the directly performed research, C the common briefing and transition, F the parallel productive work. The first 12 threads were reused for the second question in each and another six were created. Batch 2 includes the choice to expand. Estimates are for the tested workflow. The comparison is not randomised and does not isolate the effect of chat reuse.",
+    "Saved is direct minus assisted. Clocked blocking time includes browser transport, source retrieval and explicit waits. The first clock read was at one-second precision. Tool durations are taken from observed call times, never summed across concurrent workers. Gaps between calls count as active when assigned to that phase. Subsecond unsampled waits, commentary and orchestration are included in this proxy. The active estimate is not a measure of model compute.",
+    "Clock cutoff precedes experiment analysis, duplicate evidence indexing, final spot checks for packaging and zip creation. The experiment includes the otherwise unnecessary direct control. Credits for the validator and partner work are equal in both routes. Secondary check of the clock gives no credit for work after the cutoff.",
+    "If all B setup and dispatch phases are free, subtract 51.302 + 52.945 + 45.265 active seconds from 373.677. Remaining coordination and verification including timestamp logging is 224.165 seconds against 199.620 direct. No additional savings are assigned for qualitative improvements.",
+    "All 12 first threads showed Google searches at 01:41:32 UTC. All 18 second requests showed active generation at 01:48:31 UTC. The second observation does not prove 18 simultaneous server executions. No extension prompt, new access, payment or repository action. This is the largest tested load, not an account limit."
+  ],
+  "evidence": [
+    "The private chat addresses in threads.csv refer to the actual responses. Two assignments may occupy one chat. Workbench clock ends are observation times. The first wave assessed 12 trials, 12 screening reports and 12 regulatory histories, each in two jurisdictions. The second assessed 36 additional trial reports.",
+    "Retain only checked fields. Machine and manual checks covered the 36 second-wave PubMed IDs, presence of 34 known sample sizes, two unknown sample sizes, design, comparison and primary results. Source badges and unrequested detail were not accepted as evidence. All second-wave IDs matched. The paired CSV is a reference extract, not a transcript. For TRAILBLAZER-ALZ 2 it gives the combined population and the thread uses a valid subgroup.",
+    "trial-results.csv distinguishes first events, total events and weight. screening.csv uses SCID, Pompe and male X-ALD yields per 100000 screened. The Missouri denominator and yield are approximate. The fourth group includes different measures, with index units in the notes. Do not pool rows. medicines.csv uses active moieties, broad indications and initial dates, without coverage claims. Evidence is descriptive and carries no clinical advice.",
+    "An original authorisation can differ from the date of a replacement letter. See the FDA Roctavian letter on page one. For Myozyme the European Commission record for EMEA/H/C/636 gives decision (2006) 1356 on 29 March. The EPAR structured field differs by one day. For X-ALD both Minnesota counts and both Pennsylvania counts are retained.",
+    "The new tools have different purposes. validate.mjs checks structural relationships only for the supplied schema. It assumes full pooled trial populations, one endpoint and measure per synthesis, and yield per 100000 rounded to two places. It cannot verify factual support. The example uses the previous public batch and its three original file hashes. bounds.mjs enumerates linked-case scenarios under the assumptions in partners.json. It makes no estimate of Australian partner completion."
+  ],
+  "commands": [
+    "node timing.mjs",
+    "node validate.mjs example.json",
+    "node tests.mjs",
+    "node bounds.mjs partners.json",
+    "node bounds-tests.mjs"
+  ],
+  "runtime": "Node 26.15.0, no packages. Packaging checks used local Python 3.15.1. Apache-2.0 applies to supplied code. Source materials retain their own terms."
+}

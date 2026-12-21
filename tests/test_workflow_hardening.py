@@ -19,9 +19,22 @@ hardening = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(hardening)
 POLICY = "verification/workflows/reusable-callees.json"
 CALLER_FIXTURE = "verification/workflows/searchright-merge-conflict-caller-8327fab.yml.txt"
+RECONCILE_REFERENCE = (
+    "edithatogo/repository-standards/.github/workflows/"
+    "reusable-merge-conflict-reconcile.yml@3723466f0686592669a08f1d5f0df8f0b5e0cfa0"
+)
+OFFLINE_REFERENCE = (
+    "edithatogo/repository-standards/.github/workflows/"
+    "reusable-ai-sec-pipeline.yml@36362fa872e4ce747266a6e795fcefa3dd343f67"
+)
+OFFLINE_CALLER_PATH = ".github/workflows/offline-ai-security.yml"
+OFFLINE_CALLER = yaml.safe_load((ROOT / OFFLINE_CALLER_PATH).read_text(encoding="utf-8"))
 
 
-class ReusableWorkflowPolicyTests(unittest.TestCase):
+class ReusableWorkflowFixture(unittest.TestCase):
+    reference = RECONCILE_REFERENCE
+    caller_path = CALLER_FIXTURE
+
     def setUp(self):
         self.temporary = tempfile.TemporaryDirectory()
         self.addCleanup(self.temporary.cleanup)
@@ -29,13 +42,18 @@ class ReusableWorkflowPolicyTests(unittest.TestCase):
         self.workflows = self.root / ".github/workflows"
         self.workflows.mkdir(parents=True)
         self.policy = json.loads((ROOT / POLICY).read_text())
-        self.qualification = self.policy["qualifications"][0]
+        self.qualification = next(
+            entry for entry in self.policy["qualifications"] if entry["uses"] == self.reference
+        )
+        # Each fixture includes exactly the source it exercises. Catalogue order
+        # and unrelated production qualifications must not change its inputs.
+        self.policy["qualifications"] = [self.qualification]
         source = self.qualification["source_snapshot"]
         self.source = self.root / source
         self.source.parent.mkdir(parents=True)
         self.source.write_bytes((ROOT / source).read_bytes())
         self.write_policy()
-        self.caller = yaml.safe_load((ROOT / CALLER_FIXTURE).read_text())
+        self.caller = yaml.safe_load((ROOT / self.caller_path).read_text())
         self.write_caller()
 
     def write_policy(self):
@@ -69,6 +87,8 @@ class ReusableWorkflowPolicyTests(unittest.TestCase):
         self.assertIn(message, "\n".join(report["errors"]))
         return report
 
+
+class ReusableWorkflowPolicyTests(ReusableWorkflowFixture):
     def test_exact_caller_uses_the_qualified_callee_timeout(self):
         code, report = self.check()
         self.assertEqual(code, 0, report)
@@ -242,6 +262,145 @@ class ReusableWorkflowPolicyTests(unittest.TestCase):
                 self.caller["jobs"] = {"test": job}
                 self.write_caller()
                 self.assert_failed(expected)
+
+
+class OfflineSecurityQualificationTests(ReusableWorkflowFixture):
+    reference = OFFLINE_REFERENCE
+    caller_path = OFFLINE_CALLER_PATH
+
+    def test_exact_offline_caller_preserves_the_existing_profile(self):
+        code, report = self.check()
+        self.assertEqual(code, 0, report)
+        self.assertEqual(report["reusable_qualifications_checked"], 1)
+        source = yaml.safe_load(self.source.read_text())
+        self.assertEqual(set(source["jobs"]), {"offline-security"})
+        self.assertEqual(source["jobs"]["offline-security"]["runs-on"],
+                         ["self-hosted", "linux", "x64", "ai-security-offline"])
+        self.assertEqual(source["jobs"]["offline-security"]["timeout-minutes"], 45)
+        self.assertIs(self.qualification["fixed_inputs"]["enforce_ai"], False)
+        self.assertIs(self.caller["jobs"]["offline-ai-security"]["with"]["enforce_ai"], False)
+
+    def test_offline_boolean_input_rejects_changed_or_wrongly_typed_values(self):
+        for value in (True, 0, 0.0, "false", None):
+            with self.subTest(value=value, kind=type(value).__name__):
+                self.caller["jobs"]["offline-ai-security"]["with"]["enforce_ai"] = value
+                self.write_caller()
+                self.assert_failed("inputs differ from the fixed qualification")
+
+    def test_offline_qualification_rejects_numeric_boolean_even_if_caller_matches(self):
+        self.qualification["fixed_inputs"]["enforce_ai"] = 0
+        self.write_policy()
+        self.caller["jobs"]["offline-ai-security"]["with"]["enforce_ai"] = 0
+        self.write_caller()
+        self.assert_failed("fixed input enforce_ai has the wrong declared type")
+
+    def test_offline_call_cannot_select_a_different_revision(self):
+        for revision, diagnostic in (("0" * 40, "no exact reusable qualification"),
+                                     ("main", "full immutable workflow pin")):
+            with self.subTest(revision=revision):
+                self.caller["jobs"]["offline-ai-security"]["uses"] = (
+                    OFFLINE_REFERENCE.rsplit("@", 1)[0] + "@" + revision
+                )
+                self.write_caller()
+                self.assert_failed(diagnostic)
+
+    def test_offline_call_retains_cache_permission_and_secret_restrictions(self):
+        original = copy.deepcopy(self.caller["jobs"]["offline-ai-security"])
+        cases = [
+            ({"cache-mode": None}, "requires cache-mode: none"),
+            ({"cache-mode": "read"}, "requires cache-mode: none"),
+            ({"cache-mode": "write"}, "requires cache-mode: none"),
+            ({"permissions": {"contents": "write"}}, "must remain read-only"),
+            ({"secrets": "inherit"}, "must not forward secrets"),
+        ]
+        for changes, diagnostic in cases:
+            with self.subTest(changes=changes):
+                self.caller["jobs"]["offline-ai-security"] = {**original, **changes}
+                self.write_caller()
+                self.assert_failed(diagnostic)
+
+    def test_offline_source_changes_require_distinct_qualification(self):
+        self.source.write_bytes(self.source.read_bytes() + b"# changed\n")
+        self.assert_failed("source SHA-256 mismatch")
+
+    def test_offline_timeout_remains_exactly_forty_five_minutes(self):
+        for timeout in (44, 46, True, 0):
+            with self.subTest(timeout=timeout):
+                self.edit_source(lambda document: document["jobs"]["offline-security"].update(
+                    {"timeout-minutes": timeout}
+                ))
+                self.assert_failed("callee timeout differs from its qualification")
+
+    def test_offline_source_cannot_add_another_job(self):
+        self.edit_source(lambda document: document["jobs"].update({
+            "extra": {"runs-on": "ubuntu-latest", "timeout-minutes": 1, "steps": []}
+        }))
+        self.assert_failed("callee job set differs from its qualification")
+
+
+class WorkflowHardeningTests(unittest.TestCase):
+    def check(self, workflow: dict) -> tuple[int, dict]:
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            (root / "fixture.yml").write_text(yaml.safe_dump(workflow), encoding="utf-8")
+            output = io.StringIO()
+            with mock.patch.object(hardening, "WORKFLOWS", root), redirect_stdout(output):
+                result = hardening.main()
+            return result, json.loads(output.getvalue())
+
+    def test_reviewed_caller_uses_callee_timeout(self) -> None:
+        result, receipt = self.check(copy.deepcopy(OFFLINE_CALLER))
+        self.assertEqual(result, 0, receipt["errors"])
+        self.assertEqual(receipt["jobs_checked"], 1)
+
+    def test_caller_rejects_execution_fields(self) -> None:
+        for name, value in {
+            "timeout-minutes": 45,
+            "runs-on": "ubuntu-latest",
+            "steps": [],
+            "env": {},
+            "environment": "protected",
+        }.items():
+            with self.subTest(field=name):
+                workflow = copy.deepcopy(OFFLINE_CALLER)
+                workflow["jobs"]["offline-ai-security"][name] = value
+                result, receipt = self.check(workflow)
+                self.assertEqual(result, 1)
+                self.assertTrue(any(name in error for error in receipt["errors"]))
+
+    def test_unreviewed_and_floating_callees_fail_closed(self) -> None:
+        original = OFFLINE_CALLER["jobs"]["offline-ai-security"]["uses"]
+        for reference in [
+            original.rsplit("@", 1)[0] + "@main",
+            original.rsplit("@", 1)[0] + "@" + "0" * 40,
+            "./.github/workflows/unreviewed.yml",
+            None,
+        ]:
+            with self.subTest(reference=reference):
+                workflow = copy.deepcopy(OFFLINE_CALLER)
+                workflow["jobs"]["offline-ai-security"]["uses"] = reference
+                result, receipt = self.check(workflow)
+                self.assertEqual(result, 1)
+                self.assertTrue(receipt["errors"])
+
+    def test_runner_job_requires_positive_integer_timeout(self) -> None:
+        for timeout in [None, 0, -1, True, "15", 15]:
+            with self.subTest(timeout=timeout):
+                job = {"runs-on": "ubuntu-latest", "steps": []}
+                if timeout is not None:
+                    job["timeout-minutes"] = timeout
+                result, receipt = self.check({"jobs": {"build": job}})
+                self.assertEqual(result, 0 if type(timeout) is int and timeout == 15 else 1)
+                if result:
+                    self.assertTrue(any("timeout-minutes" in error for error in receipt["errors"]))
+
+    def test_callee_review_does_not_bypass_write_protection(self) -> None:
+        workflow = copy.deepcopy(OFFLINE_CALLER)
+        workflow["jobs"]["offline-ai-security"]["permissions"] = {"contents": "write"}
+        result, receipt = self.check(workflow)
+        self.assertEqual(result, 1)
+        self.assertTrue(any("protected environment" in error for error in receipt["errors"]))
+        self.assertTrue(any("excluded from pull requests" in error for error in receipt["errors"]))
 
 
 if __name__ == "__main__":
