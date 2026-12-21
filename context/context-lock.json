@@ -18,8 +18,8 @@
     },
     {
       "path": "benchmarks/methodology/manifest.json",
-      "sha256": "d40f268e40e390e30e3133c7582c33045e804e1153f9ace5ef48096059d046c5",
-      "size": 3913
+      "sha256": "992e64e4fbd85443363104ad093c428241e171fa71d17eb5a6409fd482f935a7",
+      "size": 4349
     },
     {
       "path": "conductor/github/issue-hierarchy.json",
@@ -118,13 +118,13 @@
     },
     {
       "path": "integration/consumer-contract-suite.json",
-      "sha256": "a2a655d966ac9b237793c837d9f0f97ea012db7219e4434513e7c6299d440050",
-      "size": 10926
+      "sha256": "d775114382b93897fa28c23dcc64d3ef623c791dc58391c8cdf60bf8f8afc903",
+      "size": 10916
     },
     {
       "path": "integration/ecosystem-lock.json",
-      "sha256": "2dff67d4ae64cb32844773cd754432bc749bc501eefa44f4ec98955a24eab20d",
-      "size": 2785
+      "sha256": "99d808616d27bd37672d9e058424356c2004fe20086a8ccf5ce8a6e08d2dc2a0",
+      "size": 2915
     },
     {
       "path": "integration/github/portfolio-project.json",
@@ -133,8 +133,8 @@
     },
     {
       "path": "integration/passports/index.json",
-      "sha256": "419515de13c4f58f0e8dc90fc7ac64ef90a7c170de0924b9bad273f28762993e",
-      "size": 4049
+      "sha256": "47445245db601be5e1944c5b8b85cc80382af9e97fad1ae3732c7d7987f717ed",
+      "size": 4044
     },
     {
       "path": "integration/provider-contract-baselines.json",
