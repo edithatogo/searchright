@@ -2347,8 +2347,6 @@ f15ee0861db7e03f220ffe749b1401acdfaef50f6ea7b75e9399050647e6b242  ./scripts/chec
 a8c11d4969ef20bce415793dabe61b9ff6bc4123e0639c278b432c8e4abfc1d0  ./scripts/check_track_archival.py
 fe79df466a1b891ee1d270ffa55dac8f26d7a71418dc067a108dd1c1d6d6e6a9  ./scripts/check_vertical_slice.py
 06f428273dce50ab02102d5e58b5be320177142c90e9b37345ac269eac165e6b  ./scripts/check_workflow_hardening.py
-06f428273dce50ab02102d5e58b5be320177142c90e9b37345ac269eac165e6b  ./scripts/check_workflow_hardening.py
-06f428273dce50ab02102d5e58b5be320177142c90e9b37345ac269eac165e6b  ./scripts/check_workflow_hardening.py
 497610cec4695c957f6244168accf3adc0e1aff978bbab7c9c7aa4255d722fea  ./scripts/conductor_status.py
 92b46ed898e4fa735df9c17670deee7bd62751c4be7b49748bf434b7d53425fc  ./scripts/coverage_sprint.py
 0ddaf2d5b97a4b30488288bc473c275ad79cf482e4670740c4d3fc16ea603c27  ./scripts/fetch_regulatory_record.py
@@ -3440,8 +3438,6 @@ b24e136202659c3a75512e621400f7f3ba2b1968166839c3f419fe7abd21db48  ./verification
 7602b331629a6d0f7e3352005c30b449b27358b76c42efa0281ef7bbc746ff06  ./verification/reviews/track-16-rustls-native-certs-0.8.4/security_safety.md
 0acf33c9f2412b8842e1568f0b01c4ab9aa3d7df5f55e1e7244e5cd3ba27db22  ./verification/reviews/track-16-rustls-native-certs-0.8.4/source-manifest.json
 3c80d96641b9cb0c62ab8911e670058ccae332cf22a3231c180dd7bc26c45a9a  ./verification/reviews/track-16-rustls-native-certs-0.8.4/testing.md
-4375b81bde596c259404f90339e0019370b7b24b124f9cbc6d70b5a659b7b5f6  ./verification/sbom/source-components.cdx.json
-4375b81bde596c259404f90339e0019370b7b24b124f9cbc6d70b5a659b7b5f6  ./verification/sbom/source-components.cdx.json
 4375b81bde596c259404f90339e0019370b7b24b124f9cbc6d70b5a659b7b5f6  ./verification/sbom/source-components.cdx.json
 d3fbe3c21aac0c0d1e8baa26989ba9167b54faa8d7ef96f469f24d2821518a01  ./verification/vertical-slice/README.md
 70d7370a20bb7ff9a0f3972ebd318d3f465ac74b3cdc75b8402fee236d685ec2  ./verification/vertical-slice/decisions.json
