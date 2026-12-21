@@ -1314,6 +1314,30 @@
       "version": "15ec5996e45710bc0d22649b492fb1f7870cff93"
     },
     {
+      "bom-ref": "github-action:edithatogo/repository-standards/.github/workflows/reusable-ai-sec-pipeline.yml@36362fa872e4ce747266a6e795fcefa3dd343f67",
+      "name": "edithatogo/repository-standards/.github/workflows/reusable-ai-sec-pipeline.yml",
+      "properties": [
+        {
+          "name": "searchright:component-kind",
+          "value": "github-action"
+        }
+      ],
+      "type": "application",
+      "version": "36362fa872e4ce747266a6e795fcefa3dd343f67"
+    },
+    {
+      "bom-ref": "github-action:edithatogo/repository-standards/.github/workflows/reusable-merge-conflict-reconcile.yml@3723466f0686592669a08f1d5f0df8f0b5e0cfa0",
+      "name": "edithatogo/repository-standards/.github/workflows/reusable-merge-conflict-reconcile.yml",
+      "properties": [
+        {
+          "name": "searchright:component-kind",
+          "value": "github-action"
+        }
+      ],
+      "type": "application",
+      "version": "3723466f0686592669a08f1d5f0df8f0b5e0cfa0"
+    },
+    {
       "bom-ref": "github-action:fair-software/howfairis-github-action@4c11146488125aa6e1531184eed51d781bcd5871",
       "name": "fair-software/howfairis-github-action",
       "properties": [
@@ -1768,7 +1792,7 @@
       }
     ]
   },
-  "serialNumber": "urn:uuid:cf9177ea-19f4-51f2-b451-245cc3590d3c",
+  "serialNumber": "urn:uuid:fe659e4a-7326-5bb2-ac88-a6b461e62f29",
   "specVersion": "1.6",
   "version": 1
 }

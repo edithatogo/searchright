@@ -2,10 +2,9 @@
 566da27cea124bd6cb62fbb44e94a1e44488f2e75635f800ef05ce79ee4f4f44  ./.editorconfig
 17bea21e8f20c124f5b9df336fbbdd87e5ffc937ed3530533370abd03f8aa74d  ./.env.example
 2e68d1df2a5868571ef2c42f8567b1b74510c8bfe363faeb8f0dbadcb25ad23d  ./.gitattributes
-35f870b9710cd89e3ad4706b611e7c2ae80e4d2337d90dbb85d64cd4eb9553f5  ./.github/ISSUE_TEMPLATE/bug.yml
-ed52073385e93f7d864e262070366de5c2d7b0496fda20541ba4819fa92d074b  ./.github/ISSUE_TEMPLATE/feature.yml
+0db1781806bc11d3099b7fb10ef4aaa69051899dbd1d2eff2b735556c0bfb4b9  ./.github/ISSUE_TEMPLATE/bug.yml
+3eedc04fd4f80ab545bab8d5eb1088310684436402cd4f9d302ff316fb781866  ./.github/ISSUE_TEMPLATE/feature.yml
 4d7959b2ccfbfd01e913e1d10db9dd52b243c3d257ffd2e301eb4c023ea5ce82  ./.github/copilot-instructions.md
-5f2586e3fc3c921c49a1870f8e2d3d73879ff9de9215231c3bd65f2358f60b67  ./.github/dependabot.yml
 981a0e128be8e3b7c190935d1680264e9a854d1ee1339627287d7cd57eb9f350  ./.github/pull_request_template.md
 c65e68c44132f192eff0b68e99119db8880e8ab582bb5062c0509a38a72684a9  ./.github/workflows/ci.yml
 455bb5a1bdcb1a09914fd9fcb56da4f4e2e8496e76f9932a425eb7c72be499fc  ./.github/workflows/clean-room.yml
@@ -17,7 +16,9 @@ d621b202cac6771726ea2b77313c2e820d2e9a93a910f021a91aa470a7b7d7f4  ./.github/work
 cce714669169df331306081360d5d495e972a1278bb5afdd4b4056bf74fa249a  ./.github/workflows/integration-drift.yml
 3eecaf638e0d04618c3931fdd0ed68f25eee1af352963a3c0481f990059e45d8  ./.github/workflows/integration-release-train.yml
 49502be90d24abcf52e8a6b8891bb1532fc7786c48f9a422cd9e197bfc45776a  ./.github/workflows/issue-sync.yml
+d6ec97cf783f14cc3a0e465631a846fed9db5ba48e5254d6a7ecfee9b1da3d1e  ./.github/workflows/merge-conflict-reconcile.yml
 a568e0bbcfbce5a848f154e0485453981054e051a315a1b4359f952bd686f943  ./.github/workflows/nightly.yml
+ec14e7236b2ba4dc5a675b23426bfd4da7b39d0e5a5aae926eca5c31257c610f  ./.github/workflows/offline-ai-security.yml
 db2ae4c7fe4ab2749d425fe617678241c71962b8948ef94a696addbf7b099026  ./.github/workflows/omicsdi-focused.yml
 73318e5deed92dbb0e10eb9a76327b25b138a949e74d3cd39fccfbf78b502111  ./.github/workflows/pr-delivery.yml
 5f71581713713528210e56dd91dd603934ea95701b5388f4a564d8ecf1c9c2c2  ./.github/workflows/privacy-secrets.yml
@@ -151,10 +152,10 @@ f8ea949b25ee43dcee41e4f8769f309065f284c889ce8810b51915116181016a  ./benchmarks/w
 fd813681be77ad3e0645ee1dcfcd9e18999e349bc1dd05c24ab8db2d2ce156d3  ./benchmarks/workbench-public/editions/benchmark-v1/SHA256SUMS
 fc4d59189667f91b7e2f1faae4a2d7ccc77874ef600b80116d5311356f29ba42  ./benchmarks/workbench-public/editions/benchmark-v1/audit-key.json
 94da3be3f11287c3d2ca5b6d7562e3a5fb3b91dd32ee51c46a7dc7d0b7189793  ./benchmarks/workbench-public/editions/benchmark-v1/audit-observed.json
-0a32cca7c5598d8d4f4b26c08434f5b5a23f9c7d2077b6a83e091e3b5e12f2ab  ./benchmarks/workbench-public/editions/benchmark-v1/audit-question.txt
+f35fa146cdf54cb1ac0924b86658ac63dd7df2dbeec3499ccbd917dc23bd2dee  ./benchmarks/workbench-public/editions/benchmark-v1/audit-question.txt
 8de02ec94a7bc0f5e9eb542063eafc203657ab6d1ddba469b7a1c6d152f0b3f3  ./benchmarks/workbench-public/editions/benchmark-v1/audit-time.json
 87af2ddfccfeaf6ca2f44e281df17cebb5da60fd7f902f0b69432b7d9b7b9d9d  ./benchmarks/workbench-public/editions/benchmark-v1/clock-utc.json
-8d33fe699ac0d0cc2aeb6d176a05f3c9063fd321144b638b8894714918064518  ./benchmarks/workbench-public/editions/benchmark-v1/correction.txt
+57930b79e346b3973d4d94858125f337e708f16b8f5408a11b963a6167e0389d  ./benchmarks/workbench-public/editions/benchmark-v1/correction.txt
 b01b460224a4c5532ec6247f89d0bae552a7b7a7ec68c8a8c783f8d996168fe3  ./benchmarks/workbench-public/editions/benchmark-v1/first-pass.json
 1d8b37332f111e27ca5954367813648be3398373f0031c9e2f177114d14a13e6  ./benchmarks/workbench-public/editions/benchmark-v1/reference.json
 e7abf5da7c0775f1918869c1b3ef7e47bcc460f2903312ad76d2c315c49f2640  ./benchmarks/workbench-public/editions/benchmark-v1/replay-requests.json
@@ -742,6 +743,7 @@ afd1db522bfeda0bf83553839943600e255bd75429e564e32c2e795e211f6739  ./benchmarks/w
 7d0a693f91144b1c23b0da7126ed1cb024f1fd362ceb15d95e5a63254bc245cd  ./codecov.yml
 daada8d2ffd7cf4154a04e29db29ce457410d01750bbd24528df73fdec82d7eb  ./compose.yaml
 1cf888df82b42dc75a048d2bcec654c9226c038b2f82ea9d0d9e9d14de426897  ./conductor/code_styleguides/rust.md
+e34a811f80e1ee32991ffc526c3cf63877914c290a02525cd20dc10087e62c5e  ./conductor/dependency-rationalisation-20261113.md
 cfd257985d77b8ef86d4e1c5890a92d22c376b8e6f1fa6f75bdae6b111250c4f  ./conductor/design.md
 2c89da92273f8898d009057377366d668e73ff30db29457331b7a03d7923ed71  ./conductor/frontier-plan.md
 0735e60ae7509844102d89832e43f76241aca28c80f308887f64246ad5ae4633  ./conductor/github/README.md
@@ -1553,7 +1555,7 @@ fb1d37194fd6d897718e228e5a6e1b952629d99b7e1797d54fabacd0180238db  ./conductor/tr
 b169439598c97baf697f3a71d144eb4843ec65fe510e1fd516fa8f682f6a327d  ./conductor/tracks/16-quality-security-harness/nightly-execution-repair-20261217.md
 ff5942b758810cce28753d2b3d76758af4f49e1863c1bbe21e79194d4fa913ac  ./conductor/tracks/16-quality-security-harness/nightly-layout-repair-20261220.md
 792280bddfcabf92f2cb5dfdaf3d6092cdd721a3474c7515d3870df39299dad8  ./conductor/tracks/16-quality-security-harness/plan.md
-67b0b73a021965df2555d70102a10663af6c85edf72a83bab3d14df29ef04ab8  ./conductor/tracks/16-quality-security-harness/privacy-ci-repair-20261217.md
+79d5ba6bd03c4d1981a7c44e77d94a1ca59b66bd7d1e8d2e550c6c7a6620988a  ./conductor/tracks/16-quality-security-harness/privacy-ci-repair-20261217.md
 fdd3390b055ba87236827435afc023436c258956f3ecb7d8bd8775fa00c7f6cf  ./conductor/tracks/16-quality-security-harness/rustdoc-output-collision-20261220.md
 6d7700d8f2da36e675eefb742bf03f7a4bad6bd2d85c2d7eb6c0c2f57292a5c7  ./conductor/tracks/16-quality-security-harness/spec.md
 5b2ceca94827c8a00a571a9d6773f58c9e4825e081c2366ad45c1a2fa98c0117  ./conductor/tracks/16-quality-security-harness/traceability.json
@@ -1668,7 +1670,7 @@ aa44616c5195bf4906cd93c3e6de7c3f8dd2c29eab2f8972e70aa644db1c076f  ./conductor/tr
 8f0cae008a21195a362127faf8969591fd7de1becc66e4455afe178c2d1e977c  ./conductor/tracks/38-zktls-verifiable-live-execution/evidence.json
 6492dda9107d1057086ea4d8c1f22988ed814252ea7ac39652c7541bb9b937fd  ./conductor/tracks/38-zktls-verifiable-live-execution/metadata.json
 1997db998c3254a93f0bf098ceaab580a93b1df39a3b2ace4f20bfef0418c414  ./conductor/tracks/38-zktls-verifiable-live-execution/plan.md
-6d03e928797b98cfa1ba6886853a82a30d75394a4891b69adfe5c07dd08b92ed  ./conductor/tracks/38-zktls-verifiable-live-execution/spec.md
+a333f1532061691f157f299363d025160f2cac84ae9f38fd774c7f0f6d587ec3  ./conductor/tracks/38-zktls-verifiable-live-execution/spec.md
 9b5b5af8191c72ec39a58ef6f5d128418b3d45b4ee05c6f0ade13d8cff8b365b  ./conductor/tracks/38-zktls-verifiable-live-execution/traceability.json
 e3cac20b1417e2e67712e5751fd3eee3546b41ad863fca9d8a9954325df65e24  ./conductor/tracks/39-smt-query-equivalence-calculus/evidence.json
 1ea480a7d915687ba7118ee391435200089dd3315496857b58e6721ca84fc2a0  ./conductor/tracks/39-smt-query-equivalence-calculus/metadata.json
@@ -1678,7 +1680,7 @@ a71485e5897bb021358047c10c34dfcc95fb7050fa24802a77d74428a4b19efc  ./conductor/tr
 5615f52a5c5f8b88ed171423679a4e45e89ca79865adbaa763a51276c54df39e  ./conductor/tracks/40-martingale-conformal-stopping/evidence.json
 b42fb41ffd13f4598f03a661335da52fe31d2d4a50514a4f282f1d740bb685d3  ./conductor/tracks/40-martingale-conformal-stopping/metadata.json
 0c004fd638d6803e17c59ee1100450150a43a75a99408d46a7fb67de8ced6e29  ./conductor/tracks/40-martingale-conformal-stopping/plan.md
-b3d2af720d539db503977837ae6bae6607b714061eaeca6afb3b9116612b951d  ./conductor/tracks/40-martingale-conformal-stopping/spec.md
+4897bcfe92aa6e2b19ac1aadc1bc4ca614ffa638a2b60ad557fd4c9a9963ff21  ./conductor/tracks/40-martingale-conformal-stopping/spec.md
 bbc4b7520a1cbe1b33527f0eb88ff91367c90c880c6e82207c190a0217892556  ./conductor/tracks/40-martingale-conformal-stopping/traceability.json
 538b98598b641f53e35e0583f5b5e606c1316578e5d889ba1c6bee339da1f4ea  ./conductor/tracks/41-salsa-incremental-living-reviews/evidence.json
 6bec4482b13c40a7c2725f2de3e137fec65488f52f6e52407ee28c79265f0c51  ./conductor/tracks/41-salsa-incremental-living-reviews/metadata.json
@@ -1688,12 +1690,12 @@ a15b3d4a0553aa457ad14c4580581620f9151850d34427dab60ac38552caeac5  ./conductor/tr
 26eec20e714cb8bb7103a3cdffbd02dca6c72196c3f7ce3e195d1de0b62e3b1b  ./conductor/tracks/42-subdocument-entailment-retraction/evidence.json
 b4adc4a180baf60bd5b2fb7930a6baf6279b2e53a711dbe1557ada47e877808a  ./conductor/tracks/42-subdocument-entailment-retraction/metadata.json
 3ca0d2682142beca3211152992e41d6a51c8f53cdc2fc7a18e4b2135634d03dc  ./conductor/tracks/42-subdocument-entailment-retraction/plan.md
-7f9847d68bebcfe2c68e588eef739be1d31f258e323521ec94001061b8dca5bb  ./conductor/tracks/42-subdocument-entailment-retraction/spec.md
+8573231014c6b18e98fe7e4b09a52ab52ff2989e359786bc11fcb76bfca49e7d  ./conductor/tracks/42-subdocument-entailment-retraction/spec.md
 739d6c8a5c864d62ca6d5cf798cb27d832cacc849d6e540f75d4c2e6d9068006  ./conductor/tracks/42-subdocument-entailment-retraction/traceability.json
 284aaf567b2905eed88c70ba831616d9b04c796f233bfd548ad53cb7dc564963  ./conductor/tracks/43-adversarial-multi-agent-deliberation/evidence.json
 0c1600152f542e0fa8c3b8b766625417794c3e2cbcd2e5ab25a3e24521d71ee1  ./conductor/tracks/43-adversarial-multi-agent-deliberation/metadata.json
 f80f6eba5603c7dcd663eefd1dea3976ed1a119244d80a90dc88e98cc88ad576  ./conductor/tracks/43-adversarial-multi-agent-deliberation/plan.md
-0b962d2d6463261e0a5bbd7674d8cc52f40571579988eafc30802a3d2fc358ed  ./conductor/tracks/43-adversarial-multi-agent-deliberation/spec.md
+3bb87878d6f3ce794188f4b2addd112ca07ee4650ef8594321b8de18c5185f09  ./conductor/tracks/43-adversarial-multi-agent-deliberation/spec.md
 606c852c85551223976a823c1ed0165d1eb2bf216d7040d513863b3d656676b0  ./conductor/tracks/43-adversarial-multi-agent-deliberation/traceability.json
 fab99b682ca79fb0a8524e22e58ba9d895eea31b4695d22f5cf9c71f2d32c9de  ./conductor/tracks/44-tobac-living-evidence-transport/evidence.json
 0fb73f7be38932e55fe184ec54147f1d26777b02c0d4f3c0b5cf01a79d81a36f  ./conductor/tracks/44-tobac-living-evidence-transport/metadata.json
@@ -1987,7 +1989,7 @@ d02f5cd062196d7544f6b09d88dbc1eb7234b4893be507f5456ab55c0220bdd3  ./crates/searc
 d04ca8e71b9035569e631cdd9670d1a008e65c5e6b16dbaa67554be18c52dd20  ./crates/searchright-connectors/tests/omicsdi_live.rs
 3d80cd237271a05b1592fca63974d28048a5e31303a54cbe5b624b9c47b7e1da  ./crates/searchright-connectors/tests/omicsdi_parser.rs
 9036de025b0d3b61bd888270fc33780a8fc276d3267ea1a982ac83394eba2bba  ./crates/searchright-connectors/tests/parser_integrity.rs
-f05b2c77d8e826fca2ccb6081dfe313a3fc48ab906ab03e88fd34cf83ee7a5ce  ./crates/searchright-connectors/tests/runtime_receipts.rs
+2d3dd0a2ada250906bf9625ae2cf8900ca9dd238360ddbd83c7396aa4a60988b  ./crates/searchright-connectors/tests/runtime_receipts.rs
 89c0decabd36a7c1eb31b8d0c30b91978a9d56b7117655d81f536d0d25dd7e26  ./crates/searchright-contracts/Cargo.toml
 43dae39179286f90f83ebfc4771d5195d592d8f14ddca24fc1c152c5dee66059  ./crates/searchright-contracts/src/access.rs
 3e1692c3d9ebd3233cbc08f18376440218fc403e5b7f0689fad44c3225808a5e  ./crates/searchright-contracts/src/amendment.rs
@@ -2351,7 +2353,7 @@ fec6d7a8299eb1162ec4a6cdc04c7119ffbe438d123e7b942c91e6bc5889daf6  ./scripts/chec
 f15ee0861db7e03f220ffe749b1401acdfaef50f6ea7b75e9399050647e6b242  ./scripts/check_traceability.py
 a8c11d4969ef20bce415793dabe61b9ff6bc4123e0639c278b432c8e4abfc1d0  ./scripts/check_track_archival.py
 fe79df466a1b891ee1d270ffa55dac8f26d7a71418dc067a108dd1c1d6d6e6a9  ./scripts/check_vertical_slice.py
-c468894cb100f9a9c9fd6cbff05ab9b66b9254e10f6a42f0927353628c280aae  ./scripts/check_workflow_hardening.py
+06f428273dce50ab02102d5e58b5be320177142c90e9b37345ac269eac165e6b  ./scripts/check_workflow_hardening.py
 497610cec4695c957f6244168accf3adc0e1aff978bbab7c9c7aa4255d722fea  ./scripts/conductor_status.py
 92b46ed898e4fa735df9c17670deee7bd62751c4be7b49748bf434b7d53425fc  ./scripts/coverage_sprint.py
 0ddaf2d5b97a4b30488288bc473c275ad79cf482e4670740c4d3fc16ea603c27  ./scripts/fetch_regulatory_record.py
@@ -2498,6 +2500,7 @@ d60434562916fdb6851b29f1452c685649eac2f0b9d806d9014253eea5b7aabc  ./tests/test_s
 e4c6048b261082661cd7f94445fff7695bf731273ca884155e297daec4441f5d  ./tests/test_track_archival.py
 7620051ca4f775933fc294cb2ffef64782ebddd6cf86a1ea65fce3a60fe74c65  ./tests/test_url_security_lock.py
 3d40e75bcbbe700ef0de82282ae37d55ff8b6169d0249c7d566e93e689144074  ./tests/test_wasi_http_scale_governance.py
+ea3aecf1966f6506d473b9d308546fb5467c654a162c79ecaa27ab246f9dd99a  ./tests/test_workflow_hardening.py
 4aadcb49a899ade93825544e752212623674c8af567e0c4559cefb5333a5b96e  ./third_party/noyalib/.cargo_vcs_info.json
 1467017dc3de3cd755ddabe1350e917fe7177deb5922243376d801129cf143e9  ./third_party/noyalib/Cargo.lock
 14b118e8e26ebcce0f80c6ea5410a59a423714e9fb10ae232eba4bd2bfa91f26  ./third_party/noyalib/Cargo.toml
@@ -3446,7 +3449,7 @@ b24e136202659c3a75512e621400f7f3ba2b1968166839c3f419fe7abd21db48  ./verification
 7602b331629a6d0f7e3352005c30b449b27358b76c42efa0281ef7bbc746ff06  ./verification/reviews/track-16-rustls-native-certs-0.8.4/security_safety.md
 0acf33c9f2412b8842e1568f0b01c4ab9aa3d7df5f55e1e7244e5cd3ba27db22  ./verification/reviews/track-16-rustls-native-certs-0.8.4/source-manifest.json
 3c80d96641b9cb0c62ab8911e670058ccae332cf22a3231c180dd7bc26c45a9a  ./verification/reviews/track-16-rustls-native-certs-0.8.4/testing.md
-d0bd531a0a53e1068c0bb6deb0dc8f045c8020f1647d5e9010c9e73b2634415f  ./verification/sbom/source-components.cdx.json
+4375b81bde596c259404f90339e0019370b7b24b124f9cbc6d70b5a659b7b5f6  ./verification/sbom/source-components.cdx.json
 d3fbe3c21aac0c0d1e8baa26989ba9167b54faa8d7ef96f469f24d2821518a01  ./verification/vertical-slice/README.md
 70d7370a20bb7ff9a0f3972ebd318d3f465ac74b3cdc75b8402fee236d685ec2  ./verification/vertical-slice/decisions.json
 c511ace5eda3be3c253e80549755a5e30c9b6a6af0ab2a9189a27fd6a92be697  ./verification/vertical-slice/expected.json
