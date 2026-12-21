@@ -1,0 +1,16 @@
+{
+  "id": "CI-M8-1",
+  "source": "M8-1",
+  "family": "REALITY",
+  "population": "MI with anaemia, REALITY",
+  "contrast": "Restrictive vs liberal",
+  "outcome": "Major cardiovascular events",
+  "horizon": "30 days",
+  "measure": "risk ratio",
+  "estimate": 0.79,
+  "lower": null,
+  "upper": 1.19,
+  "interval": "upper 97.5%",
+  "margin": 1.25,
+  "marginBasis": "prespecified"
+}

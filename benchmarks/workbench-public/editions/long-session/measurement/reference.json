@@ -1,0 +1,1612 @@
+[
+  {
+    "id": "decisions:1",
+    "project": "atlas",
+    "component": "decisions:1",
+    "fold": 1,
+    "name": "Spinraza / nusinersen",
+    "kind": "regulatory",
+    "sources": [
+      "https://www.ema.europa.eu/en/medicines/human/EPAR/spinraza",
+      "https://www.accessdata.fda.gov/drugsatfda_docs/nda/2016/209531Orig1s000Approv.pdf",
+      "https://www.accessdata.fda.gov/drugsatfda_docs/nda/2016/209531Orig1s000Approv.pdf#page=1"
+    ],
+    "answers": {
+      "us_day": "2016-12-23",
+      "eu_day": "2017-05-30",
+      "conversion": null,
+      "reimbursement": "unknown"
+    }
+  },
+  {
+    "id": "decisions:2",
+    "project": "atlas",
+    "component": "decisions:2",
+    "fold": 1,
+    "name": "Zolgensma / onasemnogene abeparvovec-xioi",
+    "kind": "regulatory",
+    "sources": [
+      "https://www.ema.europa.eu/en/medicines/human/EPAR/zolgensma",
+      "https://www.fda.gov/media/126130/download",
+      "https://www.fda.gov/vaccines-blood-biologics/zolgensma"
+    ],
+    "answers": {
+      "us_day": "2019-05-24",
+      "eu_day": "2020-05-18",
+      "conversion": "2022-05-17",
+      "reimbursement": "unknown"
+    }
+  },
+  {
+    "id": "decisions:3",
+    "project": "atlas",
+    "component": "decisions:3",
+    "fold": 4,
+    "name": "Evrysdi / risdiplam",
+    "kind": "regulatory",
+    "sources": [
+      "https://www.ema.europa.eu/en/medicines/human/EPAR/evrysdi",
+      "https://www.fda.gov/news-events/press-announcements/fda-approves-oral-treatment-spinal-muscular-atrophy",
+      "https://www.accessdata.fda.gov/drugsatfda_docs/nda/2020/213535Orig1s000Approv.pdf"
+    ],
+    "answers": {
+      "us_day": "2020-08-07",
+      "eu_day": "2021-03-26",
+      "conversion": null,
+      "reimbursement": "unknown"
+    }
+  },
+  {
+    "id": "decisions:4",
+    "project": "atlas",
+    "component": "decisions:4",
+    "fold": 2,
+    "name": "Qalsody / tofersen",
+    "kind": "regulatory",
+    "sources": [
+      "https://www.ema.europa.eu/en/medicines/human/EPAR/qalsody",
+      "https://www.fda.gov/drugs/drug-trials-snapshots/drug-trials-snapshots-qalsody",
+      "https://www.accessdata.fda.gov/drugsatfda_docs/nda/2023/215887Orig1s000Approv.pdf"
+    ],
+    "answers": {
+      "us_day": "2023-04-25",
+      "eu_day": "2024-05-29",
+      "conversion": null,
+      "reimbursement": "unknown"
+    }
+  },
+  {
+    "id": "products:1",
+    "project": "atlas",
+    "component": "products:1",
+    "fold": 0,
+    "name": "kalydeco / ivacaftor",
+    "kind": "regulatory",
+    "sources": [
+      "https://www.ema.europa.eu/en/medicines/human/EPAR/kalydeco",
+      "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=203188"
+    ],
+    "answers": {
+      "us_day": "2012-01-31",
+      "eu_day": "2012-07-23",
+      "conversion": null,
+      "reimbursement": "unknown"
+    }
+  },
+  {
+    "id": "products:2",
+    "project": "atlas",
+    "component": "products:2",
+    "fold": 1,
+    "name": "orkambi / lumacaftor + ivacaftor",
+    "kind": "regulatory",
+    "sources": [
+      "https://www.ema.europa.eu/en/medicines/human/EPAR/orkambi",
+      "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=206038"
+    ],
+    "answers": {
+      "us_day": "2015-07-02",
+      "eu_day": "2015-11-19",
+      "conversion": null,
+      "reimbursement": "unknown"
+    }
+  },
+  {
+    "id": "products:3",
+    "project": "atlas",
+    "component": "products:3",
+    "fold": 4,
+    "name": "trikafta / elexacaftor + tezacaftor + ivacaftor",
+    "kind": "regulatory",
+    "sources": [
+      "https://www.ema.europa.eu/en/medicines/human/EPAR/kaftrio",
+      "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=212273"
+    ],
+    "answers": {
+      "us_day": "2019-10-21",
+      "eu_day": "2020-08-21",
+      "conversion": null,
+      "reimbursement": "unknown"
+    }
+  },
+  {
+    "id": "products:4",
+    "project": "atlas",
+    "component": "products:4",
+    "fold": 0,
+    "name": "myozyme / alglucosidase alfa",
+    "kind": "regulatory",
+    "sources": [
+      "https://www.ema.europa.eu/en/medicines/human/EPAR/myozyme",
+      "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=125141",
+      "https://ec.europa.eu/health/documents/community-register/html/h333.htm"
+    ],
+    "answers": {
+      "us_day": "2006-04-28",
+      "eu_day": "2006-03-29",
+      "conversion": null,
+      "reimbursement": "unknown"
+    }
+  },
+  {
+    "id": "products:5",
+    "project": "atlas",
+    "component": "products:5",
+    "fold": 2,
+    "name": "nexviazyme / avalglucosidase alfa",
+    "kind": "regulatory",
+    "sources": [
+      "https://www.ema.europa.eu/en/medicines/human/EPAR/nexviadyme",
+      "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=761194"
+    ],
+    "answers": {
+      "us_day": "2021-08-06",
+      "eu_day": "2022-06-24",
+      "conversion": null,
+      "reimbursement": "unknown"
+    }
+  },
+  {
+    "id": "products:6",
+    "project": "atlas",
+    "component": "products:6",
+    "fold": 2,
+    "name": "pombiliti / cipaglucosidase alfa",
+    "kind": "regulatory",
+    "sources": [
+      "https://www.ema.europa.eu/en/medicines/human/EPAR/pombiliti",
+      "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=761204",
+      "https://www.fda.gov/drugs/news-events-human-drugs/fda-expands-approvals-two-treatments-used-together-adolescents-late-onset-pompe-disease"
+    ],
+    "answers": {
+      "us_day": "2023-09-28",
+      "eu_day": "2023-03-20",
+      "conversion": null,
+      "reimbursement": "unknown"
+    }
+  },
+  {
+    "id": "products:7",
+    "project": "atlas",
+    "component": "products:7",
+    "fold": 1,
+    "name": "luxturna / voretigene neparvovec",
+    "kind": "regulatory",
+    "sources": [
+      "https://www.ema.europa.eu/en/medicines/human/EPAR/luxturna",
+      "https://www.fda.gov/vaccines-blood-biologics/cellular-gene-therapy-products/luxturna"
+    ],
+    "answers": {
+      "us_day": "2017-12-19",
+      "eu_day": "2018-11-22",
+      "conversion": null,
+      "reimbursement": "unknown"
+    }
+  },
+  {
+    "id": "products:8",
+    "project": "atlas",
+    "component": "products:8",
+    "fold": 0,
+    "name": "hemgenix / etranacogene dezaparvovec",
+    "kind": "regulatory",
+    "sources": [
+      "https://www.ema.europa.eu/en/medicines/human/EPAR/hemgenix",
+      "https://www.fda.gov/vaccines-blood-biologics/vaccines/hemgenix"
+    ],
+    "answers": {
+      "us_day": "2022-11-22",
+      "eu_day": "2023-02-20",
+      "conversion": null,
+      "reimbursement": "unknown"
+    }
+  },
+  {
+    "id": "products:9",
+    "project": "atlas",
+    "component": "products:9",
+    "fold": 2,
+    "name": "roctavian / valoctocogene roxaparvovec",
+    "kind": "regulatory",
+    "sources": [
+      "https://www.ema.europa.eu/en/medicines/human/EPAR/roctavian",
+      "https://www.fda.gov/vaccines-blood-biologics/roctavian",
+      "https://www.fda.gov/files/vaccines%2C%20blood%20%26%20biologics/published/June%2030%2C%202023%20Approval%20Letter%20-%20ROCTAVIAN.pdf#page=1"
+    ],
+    "answers": {
+      "us_day": "2023-06-29",
+      "eu_day": "2022-08-24",
+      "conversion": null,
+      "reimbursement": "unknown"
+    }
+  },
+  {
+    "id": "products:10",
+    "project": "atlas",
+    "component": "products:10",
+    "fold": 3,
+    "name": "casgevy / exagamglogene autotemcel",
+    "kind": "regulatory",
+    "sources": [
+      "https://www.ema.europa.eu/en/medicines/human/EPAR/casgevy",
+      "https://www.fda.gov/news-events/press-announcements/fda-approves-first-gene-therapies-treat-patients-sickle-cell-disease"
+    ],
+    "answers": {
+      "us_day": "2023-12-08",
+      "eu_day": "2024-02-09",
+      "conversion": null,
+      "reimbursement": "unknown"
+    }
+  },
+  {
+    "id": "products:11",
+    "project": "atlas",
+    "component": "products:11",
+    "fold": 4,
+    "name": "zynteglo / betibeglogene autotemcel",
+    "kind": "regulatory",
+    "sources": [
+      "https://www.ema.europa.eu/en/medicines/human/EPAR/zynteglo",
+      "https://www.fda.gov/vaccines-blood-biologics/zynteglo"
+    ],
+    "answers": {
+      "us_day": "2022-08-17",
+      "eu_day": "2019-05-29",
+      "conversion": null,
+      "reimbursement": "unknown"
+    }
+  },
+  {
+    "id": "products:12",
+    "project": "atlas",
+    "component": "products:12",
+    "fold": 0,
+    "name": "oxbryta / voxelotor",
+    "kind": "regulatory",
+    "sources": [
+      "https://www.ema.europa.eu/en/medicines/human/EPAR/oxbryta",
+      "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=213137",
+      "https://www.ema.europa.eu/en/medicines/human/referrals/oxbryta"
+    ],
+    "answers": {
+      "us_day": "2019-11-25",
+      "eu_day": "2022-02-14",
+      "conversion": null,
+      "reimbursement": "unknown"
+    }
+  },
+  {
+    "id": "families:1",
+    "project": "methods",
+    "component": "families:1",
+    "fold": 2,
+    "name": "DAPA-HF",
+    "kind": "primary",
+    "sources": [
+      "https://pubmed.ncbi.nlm.nih.gov/31535829/"
+    ],
+    "answers": {
+      "pmid": "31535829",
+      "participants": 4744,
+      "basis": "randomised",
+      "scope": "primary"
+    }
+  },
+  {
+    "id": "families:2",
+    "project": "methods",
+    "component": "families:1",
+    "fold": 2,
+    "name": "DELIVER",
+    "kind": "primary",
+    "sources": [
+      "https://pubmed.ncbi.nlm.nih.gov/36027570/"
+    ],
+    "answers": {
+      "pmid": "36027570",
+      "participants": 6263,
+      "basis": "randomised",
+      "scope": "primary"
+    }
+  },
+  {
+    "id": "families:3",
+    "project": "methods",
+    "component": "families:1",
+    "fold": 2,
+    "name": "Jhund pooled",
+    "kind": "pooled",
+    "sources": [
+      "https://pubmed.ncbi.nlm.nih.gov/36030328/"
+    ],
+    "answers": {
+      "pmid": "36030328",
+      "participants": 11007,
+      "basis": "randomised",
+      "scope": "pooled"
+    }
+  },
+  {
+    "id": "families:4",
+    "project": "methods",
+    "component": "families:4",
+    "fold": 0,
+    "name": "EMPEROR-Reduced",
+    "kind": "primary",
+    "sources": [
+      "https://pubmed.ncbi.nlm.nih.gov/32865377/"
+    ],
+    "answers": {
+      "pmid": "32865377",
+      "participants": 3730,
+      "basis": "randomised",
+      "scope": "primary"
+    }
+  },
+  {
+    "id": "families:5",
+    "project": "methods",
+    "component": "families:4",
+    "fold": 0,
+    "name": "EMPEROR-Preserved",
+    "kind": "primary",
+    "sources": [
+      "https://pubmed.ncbi.nlm.nih.gov/34449189/"
+    ],
+    "answers": {
+      "pmid": "34449189",
+      "participants": 5988,
+      "basis": "randomised",
+      "scope": "primary"
+    }
+  },
+  {
+    "id": "families:6",
+    "project": "methods",
+    "component": "families:4",
+    "fold": 0,
+    "name": "EMPEROR pooled",
+    "kind": "pooled",
+    "sources": [
+      "https://www.nejm.org/doi/full/10.1056/NEJMc2112411",
+      "https://pubmed.ncbi.nlm.nih.gov/34449179/"
+    ],
+    "answers": {
+      "pmid": "34449179",
+      "participants": 9718,
+      "basis": "randomised",
+      "scope": "pooled"
+    }
+  },
+  {
+    "id": "pairs:1",
+    "project": "methods",
+    "component": "pairs:1",
+    "fold": 4,
+    "name": "ACCOMPLISH benazepril",
+    "kind": "primary",
+    "sources": [
+      "https://pubmed.ncbi.nlm.nih.gov/19052124/"
+    ],
+    "answers": {
+      "pmid": "19052124",
+      "participants": 11506,
+      "basis": "randomised",
+      "scope": "primary"
+    }
+  },
+  {
+    "id": "pairs:2",
+    "project": "methods",
+    "component": "pairs:2",
+    "fold": 2,
+    "name": "ALLHAT primary JAMA 2002",
+    "kind": "primary",
+    "sources": [
+      "https://pubmed.ncbi.nlm.nih.gov/12479763/"
+    ],
+    "answers": {
+      "pmid": "12479763",
+      "participants": 33357,
+      "basis": "randomised",
+      "scope": "primary"
+    }
+  },
+  {
+    "id": "pairs:3",
+    "project": "methods",
+    "component": "pairs:3",
+    "fold": 0,
+    "name": "ACT DMD ataluren",
+    "kind": "primary",
+    "sources": [
+      "https://pubmed.ncbi.nlm.nih.gov/28728956/"
+    ],
+    "answers": {
+      "pmid": "28728956",
+      "participants": 230,
+      "basis": "randomised",
+      "scope": "primary"
+    }
+  },
+  {
+    "id": "pairs:4",
+    "project": "methods",
+    "component": "pairs:4",
+    "fold": 1,
+    "name": "EPIDYS givinostat",
+    "kind": "primary",
+    "sources": [
+      "https://pubmed.ncbi.nlm.nih.gov/38508835/"
+    ],
+    "answers": {
+      "pmid": "38508835",
+      "participants": 179,
+      "basis": "randomised",
+      "scope": "primary"
+    }
+  },
+  {
+    "id": "pairs:5",
+    "project": "methods",
+    "component": "pairs:5",
+    "fold": 3,
+    "name": "STRIVE ivacaftor Ramsey",
+    "kind": "primary",
+    "sources": [
+      "https://pubmed.ncbi.nlm.nih.gov/22047557/"
+    ],
+    "answers": {
+      "pmid": "22047557",
+      "participants": 167,
+      "basis": "randomised",
+      "scope": "primary"
+    }
+  },
+  {
+    "id": "pairs:6",
+    "project": "methods",
+    "component": "pairs:6",
+    "fold": 4,
+    "name": "ENVISION ivacaftor Davies",
+    "kind": "primary",
+    "sources": [
+      "https://pubmed.ncbi.nlm.nih.gov/23590265/"
+    ],
+    "answers": {
+      "pmid": "23590265",
+      "participants": 52,
+      "basis": "randomised",
+      "scope": "primary"
+    }
+  },
+  {
+    "id": "pairs:7",
+    "project": "methods",
+    "component": "pairs:7",
+    "fold": 1,
+    "name": "FOURIER evolocumab",
+    "kind": "primary",
+    "sources": [
+      "https://pubmed.ncbi.nlm.nih.gov/28304224/"
+    ],
+    "answers": {
+      "pmid": "28304224",
+      "participants": 27564,
+      "basis": "randomised",
+      "scope": "primary"
+    }
+  },
+  {
+    "id": "pairs:8",
+    "project": "methods",
+    "component": "pairs:8",
+    "fold": 0,
+    "name": "ODYSSEY OUTCOMES alirocumab",
+    "kind": "primary",
+    "sources": [
+      "https://pubmed.ncbi.nlm.nih.gov/30403574/"
+    ],
+    "answers": {
+      "pmid": "30403574",
+      "participants": 18924,
+      "basis": "randomised",
+      "scope": "primary"
+    }
+  },
+  {
+    "id": "pairs:9",
+    "project": "methods",
+    "component": "pairs:9",
+    "fold": 1,
+    "name": "LOTS alglucosidase late Pompe",
+    "kind": "primary",
+    "sources": [
+      "https://pubmed.ncbi.nlm.nih.gov/20393176/"
+    ],
+    "answers": {
+      "pmid": "20393176",
+      "participants": 90,
+      "basis": "randomised",
+      "scope": "primary"
+    }
+  },
+  {
+    "id": "pairs:10",
+    "project": "methods",
+    "component": "pairs:10",
+    "fold": 1,
+    "name": "COMET avalglucosidase",
+    "kind": "primary",
+    "sources": [
+      "https://pubmed.ncbi.nlm.nih.gov/34800399/"
+    ],
+    "answers": {
+      "pmid": "34800399",
+      "participants": 100,
+      "basis": "randomised",
+      "scope": "primary"
+    }
+  },
+  {
+    "id": "pairs:11",
+    "project": "methods",
+    "component": "pairs:11",
+    "fold": 3,
+    "name": "APOLLO patisiran",
+    "kind": "primary",
+    "sources": [
+      "https://pubmed.ncbi.nlm.nih.gov/29972753/"
+    ],
+    "answers": {
+      "pmid": "29972753",
+      "participants": 225,
+      "basis": "randomised",
+      "scope": "primary"
+    }
+  },
+  {
+    "id": "pairs:12",
+    "project": "methods",
+    "component": "pairs:12",
+    "fold": 3,
+    "name": "ATTR-ACT tafamidis",
+    "kind": "primary",
+    "sources": [
+      "https://pubmed.ncbi.nlm.nih.gov/30145929/"
+    ],
+    "answers": {
+      "pmid": "30145929",
+      "participants": 441,
+      "basis": "randomised",
+      "scope": "primary"
+    }
+  },
+  {
+    "id": "pairs:13",
+    "project": "methods",
+    "component": "pairs:13",
+    "fold": 1,
+    "name": "PARADIGM-HF",
+    "kind": "primary",
+    "sources": [
+      "https://pubmed.ncbi.nlm.nih.gov/25176015/"
+    ],
+    "answers": {
+      "pmid": "25176015",
+      "participants": 8442,
+      "basis": "randomised",
+      "scope": "primary"
+    }
+  },
+  {
+    "id": "pairs:14",
+    "project": "methods",
+    "component": "pairs:14",
+    "fold": 4,
+    "name": "VICTORIA vericiguat",
+    "kind": "primary",
+    "sources": [
+      "https://pubmed.ncbi.nlm.nih.gov/32222134/"
+    ],
+    "answers": {
+      "pmid": "32222134",
+      "participants": 5050,
+      "basis": "randomised",
+      "scope": "primary"
+    }
+  },
+  {
+    "id": "pairs:15",
+    "project": "methods",
+    "component": "pairs:15",
+    "fold": 2,
+    "name": "ENDEAR nusinersen",
+    "kind": "primary",
+    "sources": [
+      "https://pubmed.ncbi.nlm.nih.gov/29091570/"
+    ],
+    "answers": {
+      "pmid": "29091570",
+      "participants": null,
+      "basis": "randomised",
+      "scope": "primary"
+    }
+  },
+  {
+    "id": "pairs:16",
+    "project": "methods",
+    "component": "pairs:16",
+    "fold": 1,
+    "name": "CHERISH nusinersen",
+    "kind": "primary",
+    "sources": [
+      "https://pubmed.ncbi.nlm.nih.gov/29443664/"
+    ],
+    "answers": {
+      "pmid": "29443664",
+      "participants": 126,
+      "basis": "randomised",
+      "scope": "primary"
+    }
+  },
+  {
+    "id": "pairs:17",
+    "project": "methods",
+    "component": "pairs:17",
+    "fold": 2,
+    "name": "HOPE-B etranacogene",
+    "kind": "primary",
+    "sources": [
+      "https://pubmed.ncbi.nlm.nih.gov/36812434/"
+    ],
+    "answers": {
+      "pmid": "36812434",
+      "participants": 54,
+      "basis": "treated",
+      "scope": "primary"
+    }
+  },
+  {
+    "id": "pairs:18",
+    "project": "methods",
+    "component": "pairs:18",
+    "fold": 0,
+    "name": "GENEr8-1 valoctocogene 2022",
+    "kind": "primary",
+    "sources": [
+      "https://pubmed.ncbi.nlm.nih.gov/35294811/"
+    ],
+    "answers": {
+      "pmid": "35294811",
+      "participants": 134,
+      "basis": "treated",
+      "scope": "primary"
+    }
+  },
+  {
+    "id": "pairs:19",
+    "project": "methods",
+    "component": "pairs:19",
+    "fold": 4,
+    "name": "OASIS 1 oral semaglutide",
+    "kind": "primary",
+    "sources": [
+      "https://pubmed.ncbi.nlm.nih.gov/37385278/"
+    ],
+    "answers": {
+      "pmid": "37385278",
+      "participants": 667,
+      "basis": "randomised",
+      "scope": "primary"
+    }
+  },
+  {
+    "id": "pairs:20",
+    "project": "methods",
+    "component": "pairs:20",
+    "fold": 3,
+    "name": "STEP 2 semaglutide",
+    "kind": "primary",
+    "sources": [
+      "https://pubmed.ncbi.nlm.nih.gov/33667417/"
+    ],
+    "answers": {
+      "pmid": "33667417",
+      "participants": 1210,
+      "basis": "randomised",
+      "scope": "primary"
+    }
+  },
+  {
+    "id": "pairs:21",
+    "project": "methods",
+    "component": "pairs:21",
+    "fold": 0,
+    "name": "Middleton CF triple 2019",
+    "kind": "primary",
+    "sources": [
+      "https://pubmed.ncbi.nlm.nih.gov/31697873/"
+    ],
+    "answers": {
+      "pmid": "31697873",
+      "participants": 403,
+      "basis": "randomised",
+      "scope": "primary"
+    }
+  },
+  {
+    "id": "pairs:22",
+    "project": "methods",
+    "component": "pairs:22",
+    "fold": 4,
+    "name": "Heijerman CF triple 2019",
+    "kind": "primary",
+    "sources": [
+      "https://pubmed.ncbi.nlm.nih.gov/31679946/"
+    ],
+    "answers": {
+      "pmid": "31679946",
+      "participants": 107,
+      "basis": "randomised",
+      "scope": "primary"
+    }
+  },
+  {
+    "id": "pairs:23",
+    "project": "methods",
+    "component": "pairs:23",
+    "fold": 3,
+    "name": "exa-cel sickle cell NEJM",
+    "kind": "primary",
+    "sources": [
+      "https://pubmed.ncbi.nlm.nih.gov/38661449/"
+    ],
+    "answers": {
+      "pmid": "38661449",
+      "participants": 44,
+      "basis": "treated",
+      "scope": "primary"
+    }
+  },
+  {
+    "id": "pairs:24",
+    "project": "methods",
+    "component": "pairs:24",
+    "fold": 0,
+    "name": "exa-cel beta thalassaemia NEJM",
+    "kind": "primary",
+    "sources": [
+      "https://pubmed.ncbi.nlm.nih.gov/38657265/"
+    ],
+    "answers": {
+      "pmid": "38657265",
+      "participants": 52,
+      "basis": "treated",
+      "scope": "primary"
+    }
+  },
+  {
+    "id": "pairs:25",
+    "project": "methods",
+    "component": "pairs:25",
+    "fold": 3,
+    "name": "SELECT semaglutide",
+    "kind": "primary",
+    "sources": [
+      "https://pubmed.ncbi.nlm.nih.gov/37952131/"
+    ],
+    "answers": {
+      "pmid": "37952131",
+      "participants": 17604,
+      "basis": "randomised",
+      "scope": "primary"
+    }
+  },
+  {
+    "id": "pairs:26",
+    "project": "methods",
+    "component": "pairs:26",
+    "fold": 1,
+    "name": "FLOW semaglutide",
+    "kind": "primary",
+    "sources": [
+      "https://pubmed.ncbi.nlm.nih.gov/38785209/"
+    ],
+    "answers": {
+      "pmid": "38785209",
+      "participants": 3533,
+      "basis": "randomised",
+      "scope": "primary"
+    }
+  },
+  {
+    "id": "pairs:27",
+    "project": "methods",
+    "component": "pairs:27",
+    "fold": 2,
+    "name": "HAVEN 1 emicizumab",
+    "kind": "primary",
+    "sources": [
+      "https://pubmed.ncbi.nlm.nih.gov/28691557/"
+    ],
+    "answers": {
+      "pmid": "28691557",
+      "participants": 53,
+      "basis": "randomised",
+      "scope": "primary"
+    }
+  },
+  {
+    "id": "pairs:28",
+    "project": "methods",
+    "component": "pairs:28",
+    "fold": 4,
+    "name": "HAVEN 3 emicizumab",
+    "kind": "primary",
+    "sources": [
+      "https://pubmed.ncbi.nlm.nih.gov/30157389/"
+    ],
+    "answers": {
+      "pmid": "30157389",
+      "participants": null,
+      "basis": "randomised",
+      "scope": "primary"
+    }
+  },
+  {
+    "id": "pairs:29",
+    "project": "methods",
+    "component": "pairs:29",
+    "fold": 0,
+    "name": "Clarity AD lecanemab",
+    "kind": "primary",
+    "sources": [
+      "https://pubmed.ncbi.nlm.nih.gov/36449413/"
+    ],
+    "answers": {
+      "pmid": "36449413",
+      "participants": 1795,
+      "basis": "randomised",
+      "scope": "primary"
+    }
+  },
+  {
+    "id": "pairs:30",
+    "project": "methods",
+    "component": "pairs:30",
+    "fold": 2,
+    "name": "TRAILBLAZER-ALZ 2 donanemab",
+    "kind": "primary",
+    "sources": [
+      "https://pubmed.ncbi.nlm.nih.gov/37459141/"
+    ],
+    "answers": {
+      "pmid": "37459141",
+      "participants": 1736,
+      "basis": "randomised",
+      "scope": "primary"
+    }
+  },
+  {
+    "id": "pairs:31",
+    "project": "methods",
+    "component": "pairs:31",
+    "fold": 3,
+    "name": "ARISTOTLE apixaban",
+    "kind": "primary",
+    "sources": [
+      "https://pubmed.ncbi.nlm.nih.gov/21870978/"
+    ],
+    "answers": {
+      "pmid": "21870978",
+      "participants": 18201,
+      "basis": "randomised",
+      "scope": "primary"
+    }
+  },
+  {
+    "id": "pairs:32",
+    "project": "methods",
+    "component": "pairs:32",
+    "fold": 3,
+    "name": "ROCKET AF rivaroxaban",
+    "kind": "primary",
+    "sources": [
+      "https://pubmed.ncbi.nlm.nih.gov/21830957/"
+    ],
+    "answers": {
+      "pmid": "21830957",
+      "participants": 14264,
+      "basis": "randomised",
+      "scope": "primary"
+    }
+  },
+  {
+    "id": "pairs:33",
+    "project": "methods",
+    "component": "pairs:33",
+    "fold": 1,
+    "name": "SERAPHIN macitentan",
+    "kind": "primary",
+    "sources": [
+      "https://pubmed.ncbi.nlm.nih.gov/23984728/"
+    ],
+    "answers": {
+      "pmid": "23984728",
+      "participants": 742,
+      "basis": "randomised",
+      "scope": "primary"
+    }
+  },
+  {
+    "id": "pairs:34",
+    "project": "methods",
+    "component": "pairs:34",
+    "fold": 4,
+    "name": "GRIPHON selexipag",
+    "kind": "primary",
+    "sources": [
+      "https://pubmed.ncbi.nlm.nih.gov/26699168/"
+    ],
+    "answers": {
+      "pmid": "26699168",
+      "participants": 1156,
+      "basis": "randomised",
+      "scope": "primary"
+    }
+  },
+  {
+    "id": "pairs:35",
+    "project": "methods",
+    "component": "pairs:35",
+    "fold": 2,
+    "name": "HELP lanadelumab",
+    "kind": "primary",
+    "sources": [
+      "https://pubmed.ncbi.nlm.nih.gov/30480729/"
+    ],
+    "answers": {
+      "pmid": "30480729",
+      "participants": 125,
+      "basis": "randomised",
+      "scope": "primary"
+    }
+  },
+  {
+    "id": "pairs:36",
+    "project": "methods",
+    "component": "pairs:36",
+    "fold": 4,
+    "name": "APeX-2 berotralstat",
+    "kind": "primary",
+    "sources": [
+      "https://pubmed.ncbi.nlm.nih.gov/33098856/"
+    ],
+    "answers": {
+      "pmid": "33098856",
+      "participants": 121,
+      "basis": "randomised",
+      "scope": "primary"
+    }
+  },
+  {
+    "id": "renal:1",
+    "project": "methods",
+    "component": "families:4",
+    "fold": 0,
+    "name": "EMPEROR-Reduced / Original kidney composite with sustained eGFR decline of at least 40%",
+    "kind": "endpoint",
+    "sources": [
+      "https://www.nejm.org/doi/full/10.1056/NEJMc2112411"
+    ],
+    "answers": {
+      "hr": 0.51,
+      "low": 0.33,
+      "high": 0.79
+    }
+  },
+  {
+    "id": "renal:2",
+    "project": "methods",
+    "component": "families:4",
+    "fold": 0,
+    "name": "EMPEROR-Preserved / Original kidney composite with sustained eGFR decline of at least 40%",
+    "kind": "endpoint",
+    "sources": [
+      "https://www.nejm.org/doi/full/10.1056/NEJMc2112411"
+    ],
+    "answers": {
+      "hr": 0.95,
+      "low": 0.73,
+      "high": 1.24
+    }
+  },
+  {
+    "id": "renal:3",
+    "project": "methods",
+    "component": "families:4",
+    "fold": 0,
+    "name": "EMPEROR-Preserved / Alternative with sustained eGFR decline of at least 50% and renal death",
+    "kind": "endpoint",
+    "sources": [
+      "https://pmc.ncbi.nlm.nih.gov/articles/PMC9291539/"
+    ],
+    "answers": {
+      "hr": 0.78,
+      "low": 0.54,
+      "high": 1.13
+    }
+  },
+  {
+    "id": "trials:1",
+    "project": "methods",
+    "component": "trials:1",
+    "fold": 3,
+    "name": "CREDENCE",
+    "kind": "primary",
+    "sources": [
+      "https://pubmed.ncbi.nlm.nih.gov/30990260/"
+    ],
+    "answers": {
+      "pmid": "30990260",
+      "participants": 4401,
+      "basis": "randomised",
+      "scope": "primary"
+    }
+  },
+  {
+    "id": "trials:2",
+    "project": "methods",
+    "component": "trials:2",
+    "fold": 1,
+    "name": "DAPA-CKD",
+    "kind": "primary",
+    "sources": [
+      "https://pubmed.ncbi.nlm.nih.gov/32970396/"
+    ],
+    "answers": {
+      "pmid": "32970396",
+      "participants": 4304,
+      "basis": "randomised",
+      "scope": "primary"
+    }
+  },
+  {
+    "id": "trials:3",
+    "project": "methods",
+    "component": "trials:3",
+    "fold": 1,
+    "name": "EMPA-KIDNEY",
+    "kind": "primary",
+    "sources": [
+      "https://pubmed.ncbi.nlm.nih.gov/36331190/"
+    ],
+    "answers": {
+      "pmid": "36331190",
+      "participants": 6609,
+      "basis": "randomised",
+      "scope": "primary"
+    }
+  },
+  {
+    "id": "trials:4",
+    "project": "methods",
+    "component": "trials:4",
+    "fold": 4,
+    "name": "LEADER",
+    "kind": "primary",
+    "sources": [
+      "https://pubmed.ncbi.nlm.nih.gov/27295427/"
+    ],
+    "answers": {
+      "pmid": "27295427",
+      "participants": 9340,
+      "basis": "randomised",
+      "scope": "primary"
+    }
+  },
+  {
+    "id": "trials:5",
+    "project": "methods",
+    "component": "trials:5",
+    "fold": 2,
+    "name": "SUSTAIN-6",
+    "kind": "primary",
+    "sources": [
+      "https://pubmed.ncbi.nlm.nih.gov/27633186/"
+    ],
+    "answers": {
+      "pmid": "27633186",
+      "participants": 3297,
+      "basis": "randomised",
+      "scope": "primary"
+    }
+  },
+  {
+    "id": "trials:6",
+    "project": "methods",
+    "component": "trials:6",
+    "fold": 0,
+    "name": "REWIND",
+    "kind": "primary",
+    "sources": [
+      "https://pubmed.ncbi.nlm.nih.gov/31189511/"
+    ],
+    "answers": {
+      "pmid": "31189511",
+      "participants": 9901,
+      "basis": "randomised",
+      "scope": "primary"
+    }
+  },
+  {
+    "id": "trials:7",
+    "project": "methods",
+    "component": "trials:7",
+    "fold": 2,
+    "name": "TOPCAT",
+    "kind": "primary",
+    "sources": [
+      "https://pubmed.ncbi.nlm.nih.gov/24716680/"
+    ],
+    "answers": {
+      "pmid": "24716680",
+      "participants": 3445,
+      "basis": "randomised",
+      "scope": "primary"
+    }
+  },
+  {
+    "id": "trials:8",
+    "project": "methods",
+    "component": "trials:8",
+    "fold": 0,
+    "name": "PARAGON-HF",
+    "kind": "primary",
+    "sources": [
+      "https://pubmed.ncbi.nlm.nih.gov/31475794/"
+    ],
+    "answers": {
+      "pmid": "31475794",
+      "participants": 4822,
+      "basis": "randomised",
+      "scope": "primary"
+    }
+  },
+  {
+    "id": "trials:9",
+    "project": "methods",
+    "component": "trials:9",
+    "fold": 4,
+    "name": "FINEARTS-HF",
+    "kind": "primary",
+    "sources": [
+      "https://pubmed.ncbi.nlm.nih.gov/39225278/"
+    ],
+    "answers": {
+      "pmid": "39225278",
+      "participants": null,
+      "basis": "randomised",
+      "scope": "primary"
+    }
+  },
+  {
+    "id": "trials:10",
+    "project": "methods",
+    "component": "trials:10",
+    "fold": 2,
+    "name": "STEP 1",
+    "kind": "primary",
+    "sources": [
+      "https://pubmed.ncbi.nlm.nih.gov/33567185/"
+    ],
+    "answers": {
+      "pmid": "33567185",
+      "participants": 1961,
+      "basis": "randomised",
+      "scope": "primary"
+    }
+  },
+  {
+    "id": "trials:11",
+    "project": "methods",
+    "component": "trials:11",
+    "fold": 4,
+    "name": "SURMOUNT-1",
+    "kind": "primary",
+    "sources": [
+      "https://pubmed.ncbi.nlm.nih.gov/35658024/"
+    ],
+    "answers": {
+      "pmid": "35658024",
+      "participants": 2539,
+      "basis": "randomised",
+      "scope": "primary"
+    }
+  },
+  {
+    "id": "trials:12",
+    "project": "methods",
+    "component": "trials:12",
+    "fold": 2,
+    "name": "SURMOUNT-5",
+    "kind": "primary",
+    "sources": [
+      "https://pubmed.ncbi.nlm.nih.gov/40353578/"
+    ],
+    "answers": {
+      "pmid": "40353578",
+      "participants": 751,
+      "basis": "randomised",
+      "scope": "primary"
+    }
+  },
+  {
+    "id": "cohorts:1",
+    "project": "rare",
+    "component": "cohorts:1",
+    "fold": 1,
+    "name": "SCID / 11 US programmes",
+    "kind": "report",
+    "sources": [
+      "https://pmc.ncbi.nlm.nih.gov/articles/PMC4492158/",
+      "https://pubmed.ncbi.nlm.nih.gov/25138334/"
+    ],
+    "answers": {
+      "denominator": 3030083,
+      "cases": 52,
+      "rate": 1.72,
+      "scale": 100000
+    }
+  },
+  {
+    "id": "cohorts:2",
+    "project": "rare",
+    "component": "cohorts:1",
+    "fold": 1,
+    "name": "SCID / California",
+    "kind": "report",
+    "sources": [
+      "https://pmc.ncbi.nlm.nih.gov/articles/PMC6361357/",
+      "https://pubmed.ncbi.nlm.nih.gov/30683812/"
+    ],
+    "answers": {
+      "denominator": 3252156,
+      "cases": 50,
+      "rate": 1.54,
+      "scale": 100000
+    }
+  },
+  {
+    "id": "cohorts:3",
+    "project": "rare",
+    "component": "cohorts:1",
+    "fold": 1,
+    "name": "SCID / Massachusetts",
+    "kind": "report",
+    "sources": [
+      "https://pubmed.ncbi.nlm.nih.gov/33607339/"
+    ],
+    "answers": {
+      "denominator": 720038,
+      "cases": 9,
+      "rate": 1.25,
+      "scale": 100000
+    }
+  },
+  {
+    "id": "cohorts:4",
+    "project": "rare",
+    "component": "cohorts:4",
+    "fold": 2,
+    "name": "Pompe / Illinois",
+    "kind": "report",
+    "sources": [
+      "https://pubmed.ncbi.nlm.nih.gov/28728811/"
+    ],
+    "answers": {
+      "denominator": 219973,
+      "cases": 10,
+      "rate": 4.55,
+      "scale": 100000
+    }
+  },
+  {
+    "id": "cohorts:5",
+    "project": "rare",
+    "component": "cohorts:5",
+    "fold": 4,
+    "name": "Pompe / Missouri",
+    "kind": "report",
+    "sources": [
+      "https://pmc.ncbi.nlm.nih.gov/articles/PMC7422965/",
+      "https://pubmed.ncbi.nlm.nih.gov/33073009/"
+    ],
+    "answers": {
+      "denominator": 467000,
+      "cases": 46,
+      "rate": 9.85,
+      "scale": 100000
+    }
+  },
+  {
+    "id": "cohorts:6",
+    "project": "rare",
+    "component": "cohorts:6",
+    "fold": 3,
+    "name": "Pompe / California",
+    "kind": "report",
+    "sources": [
+      "https://pubmed.ncbi.nlm.nih.gov/33073007/"
+    ],
+    "answers": {
+      "denominator": 453152,
+      "cases": 18,
+      "rate": 3.97,
+      "scale": 100000
+    }
+  },
+  {
+    "id": "cohorts:7",
+    "project": "rare",
+    "component": "cohorts:7",
+    "fold": 2,
+    "name": "X-ALD / Minnesota",
+    "kind": "report",
+    "sources": [
+      "https://pmc.ncbi.nlm.nih.gov/articles/PMC6619352/",
+      "https://pubmed.ncbi.nlm.nih.gov/31074578/"
+    ],
+    "answers": {
+      "denominator": 67835,
+      "cases": 9,
+      "rate": 13.27,
+      "scale": 100000
+    }
+  },
+  {
+    "id": "cohorts:8",
+    "project": "rare",
+    "component": "cohorts:8",
+    "fold": 1,
+    "name": "X-ALD / Pennsylvania",
+    "kind": "report",
+    "sources": [
+      "https://pmc.ncbi.nlm.nih.gov/articles/PMC9036281/",
+      "https://pubmed.ncbi.nlm.nih.gov/35466195/"
+    ],
+    "answers": {
+      "denominator": 542554,
+      "cases": 21,
+      "rate": 3.87,
+      "scale": 100000
+    }
+  },
+  {
+    "id": "cohorts:9",
+    "project": "rare",
+    "component": "cohorts:9",
+    "fold": 4,
+    "name": "X-ALD / California",
+    "kind": "report",
+    "sources": [
+      "https://pmc.ncbi.nlm.nih.gov/articles/PMC8167547/",
+      "https://pubmed.ncbi.nlm.nih.gov/33920672/"
+    ],
+    "answers": {
+      "denominator": 1854631,
+      "cases": 95,
+      "rate": 5.12,
+      "scale": 100000
+    }
+  },
+  {
+    "id": "cohorts:10",
+    "project": "rare",
+    "component": "cohorts:10",
+    "fold": 3,
+    "name": "Carrier screening / Mackenzie",
+    "kind": "report",
+    "sources": [
+      "https://pubmed.ncbi.nlm.nih.gov/39565987/"
+    ],
+    "answers": {
+      "denominator": 10038,
+      "cases": 9107,
+      "rate": 90.73,
+      "scale": 100
+    }
+  },
+  {
+    "id": "cohorts:11",
+    "project": "rare",
+    "component": "cohorts:11",
+    "fold": 0,
+    "name": "Carrier screening / Archibald",
+    "kind": "report",
+    "sources": [
+      "https://pubmed.ncbi.nlm.nih.gov/29261177/"
+    ],
+    "answers": {
+      "denominator": 12000,
+      "cases": 610,
+      "rate": 5.08,
+      "scale": 100
+    }
+  },
+  {
+    "id": "cohorts:12",
+    "project": "rare",
+    "component": "cohorts:12",
+    "fold": 2,
+    "name": "Carrier screening / Arjunan",
+    "kind": "report",
+    "sources": [
+      "https://pmc.ncbi.nlm.nih.gov/articles/PMC8248057/",
+      "https://pubmed.ncbi.nlm.nih.gov/33450092/"
+    ],
+    "answers": {
+      "denominator": 314100,
+      "cases": null,
+      "rate": null,
+      "scale": 100
+    }
+  },
+  {
+    "id": "mld:1",
+    "project": "rare",
+    "component": "mld:1",
+    "fold": 1,
+    "name": "MLD / German pilot",
+    "kind": "PubMed",
+    "sources": [
+      "https://pubmed.ncbi.nlm.nih.gov/39292923/"
+    ],
+    "answers": {
+      "denominator": null,
+      "cases": null,
+      "rate": null,
+      "scale": 100000
+    }
+  },
+  {
+    "id": "mld:2",
+    "project": "rare",
+    "component": "mld:1",
+    "fold": 1,
+    "name": "MLD / German pilot",
+    "kind": "NEJM",
+    "sources": [
+      "https://www.nejm.org/doi/full/10.1056/NEJMc2407165"
+    ],
+    "answers": {
+      "denominator": 109259,
+      "cases": 3,
+      "rate": 2.75,
+      "scale": 100000
+    }
+  },
+  {
+    "id": "sma:1",
+    "project": "rare",
+    "component": "sma:1",
+    "fold": 0,
+    "name": "SMA / New York",
+    "kind": "abstract",
+    "sources": [
+      "https://pubmed.ncbi.nlm.nih.gov/35835557/"
+    ],
+    "answers": {
+      "denominator": 650000,
+      "cases": null,
+      "rate": null,
+      "scale": 100000
+    }
+  },
+  {
+    "id": "sma:2",
+    "project": "rare",
+    "component": "sma:2",
+    "fold": 3,
+    "name": "SMA / Massachusetts",
+    "kind": "abstract",
+    "sources": [
+      "https://pubmed.ncbi.nlm.nih.gov/34071063/"
+    ],
+    "answers": {
+      "denominator": 179467,
+      "cases": 9,
+      "rate": 5.01,
+      "scale": 100000
+    }
+  },
+  {
+    "id": "sma:3",
+    "project": "rare",
+    "component": "sma:1",
+    "fold": 0,
+    "name": "SMA / New York",
+    "kind": "full text",
+    "sources": [
+      "https://pmc.ncbi.nlm.nih.gov/articles/PMC9576300/"
+    ],
+    "answers": {
+      "denominator": 650000,
+      "cases": 34,
+      "rate": 5.23,
+      "scale": 100000
+    }
+  },
+  {
+    "id": "sma:4",
+    "project": "rare",
+    "component": "sma:2",
+    "fold": 3,
+    "name": "SMA / Massachusetts",
+    "kind": "full text",
+    "sources": [
+      "https://pmc.ncbi.nlm.nih.gov/articles/PMC8162354/#IJNS-07-00026-t001"
+    ],
+    "answers": {
+      "denominator": 179467,
+      "cases": 9,
+      "rate": 5.01,
+      "scale": 100000
+    }
+  },
+  {
+    "id": "sma:5",
+    "project": "rare",
+    "component": "sma:5",
+    "fold": 1,
+    "name": "SMA / Australia",
+    "kind": "abstract",
+    "sources": [
+      "https://pubmed.ncbi.nlm.nih.gov/34839535/"
+    ],
+    "answers": {
+      "denominator": 252081,
+      "cases": 21,
+      "rate": 8.33,
+      "scale": 100000
+    }
+  },
+  {
+    "id": "sma:6",
+    "project": "rare",
+    "component": "sma:6",
+    "fold": 1,
+    "name": "SMA / Germany",
+    "kind": "pilot report",
+    "sources": [
+      "https://pubmed.ncbi.nlm.nih.gov/33789695/"
+    ],
+    "answers": {
+      "denominator": 297163,
+      "cases": 43,
+      "rate": 14.47,
+      "scale": 100000
+    }
+  }
+]

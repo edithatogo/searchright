@@ -1,0 +1,6 @@
+"title","pair","differences","unknown","shared","opposite","caution"
+"Two pain outcomes in the same trial","threshold / change","endpoint","","VAPOUR","false","Direction and interval inclusion are descriptive. Test the contrast directly with design and covariance information before inferring a conflict."
+"VAPOUR and VERTOS IV","change / visit","population, comparison, endpoint, time, analysis, direction","","","false","Direction and interval inclusion are descriptive. Test the contrast directly with design and covariance information before inferring a conflict."
+"Pain interference at different visits","pain40 / pain64","time","","CL301","false","Direction and interval inclusion are descriptive. Test the contrast directly with design and covariance information before inferring a conflict."
+"Randomised and external controls","random / external","population, comparison, endpoint, analysis","","COBALT","true","Direction and interval inclusion are descriptive. Test the contrast directly with design and covariance information before inferring a conflict."
+"COBALT and the US safety analysis","random / subset","population, endpoint, analysis","time","COBALT","false","Direction and interval inclusion are descriptive. Test the contrast directly with design and covariance information before inferring a conflict."

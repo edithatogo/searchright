@@ -1,0 +1,46 @@
+{
+  "start": "2026-12-18T03:46:41.000Z",
+  "intent": "Measure active assistant time saved in a public-only field comparison. New public question per thread, each with a reproducible decision and a competing explanation. Use additional fresh questions while building for 30+ active minutes. Stop commissioning once the build target is met. Rounds can start as projects finish.",
+  "cases": [
+    [
+      "M1",
+      "COAPT, MITRA-FR, RESHAPE-HF2, patient selection vs endpoint and treatment strategy"
+    ],
+    [
+      "R1",
+      "START, extension, STR1VE US and EU, infantile SMA controls and reuse"
+    ],
+    [
+      "A1",
+      "Makena, Meis vs PROLONG and European 17-OHPC action"
+    ],
+    [
+      "M2",
+      "ARTESiA, NOAH-AFNET 6 and LOOP, AF detection vs treating detected AF"
+    ],
+    [
+      "R2",
+      "Infantile Pompe pivotal, extension and natural history, survival and bias"
+    ],
+    [
+      "A2",
+      "Adakveo, SUSTAIN, STAND and divergent US/EU regulatory histories"
+    ],
+    [
+      "M3",
+      "Intensive glucose control in ACCORD, ADVANCE, VADT and longer follow-up"
+    ],
+    [
+      "R3",
+      "Duchenne muscular dystrophy eteplirsen 201/202 and external controls"
+    ],
+    [
+      "A3",
+      "Divergent FDA and EU bevacizumab breast cancer indications and confirmatory data"
+    ]
+  ],
+  "scope": "First 3 fixed, additional subject to actual dispatch and available service. Allow independent extensions if generation ends early. Historical evidence to 31 December 2025, prefer original decisions and trial reports. Do not assume supported future status.",
+  "commonDeliverable": "Per launched question give a source-linked decision, evidence boundaries (quantitative anchors and exact scope), a serious rival account and a test that could change the conclusion. Aim for five primary or official source locators each. Check key claims, explicitly hold any material gaps. Long-form extras outside this contract receive no time credit.",
+  "order": "Establish direct answer before inspecting research text. Blind status controls only. Freeze direct data with digests. Then check Workbench against the same sources, investigate discrepancies and record repairs. Note if earlier direct work helps review. Do not count unverified extras.",
+  "measurement": "Phase wall clock less measured synchronous tool latency. W operational setup/coordination and V verification/rework charged to assisted, D direct. S common design and I standalone product counted once. E experiment-only and packaging excluded. Net D-W-V. Bracket concurrency at stop-control polls. No server, human or dollar claim. Record computed alternatives, missing work, equalities and all waits."
+}

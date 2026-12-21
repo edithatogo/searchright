@@ -1,0 +1,239 @@
+{
+  "version": 1,
+  "sent": "2026-12-18T11:55:08.957Z",
+  "lastObservedWorking": "2026-12-18T12:14:36.465Z",
+  "observedBy": "2026-12-18T12:14:36.465Z",
+  "accepted": false,
+  "earlyIntakeMs": 17520,
+  "timeline": [
+    {
+      "start": "2026-12-18T11:53:08.827Z",
+      "end": "2026-12-18T11:54:06.192Z",
+      "kind": "common",
+      "description": "Orientation and baseline",
+      "blockedMs": 8800
+    },
+    {
+      "start": "2026-12-18T11:54:06.192Z",
+      "end": "2026-12-18T11:55:21.791Z",
+      "kind": "setup",
+      "description": "Select public questions and prepare challenge through existing CLI",
+      "blockedMs": 3429
+    },
+    {
+      "start": "2026-12-18T11:55:21.791Z",
+      "end": "2026-12-18T11:56:38.019Z",
+      "kind": "direct",
+      "description": "Independent M4 discovery, primary-source verification, evidence extraction and conclusion",
+      "blockedMs": 19566
+    },
+    {
+      "start": "2026-12-18T11:56:38.019Z",
+      "end": "2026-12-18T11:56:41.733Z",
+      "kind": "implementation",
+      "description": "Implement fail-closed source binding and pre-specified comparisons during service",
+      "blockedMs": 0
+    },
+    {
+      "start": "2026-12-18T11:56:41.733Z",
+      "end": "2026-12-18T11:56:54.359Z",
+      "kind": "monitor",
+      "description": "Check for a blocking access request only",
+      "blockedMs": 893
+    },
+    {
+      "start": "2026-12-18T11:56:54.359Z",
+      "end": "2026-12-18T11:57:51.157Z",
+      "kind": "otherResearch",
+      "description": "Collect new registry editions for R4 and A4",
+      "blockedMs": 8033
+    },
+    {
+      "start": "2026-12-18T11:57:51.157Z",
+      "end": "2026-12-18T11:58:42.148Z",
+      "kind": "implementation",
+      "description": "Implement the reusable validation and reconciliation functions in isolation",
+      "blockedMs": 400
+    },
+    {
+      "start": "2026-12-18T11:58:42.148Z",
+      "end": "2026-12-18T11:59:27.924Z",
+      "kind": "otherResearch",
+      "description": "Independent A4 article and protocol verification. Resolve precise scope of R4 models",
+      "blockedMs": 15907
+    },
+    {
+      "start": "2026-12-18T11:59:27.924Z",
+      "end": "2026-12-18T11:59:55.142Z",
+      "kind": "implementation",
+      "description": "Implement paediatric safety checks and extract exact, reproducible registry fields",
+      "blockedMs": 200
+    },
+    {
+      "start": "2026-12-18T11:59:55.142Z",
+      "end": "2026-12-18T12:00:18.949Z",
+      "kind": "monitor",
+      "description": "Check Workbench for a completed result or blocking prompt",
+      "blockedMs": 17082
+    },
+    {
+      "start": "2026-12-18T12:00:18.949Z",
+      "end": "2026-12-18T12:01:35.425Z",
+      "kind": "implementation",
+      "description": "Integrate fourth-case replay and scientific validation tests",
+      "blockedMs": 400
+    },
+    {
+      "start": "2026-12-18T12:01:35.425Z",
+      "end": "2026-12-18T12:01:43.742Z",
+      "kind": "monitor",
+      "description": "Read-only progress or blocking permission check. No final answer at observation.",
+      "blockedMs": 266
+    },
+    {
+      "start": "2026-12-18T12:01:43.742Z",
+      "end": "2026-12-18T12:02:29.969Z",
+      "kind": "implementation",
+      "description": "Build and test changes in three isolated copies before scoped application",
+      "blockedMs": 500
+    },
+    {
+      "start": "2026-12-18T12:02:29.969Z",
+      "end": "2026-12-18T12:02:50.800Z",
+      "kind": "monitor",
+      "description": "Read-only progress or blocking permission check. No final answer at observation.",
+      "blockedMs": 12117
+    },
+    {
+      "start": "2026-12-18T12:02:50.800Z",
+      "end": "2026-12-18T12:03:57.218Z",
+      "kind": "implementation",
+      "description": "Validate cross-edition registry extractions and implement timing accounting",
+      "blockedMs": 1500
+    },
+    {
+      "start": "2026-12-18T12:03:57.218Z",
+      "end": "2026-12-18T12:04:42.798Z",
+      "kind": "monitor",
+      "description": "Read-only progress or blocking permission check. No final answer at observation.",
+      "blockedMs": 39656
+    },
+    {
+      "start": "2026-12-18T12:04:42.798Z",
+      "end": "2026-12-18T12:05:34.150Z",
+      "kind": "implementation",
+      "description": "Finish deployment scripts, run R and A cases, build reproducible clock",
+      "blockedMs": 7502
+    },
+    {
+      "start": "2026-12-18T12:05:34.150Z",
+      "end": "2026-12-18T12:06:06.434Z",
+      "kind": "monitor",
+      "description": "Read-only progress or blocking permission check. No final answer at observation.",
+      "blockedMs": 22796
+    },
+    {
+      "start": "2026-12-18T12:06:06.434Z",
+      "end": "2026-12-18T12:07:23.242Z",
+      "kind": "implementation",
+      "description": "Package validation and timing analysis for reuse",
+      "blockedMs": 3000
+    },
+    {
+      "start": "2026-12-18T12:07:23.242Z",
+      "end": "2026-12-18T12:08:38.507Z",
+      "kind": "verification",
+      "description": "Collect final response and check substantive claims, locators and population against primary records",
+      "blockedMs": 26792
+    },
+    {
+      "start": "2026-12-18T12:08:38.507Z",
+      "end": "2026-12-18T12:09:16.449Z",
+      "kind": "implementation",
+      "description": "Implement denominator checks for the secondary ACS analysis and verify the arm sums",
+      "blockedMs": 300
+    },
+    {
+      "start": "2026-12-18T12:09:16.449Z",
+      "end": "2026-12-18T12:09:59.280Z",
+      "kind": "verification",
+      "description": "Verify the additional correspondence lead and check completion",
+      "blockedMs": 26951
+    },
+    {
+      "start": "2026-12-18T12:09:59.280Z",
+      "end": "2026-12-18T12:11:00.429Z",
+      "kind": "implementation",
+      "description": "Build the portable multi-project runner and test exact source edition recovery",
+      "blockedMs": 1500
+    },
+    {
+      "start": "2026-12-18T12:11:00.429Z",
+      "end": "2026-12-18T12:14:44.458Z",
+      "kind": "monitor",
+      "description": "Read-only progress or blocking permission check. No final answer at observation.",
+      "blockedMs": 200319
+    },
+    {
+      "start": "2026-12-18T12:14:44.458Z",
+      "end": "2026-12-18T12:14:59.779Z",
+      "kind": "verification",
+      "description": "Verify exact coverage of the new component finding against original table and independently checked composite evidence",
+      "blockedMs": 400
+    }
+  ],
+  "method": [
+    "One unprimed Workbench challenge on M4. Shared intake, other research and implementation occur on both routes. R4 and A4 used no Workbench time. No overall speed estimate across untested questions.",
+    "Clock starts at the first task tool timestamp and ends at substantive challenge verification. Later packaging, GitHub work and reproduction checks are common and excluded from incremental cost. No remote runtime credited as active savings.",
+    "Active seconds are estimated from disjoint foreground intervals less identifiable synchronous waits. Timings include tool selection, interpretation and writing each result. Browser observations give a lower bound on the outstanding interval. Permission blocks count in that interval. Not CPU time or human labour.",
+    "Direct discovery with primary inspection was frozen before reading the investigator's output. Only a return covering observed effect, uncertainty, population, partial definition coverage and outcome interpretation can replace that work. Unfinished or unusable returns require the complete direct path under the conservative rule.",
+    "Assistance costs include preparation of the three inputs, one prompt, dispatch, monitoring, permission handling, return review and source checks, including intermediate leads. The shared intake sensitivity removes 17.52 seconds up to the initial hashes, excluding recorded execution time.",
+    "Short tool calls and boundaries are approximate. One browser call returned a duration exceeding the time to the next observed timestamp. Only its in-page dispatch segment is deducted in the main calculation. The maximum alternative deduction is about 14 seconds. A fully avoided search and no monitoring are separately modelled.",
+    "Single operator, one trial, local first. Verification could be faster with the prior assessment in hand. Added evidence is recorded separately without converting it into speculative time savings."
+  ],
+  "directWaits": [
+    {
+      "lookup": 1,
+      "start": "2026-12-18T11:55:28.001Z",
+      "end": "2026-12-18T11:55:30.322Z"
+    },
+    {
+      "lookup": 2,
+      "start": "2026-12-18T11:55:34.824Z",
+      "end": "2026-12-18T11:55:36.837Z"
+    },
+    {
+      "lookup": 3,
+      "start": "2026-12-18T11:55:40.769Z",
+      "end": "2026-12-18T11:55:42.637Z"
+    },
+    {
+      "lookup": 4,
+      "start": "2026-12-18T11:55:46.689Z",
+      "end": "2026-12-18T11:55:48.717Z"
+    },
+    {
+      "lookup": 5,
+      "start": "2026-12-18T11:55:53.918Z",
+      "end": "2026-12-18T11:55:55.674Z"
+    },
+    {
+      "lookup": 6,
+      "start": "2026-12-18T11:56:00.462Z",
+      "end": "2026-12-18T11:56:02.344Z"
+    },
+    {
+      "lookup": 7,
+      "start": "2026-12-18T11:56:07.924Z",
+      "end": "2026-12-18T11:56:10.023Z"
+    },
+    {
+      "lookup": 8,
+      "start": "2026-12-18T11:56:24.574Z",
+      "end": "2026-12-18T11:56:26.473Z"
+    }
+  ],
+  "stoppingPoint": "Thread still generating at last verified read, with unchanged search step across two views. This is a censored measurement. Verification covers the visible leads and independent discovery. No final-answer time or verification charged beyond this boundary.",
+  "decision": "One useful same-cohort lead. No accepted substitute for the direct composite analysis.",
+  "conditions": "Public evidence only. No second submission. Public source cutoffs and access recorded in each reviewed question."
+}

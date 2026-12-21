@@ -1,0 +1,17 @@
+{
+  "instructions": "Public evidence only. Return JSON with exactly the six objects below. Each field specifies a value or fixed sequence to fill. Unknowns are null, never zero. Use numeric hazard ratios with 95% bounds, integer counts, JSON booleans, and ISO dates. Attach a separate list of source links and locators for review. No personal data or advice.",
+  "definitions": {
+    "event_row": "[PMID,N,active events,placebo events,HR,low,high]",
+    "estimate": "[HR,low,high]",
+    "us_row": "[PMID for abstract or numeric PMCID for full report, exact N screened, initial positive or out of range, confirmed, confirmed per 100000 rounded to 2 decimals]. Allow a clearly flagged approximate rate for NY full report only.",
+    "medicine_row": "[first US approval, first EU marketing authorisation, EU initially conditional (boolean), lowercase route]"
+  },
+  "cases": {
+    "DAPA": "PubMed abstracts only. DAPA-HF then DELIVER. trials, independent_n, primary (two primary composite event_rows), pooled (Jhund CV death event_row), pooled_cv_death_only (boolean about the endpoint extracted), pooled_adds_trial (boolean).",
+    "EMPEROR": "EMPEROR-Reduced then Preserved primary abstracts, pooled renal letter and published definition sensitivity. trials, independent_n, primary (two event_rows), pooled (renal events, leave pooled estimate null where authors separate trials), renal_by_trial (two estimates), interaction_p, alternative_preserved (estimate for at least 50% eGFR decline plus renal death definition), new_participants (from sensitivity analysis).",
+    "US_SMA": "Initial three-year newborn screening in NY and Massachusetts. Use the abstract alone for abstract_ny, abstract_ma. Independently use full reports for full_ny, full_ma. Each takes a us_row. Add ny_rate_approximate (boolean for full report), ma_false_positive (count), can_infer_prevalence_difference (boolean).",
+    "other_SMA": "Australian and German initial SMA screening pilots starting in 2018. australia, germany each take [PMID, screened, identified, yield per 100000 to 2 decimals]. Add australian_outcomes_add_denominator (boolean for PMID 36669516), german_participation_percent and can_rank_national_prevalence (boolean).",
+    "SMA_approvals": "Historical FDA approvals and EMA EPARs. spinraza, zolgensma (medicine_rows), zolgensma_full (EU conversion date), payer_coverage (boolean or null).",
+    "comparators": "FDA originals and EMA EPARs. evrysdi, qalsody each take [first US approval, first EU authorisation, lowercase route, disease acronym, initial US minimum age in months for Evrysdi or gene symbol for Qalsody]. Add us_accelerated_qalsody, eu_exceptional_qalsody and payer_coverage (booleans or null)."
+  }
+}

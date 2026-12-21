@@ -1,0 +1,10 @@
+{
+  "original": 89,
+  "eligible": 134,
+  "pairs": 85,
+  "shown": 89,
+  "locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10723227/ Results, Table 1, Figure 2 and Discussion, caliper 0.4",
+  "question": "Does the reported treated group equal the number of participants who had a matched control?",
+  "limit": "Figure 2 labels the treated curve as an earlier ITT analysis. The unmatched count alone cannot identify who entered each individual model or recover a pairs-only estimate.",
+  "direct": "86cee3251278829e645dd7dc344251103d65ccc44db5989f920cbb8b64e099d8"
+}

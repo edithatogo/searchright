@@ -1,0 +1,206 @@
+{
+  "unit": "seconds",
+  "elapsed": 2119.074,
+  "excludingWaits": 1209.266,
+  "toolWait": 158.848,
+  "estimatedInterruption": 750.96,
+  "phases": {
+    "D": {
+      "wall": 133.125,
+      "active": 116.878,
+      "excluded": 16.247
+    },
+    "W": {
+      "wall": 1166.371,
+      "active": 323.106,
+      "excluded": 843.265
+    },
+    "V": {
+      "wall": 216.827,
+      "active": 189.978,
+      "excluded": 26.849
+    },
+    "I": {
+      "wall": 587.342,
+      "active": 563.99,
+      "excluded": 23.352
+    },
+    "S": {
+      "wall": 15.409,
+      "active": 15.314,
+      "excluded": 0.095
+    },
+    "E": {
+      "wall": 0,
+      "active": 0,
+      "excluded": 0
+    }
+  },
+  "access": 21.787,
+  "briefAndSend": 44.994,
+  "controlChecks": 256.325,
+  "direct": 116.878,
+  "workbenchWithChecks": 513.084,
+  "substitutionNet": -396.206,
+  "netIncludingImplementation": -960.196,
+  "ifMonitoringFree": -139.881,
+  "ifAllSetupFree": -73.1,
+  "chargingFullDirectVerification": -513.084,
+  "added": 8,
+  "secondsPerAddition": 64.136,
+  "activeImplementation": 563.99,
+  "implementationDuringOneOrMore": [
+    302.394,
+    542.037
+  ],
+  "implementationDuringAllThree": [
+    0,
+    452.993
+  ],
+  "batchElapsedBracket": [
+    1087.562,
+    1879.255
+  ],
+  "observedFinishBrackets": [
+    {
+      "id": "M",
+      "sinceSubmission": [
+        659.063,
+        728.638
+      ]
+    },
+    {
+      "id": "R",
+      "sinceSubmission": [
+        1087.562,
+        1879.255
+      ]
+    },
+    {
+      "id": "A",
+      "sinceSubmission": [
+        752.503,
+        832.581
+      ]
+    }
+  ],
+  "interpretation": "Brackets use sampled UI indicators with continuous busy status assumed between samples. Separate busy intervals preserve the work before an extension offer. Known pauses are removed from the overlap estimate. Server activity and exact response timestamps were not measured. Active time is a phase-based proxy. Equal slot counts do not imply equal research value.",
+  "counts": {
+    "count": 9,
+    "added": 8,
+    "strict": 2,
+    "overlap": 1,
+    "repairs": 6,
+    "held": 0
+  },
+  "screening": {
+    "slotsWithKnownReferences": 9,
+    "anchorsFound": 20,
+    "suggestions": 20,
+    "suggestionsUsed": 19,
+    "reviewedChecks": 32,
+    "unverifiedDenominators": 10,
+    "fullyAligned": 22,
+    "directPairs": 61,
+    "noncomparable": 61,
+    "withinFamily": 50,
+    "possibleConflicts": 0
+  },
+  "coverage": {
+    "reviewed": 32,
+    "proposed": 20,
+    "used": 19,
+    "exact": 13,
+    "aligned": 9,
+    "manual": 19
+  },
+  "pauseTypes": [
+    [
+      "M",
+      [
+        "extension offer",
+        "public database request"
+      ]
+    ],
+    [
+      "R",
+      [
+        "extension offer",
+        "public database request",
+        "public database request",
+        "public database request"
+      ]
+    ],
+    [
+      "A",
+      [
+        "extension offer",
+        "public database request",
+        "public database request"
+      ]
+    ]
+  ],
+  "pauseAccounting": "Each prompt breaks the sampled activity interval. When there is just one busy sample before a prompt, no positive lower overlap is measurable. Zero lower bounds do not establish inactivity.",
+  "projects": [
+    {
+      "project": "M",
+      "count": 3,
+      "added": 2,
+      "strict": 1,
+      "repairs": 1,
+      "overlap": 1,
+      "held": 0
+    },
+    {
+      "project": "R",
+      "count": 3,
+      "added": 3,
+      "strict": 0,
+      "repairs": 3,
+      "overlap": 0,
+      "held": 0
+    },
+    {
+      "project": "A",
+      "count": 3,
+      "added": 3,
+      "strict": 1,
+      "repairs": 2,
+      "overlap": 0,
+      "held": 0
+    }
+  ],
+  "frozenFiles": 8,
+  "providerRecords": 10,
+  "diagnosticOnlyAddedOccurrences": 6,
+  "costOfSecondOpinion": 513.084,
+  "costPerUncorrectedAddition": 256.542,
+  "activeWithoutImplementation": 645.276,
+  "directPacketWritingUpperBound": 66.167,
+  "netIfPacketRequiredInBothArms": -462.373,
+  "netIfAllDirectRechecked": -513.084,
+  "recoveryActive": 83.292,
+  "netWithoutRecovery": -312.914,
+  "activeCoordinationExcludingRecovery": 173.033,
+  "elapsedExcludingInterruption": 1368.114,
+  "netChargingToolWaits": -499.113,
+  "netExcludingAccess": -374.419,
+  "credited": [
+    "M1",
+    "M2",
+    "R1",
+    "R2",
+    "R3",
+    "A1",
+    "A2",
+    "A3"
+  ],
+  "manualOverrides": 0,
+  "limits": [
+    "D minus W and V is a hypothetical substitution. This experiment actually paid both costs. The direct packet is input to the verification system. Requiring the full direct review in both workflows makes all assisted work incremental.",
+    "The packet-writing window includes scientific judgement. Its full elapsed duration is an upper bound on formatting effort. Treat this as a sensitivity only.",
+    "Communication, interpretation and tool orchestration use phase boundaries. Tool waits are subtracted. These are estimates of agent effort. Timestamps cannot measure personal workload.",
+    "One reviewer and different topics from earlier runs prevent attributing differences to automation. The new lineage, typography and sensitivity modules never decide credit.",
+    "Preparation of the distribution archive, subsequent tests and repository delivery are outside the timed research window."
+  ]
+}

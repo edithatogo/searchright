@@ -1,0 +1,702 @@
+[
+  {
+    "id": "M1.1",
+    "label": "SPRINT",
+    "fields": [
+      "pmid",
+      "n",
+      "basis",
+      "primary result",
+      "comparator",
+      "caveat"
+    ]
+  },
+  {
+    "id": "M1.2",
+    "label": "ACCORD BP",
+    "fields": [
+      "pmid",
+      "n",
+      "basis",
+      "primary result",
+      "comparator",
+      "caveat"
+    ]
+  },
+  {
+    "id": "M1.3",
+    "label": "HYVET",
+    "fields": [
+      "pmid",
+      "n",
+      "basis",
+      "primary result",
+      "comparator",
+      "caveat"
+    ]
+  },
+  {
+    "id": "M1.4",
+    "label": "STEP",
+    "fields": [
+      "pmid",
+      "n",
+      "basis",
+      "primary result",
+      "comparator",
+      "caveat"
+    ]
+  },
+  {
+    "id": "M2.1",
+    "label": "IMPROVE-IT",
+    "fields": [
+      "pmid",
+      "n",
+      "basis",
+      "primary result",
+      "comparator",
+      "caveat"
+    ]
+  },
+  {
+    "id": "M2.2",
+    "label": "CLEAR Outcomes",
+    "fields": [
+      "pmid",
+      "n",
+      "basis",
+      "primary result",
+      "comparator",
+      "caveat"
+    ]
+  },
+  {
+    "id": "M2.3",
+    "label": "REDUCE-IT",
+    "fields": [
+      "pmid",
+      "n",
+      "basis",
+      "primary result",
+      "comparator",
+      "caveat"
+    ]
+  },
+  {
+    "id": "M2.4",
+    "label": "STRENGTH",
+    "fields": [
+      "pmid",
+      "n",
+      "basis",
+      "primary result",
+      "comparator",
+      "caveat"
+    ]
+  },
+  {
+    "id": "M3.1",
+    "label": "RE-LY",
+    "fields": [
+      "pmid",
+      "n",
+      "basis",
+      "primary result",
+      "comparator",
+      "caveat"
+    ]
+  },
+  {
+    "id": "M3.2",
+    "label": "ENGAGE AF–TIMI 48",
+    "fields": [
+      "pmid",
+      "n",
+      "basis",
+      "primary result",
+      "comparator",
+      "caveat"
+    ]
+  },
+  {
+    "id": "M3.3",
+    "label": "AVERROES",
+    "fields": [
+      "pmid",
+      "n",
+      "basis",
+      "primary result",
+      "comparator",
+      "caveat"
+    ]
+  },
+  {
+    "id": "M3.4",
+    "label": "ELDERCARE-AF",
+    "fields": [
+      "pmid",
+      "n",
+      "basis",
+      "primary result",
+      "comparator",
+      "caveat"
+    ]
+  },
+  {
+    "id": "M4.1",
+    "label": "PARADISE-MI",
+    "fields": [
+      "pmid",
+      "n",
+      "basis",
+      "primary result",
+      "comparator",
+      "caveat"
+    ]
+  },
+  {
+    "id": "M4.2",
+    "label": "DAPA-MI",
+    "fields": [
+      "pmid",
+      "n",
+      "basis",
+      "primary result",
+      "comparator",
+      "caveat"
+    ]
+  },
+  {
+    "id": "M4.3",
+    "label": "EMPACT-MI",
+    "fields": [
+      "pmid",
+      "n",
+      "basis",
+      "primary result",
+      "comparator",
+      "caveat"
+    ]
+  },
+  {
+    "id": "M4.4",
+    "label": "SOLOIST-WHF",
+    "fields": [
+      "pmid",
+      "n",
+      "basis",
+      "primary result",
+      "comparator",
+      "caveat"
+    ]
+  },
+  {
+    "id": "M5.1",
+    "label": "ISCHEMIA",
+    "fields": [
+      "pmid",
+      "n",
+      "basis",
+      "primary result",
+      "comparator",
+      "caveat"
+    ]
+  },
+  {
+    "id": "M5.2",
+    "label": "COURAGE",
+    "fields": [
+      "pmid",
+      "n",
+      "basis",
+      "primary result",
+      "comparator",
+      "caveat"
+    ]
+  },
+  {
+    "id": "M5.3",
+    "label": "ORBITA",
+    "fields": [
+      "pmid",
+      "n",
+      "basis",
+      "primary result",
+      "comparator",
+      "caveat"
+    ]
+  },
+  {
+    "id": "M5.4",
+    "label": "ORBITA-2",
+    "fields": [
+      "pmid",
+      "n",
+      "basis",
+      "primary result",
+      "comparator",
+      "caveat"
+    ]
+  },
+  {
+    "id": "R1.1",
+    "label": "SUPER-1",
+    "fields": [
+      "pmid",
+      "n",
+      "basis",
+      "primary result",
+      "comparator",
+      "caveat"
+    ]
+  },
+  {
+    "id": "R1.2",
+    "label": "PHIRST",
+    "fields": [
+      "pmid",
+      "n",
+      "basis",
+      "primary result",
+      "comparator",
+      "caveat"
+    ]
+  },
+  {
+    "id": "R1.3",
+    "label": "PATENT-1",
+    "fields": [
+      "pmid",
+      "n",
+      "basis",
+      "primary result",
+      "comparator",
+      "caveat"
+    ]
+  },
+  {
+    "id": "R1.4",
+    "label": "CHEST-1",
+    "fields": [
+      "pmid",
+      "n",
+      "basis",
+      "primary result",
+      "comparator",
+      "caveat"
+    ]
+  },
+  {
+    "id": "R2.1",
+    "label": "NEURO-TTR",
+    "fields": [
+      "pmid",
+      "n",
+      "basis",
+      "primary result",
+      "comparator",
+      "caveat"
+    ]
+  },
+  {
+    "id": "R2.2",
+    "label": "HELIOS-A",
+    "fields": [
+      "pmid",
+      "n",
+      "basis",
+      "primary result",
+      "comparator",
+      "caveat"
+    ]
+  },
+  {
+    "id": "R2.3",
+    "label": "ATTRibute-CM",
+    "fields": [
+      "pmid",
+      "n",
+      "basis",
+      "primary result",
+      "comparator",
+      "caveat"
+    ]
+  },
+  {
+    "id": "R2.4",
+    "label": "HELIOS-B",
+    "fields": [
+      "pmid",
+      "n",
+      "basis",
+      "primary result",
+      "comparator",
+      "caveat"
+    ]
+  },
+  {
+    "id": "R3.1",
+    "label": "FACETS",
+    "fields": [
+      "pmid",
+      "n",
+      "basis",
+      "primary result",
+      "comparator",
+      "caveat"
+    ]
+  },
+  {
+    "id": "R3.2",
+    "label": "ATTRACT",
+    "fields": [
+      "pmid",
+      "n",
+      "basis",
+      "primary result",
+      "comparator",
+      "caveat"
+    ]
+  },
+  {
+    "id": "R3.3",
+    "label": "ENGAGE",
+    "fields": [
+      "pmid",
+      "n",
+      "basis",
+      "primary result",
+      "comparator",
+      "caveat"
+    ]
+  },
+  {
+    "id": "R3.4",
+    "label": "ENCORE",
+    "fields": [
+      "pmid",
+      "n",
+      "basis",
+      "primary result",
+      "comparator",
+      "caveat"
+    ]
+  },
+  {
+    "id": "R4.1",
+    "label": "SUSTAIN",
+    "fields": [
+      "pmid",
+      "n",
+      "basis",
+      "primary result",
+      "comparator",
+      "caveat"
+    ]
+  },
+  {
+    "id": "R4.2",
+    "label": "HOPE",
+    "fields": [
+      "pmid",
+      "n",
+      "basis",
+      "primary result",
+      "comparator",
+      "caveat"
+    ]
+  },
+  {
+    "id": "R4.3",
+    "label": "Niihara L-glutamine",
+    "fields": [
+      "pmid",
+      "n",
+      "basis",
+      "primary result",
+      "comparator",
+      "caveat"
+    ]
+  },
+  {
+    "id": "R4.4",
+    "label": "TWiTCH",
+    "fields": [
+      "pmid",
+      "n",
+      "basis",
+      "primary result",
+      "comparator",
+      "caveat"
+    ]
+  },
+  {
+    "id": "R5.1",
+    "label": "PEGASUS",
+    "fields": [
+      "pmid",
+      "n",
+      "basis",
+      "primary result",
+      "comparator",
+      "caveat"
+    ]
+  },
+  {
+    "id": "R5.2",
+    "label": "APPLY-PNH and APPOINT-PNH",
+    "fields": [
+      "pmid",
+      "n",
+      "basis",
+      "primary result",
+      "comparator",
+      "caveat"
+    ]
+  },
+  {
+    "id": "R5.3",
+    "label": "TRIUMPH",
+    "fields": [
+      "pmid",
+      "n",
+      "basis",
+      "primary result",
+      "comparator",
+      "caveat"
+    ]
+  },
+  {
+    "id": "R5.4",
+    "label": "Ravulizumab Study 301",
+    "fields": [
+      "pmid",
+      "n",
+      "basis",
+      "primary result",
+      "comparator",
+      "caveat"
+    ]
+  },
+  {
+    "id": "A1.1",
+    "label": "Revatio",
+    "fields": [
+      "us",
+      "eu",
+      "indication",
+      "decision evidence",
+      "caveat"
+    ]
+  },
+  {
+    "id": "A1.2",
+    "label": "Adcirca",
+    "fields": [
+      "us",
+      "eu",
+      "indication",
+      "decision evidence",
+      "caveat"
+    ]
+  },
+  {
+    "id": "A1.3",
+    "label": "Adempas",
+    "fields": [
+      "us",
+      "eu",
+      "indication",
+      "decision evidence",
+      "caveat"
+    ]
+  },
+  {
+    "id": "A1.4",
+    "label": "Winrevair",
+    "fields": [
+      "us",
+      "eu",
+      "indication",
+      "decision evidence",
+      "caveat"
+    ]
+  },
+  {
+    "id": "A2.1",
+    "label": "Onpattro",
+    "fields": [
+      "us",
+      "eu",
+      "indication",
+      "decision evidence",
+      "caveat"
+    ]
+  },
+  {
+    "id": "A2.2",
+    "label": "Tegsedi",
+    "fields": [
+      "us",
+      "eu",
+      "indication",
+      "decision evidence",
+      "caveat"
+    ]
+  },
+  {
+    "id": "A2.3",
+    "label": "Wainua / wainzua",
+    "fields": [
+      "us",
+      "eu",
+      "indication",
+      "decision evidence",
+      "caveat"
+    ]
+  },
+  {
+    "id": "A2.4",
+    "label": "Attruby / beyonttra",
+    "fields": [
+      "us",
+      "eu",
+      "indication",
+      "decision evidence",
+      "caveat"
+    ]
+  },
+  {
+    "id": "A3.1",
+    "label": "Galafold",
+    "fields": [
+      "us",
+      "eu",
+      "indication",
+      "decision evidence",
+      "caveat"
+    ]
+  },
+  {
+    "id": "A3.2",
+    "label": "Cerdelga",
+    "fields": [
+      "us",
+      "eu",
+      "indication",
+      "decision evidence",
+      "caveat"
+    ]
+  },
+  {
+    "id": "A3.3",
+    "label": "Fabrazyme",
+    "fields": [
+      "us",
+      "eu",
+      "indication",
+      "decision evidence",
+      "caveat"
+    ]
+  },
+  {
+    "id": "A3.4",
+    "label": "Elelyso",
+    "fields": [
+      "us",
+      "eu",
+      "indication",
+      "decision evidence",
+      "caveat"
+    ]
+  },
+  {
+    "id": "A4.1",
+    "label": "Adakveo",
+    "fields": [
+      "us",
+      "eu",
+      "indication",
+      "decision evidence",
+      "caveat"
+    ]
+  },
+  {
+    "id": "A4.2",
+    "label": "Endari / xyndari",
+    "fields": [
+      "us",
+      "eu",
+      "indication",
+      "decision evidence",
+      "caveat"
+    ]
+  },
+  {
+    "id": "A4.3",
+    "label": "Zynquista",
+    "fields": [
+      "us",
+      "eu",
+      "indication",
+      "decision evidence",
+      "caveat"
+    ]
+  },
+  {
+    "id": "A4.4",
+    "label": "Reblozyl",
+    "fields": [
+      "us",
+      "eu",
+      "indication",
+      "decision evidence",
+      "caveat"
+    ]
+  },
+  {
+    "id": "A5.1",
+    "label": "Jakafi / jakavi",
+    "fields": [
+      "us",
+      "eu",
+      "indication",
+      "decision evidence",
+      "caveat"
+    ]
+  },
+  {
+    "id": "A5.2",
+    "label": "Promacta / revolade",
+    "fields": [
+      "us",
+      "eu",
+      "indication",
+      "decision evidence",
+      "caveat"
+    ]
+  },
+  {
+    "id": "A5.3",
+    "label": "Doptelet",
+    "fields": [
+      "us",
+      "eu",
+      "indication",
+      "decision evidence",
+      "caveat"
+    ]
+  },
+  {
+    "id": "A5.4",
+    "label": "Tavalisse / tavlesse",
+    "fields": [
+      "us",
+      "eu",
+      "indication",
+      "decision evidence",
+      "caveat"
+    ]
+  }
+]
