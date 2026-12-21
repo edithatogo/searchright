@@ -141,6 +141,22 @@
       "owner_track": "05"
     },
     {
+      "id": "dataset-collection",
+      "schema_id": "https://schemas.searchright.dev/dataset-collection.v1.schema.json",
+      "path": "contracts/json-schema/dataset-collection.v1.schema.json",
+      "sha256": "8abd6ff52570578f5788e584ffab4c01c2f5c126d8ea37ccba726ccc909b41d8",
+      "stability": "alpha",
+      "owner_track": "20"
+    },
+    {
+      "id": "dataset-collection-manifest",
+      "schema_id": "https://schemas.searchright.dev/dataset-collection-manifest.v1.schema.json",
+      "path": "contracts/json-schema/dataset-collection-manifest.v1.schema.json",
+      "sha256": "a672cd5153a3490567d746c83f1d234adabea0979e04d977bb2a577290c141d4",
+      "stability": "alpha",
+      "owner_track": "20"
+    },
+    {
       "id": "diagnostic",
       "schema_id": "https://schemas.searchright.dev/diagnostic.v1.schema.json",
       "path": "contracts/json-schema/diagnostic.v1.schema.json",

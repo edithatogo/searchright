@@ -1,0 +1,38 @@
+{
+  "grid": [
+    [
+      "Heart failure prevention|EMPA-REG OUTCOME (Zinman), CANVAS Program (Neal), DECLARE-TIMI 58 (Wiviott), VERTIS CV (Cannon)|Distinguish 3-point MACE from HF endpoints. Which are pooled trials?",
+      "Cystic fibrosis|TRAFFIC and TRANSPORT (Wainwright combined), EVOLVE (Taylor-Cousar), EXPAND (Rowe), SIMPLIFY (Mayer-Hamblett combined)|Distinguish enrolled participants, crossovers, multiple trials and reused participants.",
+      "Hypolipidaemics|Repatha, Praluent, Leqvio, Evkeeza|Distinguish HoFH from general hypercholesterolaemia."
+    ],
+    [
+      "Diabetic kidney disease|FIDELIO-DKD (Bakris), FIGARO-DKD (Pitt), FIDELITY (Agarwal pooled), FINE-ONE (finerenone type 1 diabetes)|Separate kidney and cardiovascular outcomes from surrogate endpoints. Check why pooled N and parent totals may differ.",
+      "Pulmonary fibrosis|ASCEND (King), CAPACITY 004 and 006 (Noble combined), INPULSIS 1 and 2 (Richeldi combined), INBUILD (Flaherty)|Distinguish IPF from other progressive fibrosing diseases, repeated trials and FVC measures.",
+      "Cardiometabolic|Jardiance, Farxiga (EU Forxiga), Kerendia, Ozempic|Do not backdate later indications to original approval."
+    ],
+    [
+      "Stroke prevention|CHANCE (Wang), POINT (Johnston), THALES (Johnston), INSPIRES (Gao)|Separate stroke-only from composite outcomes, duration and safety.",
+      "Hereditary angioedema|FAST-1 and FAST-2 (Cicardi combined), FAST-3 (Lumry), COMPACT (Longhurst), VANGUARD (Craig garadacimab)|Separate acute relief from prevention, participants vs attacks and crossover vs parallel.",
+      "Complement|Soliris, Ultomiris, Empaveli (EU Aspaveli), Fabhalta|Identify the first indication and avoid inferring coverage."
+    ],
+    [
+      "Reperfusion|DAWN (Nogueira), DEFUSE 3 (Albers), SELECT2 (Sarraj), ANGEL-ASPECT (Huo)|Separate ordinal shift, utility score and dichotomised functional outcomes.",
+      "Neuromuscular|REGAIN (eculizumab), ADAPT (efgartigimod), CHAMPION MG (ravulizumab), MycarinG (rozanolixizumab)|Separate antibody subgroups, responder definitions, continuous scores and between-trial limits.",
+      "Neuromuscular|Vyvgart IV, Rystiggo, Zilbrysq, Amvuttra|Check antibody or genotype restrictions and distinguish later expansions."
+    ],
+    [
+      "Obesity comparisons|STEP 3 (Wadden), STEP 4 (Rubino), SURMOUNT-3 (Wadden), SURMOUNT-4 (Aronne)|Identify run-in attrition, randomised withdrawal and which baseline the change uses.",
+      "Inherited bleeding|A-LONG (Mahlangu), B-LONG (Powell), XTEND-1 (von Drygalski), ATLAS-INH (Young)|Identify lead-in comparisons, inhibitor status and bleed rate units.",
+      "Rare bleeding|Hemlibra, Altuviio (EU Altuvoct), Hympavzi, Qfitlia|Keep indication, inhibitor and age boundaries explicit. Preserve missing decisions."
+    ]
+  ],
+  "prompts": [
+    "Use original main trial reports on public PubMed only. Return each report PMID, total randomised N or null if unavailable, comparator, quantitative primary result including endpoint, units, estimate and interval if reported.",
+    "Use original trial reports on public PubMed only. Return each main report PMID, enrolled or randomised N explicitly labelled, number in efficacy subset if different and reported, comparator and a quantitative primary result with endpoint and units.",
+    "Use only first-party US FDA original decisions or FDA approval announcements and European Medicines Agency EPAR or EC Union Register. Return both first US approval date and first EU marketing authorisation date YYYY-MM-DD, active substance and original disease for each product."
+  ],
+  "suffix": " Check the sources separately, then reconcile them. Give precise URLs and locators. State gaps, avoid guessing. Start with ONE short plain-text line per report or product showing the requested fields, then concise explanation and sources. Maximum 450 words. Public ordinary web search only. No library, literature tool, extension, prior answers, code, files, uploads, private data, other agents, outreach, payments, clinical advice or publication.",
+  "design": "Successive rounds in three new project threads. New independent public reports and regulatory decisions. Review only status until the direct reference is frozen. No prior reference answers transmitted. Close the control at a citeable extraction for the same tasks. Count incomplete rows and correct with primary sources. Record differences in evidence quality.",
+  "implementation": "Implement a local, reusable public evidence database and CLI from previous public runs. Integrity checks, relationship queries, overlap control, screening and medicine decisions, corrections and audit exports. Functional tests and clean replay. No source repository edits.",
+  "clock": "UTC. W Workbench setup, dispatch, monitoring, checking and corrections. D timed equivalent direct work. I independent implementation. S shared task design. E experiment-only reporting. Active proxy equals observed phase elapsed less measured synchronous tool waits counted once. Pairs of synchronous wall intervals and timed calls must not double count. Include common S and I once on each side. No sums of concurrent thread durations. Separate implementation from claimed savings. Bracket overlap using generation status at checkpoints. This is not a measure of human effort or server utilisation."
+}

@@ -1,0 +1,180 @@
+{
+  "phases": [
+    [
+      "07:07:01.976",
+      "W:check access",
+      2.922
+    ],
+    [
+      "07:07:16.651",
+      "S:choose new matched tasks and specify evidence requirements",
+      0.12
+    ],
+    [
+      "07:08:14.775",
+      "W:launch three briefs",
+      6.81
+    ],
+    [
+      "07:09:22.738",
+      "I:prepare release and baseline source integration",
+      5.886
+    ],
+    [
+      "07:12:28.748",
+      "W:check concurrent generation without opening results",
+      0.463
+    ],
+    [
+      "07:12:37.328",
+      "I:SQLite integration, filtering and case drill down",
+      3.262
+    ],
+    [
+      "07:14:13.576",
+      "W:record five-minute status",
+      0.423
+    ],
+    [
+      "07:14:20.608",
+      "I:implement evidence review queue and compatibility checks",
+      6.001
+    ],
+    [
+      "07:16:04.493",
+      "W:record status before starting independent comparator",
+      0.411
+    ],
+    [
+      "07:16:12.463",
+      "D:find and check trial reports",
+      38.378
+    ],
+    [
+      "07:19:15.511",
+      "W:check remaining briefs without reading answers",
+      0.414
+    ],
+    [
+      "07:19:27.462",
+      "D:rare disease adjudication and regulatory records",
+      47.175
+    ],
+    [
+      "07:21:59.128",
+      "W:collect, reconcile and verify Workbench outputs",
+      2.422
+    ],
+    [
+      "07:22:46.485",
+      "W:verify regulator exceptions and transcribe Atlas",
+      2.687
+    ],
+    [
+      "07:22:59.654",
+      "I:improve study lineage and exclusion accounting",
+      1.982
+    ],
+    [
+      "07:23:48.963",
+      "W:confirm source reuse and verify trial outputs",
+      4.114
+    ],
+    [
+      "07:24:33.651",
+      "W:verify trial exceptions",
+      4.168
+    ],
+    [
+      "07:24:45.162",
+      "I:apply cross-project links to the combined database",
+      0.267
+    ],
+    [
+      "07:25:10.722",
+      "W:read methods brief and cross-check main results",
+      0.269
+    ],
+    [
+      "07:25:21.714",
+      "W:record corrected evidence for finished projects",
+      0.029
+    ],
+    [
+      "07:25:36.898",
+      "I:produce traceable comparative exports and release checks",
+      1.772
+    ],
+    [
+      "07:26:13.283",
+      "W:check final outcome and extract methods data",
+      0.958
+    ],
+    [
+      "07:26:48.049",
+      "W:verify omitted or ambiguous endpoint data",
+      0
+    ],
+    [
+      "07:26:57.074",
+      "E:assemble measurement replay without charging either route",
+      0.025
+    ],
+    [
+      "07:27:33.515",
+      "W:verify final rows and thread completion",
+      0.404
+    ],
+    [
+      "07:27:52.277",
+      "W:close effect gaps and compare all 60 targets",
+      0.253
+    ],
+    [
+      "07:28:00.480",
+      "I:validate and ship combined evidence database",
+      2.004
+    ],
+    [
+      "07:28:11.763",
+      "W:completion and final native readback",
+      2.806
+    ],
+    [
+      "07:28:52.980",
+      "E:post-trial arithmetic, documentation and packaging",
+      0
+    ]
+  ],
+  "jobs": [
+    {
+      "title": "Research Methods Laboratory — Trial design — Reconcile outcome populations",
+      "url": "https://workbench.invalid/science/workbench/projects/00000000-0000-4000-8000-000000000003/threads/00000000-0000-4000-8000-000000000056",
+      "sent": "07:09:15.244",
+      "live": "07:09:15.568",
+      "last": "07:27:37.214",
+      "done": "07:28:17.914"
+    },
+    {
+      "title": "RareBurden Commons — Trial design — Resolve comparator and cohort reuse",
+      "url": "https://workbench.invalid/science/workbench/projects/00000000-0000-4000-8000-000000000005/threads/00000000-0000-4000-8000-000000000057",
+      "sent": "07:09:15.189",
+      "live": "07:09:15.518",
+      "last": "07:22:32.656",
+      "done": "07:23:58.494"
+    },
+    {
+      "title": "Global Medicines Atlas — Decision history — Reconcile first authorisations",
+      "url": "https://workbench.invalid/science/workbench/projects/00000000-0000-4000-8000-000000000001/threads/00000000-0000-4000-8000-000000000058",
+      "sent": "07:09:15.158",
+      "live": "07:09:15.514",
+      "last": "07:14:16.821",
+      "done": "07:16:07.688"
+    }
+  ],
+  "previous": {
+    "direct": 258.719,
+    "assisted": 534.75,
+    "setupAndCoordination": 366.686
+  }
+}

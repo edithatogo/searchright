@@ -1,0 +1,39 @@
+✔ shuffled submission, absent values and unavailable reference (7.136541ms)
+✔ known overlaps stay within fold, check leakage of labels and URLs (209.593625ms)
+✔ null, omission, type mismatch, duplicates and unknowns (153.855166ms)
+✔ all ratings and references can be traced to exact input rows (166.878583ms)
+✔ seeded errors are isolated, sources stay unchanged (267.521209ms)
+✔ portable command entry points (1451.395375ms)
+✔ argument errors produce no JSON output (627.630792ms)
+✔ never add a pooled denominator twice (12.479583ms)
+✔ rows, missing vs zero, escapes and Unicode survive input (0.930959ms)
+✔ invalid syntax and missing headers stop the import (0.15925ms)
+✔ spreadsheet exports escape formula prefixes but retain negative numbers (0.078167ms)
+✔ independent of row order, flags changed evidence, retains missingness (125.90775ms)
+✔ topic navigation retains attribution and does not multiply shared populations (117.383292ms)
+✔ export validates data, fails closed on modification and refuses overwrite (357.487667ms)
+✔ unlinked records cannot increase completion beyond 100% (0.937584ms)
+✔ reproduce public example preserving distinct denominators (31.344916ms)
+✔ calendar arithmetic preserves sign, unknown and leap days (2.018583ms)
+✔ historical products include cross-market names and dated caveats (7.266667ms)
+✔ multiple reports from one cohort remain separate (33.165459ms)
+✔ paired outcome definitions do not create a new trial (14.765416ms)
+✔ prior releases are preserved by hash and row count (7.886875ms)
+✔ reject changed content, count, schema or duplicate paths (45.965875ms)
+✔ raw records have a durable row locator and every citation is attached (10.07525ms)
+✔ a failed downstream check leaves nothing at destination (14.971791ms)
+✔ citations reject credentials and nonweb protocols (0.138375ms)
+✔ trial measure, enrolled population and independence checks (9.003417ms)
+✔ missing values stay missing and zero cases are valid (0.645875ms)
+✔ strict publication alignment and real dates (2.671709ms)
+✔ rates reproduce exact rational rounding and retain unknowns (0.547541ms)
+✔ limits include every observed fraction, including endpoints (4.117458ms)
+✔ approximate counts cannot silently gain precise limits (0.446916ms)
+ℹ tests 31
+ℹ suites 0
+ℹ pass 31
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2355.6545

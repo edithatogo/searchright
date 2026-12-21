@@ -1,0 +1,234 @@
+{
+  "topic": "pompe",
+  "question": "Do screening definitions distinguish later-onset disease? Compare comparator and follow-up before interpreting lung function.",
+  "links": [
+    {
+      "report": "pairs:9",
+      "product": "products:4",
+      "substance": "alglucosidase alfa"
+    },
+    {
+      "report": "pairs:10",
+      "product": "products:5",
+      "substance": "avalglucosidase alfa"
+    }
+  ],
+  "overlap": [],
+  "scope": "Curated topical links for reading only. No inference of common participants, treatment eligibility, approval evidence, reimbursement or effects across populations.",
+  "sources": [
+    {
+      "id": "pairs:9",
+      "project": "methods",
+      "name": "LOTS alglucosidase late Pompe",
+      "data": {
+        "id": "pairs:9",
+        "pmid": "20393176",
+        "label": "LOTS alglucosidase late Pompe",
+        "collection": "pair-5",
+        "participants": 90,
+        "basis": "randomised",
+        "scope": "primary",
+        "outcome": null,
+        "measure": null,
+        "unit": "text",
+        "active": null,
+        "control": null,
+        "estimate": null,
+        "low": null,
+        "high": null,
+        "note": "FVC difference +3.4 points at 78 weeks vs placebo | Different comparator and follow-up"
+      },
+      "sources": [
+        {
+          "role": "source",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/20393176/"
+        }
+      ]
+    },
+    {
+      "id": "products:4",
+      "project": "atlas",
+      "name": "myozyme / alglucosidase alfa",
+      "data": {
+        "id": "products:4",
+        "us": "myozyme",
+        "eu": "myozyme",
+        "substance": "alglucosidase alfa",
+        "us_day": "2006-04-28",
+        "eu_day": "2006-03-29",
+        "conversion": null,
+        "population": "Pompe",
+        "original_status": null,
+        "later_event": null,
+        "date_note": "EC decision (2006) 1356 and EPAR overview 29 March. EPAR field says 28 March.",
+        "reimbursement": "unknown",
+        "eu_minus_us_days": -30,
+        "to_conversion_days": null,
+        "earlier": "EU"
+      },
+      "sources": [
+        {
+          "role": "EMA",
+          "url": "https://www.ema.europa.eu/en/medicines/human/EPAR/myozyme"
+        },
+        {
+          "role": "FDA",
+          "url": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=125141"
+        },
+        {
+          "role": "verification",
+          "url": "https://ec.europa.eu/health/documents/community-register/html/h333.htm"
+        }
+      ]
+    },
+    {
+      "id": "pairs:10",
+      "project": "methods",
+      "name": "COMET avalglucosidase",
+      "data": {
+        "id": "pairs:10",
+        "pmid": "34800399",
+        "label": "COMET avalglucosidase",
+        "collection": "pair-5",
+        "participants": 100,
+        "basis": "randomised",
+        "scope": "primary",
+        "outcome": null,
+        "measure": null,
+        "unit": "text",
+        "active": null,
+        "control": null,
+        "estimate": null,
+        "low": null,
+        "high": null,
+        "note": "FVC difference +2.43 points at 49 weeks vs alglucosidase | Different comparator and follow-up"
+      },
+      "sources": [
+        {
+          "role": "source",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/34800399/"
+        }
+      ]
+    },
+    {
+      "id": "products:5",
+      "project": "atlas",
+      "name": "nexviazyme / avalglucosidase alfa",
+      "data": {
+        "id": "products:5",
+        "us": "nexviazyme",
+        "eu": "nexviadyme",
+        "substance": "avalglucosidase alfa",
+        "us_day": "2021-08-06",
+        "eu_day": "2022-06-24",
+        "conversion": null,
+        "population": "Pompe",
+        "original_status": null,
+        "later_event": null,
+        "date_note": null,
+        "reimbursement": "unknown",
+        "eu_minus_us_days": 322,
+        "to_conversion_days": null,
+        "earlier": "US"
+      },
+      "sources": [
+        {
+          "role": "EMA",
+          "url": "https://www.ema.europa.eu/en/medicines/human/EPAR/nexviadyme"
+        },
+        {
+          "role": "FDA",
+          "url": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=761194"
+        }
+      ]
+    },
+    {
+      "id": "cohorts:4",
+      "project": "rare",
+      "name": "Pompe / Illinois",
+      "data": {
+        "id": "cohorts:4",
+        "condition": "Pompe",
+        "site": "Illinois",
+        "scope": "report",
+        "unit": "newborns screened",
+        "outcome": "identified",
+        "denominator": 219973,
+        "positive": null,
+        "cases": 10,
+        "scale": 100000,
+        "rate": 4.55,
+        "precision": "rounded",
+        "wilson_low": 2.4694057052804466,
+        "wilson_high": 8.368761922995647,
+        "caveat": "219973 in abstract Methods. No verified primary split by onset. Do not infer any other denominator from rounded rates."
+      },
+      "sources": [
+        {
+          "role": "source",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/28728811/"
+        }
+      ]
+    },
+    {
+      "id": "cohorts:5",
+      "project": "rare",
+      "name": "Pompe / Missouri",
+      "data": {
+        "id": "cohorts:5",
+        "condition": "Pompe",
+        "site": "Missouri",
+        "scope": "report",
+        "unit": "newborns screened",
+        "outcome": "identified",
+        "denominator": 467000,
+        "positive": null,
+        "cases": 46,
+        "scale": 100000,
+        "rate": 9.85,
+        "precision": "approximate",
+        "wilson_low": null,
+        "wilson_high": null,
+        "caveat": "Missouri approximate denominator. 10 infantile and 36 later onset. Exclude unknown genotypes"
+      },
+      "sources": [
+        {
+          "role": "additional_source",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7422965/"
+        },
+        {
+          "role": "source",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/33073009/"
+        }
+      ]
+    },
+    {
+      "id": "cohorts:6",
+      "project": "rare",
+      "name": "Pompe / California",
+      "data": {
+        "id": "cohorts:6",
+        "condition": "Pompe",
+        "site": "California",
+        "scope": "report",
+        "unit": "newborns screened",
+        "outcome": "classified including suspected late onset",
+        "denominator": 453152,
+        "positive": null,
+        "cases": 18,
+        "scale": 100000,
+        "rate": 3.97,
+        "precision": "rounded",
+        "wilson_low": 2.5127163621528816,
+        "wilson_high": 6.279283028704492,
+        "caveat": "California classified. 2 classic infantile and 16 suspected late. Count is not 18 definitively symptomatic"
+      },
+      "sources": [
+        {
+          "role": "source",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/33073007/"
+        }
+      ]
+    }
+  ]
+}

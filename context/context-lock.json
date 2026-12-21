@@ -88,8 +88,8 @@
     },
     {
       "path": "contracts/compatibility/schema-surface-0.1.0-alpha.1.json",
-      "sha256": "ce89e254edbacc54622cdd860daf48c7b622fee5c20a6bfcd2b001ee97560968",
-      "size": 26696
+      "sha256": "c88ae9bce198e50ed8f57c1f97f0ca74332b9ee1b03b7b5c4c70ed6392438e2e",
+      "size": 27415
     },
     {
       "path": "contracts/migrations/registry.json",
@@ -98,8 +98,8 @@
     },
     {
       "path": "contracts/schema-catalog.json",
-      "sha256": "705ef4733e5f87ccbd3219cbbe8f0c5dcde43cdce2fa062bc2ac657cdd605da0",
-      "size": 30426
+      "sha256": "bec3bd3fe23f109f224bdb7ea9534a12148ddb2b2e09622e4d88150ab7fedc16",
+      "size": 31296
     },
     {
       "path": "docs/safety/safety-case.md",
@@ -123,7 +123,7 @@
     },
     {
       "path": "integration/ecosystem-lock.json",
-      "sha256": "655aee4b0d78dac594f983d96236c2b0e5e6a9fe28de60c0f7757f05ac2ea542",
+      "sha256": "2dff67d4ae64cb32844773cd754432bc749bc501eefa44f4ec98955a24eab20d",
       "size": 2785
     },
     {
