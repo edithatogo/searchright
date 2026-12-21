@@ -50,6 +50,11 @@ def stack(position: int = 1) -> dict:
             "base": {"ref": "main", "sha": "b" * 40}}
 
 
+def repository_settings() -> dict:
+    return {"full_name": REPOSITORY, "id": REPOSITORY_ID,
+            "allow_rebase_merge": True, "allow_squash_merge": True}
+
+
 def mutation_result(pr: dict) -> dict:
     return {"data": {"enablePullRequestAutoMerge": {"pullRequest": {
         "id": pr["node_id"], "number": pr["number"], "headRefOid": pr["head"]["sha"],
@@ -57,13 +62,18 @@ def mutation_result(pr: dict) -> dict:
 
 
 class PullRequestAutoMergeTests(unittest.TestCase):
-    def run_program(self, payload: dict, responses: list, environment: dict | None = None) -> str:
+    def run_program(self, payload: dict, responses: list, environment: dict | None = None,
+                    repository_response=None) -> str:
         self.calls = []
         remaining = iter(responses)
 
         def fake_run(arguments, **kwargs):
             self.calls.append((arguments, kwargs))
-            response = next(remaining)
+            if arguments == ["gh", "api", "--hostname", "github.com",
+                             "repos/edithatogo/searchright", "--method", "GET"]:
+                response = repository_settings() if repository_response is None else repository_response
+            else:
+                response = next(remaining)
             if isinstance(response, Exception):
                 raise response
             output = response if isinstance(response, str) else json.dumps(response)
@@ -87,11 +97,16 @@ class PullRequestAutoMergeTests(unittest.TestCase):
             return output.getvalue()
 
     def assert_read_only(self) -> None:
-        self.assertEqual(len(self.calls), 1)
+        self.assertIn(len(self.calls), (1, 2))
         self.assertEqual(self.calls[0][0], [
             "gh", "api", "--hostname", "github.com",
             "repos/edithatogo/searchright/pulls/872", "--method", "GET",
         ])
+        if len(self.calls) == 2:
+            self.assertEqual(self.calls[1][0], [
+                "gh", "api", "--hostname", "github.com",
+                "repos/edithatogo/searchright", "--method", "GET",
+            ])
 
     def test_standalone_pr_retains_cli_auto_rebase_with_head_lease(self) -> None:
         for present in (False, True):
@@ -101,7 +116,7 @@ class PullRequestAutoMergeTests(unittest.TestCase):
                 if present:
                     current["stack"] = None
                 self.run_program(payload, [current, {}])
-                self.assertEqual(self.calls[1][0], [
+                self.assertEqual(self.calls[-1][0], [
                     "gh", "pr", "merge", "--auto", "--rebase", "--match-head-commit", HEAD,
                     "https://github.com/edithatogo/searchright/pull/872",
                 ])
@@ -112,7 +127,7 @@ class PullRequestAutoMergeTests(unittest.TestCase):
         current = copy.deepcopy(payload["pull_request"])
         current["stack"] = stack()
         output = self.run_program(payload, [current, mutation_result(current)])
-        arguments, options = self.calls[1]
+        arguments, options = self.calls[-1]
         self.assertEqual(arguments, ["gh", "api", "--hostname", "github.com", "graphql", "--input", "-"])
         request = json.loads(options["input"])
         self.assertIn("enablePullRequestAutoMerge", request["query"])
@@ -120,7 +135,7 @@ class PullRequestAutoMergeTests(unittest.TestCase):
             "pullRequestId": NODE_ID, "expectedHeadOid": HEAD,
             "mergeMethod": "REBASE", "includeStack": True,
         })
-        self.assertEqual(len(self.calls), 2)
+        self.assertEqual(len(self.calls), 3)
         self.assertIn("Enabled stack rebase auto-merge", output)
 
     def test_upper_stack_member_preserves_selected_pr_and_head(self) -> None:
@@ -131,7 +146,7 @@ class PullRequestAutoMergeTests(unittest.TestCase):
         current = copy.deepcopy(payload["pull_request"])
         current["stack"] = stack(2)
         self.run_program(payload, [current, mutation_result(current)])
-        request = json.loads(self.calls[1][1]["input"])
+        request = json.loads(self.calls[-1][1]["input"])
         self.assertEqual(request["variables"]["input"]["pullRequestId"], "PR_other_member")
         self.assertEqual(request["variables"]["input"]["expectedHeadOid"], HEAD)
         self.assertIs(request["variables"]["input"]["includeStack"], True)
@@ -141,7 +156,7 @@ class PullRequestAutoMergeTests(unittest.TestCase):
         current = copy.deepcopy(payload["pull_request"])
         payload["pull_request"]["stack"] = stack()
         self.run_program(payload, [current, {}])
-        self.assertEqual(self.calls[1][0][:3], ["gh", "pr", "merge"])
+        self.assertEqual(self.calls[-1][0][:3], ["gh", "pr", "merge"])
 
     def test_event_must_be_an_open_ready_same_repository_pr_before_api_read(self) -> None:
         changes = [
@@ -214,7 +229,7 @@ class PullRequestAutoMergeTests(unittest.TestCase):
         current = copy.deepcopy(payload["pull_request"])
         current["base"]["sha"] = "c" * 40
         self.run_program(payload, [current, {}])
-        self.assertIn("--match-head-commit", self.calls[1][0])
+        self.assertIn("--match-head-commit", self.calls[-1][0])
 
     def test_malformed_stack_metadata_fails_without_ordinary_merge_fallback(self) -> None:
         for value in [[], {}, False, "stack", {**stack(), "id": True},
@@ -244,7 +259,7 @@ class PullRequestAutoMergeTests(unittest.TestCase):
         payload = event()
         with self.assertRaises(subprocess.CalledProcessError):
             self.run_program(payload, [payload["pull_request"], subprocess.CalledProcessError(1, ["gh", "pr", "merge"])])
-        self.assertEqual(len(self.calls), 2)
+        self.assertEqual(len(self.calls), 3)
 
     def test_stack_api_failure_propagates_without_fallback_or_retry(self) -> None:
         for failure in [subprocess.CalledProcessError(1, ["gh", "api", "graphql"]),
@@ -254,7 +269,7 @@ class PullRequestAutoMergeTests(unittest.TestCase):
             current["stack"] = stack()
             with self.subTest(failure=failure), self.assertRaises(type(failure)):
                 self.run_program(payload, [current, failure])
-            self.assertEqual(len(self.calls), 2)
+            self.assertEqual(len(self.calls), 3)
 
     def test_graphql_errors_and_incomplete_or_mismatched_acknowledgements_fail(self) -> None:
         responses = [
@@ -272,7 +287,52 @@ class PullRequestAutoMergeTests(unittest.TestCase):
             current["stack"] = stack()
             with self.subTest(response=response), self.assertRaises(ValueError):
                 self.run_program(payload, [current, response])
-            self.assertEqual(len(self.calls), 2)
+            self.assertEqual(len(self.calls), 3)
+
+    def test_squash_only_repository_selects_permitted_method_for_both_pr_types(self) -> None:
+        settings = {**repository_settings(), "allow_rebase_merge": False}
+        for stacked in (False, True):
+            with self.subTest(stacked=stacked):
+                payload = event()
+                current = copy.deepcopy(payload["pull_request"])
+                if stacked:
+                    current["stack"] = stack()
+                acknowledgement = mutation_result(current) if stacked else {}
+                self.run_program(payload, [current, acknowledgement], repository_response=settings)
+                arguments, options = self.calls[-1]
+                self.assertEqual(len(self.calls), 3)
+                if stacked:
+                    request = json.loads(options["input"])["variables"]["input"]
+                    self.assertEqual(request["mergeMethod"], "SQUASH")
+                    self.assertEqual(request["expectedHeadOid"], HEAD)
+                    self.assertTrue(request["includeStack"])
+                else:
+                    self.assertIn("--squash", arguments)
+                    self.assertNotIn("--rebase", arguments)
+                    self.assertIn("--match-head-commit", arguments)
+
+    def test_invalid_or_unpermitted_repository_merge_policy_cannot_write(self) -> None:
+        settings = repository_settings()
+        responses = [
+            {**settings, "full_name": "other/repo"},
+            {**settings, "id": 999},
+            {**settings, "allow_rebase_merge": False, "allow_squash_merge": False,
+             "allow_merge_commit": True},
+            {**settings, "allow_rebase_merge": 1},
+            {**settings, "allow_squash_merge": "true"},
+            {key: value for key, value in settings.items() if key != "allow_rebase_merge"},
+            "not-json", [], {"errors": [{"message": "Permission denied"}]},
+            subprocess.CalledProcessError(1, ["gh", "api"]),
+            subprocess.TimeoutExpired(["gh", "api"], 60),
+        ]
+        for response in responses:
+            payload = event()
+            current = copy.deepcopy(payload["pull_request"])
+            with self.subTest(response=response), self.assertRaises(
+                (subprocess.CalledProcessError, subprocess.TimeoutExpired, ValueError)
+            ):
+                self.run_program(payload, [current], repository_response=response)
+            self.assert_read_only()
 
     def test_privileged_workflow_gates_and_checkout_boundary_are_retained(self) -> None:
         self.assertEqual(JOB["needs"], "scope")

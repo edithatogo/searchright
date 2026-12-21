@@ -39,7 +39,7 @@ jobs:
       contents: write
       pull-requests: write
     steps:
-      - name: Enable rebase auto-merge
+      - name: Enable permitted auto-merge
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -107,10 +107,25 @@ jobs:
                   pr_identity(current, repository, repository_id) == expected,
                   "PR identity, head or target changed after the triggering event",
               )
+              settings = gh_json([f"repos/{repository}", "--method", "GET"])
+              require(
+                  settings.get("full_name") == repository and settings.get("id") == repository_id,
+                  "Repository settings identity mismatch",
+              )
+              require(
+                  type(settings.get("allow_rebase_merge")) is bool
+                  and type(settings.get("allow_squash_merge")) is bool,
+                  "Repository merge-method settings must be explicit booleans",
+              )
+              merge_method = (
+                  "REBASE" if settings["allow_rebase_merge"]
+                  else "SQUASH" if settings["allow_squash_merge"] else None
+              )
+              require(merge_method is not None, "Repository permits no linear auto-merge method")
               stack = current.get("stack")
               if stack is None:
                   subprocess.run(
-                      ["gh", "pr", "merge", "--auto", "--rebase", "--match-head-commit", head,
+                      ["gh", "pr", "merge", "--auto", f"--{merge_method.lower()}", "--match-head-commit", head,
                        f"https://github.com/{repository}/pull/{number}"],
                       check=True, timeout=60,
                   )
@@ -135,7 +150,7 @@ jobs:
                   "variables": {"input": {
                       "pullRequestId": node_id,
                       "expectedHeadOid": head,
-                      "mergeMethod": "REBASE",
+                      "mergeMethod": merge_method,
                       "includeStack": True,
                   }},
               })
@@ -150,7 +165,7 @@ jobs:
                   == (node_id, number, head),
                   "Auto-merge response did not identify the requested PR and head",
               )
-              print(f"Enabled stack rebase auto-merge for {repository}#{number} at {head}")
+              print(f"Enabled stack {merge_method.lower()} auto-merge for {repository}#{number} at {head}")
 
           if __name__ == "__main__":
               main()

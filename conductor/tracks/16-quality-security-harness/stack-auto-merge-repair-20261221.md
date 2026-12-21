@@ -24,7 +24,8 @@ repair, not a change to the repository's merge authority or admission policy.
 2. Read current PR metadata and validate its repository, identity, ready/open
    state, base branch and head against the triggering event before a write.
 3. Use the documented stack auto-merge mutation only when the live response
-   identifies a stack. Bind it to the triggering head and retain rebase mode.
+   identifies a stack. Bind it to the triggering head and select a linear merge
+   method that the live repository settings permit.
    GitHub applies this request to the selected member and eligible members below
    it; its required checks and stack eligibility rules remain authoritative.
 4. Preserve ordinary-PR CLI behavior with an expected-head lease. Propagate API,
@@ -63,3 +64,36 @@ confirmation remain required for admission.
 No real merge or auto-merge API is called by the local regression suite. This
 record does not claim that stack linearity, required checks or merge conflicts
 have been repaired, or that GitHub has accepted a live auto-merge request.
+
+## Repository merge-method compatibility
+
+The receiving review on 2026-12-21 found a second compatibility issue: the live
+SearchRight repository allows squash merges, while rebase and merge-commit
+methods are disabled. A request fixed to `REBASE` would therefore still fail.
+These repository settings are retained.
+
+Before either ordinary or stack auto-merge, the adapter now reads the existing
+repository resource and checks its exact repository name and ID. The two linear
+method settings must be explicit booleans. It retains rebase preference when
+permitted, otherwise selects squash when permitted, and fails before any write
+when neither method is allowed or the metadata is unavailable or malformed.
+The ordinary CLI option and stack mutation use the same selected method and
+retain their expected-head lease. The server's current method settings, required
+checks and stack eligibility controls remain authoritative if settings change
+between the read and the request.
+
+The expanded suite has 17 focused tests. It covers the observed squash-only
+configuration for ordinary and stacked PRs and rejects repository identity
+changes, missing or non-boolean settings, no permitted linear method, malformed
+responses, API errors and timeouts. Existing ready/same-repository admission,
+environment, permissions, checkout boundary, stack membership, expected-head
+and acknowledgement checks are retained. The earlier 15-test and static results
+above belong to their recorded candidate; receiving-tree verification is
+recorded separately.
+
+On top of published candidate `2f6eddc9031c17f489d93c040162e9799704f03d`,
+all 17 expanded focused tests passed. Complete Python discovery reported 402
+tests, with 401 passed and the same existing skip. Workflow hardening also
+passed for 21 workflows and 38 jobs. These method-selection checks precede
+reception of the other CI repairs and do not replace full receiving-tree
+verification.
