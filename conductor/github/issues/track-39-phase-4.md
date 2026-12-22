@@ -6,10 +6,9 @@ Conductor plan: `conductor/tracks/39-smt-query-equivalence-calculus/plan.md`
 
 ## Task subissues
 
-- [x] T01: Reconcile source paths, requirements, interface effects and claim boundaries. (`track-39-phase-4-task-01`)
-- [x] T02: Record unresolved blockers in `evidence.json` and the roadmap coverage ledger. (`track-39-phase-4-task-02`)
-- [ ] T03: Run compiler-backed Conductor review and append review fixes after Cargo gates execute. (`track-39-phase-4-task-03`)
-- [ ] T04: Close the track only when all applicable live, downstream, human and external gates are evidenced. (`track-39-phase-4-task-04`)
+- [ ] T01: Follow the installed Conductor review skill, recording findings and verification limits. (`track-39-phase-4-task-01`)
+- [ ] T02: Apply findings and pass exact-head compiler, security and applicable live/consumer acceptance checks. (`track-39-phase-4-task-02`)
+- [ ] T03: Archive only after every applicable assertion, provenance and external gate is evidenced; otherwise retain active status. (`track-39-phase-4-task-03`)
 
 ## Evidence rule
 

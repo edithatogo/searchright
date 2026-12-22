@@ -7,7 +7,11 @@ Canonical task state: **open evidence or implementation task**.
 
 ## Canonical task
 
-- [ ] Define StudyEffectTransportRecord, RiskOfBiasDomainScore, PicoTransportWeight, and LivingVoiDeltaBundle contracts in crates/searchright-contracts/src/living.rs.
+- [ ] **44.1 — Consumer-neutral versioned CSL+sidecar+rights+identity manifest**
+  - Prerequisite: 40/42; reference resolution and access invariants.
+  - Acceptance command: `cargo test --locked -p searchright-interchange`.
+  - Verification: pending exact-head acceptance and any applicable live, consumer or external evidence.
+  - Preserve tested input/output revisions, outcomes and blockers; source presence does not establish live or external evidence.
 
 ## Completion and evidence contract
 

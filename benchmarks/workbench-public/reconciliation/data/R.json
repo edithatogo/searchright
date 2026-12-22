@@ -1,0 +1,107 @@
+{
+  "sources": [
+    [
+      "trial",
+      "37291210",
+      "LAVENDER",
+      "2023-12-31",
+      "Abstract, coprimary and key secondary outcomes"
+    ],
+    [
+      "extension",
+      "38917793",
+      "LAVENDER",
+      "2024-12-31",
+      "Findings, RSBQ change from original baseline"
+    ]
+  ],
+  "slots": [
+    {
+      "id": "R1",
+      "decision": "Both measures favour treatment on different scales. Compare standardised magnitudes. Caregiver change was −4.9 versus −1.7 and clinician ratings were 3.5 versus 3.8. The same 187 randomised people underpin both scales.",
+      "facts": [
+        [
+          "rsbq",
+          "trial",
+          "randomised",
+          "RSBQ",
+          "12w",
+          "d",
+          "change",
+          0.37,
+          null
+        ],
+        [
+          "cgi",
+          "trial",
+          "randomised",
+          "CGI-I",
+          "12w",
+          "d",
+          "rating",
+          0.47,
+          null
+        ]
+      ]
+    },
+    {
+      "id": "R2",
+      "decision": "A one-point relative advantage (P=0.0064) reflects less decline, not a positive within-arm gain.",
+      "facts": [
+        [
+          "treated",
+          "trial",
+          "trofinetide",
+          "social composite",
+          "12w",
+          "points",
+          "adjusted change",
+          -0.1,
+          null
+        ],
+        [
+          "placebo",
+          "trial",
+          "placebo",
+          "social composite",
+          "12w",
+          "points",
+          "adjusted change",
+          -1.1,
+          null
+        ]
+      ]
+    },
+    {
+      "id": "R3",
+      "decision": "LILAC enrolled 154. Everyone received active treatment and participation was selected. Do not use enrolment for observed week-40 counts or interpret convergence as a sustained placebo-controlled effect.",
+      "facts": [
+        [
+          "continued",
+          "extension",
+          "prior active",
+          "RSBQ",
+          "OLE40w",
+          "points",
+          "from trial baseline",
+          -7.3,
+          null
+        ],
+        [
+          "switched",
+          "extension",
+          "prior placebo",
+          "RSBQ",
+          "OLE40w",
+          "points",
+          "from trial baseline",
+          -7,
+          null
+        ]
+      ]
+    }
+  ],
+  "project": "R",
+  "cutoff": "2025-12-31",
+  "dateBasis": "31 December for year-only publication bounds. Otherwise the record or event date in the locator."
+}

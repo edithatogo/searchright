@@ -1,0 +1,59 @@
+{
+  "project": "R",
+  "sources": [
+    {
+      "id": "R5",
+      "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2020/213969s000lbl.pdf",
+      "locator": "FDA 2020 label, survival table"
+    },
+    {
+      "id": "R6",
+      "url": "https://www.ema.europa.eu/en/documents/overview/zokinvy-epar-medicine-overview_en.pdf",
+      "locator": "EMA 2022 medicine overview, benefits and uncertainty"
+    },
+    {
+      "id": "R7",
+      "url": "https://jamanetwork.com/journals/jama/fullarticle/2679278",
+      "locator": "Gordon 2018, figure for trial 2"
+    }
+  ],
+  "leads": [
+    {
+      "id": "R1",
+      "status": "added",
+      "proposal": "FDA hazard estimates differ between short and extended follow-up.",
+      "decision": "FDA reported 0.30 through three years and 0.40 through eleven. Check proportional hazards and matching over time. The 2018 and FDA analyses used different eligibility sets. An automatic preference for 0.40 is unwarranted.",
+      "refs": [
+        "R2",
+        "R3",
+        "R5"
+      ],
+      "correction": true
+    },
+    {
+      "id": "R2",
+      "status": "added",
+      "proposal": "EMA and FDA estimates differ even at similar nominal horizons.",
+      "decision": "EMA describes about 4.3 additional years versus FDA’s 2.5. Reconcile data cut, co-treatment and censoring at a common horizon. Exact identity of matched controls and the reason for the difference remain unresolved.",
+      "refs": [
+        "R3",
+        "R5",
+        "R6"
+      ],
+      "correction": true
+    },
+    {
+      "id": "R3",
+      "status": "added",
+      "proposal": "The separate second-trial analysis is less conclusive than the combined one.",
+      "decision": "Trial 2 alone gave P=0.18. Keep nested analyses linked. Model co-treatment as time varying. Do not assume identical participants across every comparison or a known switch rate.",
+      "refs": [
+        "R2",
+        "R4",
+        "R6",
+        "R7"
+      ],
+      "correction": true
+    }
+  ]
+}

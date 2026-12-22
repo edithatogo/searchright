@@ -1,0 +1,51 @@
+{
+  "label": "CL301 pain interference, week 64 minus week 40 (R4)",
+  "rows": [
+    {
+      "id": "pain40",
+      "source": "R4",
+      "cohorts": [
+        "CL301"
+      ],
+      "population": "CL301 PROMIS subset",
+      "comparison": "continued conventional therapy",
+      "endpoint": "pain interference change",
+      "time": "40 weeks",
+      "analysis": "modelled arm difference",
+      "metric": "difference",
+      "direction": "lower favours treatment",
+      "value": -5.02,
+      "interval": [
+        -9.29,
+        -0.75
+      ]
+    },
+    {
+      "id": "pain64",
+      "source": "R4",
+      "cohorts": [
+        "CL301"
+      ],
+      "population": "CL301 PROMIS subset",
+      "comparison": "continued conventional therapy",
+      "endpoint": "pain interference change",
+      "time": "64 weeks",
+      "analysis": "modelled arm difference",
+      "metric": "difference",
+      "direction": "lower favours treatment",
+      "value": -2.26,
+      "interval": [
+        -6.61,
+        2.09
+      ]
+    }
+  ],
+  "pair": [
+    "pain40",
+    "pain64"
+  ],
+  "correlation": [
+    -1,
+    1
+  ]
+}
