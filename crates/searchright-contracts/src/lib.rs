@@ -44,10 +44,10 @@ pub use evidence_search_contracts::{
     SourceReceipt, StrategyWarning, TranslationFidelity, Validate,
 };
 pub use evidence_search_contracts::{
-    TLS_TRANSCRIPT_COMMITMENT_VERSION, TlsTranscriptCommitment, compute_response_merkle_root,
     DATASET_COLLECTION_MANIFEST_SCHEMA_VERSION, DATASET_COLLECTION_SCHEMA_VERSION,
     DatasetCollection, DatasetCollectionManifest, DatasetCollectionRequest,
-    DatasetCollectionSource, DatasetCollectionStatus,
+    DatasetCollectionSource, DatasetCollectionStatus, TLS_TRANSCRIPT_COMMITMENT_VERSION,
+    TlsTranscriptCommitment, compute_response_merkle_root,
 };
 pub(crate) use evidence_search_contracts::{require_schema_version, require_text};
 
