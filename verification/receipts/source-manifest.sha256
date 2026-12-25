@@ -1995,7 +1995,7 @@ ba8d10541b25dbf09e2b6b1a6d49b9bcb811bfd7baebac6844fa594581309160  ./crates/searc
 4b4033cafd56e0525417a33fed9a97c4955d5f9b68c429b1153d65394a49d99b  ./crates/searchright-cli/assets/completions/searchright.powershell
 5ee9f2b8180e5491362fe946057e5dbadc11105362458e769b9f9a92fc2a658d  ./crates/searchright-cli/assets/completions/searchright.zsh
 72c44b0954e0cc7056e130625ece0df8b1ae1daf4f941ff377eb78b9953cc0cb  ./crates/searchright-cli/src/main.rs
-08ed78bbcfe17b45ad04d85ac59b9b505cd20defe0136c451d08d030c4f23c32  ./crates/searchright-cli/tests/cli_e2e.rs
+6f16bb08b6140e6f177263bd3d84f443c97c29e600ffd4db5336e987688c6b6e  ./crates/searchright-cli/tests/cli_e2e.rs
 e848f987e2e97a1669c537f1433c64d2d04c8e3b9809dbb9a69cee59cc8d6ad9  ./crates/searchright-cli/tests/dataset_collection_cli.rs
 6cbac7dc7b31fa7e069567c5be0fd4fb5e966536785fd18f8c3b11348983204b  ./crates/searchright-cli/tests/snapshots/help.txt
 ce23fcb1de921c16a75e7c7dae232d41435e847a81a416cf317b3358f1ab86cb  ./crates/searchright-cli/tests/snapshots/init.json
