@@ -18,13 +18,13 @@
     },
     {
       "path": "benchmarks/methodology/manifest.json",
-      "sha256": "d40f268e40e390e30e3133c7582c33045e804e1153f9ace5ef48096059d046c5",
-      "size": 3913
+      "sha256": "992e64e4fbd85443363104ad093c428241e171fa71d17eb5a6409fd482f935a7",
+      "size": 4349
     },
     {
       "path": "conductor/github/issue-hierarchy.json",
-      "sha256": "08f587724fa83014249a6d41f646323e9c9a486ed3eef14646bf5c953952ced1",
-      "size": 736676
+      "sha256": "653c55a9e416972d0b8aabf9a956b94879888ea9fcad7d4f5172de303c3fe9c3",
+      "size": 736326
     },
     {
       "path": "conductor/github/project.json",
@@ -48,13 +48,13 @@
     },
     {
       "path": "conductor/requirements.md",
-      "sha256": "3a8aa25d4c7753f41cf6d5de3c29fe44353742cbb81414033feaa070ee10c3e1",
-      "size": 31120
+      "sha256": "811837a507a1b7366177f485cc232a9b6c305e08ffeb377961c39dcca9177a9c",
+      "size": 32866
     },
     {
       "path": "conductor/roadmap-coverage.json",
-      "sha256": "30d284112ea65289f639371b28259f63d1e6adaeeaf6d953235ec1cfde8187aa",
-      "size": 194564
+      "sha256": "a3d15363790143767128f53eb1c54261d48e83e961ee5578bd8f41279f05493e",
+      "size": 194170
     },
     {
       "path": "conductor/traceability-overrides.json",
@@ -68,7 +68,7 @@
     },
     {
       "path": "context/claim-boundaries.json",
-      "sha256": "7c00ec4afecf5a27e9aab5785ccb34d54c7fb328fa0ee2c2e5aa0a1f789e513d",
+      "sha256": "cfaca932ac9c08853a44842e6c8184afed9c70c18a93563c28fb8e54ab80bcd6",
       "size": 11281
     },
     {
@@ -88,8 +88,8 @@
     },
     {
       "path": "contracts/compatibility/schema-surface-0.1.0-alpha.1.json",
-      "sha256": "ce89e254edbacc54622cdd860daf48c7b622fee5c20a6bfcd2b001ee97560968",
-      "size": 26696
+      "sha256": "c88ae9bce198e50ed8f57c1f97f0ca74332b9ee1b03b7b5c4c70ed6392438e2e",
+      "size": 27415
     },
     {
       "path": "contracts/migrations/registry.json",
@@ -98,8 +98,8 @@
     },
     {
       "path": "contracts/schema-catalog.json",
-      "sha256": "705ef4733e5f87ccbd3219cbbe8f0c5dcde43cdce2fa062bc2ac657cdd605da0",
-      "size": 30426
+      "sha256": "bec3bd3fe23f109f224bdb7ea9534a12148ddb2b2e09622e4d88150ab7fedc16",
+      "size": 31296
     },
     {
       "path": "docs/safety/safety-case.md",
@@ -118,13 +118,13 @@
     },
     {
       "path": "integration/consumer-contract-suite.json",
-      "sha256": "a2a655d966ac9b237793c837d9f0f97ea012db7219e4434513e7c6299d440050",
-      "size": 10926
+      "sha256": "d775114382b93897fa28c23dcc64d3ef623c791dc58391c8cdf60bf8f8afc903",
+      "size": 10916
     },
     {
       "path": "integration/ecosystem-lock.json",
-      "sha256": "655aee4b0d78dac594f983d96236c2b0e5e6a9fe28de60c0f7757f05ac2ea542",
-      "size": 2785
+      "sha256": "99d808616d27bd37672d9e058424356c2004fe20086a8ccf5ce8a6e08d2dc2a0",
+      "size": 2915
     },
     {
       "path": "integration/github/portfolio-project.json",
@@ -133,8 +133,8 @@
     },
     {
       "path": "integration/passports/index.json",
-      "sha256": "419515de13c4f58f0e8dc90fc7ac64ef90a7c170de0924b9bad273f28762993e",
-      "size": 4049
+      "sha256": "47445245db601be5e1944c5b8b85cc80382af9e97fad1ae3732c7d7987f717ed",
+      "size": 4044
     },
     {
       "path": "integration/provider-contract-baselines.json",
@@ -183,13 +183,13 @@
     },
     {
       "path": "verification/evidence-debt.json",
-      "sha256": "a7e1017aad5bf31eb13d73afce4c94f9d4fbbe04c673f515dbabd245103c2de3",
-      "size": 3312
+      "sha256": "bbd7c331b609e2c04c97e6376b29aa08d1cdcc72557c317085c028d23d2f74d9",
+      "size": 3345
     },
     {
       "path": "verification/gate-catalog.json",
-      "sha256": "e9ca77440118666efed74028a6857981044c112566e08b74a670f6f5bb2be341",
-      "size": 56657
+      "sha256": "0bf01469c9aa3691c261410bd2c0832dddfe610caca276ae5311ef1661b81f45",
+      "size": 55297
     },
     {
       "path": "verification/harness-matrix.json",

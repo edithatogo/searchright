@@ -2,15 +2,15 @@
   "schema_version": "conductor.track-metadata.v3",
   "track_id": "40",
   "slug": "martingale-conformal-stopping",
-  "title": "Anytime-valid martingale stopping and conformal risk control",
-  "status": "scaffolded",
-  "implementation_state": "scaffolded",
+  "title": "Canonical CSL-JSON and downstream consumer interoperability",
+  "status": "partially_implemented",
+  "implementation_state": "partially_implemented",
   "created": "2026-08-08",
-  "updated": "2026-08-09",
+  "updated": "2026-12-16",
   "dependencies": [
-    "17",
-    "23",
-    "29"
+    "06",
+    "25",
+    "38"
   ],
   "horizon": "mature",
   "evidence_level": "source_verified",
@@ -34,10 +34,11 @@
       "track-40-phase-3-task-02",
       "track-40-phase-3-task-03",
       "track-40-phase-3-task-04",
+      "track-40-phase-3-task-05",
+      "track-40-phase-3-task-06",
       "track-40-phase-4-task-01",
       "track-40-phase-4-task-02",
-      "track-40-phase-4-task-03",
-      "track-40-phase-4-task-04"
+      "track-40-phase-4-task-03"
     ],
     "remote_issue_number": null,
     "remote_phase_issue_numbers": [],

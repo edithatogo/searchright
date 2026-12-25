@@ -1,0 +1,1042 @@
+[
+  {
+    "id": "decisions:1",
+    "name": "Spinraza / nusinersen",
+    "project": "atlas",
+    "fields": [
+      "us_day",
+      "eu_day",
+      "conversion",
+      "reimbursement"
+    ]
+  },
+  {
+    "id": "decisions:2",
+    "name": "Zolgensma / onasemnogene abeparvovec-xioi",
+    "project": "atlas",
+    "fields": [
+      "us_day",
+      "eu_day",
+      "conversion",
+      "reimbursement"
+    ]
+  },
+  {
+    "id": "decisions:3",
+    "name": "Evrysdi / risdiplam",
+    "project": "atlas",
+    "fields": [
+      "us_day",
+      "eu_day",
+      "conversion",
+      "reimbursement"
+    ]
+  },
+  {
+    "id": "decisions:4",
+    "name": "Qalsody / tofersen",
+    "project": "atlas",
+    "fields": [
+      "us_day",
+      "eu_day",
+      "conversion",
+      "reimbursement"
+    ]
+  },
+  {
+    "id": "products:1",
+    "name": "kalydeco / ivacaftor",
+    "project": "atlas",
+    "fields": [
+      "us_day",
+      "eu_day",
+      "conversion",
+      "reimbursement"
+    ]
+  },
+  {
+    "id": "products:2",
+    "name": "orkambi / lumacaftor + ivacaftor",
+    "project": "atlas",
+    "fields": [
+      "us_day",
+      "eu_day",
+      "conversion",
+      "reimbursement"
+    ]
+  },
+  {
+    "id": "products:3",
+    "name": "trikafta / elexacaftor + tezacaftor + ivacaftor",
+    "project": "atlas",
+    "fields": [
+      "us_day",
+      "eu_day",
+      "conversion",
+      "reimbursement"
+    ]
+  },
+  {
+    "id": "products:4",
+    "name": "myozyme / alglucosidase alfa",
+    "project": "atlas",
+    "fields": [
+      "us_day",
+      "eu_day",
+      "conversion",
+      "reimbursement"
+    ]
+  },
+  {
+    "id": "products:5",
+    "name": "nexviazyme / avalglucosidase alfa",
+    "project": "atlas",
+    "fields": [
+      "us_day",
+      "eu_day",
+      "conversion",
+      "reimbursement"
+    ]
+  },
+  {
+    "id": "products:6",
+    "name": "pombiliti / cipaglucosidase alfa",
+    "project": "atlas",
+    "fields": [
+      "us_day",
+      "eu_day",
+      "conversion",
+      "reimbursement"
+    ]
+  },
+  {
+    "id": "products:7",
+    "name": "luxturna / voretigene neparvovec",
+    "project": "atlas",
+    "fields": [
+      "us_day",
+      "eu_day",
+      "conversion",
+      "reimbursement"
+    ]
+  },
+  {
+    "id": "products:8",
+    "name": "hemgenix / etranacogene dezaparvovec",
+    "project": "atlas",
+    "fields": [
+      "us_day",
+      "eu_day",
+      "conversion",
+      "reimbursement"
+    ]
+  },
+  {
+    "id": "products:9",
+    "name": "roctavian / valoctocogene roxaparvovec",
+    "project": "atlas",
+    "fields": [
+      "us_day",
+      "eu_day",
+      "conversion",
+      "reimbursement"
+    ]
+  },
+  {
+    "id": "products:10",
+    "name": "casgevy / exagamglogene autotemcel",
+    "project": "atlas",
+    "fields": [
+      "us_day",
+      "eu_day",
+      "conversion",
+      "reimbursement"
+    ]
+  },
+  {
+    "id": "products:11",
+    "name": "zynteglo / betibeglogene autotemcel",
+    "project": "atlas",
+    "fields": [
+      "us_day",
+      "eu_day",
+      "conversion",
+      "reimbursement"
+    ]
+  },
+  {
+    "id": "products:12",
+    "name": "oxbryta / voxelotor",
+    "project": "atlas",
+    "fields": [
+      "us_day",
+      "eu_day",
+      "conversion",
+      "reimbursement"
+    ]
+  },
+  {
+    "id": "families:1",
+    "name": "DAPA-HF",
+    "project": "methods",
+    "fields": [
+      "pmid",
+      "participants",
+      "basis",
+      "scope"
+    ]
+  },
+  {
+    "id": "families:2",
+    "name": "DELIVER",
+    "project": "methods",
+    "fields": [
+      "pmid",
+      "participants",
+      "basis",
+      "scope"
+    ]
+  },
+  {
+    "id": "families:3",
+    "name": "Jhund pooled",
+    "project": "methods",
+    "fields": [
+      "pmid",
+      "participants",
+      "basis",
+      "scope"
+    ]
+  },
+  {
+    "id": "families:4",
+    "name": "EMPEROR-Reduced",
+    "project": "methods",
+    "fields": [
+      "pmid",
+      "participants",
+      "basis",
+      "scope"
+    ]
+  },
+  {
+    "id": "families:5",
+    "name": "EMPEROR-Preserved",
+    "project": "methods",
+    "fields": [
+      "pmid",
+      "participants",
+      "basis",
+      "scope"
+    ]
+  },
+  {
+    "id": "families:6",
+    "name": "EMPEROR pooled",
+    "project": "methods",
+    "fields": [
+      "pmid",
+      "participants",
+      "basis",
+      "scope"
+    ]
+  },
+  {
+    "id": "pairs:1",
+    "name": "ACCOMPLISH benazepril",
+    "project": "methods",
+    "fields": [
+      "pmid",
+      "participants",
+      "basis",
+      "scope"
+    ]
+  },
+  {
+    "id": "pairs:2",
+    "name": "ALLHAT primary JAMA 2002",
+    "project": "methods",
+    "fields": [
+      "pmid",
+      "participants",
+      "basis",
+      "scope"
+    ]
+  },
+  {
+    "id": "pairs:3",
+    "name": "ACT DMD ataluren",
+    "project": "methods",
+    "fields": [
+      "pmid",
+      "participants",
+      "basis",
+      "scope"
+    ]
+  },
+  {
+    "id": "pairs:4",
+    "name": "EPIDYS givinostat",
+    "project": "methods",
+    "fields": [
+      "pmid",
+      "participants",
+      "basis",
+      "scope"
+    ]
+  },
+  {
+    "id": "pairs:5",
+    "name": "STRIVE ivacaftor Ramsey",
+    "project": "methods",
+    "fields": [
+      "pmid",
+      "participants",
+      "basis",
+      "scope"
+    ]
+  },
+  {
+    "id": "pairs:6",
+    "name": "ENVISION ivacaftor Davies",
+    "project": "methods",
+    "fields": [
+      "pmid",
+      "participants",
+      "basis",
+      "scope"
+    ]
+  },
+  {
+    "id": "pairs:7",
+    "name": "FOURIER evolocumab",
+    "project": "methods",
+    "fields": [
+      "pmid",
+      "participants",
+      "basis",
+      "scope"
+    ]
+  },
+  {
+    "id": "pairs:8",
+    "name": "ODYSSEY OUTCOMES alirocumab",
+    "project": "methods",
+    "fields": [
+      "pmid",
+      "participants",
+      "basis",
+      "scope"
+    ]
+  },
+  {
+    "id": "pairs:9",
+    "name": "LOTS alglucosidase late Pompe",
+    "project": "methods",
+    "fields": [
+      "pmid",
+      "participants",
+      "basis",
+      "scope"
+    ]
+  },
+  {
+    "id": "pairs:10",
+    "name": "COMET avalglucosidase",
+    "project": "methods",
+    "fields": [
+      "pmid",
+      "participants",
+      "basis",
+      "scope"
+    ]
+  },
+  {
+    "id": "pairs:11",
+    "name": "APOLLO patisiran",
+    "project": "methods",
+    "fields": [
+      "pmid",
+      "participants",
+      "basis",
+      "scope"
+    ]
+  },
+  {
+    "id": "pairs:12",
+    "name": "ATTR-ACT tafamidis",
+    "project": "methods",
+    "fields": [
+      "pmid",
+      "participants",
+      "basis",
+      "scope"
+    ]
+  },
+  {
+    "id": "pairs:13",
+    "name": "PARADIGM-HF",
+    "project": "methods",
+    "fields": [
+      "pmid",
+      "participants",
+      "basis",
+      "scope"
+    ]
+  },
+  {
+    "id": "pairs:14",
+    "name": "VICTORIA vericiguat",
+    "project": "methods",
+    "fields": [
+      "pmid",
+      "participants",
+      "basis",
+      "scope"
+    ]
+  },
+  {
+    "id": "pairs:15",
+    "name": "ENDEAR nusinersen",
+    "project": "methods",
+    "fields": [
+      "pmid",
+      "participants",
+      "basis",
+      "scope"
+    ]
+  },
+  {
+    "id": "pairs:16",
+    "name": "CHERISH nusinersen",
+    "project": "methods",
+    "fields": [
+      "pmid",
+      "participants",
+      "basis",
+      "scope"
+    ]
+  },
+  {
+    "id": "pairs:17",
+    "name": "HOPE-B etranacogene",
+    "project": "methods",
+    "fields": [
+      "pmid",
+      "participants",
+      "basis",
+      "scope"
+    ]
+  },
+  {
+    "id": "pairs:18",
+    "name": "GENEr8-1 valoctocogene 2022",
+    "project": "methods",
+    "fields": [
+      "pmid",
+      "participants",
+      "basis",
+      "scope"
+    ]
+  },
+  {
+    "id": "pairs:19",
+    "name": "OASIS 1 oral semaglutide",
+    "project": "methods",
+    "fields": [
+      "pmid",
+      "participants",
+      "basis",
+      "scope"
+    ]
+  },
+  {
+    "id": "pairs:20",
+    "name": "STEP 2 semaglutide",
+    "project": "methods",
+    "fields": [
+      "pmid",
+      "participants",
+      "basis",
+      "scope"
+    ]
+  },
+  {
+    "id": "pairs:21",
+    "name": "Middleton CF triple 2019",
+    "project": "methods",
+    "fields": [
+      "pmid",
+      "participants",
+      "basis",
+      "scope"
+    ]
+  },
+  {
+    "id": "pairs:22",
+    "name": "Heijerman CF triple 2019",
+    "project": "methods",
+    "fields": [
+      "pmid",
+      "participants",
+      "basis",
+      "scope"
+    ]
+  },
+  {
+    "id": "pairs:23",
+    "name": "exa-cel sickle cell NEJM",
+    "project": "methods",
+    "fields": [
+      "pmid",
+      "participants",
+      "basis",
+      "scope"
+    ]
+  },
+  {
+    "id": "pairs:24",
+    "name": "exa-cel beta thalassaemia NEJM",
+    "project": "methods",
+    "fields": [
+      "pmid",
+      "participants",
+      "basis",
+      "scope"
+    ]
+  },
+  {
+    "id": "pairs:25",
+    "name": "SELECT semaglutide",
+    "project": "methods",
+    "fields": [
+      "pmid",
+      "participants",
+      "basis",
+      "scope"
+    ]
+  },
+  {
+    "id": "pairs:26",
+    "name": "FLOW semaglutide",
+    "project": "methods",
+    "fields": [
+      "pmid",
+      "participants",
+      "basis",
+      "scope"
+    ]
+  },
+  {
+    "id": "pairs:27",
+    "name": "HAVEN 1 emicizumab",
+    "project": "methods",
+    "fields": [
+      "pmid",
+      "participants",
+      "basis",
+      "scope"
+    ]
+  },
+  {
+    "id": "pairs:28",
+    "name": "HAVEN 3 emicizumab",
+    "project": "methods",
+    "fields": [
+      "pmid",
+      "participants",
+      "basis",
+      "scope"
+    ]
+  },
+  {
+    "id": "pairs:29",
+    "name": "Clarity AD lecanemab",
+    "project": "methods",
+    "fields": [
+      "pmid",
+      "participants",
+      "basis",
+      "scope"
+    ]
+  },
+  {
+    "id": "pairs:30",
+    "name": "TRAILBLAZER-ALZ 2 donanemab",
+    "project": "methods",
+    "fields": [
+      "pmid",
+      "participants",
+      "basis",
+      "scope"
+    ]
+  },
+  {
+    "id": "pairs:31",
+    "name": "ARISTOTLE apixaban",
+    "project": "methods",
+    "fields": [
+      "pmid",
+      "participants",
+      "basis",
+      "scope"
+    ]
+  },
+  {
+    "id": "pairs:32",
+    "name": "ROCKET AF rivaroxaban",
+    "project": "methods",
+    "fields": [
+      "pmid",
+      "participants",
+      "basis",
+      "scope"
+    ]
+  },
+  {
+    "id": "pairs:33",
+    "name": "SERAPHIN macitentan",
+    "project": "methods",
+    "fields": [
+      "pmid",
+      "participants",
+      "basis",
+      "scope"
+    ]
+  },
+  {
+    "id": "pairs:34",
+    "name": "GRIPHON selexipag",
+    "project": "methods",
+    "fields": [
+      "pmid",
+      "participants",
+      "basis",
+      "scope"
+    ]
+  },
+  {
+    "id": "pairs:35",
+    "name": "HELP lanadelumab",
+    "project": "methods",
+    "fields": [
+      "pmid",
+      "participants",
+      "basis",
+      "scope"
+    ]
+  },
+  {
+    "id": "pairs:36",
+    "name": "APeX-2 berotralstat",
+    "project": "methods",
+    "fields": [
+      "pmid",
+      "participants",
+      "basis",
+      "scope"
+    ]
+  },
+  {
+    "id": "renal:1",
+    "name": "EMPEROR-Reduced / Original kidney composite with sustained eGFR decline of at least 40%",
+    "project": "methods",
+    "fields": [
+      "hr",
+      "low",
+      "high"
+    ]
+  },
+  {
+    "id": "renal:2",
+    "name": "EMPEROR-Preserved / Original kidney composite with sustained eGFR decline of at least 40%",
+    "project": "methods",
+    "fields": [
+      "hr",
+      "low",
+      "high"
+    ]
+  },
+  {
+    "id": "renal:3",
+    "name": "EMPEROR-Preserved / Alternative with sustained eGFR decline of at least 50% and renal death",
+    "project": "methods",
+    "fields": [
+      "hr",
+      "low",
+      "high"
+    ]
+  },
+  {
+    "id": "trials:1",
+    "name": "CREDENCE",
+    "project": "methods",
+    "fields": [
+      "pmid",
+      "participants",
+      "basis",
+      "scope"
+    ]
+  },
+  {
+    "id": "trials:2",
+    "name": "DAPA-CKD",
+    "project": "methods",
+    "fields": [
+      "pmid",
+      "participants",
+      "basis",
+      "scope"
+    ]
+  },
+  {
+    "id": "trials:3",
+    "name": "EMPA-KIDNEY",
+    "project": "methods",
+    "fields": [
+      "pmid",
+      "participants",
+      "basis",
+      "scope"
+    ]
+  },
+  {
+    "id": "trials:4",
+    "name": "LEADER",
+    "project": "methods",
+    "fields": [
+      "pmid",
+      "participants",
+      "basis",
+      "scope"
+    ]
+  },
+  {
+    "id": "trials:5",
+    "name": "SUSTAIN-6",
+    "project": "methods",
+    "fields": [
+      "pmid",
+      "participants",
+      "basis",
+      "scope"
+    ]
+  },
+  {
+    "id": "trials:6",
+    "name": "REWIND",
+    "project": "methods",
+    "fields": [
+      "pmid",
+      "participants",
+      "basis",
+      "scope"
+    ]
+  },
+  {
+    "id": "trials:7",
+    "name": "TOPCAT",
+    "project": "methods",
+    "fields": [
+      "pmid",
+      "participants",
+      "basis",
+      "scope"
+    ]
+  },
+  {
+    "id": "trials:8",
+    "name": "PARAGON-HF",
+    "project": "methods",
+    "fields": [
+      "pmid",
+      "participants",
+      "basis",
+      "scope"
+    ]
+  },
+  {
+    "id": "trials:9",
+    "name": "FINEARTS-HF",
+    "project": "methods",
+    "fields": [
+      "pmid",
+      "participants",
+      "basis",
+      "scope"
+    ]
+  },
+  {
+    "id": "trials:10",
+    "name": "STEP 1",
+    "project": "methods",
+    "fields": [
+      "pmid",
+      "participants",
+      "basis",
+      "scope"
+    ]
+  },
+  {
+    "id": "trials:11",
+    "name": "SURMOUNT-1",
+    "project": "methods",
+    "fields": [
+      "pmid",
+      "participants",
+      "basis",
+      "scope"
+    ]
+  },
+  {
+    "id": "trials:12",
+    "name": "SURMOUNT-5",
+    "project": "methods",
+    "fields": [
+      "pmid",
+      "participants",
+      "basis",
+      "scope"
+    ]
+  },
+  {
+    "id": "cohorts:1",
+    "name": "SCID / 11 US programmes",
+    "project": "rare",
+    "scope": "report",
+    "fields": [
+      "denominator",
+      "cases",
+      "rate",
+      "scale"
+    ]
+  },
+  {
+    "id": "cohorts:2",
+    "name": "SCID / California",
+    "project": "rare",
+    "scope": "report",
+    "fields": [
+      "denominator",
+      "cases",
+      "rate",
+      "scale"
+    ]
+  },
+  {
+    "id": "cohorts:3",
+    "name": "SCID / Massachusetts",
+    "project": "rare",
+    "scope": "report",
+    "fields": [
+      "denominator",
+      "cases",
+      "rate",
+      "scale"
+    ]
+  },
+  {
+    "id": "cohorts:4",
+    "name": "Pompe / Illinois",
+    "project": "rare",
+    "scope": "report",
+    "fields": [
+      "denominator",
+      "cases",
+      "rate",
+      "scale"
+    ]
+  },
+  {
+    "id": "cohorts:5",
+    "name": "Pompe / Missouri",
+    "project": "rare",
+    "scope": "report",
+    "fields": [
+      "denominator",
+      "cases",
+      "rate",
+      "scale"
+    ]
+  },
+  {
+    "id": "cohorts:6",
+    "name": "Pompe / California",
+    "project": "rare",
+    "scope": "report",
+    "fields": [
+      "denominator",
+      "cases",
+      "rate",
+      "scale"
+    ]
+  },
+  {
+    "id": "cohorts:7",
+    "name": "X-ALD / Minnesota",
+    "project": "rare",
+    "scope": "report",
+    "fields": [
+      "denominator",
+      "cases",
+      "rate",
+      "scale"
+    ]
+  },
+  {
+    "id": "cohorts:8",
+    "name": "X-ALD / Pennsylvania",
+    "project": "rare",
+    "scope": "report",
+    "fields": [
+      "denominator",
+      "cases",
+      "rate",
+      "scale"
+    ]
+  },
+  {
+    "id": "cohorts:9",
+    "name": "X-ALD / California",
+    "project": "rare",
+    "scope": "report",
+    "fields": [
+      "denominator",
+      "cases",
+      "rate",
+      "scale"
+    ]
+  },
+  {
+    "id": "cohorts:10",
+    "name": "Carrier screening / Mackenzie",
+    "project": "rare",
+    "scope": "report",
+    "fields": [
+      "denominator",
+      "cases",
+      "rate",
+      "scale"
+    ]
+  },
+  {
+    "id": "cohorts:11",
+    "name": "Carrier screening / Archibald",
+    "project": "rare",
+    "scope": "report",
+    "fields": [
+      "denominator",
+      "cases",
+      "rate",
+      "scale"
+    ]
+  },
+  {
+    "id": "cohorts:12",
+    "name": "Carrier screening / Arjunan",
+    "project": "rare",
+    "scope": "report",
+    "fields": [
+      "denominator",
+      "cases",
+      "rate",
+      "scale"
+    ]
+  },
+  {
+    "id": "mld:1",
+    "name": "MLD / German pilot",
+    "project": "rare",
+    "scope": "PubMed",
+    "fields": [
+      "denominator",
+      "cases",
+      "rate",
+      "scale"
+    ]
+  },
+  {
+    "id": "mld:2",
+    "name": "MLD / German pilot",
+    "project": "rare",
+    "scope": "NEJM",
+    "fields": [
+      "denominator",
+      "cases",
+      "rate",
+      "scale"
+    ]
+  },
+  {
+    "id": "sma:1",
+    "name": "SMA / New York",
+    "project": "rare",
+    "scope": "abstract",
+    "fields": [
+      "denominator",
+      "cases",
+      "rate",
+      "scale"
+    ]
+  },
+  {
+    "id": "sma:2",
+    "name": "SMA / Massachusetts",
+    "project": "rare",
+    "scope": "abstract",
+    "fields": [
+      "denominator",
+      "cases",
+      "rate",
+      "scale"
+    ]
+  },
+  {
+    "id": "sma:3",
+    "name": "SMA / New York",
+    "project": "rare",
+    "scope": "full text",
+    "fields": [
+      "denominator",
+      "cases",
+      "rate",
+      "scale"
+    ]
+  },
+  {
+    "id": "sma:4",
+    "name": "SMA / Massachusetts",
+    "project": "rare",
+    "scope": "full text",
+    "fields": [
+      "denominator",
+      "cases",
+      "rate",
+      "scale"
+    ]
+  },
+  {
+    "id": "sma:5",
+    "name": "SMA / Australia",
+    "project": "rare",
+    "scope": "abstract",
+    "fields": [
+      "denominator",
+      "cases",
+      "rate",
+      "scale"
+    ]
+  },
+  {
+    "id": "sma:6",
+    "name": "SMA / Germany",
+    "project": "rare",
+    "scope": "pilot report",
+    "fields": [
+      "denominator",
+      "cases",
+      "rate",
+      "scale"
+    ]
+  }
+]

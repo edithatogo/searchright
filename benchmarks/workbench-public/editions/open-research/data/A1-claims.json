@@ -1,0 +1,82 @@
+[
+  {
+    "id": "A1.1",
+    "case": "A1",
+    "claim": "The US notice was issued 39 calendar days after withdrawal took effect.",
+    "answer": "supported",
+    "rationale": "The recorded dates are 6 April and 15 May 2023.",
+    "requires": [
+      [
+        "A1-3"
+      ]
+    ],
+    "skill": "chronology"
+  },
+  {
+    "id": "A1.2",
+    "case": "A1",
+    "claim": "The FDA action concerned only the branded application.",
+    "answer": "contradicted",
+    "rationale": "Eight abbreviated applications were included as well.",
+    "requires": [
+      [
+        "A1-3"
+      ]
+    ],
+    "skill": "scope"
+  },
+  {
+    "id": "A1.3",
+    "case": "A1",
+    "claim": "The EMA review explicitly extended to natural progesterone.",
+    "answer": "contradicted",
+    "rationale": "The public information distinguishes progesterone from 17-OHPC.",
+    "requires": [
+      [
+        "A1-6"
+      ]
+    ],
+    "skill": "scope"
+  },
+  {
+    "id": "A1.4",
+    "case": "A1",
+    "claim": "Every relevant national suspension took effect on 26 June 2024.",
+    "answer": "undetermined",
+    "rationale": "The date records CMDh consensus. A national order is needed for each territory.",
+    "requires": [
+      [
+        "A1-5"
+      ]
+    ],
+    "skill": "chronology"
+  },
+  {
+    "id": "A1.5",
+    "case": "A1",
+    "claim": "The placebo birth frequency below 35 weeks differed by 19.2 percentage points across the two trials.",
+    "answer": "supported",
+    "rationale": "30.7 minus 11.5 is 19.2. This is descriptive.",
+    "requires": [
+      [
+        "A1-1",
+        "A1-2"
+      ]
+    ],
+    "skill": "endpoint"
+  },
+  {
+    "id": "A1.6",
+    "case": "A1",
+    "claim": "Baseline risk alone explains the difference between trials.",
+    "answer": "undetermined",
+    "rationale": "Trial-level frequencies cannot establish individual-level modification or exclude alternative explanations.",
+    "requires": [
+      [
+        "A1-1",
+        "A1-2"
+      ]
+    ],
+    "skill": "causal"
+  }
+]

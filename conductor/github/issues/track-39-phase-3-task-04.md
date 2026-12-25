@@ -7,7 +7,11 @@ Canonical task state: **open evidence or implementation task**.
 
 ## Canonical task
 
-- [ ] Enforce fail-closed recall narrowing validation in crates/searchright-validation/src/lib.rs and crates/searchright/src/engine.rs with differential compiler test suites.
+- [ ] **39.4 — Measure OxiDD/SMT reuse against existing implementation, do not adopt without benefit**
+  - Prerequisite: 39.3; memory, security, MSRV, licence, maintenance and parity report.
+  - Acceptance command: `cargo test --locked -p searchright-validation`.
+  - Verification: pending exact-head acceptance and any applicable live, consumer or external evidence.
+  - Preserve tested input/output revisions, outcomes and blockers; source presence does not establish live or external evidence.
 
 ## Completion and evidence contract
 

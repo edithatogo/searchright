@@ -1,0 +1,65 @@
+{
+  "id": "R2",
+  "title": "How many independent observations support early treatment in infantile Pompe disease?",
+  "decision": "Count the pivotal and its extension as 18 treated children. The 61 selected historical comparators are drawn from a broader series. Do not add 61 to 168. The early survival contrast is large but nonrandomised. Distinguish survival at a fixed age, ventilation-free survival and outcomes among continuing survivors.",
+  "rival": "Referral of children surviving to treatment, era of respiratory support, CRIM mix and screening lead time could inflate apparent benefit. Advanced disease and screened infants inform transport under different selection mechanisms. Identity overlap with later analyses is unresolved.",
+  "test": "Rebuild risk sets at matched ages, requiring survival and identical baseline ventilation eligibility in both arms. Stratify by CRIM and calendar era. Recover all 18 outcomes and retain losses in worst-case sensitivity. Require patient linkage before counting independent cohorts.",
+  "sources": [
+    {
+      "id": "R2-1",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/17151339/",
+      "kind": "trial",
+      "locator": "Kishnani pivotal results",
+      "finding": "18 treated, all alive at age 18 months."
+    },
+    {
+      "id": "R2-2",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/19542901/",
+      "kind": "follow-up",
+      "locator": "Extension abstract",
+      "finding": "16 of the same 18 continued. Overall follow-up analysis addresses survival and ventilation separately."
+    },
+    {
+      "id": "R2-3",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/16737883/",
+      "kind": "historical cohort",
+      "locator": "Original natural history, design and results",
+      "finding": "168 records. Survival at 18 months 12.3%, ventilator-free survival 6.7%."
+    },
+    {
+      "id": "R2-4",
+      "url": "https://www.accessdata.fda.gov/drugsatfda_docs/nda/2021/761194Orig1s000OtherR.pdf#page=54",
+      "kind": "regulator",
+      "locator": "FDA historical Myozyme summary",
+      "finding": "One of 61 historical patients alive at 18 months. Treated children did not require ventilation at enrolment."
+    },
+    {
+      "id": "R2-5",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2754091/",
+      "kind": "review",
+      "locator": "Clinical trials, 61 controls",
+      "finding": "Selected severe infants from the retrospective cohort. Confirm exact linkage in original study records."
+    },
+    {
+      "id": "R2-6",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/19287243/",
+      "kind": "trial",
+      "locator": "Nicolino results",
+      "finding": "21 with advanced disease, 15 alive at study end and 7 of 16 initially free of invasive ventilation remained so."
+    },
+    {
+      "id": "R2-7",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/19948615/",
+      "kind": "historical cohort",
+      "locator": "Taiwan screening results",
+      "finding": "Six treated among 206,088 screened, five with early cardiac involvement."
+    },
+    {
+      "id": "R2-8",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/19775921/",
+      "kind": "analysis",
+      "locator": "CRIM retrospective sample",
+      "finding": "21 positive, 11 negative, includes trial and clinical patients."
+    }
+  ]
+}

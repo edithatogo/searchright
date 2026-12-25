@@ -1,0 +1,143 @@
+{
+  "date": "2026-12-18",
+  "phases": [
+    [
+      "08:05:15.825",
+      "W",
+      "Confirm tools, project history and context",
+      0.1
+    ],
+    [
+      "08:05:30.293",
+      "I",
+      "Qualify repository access, prior work and isolation",
+      12.289
+    ],
+    [
+      "08:06:34.817",
+      "S",
+      "Define nine contradiction questions and scoring",
+      0.7130000000000001
+    ],
+    [
+      "08:07:12.397",
+      "W",
+      "Open three confirmed projects and send capped public-only briefs",
+      6.44
+    ],
+    [
+      "08:08:35.006",
+      "I",
+      "Inventory GitHub repositories and prior work for public-only transfer",
+      28.958
+    ],
+    [
+      "08:10:17.053",
+      "W",
+      "Check once for blocking extension offers without reading research answers",
+      0.676
+    ],
+    [
+      "08:10:32.852",
+      "D",
+      "Independent public search for nine contradictions and primary estimates",
+      10.006000000000002
+    ],
+    [
+      "08:11:29.013",
+      "I",
+      "Determine project-specific export boundaries and run native checks in isolated worktrees",
+      6.324999999999998
+    ],
+    [
+      "08:13:22.197",
+      "W",
+      "Batched readiness and optional extension check",
+      0.477
+    ],
+    [
+      "08:13:25.247",
+      "V",
+      "Read three final answers and compare public records",
+      0.218
+    ],
+    [
+      "08:13:34.500",
+      "I",
+      "Confirm earlier public pilots from native Workbench project list",
+      1.472
+    ],
+    [
+      "08:13:59.447",
+      "V",
+      "Verify new evidence and classify all nine proposed resolutions",
+      9.065
+    ],
+    [
+      "08:14:52.075",
+      "E",
+      "End of timed comparison, remaining packaging and remote delivery measured separately",
+      0
+    ]
+  ],
+  "jobs": [
+    {
+      "id": "M",
+      "url": "https://workbench.invalid/science/workbench/projects/00000000-0000-4000-8000-000000000003/threads/00000000-0000-4000-8000-000000000007",
+      "sent": "08:08:19.416",
+      "events": [
+        [
+          "08:08:19.880",
+          "running"
+        ],
+        [
+          "08:10:20.741",
+          "running"
+        ],
+        [
+          "08:13:25.247",
+          "response"
+        ]
+      ]
+    },
+    {
+      "id": "R",
+      "url": "https://workbench.invalid/science/workbench/projects/00000000-0000-4000-8000-000000000005/threads/00000000-0000-4000-8000-000000000008",
+      "sent": "08:08:19.418",
+      "events": [
+        [
+          "08:08:19.880",
+          "running"
+        ],
+        [
+          "08:10:20.721",
+          "running"
+        ],
+        [
+          "08:13:25.228",
+          "response"
+        ]
+      ]
+    },
+    {
+      "id": "A",
+      "url": "https://workbench.invalid/science/workbench/projects/00000000-0000-4000-8000-000000000001/threads/00000000-0000-4000-8000-000000000009",
+      "sent": "08:08:19.418",
+      "events": [
+        [
+          "08:08:19.880",
+          "running"
+        ],
+        [
+          "08:10:20.626",
+          "running"
+        ],
+        [
+          "08:13:25.172",
+          "response"
+        ]
+      ]
+    }
+  ],
+  "gaps": []
+}

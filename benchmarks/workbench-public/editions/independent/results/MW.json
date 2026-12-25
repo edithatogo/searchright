@@ -1,0 +1,46 @@
+[
+  {
+    "id": "M1W",
+    "first": "ADRENAL randomised 3,800 and assessed 3,658. Hydrocortisone vs placebo gave 90-day mortality 27.9% vs 28.8%, OR 0.95 (0.82–1.10).",
+    "second": "APROCCHSS included 1,241. Combination vs placebo gave 90-day mortality 43.0% vs 49.1%, RR 0.88 (0.78–0.99).",
+    "decision": "Differences across these trials cannot isolate the additional component. Separate direct randomised evidence exists.",
+    "rival": "Differences in baseline severity and steroid delivery can change the apparent contrast.",
+    "test": "Extend the existing direct comparison with a prespecified 90-day primary endpoint and severity strata.",
+    "disposition": "corrected",
+    "review": "Withdraw the claim that no head-to-head trial existed. COIITSS tested the added component as a secondary objective. In-hospital mortality RR 0.94 (0.77–1.14) leaves uncertainty. Overlap between an OR and RR interval is not an interaction test.",
+    "identity": "29347874 29490185"
+  },
+  {
+    "id": "M2W",
+    "first": "SEPSISPAM allocated 776. Higher vs lower targets gave 28-day mortality 36.6% vs 34.0%, HR 1.07 (0.84–1.38).",
+    "second": "The 65 trial randomised 2,600 and analysed 2,463. Permissive hypotension vs usual care gave 90-day mortality 41.0% vs 43.8%, difference −2.85 points (−6.75 to 1.05).",
+    "decision": "There is no established survival benefit of higher targets for chronic hypertension.",
+    "rival": "Age, shock phenotype and unblinded triggers for dialysis may affect the observed subgroups.",
+    "test": "Test a prespecified hypertension interaction with common pressure strategies and dialysis triggers.",
+    "disposition": "qualified",
+    "review": "Retain distinct comparators. A kidney subgroup result and an exploratory mortality interaction concern different outcomes. Consent removals must be distinguished from the two analysed arm sizes.",
+    "identity": "24635770 32049269"
+  },
+  {
+    "id": "M3W",
+    "first": "AKIKI randomised 620 with 619 in the reported arms. Early vs delayed Kaplan–Meier mortality at 60 days was 48.5% vs 49.7% (P=0.79). Nearly half the delayed group avoided dialysis.",
+    "second": "STARRT-AKI randomised 3,019 and analysed 2,927. Accelerated vs standard day-90 mortality was 43.9% vs 43.7%, RR 1.00 (0.93–1.09). Dependence in assessed survivors was 85/814 vs 49/815.",
+    "decision": "Routine acceleration lacks a demonstrated survival advantage in the studied groups. The dependence comparison conditions on survival.",
+    "rival": "Fluid overload may identify a subgroup with different net benefit.",
+    "test": "Compare protocol-defined triggers in high-risk strata, accounting for death before assessment.",
+    "disposition": "retained",
+    "review": "Primary figures agree. Keep the early AKIKI estimate separate from the raw death fraction. Neither trial establishes that delay is universally safe.",
+    "identity": "27181456 32668114"
+  },
+  {
+    "id": "M4W",
+    "first": "SMART enrolled 15,802 in a cluster crossover. Major adverse kidney events by 30 days were 14.3% with balanced fluids vs 15.4% with saline, conditional OR 0.90 (0.82–0.99).",
+    "second": "PLUS assigned 5,037, with mortality assessed in 4,846. Balanced solution vs saline gave day-90 mortality 21.8% vs 22.0%, difference −0.15 points (−3.60 to 3.30).",
+    "decision": "A kidney composite and a mortality endpoint do not establish a universal preference.",
+    "rival": "Exposure before randomisation and different trial designs could dilute effects.",
+    "test": "Use common endpoints, pre-enrolment exposure records and prespecified clinical subgroups.",
+    "disposition": "corrected",
+    "review": "Remove the failed-replication claim. PLUS tested a different primary outcome. A secondary dialysis component cannot stand in for the SMART composite. No subgroup claim is carried forward.",
+    "identity": "29485925 35041780"
+  }
+]

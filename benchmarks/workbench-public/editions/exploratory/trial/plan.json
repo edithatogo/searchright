@@ -1,0 +1,24 @@
+{
+  "date": "2026-12-18",
+  "topics": [
+    [
+      "M",
+      "Research Methods Laboratory",
+      "Vertebroplasty and painful osteoporotic vertebral fractures. Can the apparently discordant pain results in VAPOUR and VERTOS IV be explained without assuming one trial is wrong? Distinguish selection, time from fracture, sham activity, rescue treatment and outcome definition. What would falsify the strongest explanation?"
+    ],
+    [
+      "R",
+      "RareBurden Commons",
+      "X-linked hypophosphataemia and burosumab. Is biochemical or radiographic improvement a credible surrogate for durable function or pain benefit across children and adults? Resolve comparator differences and whether apparently independent evidence reuses participants. Find neglected outcomes that could reverse a confident inference."
+    ],
+    [
+      "A",
+      "Global Medicines Atlas",
+      "Obeticholic acid for primary biliary cholangitis. How should conflicting randomised, external-control and real-world evidence on hard outcomes affect interpretation of the US and EU regulatory histories? Reconstruct at least one dated action per jurisdiction. Distinguish clinical evidence, warnings, temporary legal steps and effective exits."
+    ]
+  ],
+  "common": "For this question return exactly six ranked leads, two per class H, C and E. H1 and H2 are distinct, falsifiable hypotheses, each with a mechanism, predicted directional observation, strongest rival, feasible distinguishing analysis and result that would refute it. C1 and C2 are specific contradictions or apparent contradictions. Trace both sides to numerical or dated primary evidence and explain what survives alignment of populations, endpoints and timing. E1 and E2 are overlooked public evidence beyond the obvious pivotal reports. Identify overlap with other cohorts, a quantitative or dated result and the specific change to a research decision. Search for counterevidence. Keep exploratory ideas separate from established results. Provide precise primary or official source locators (PMID, DOI or official URL) for every lead. Cite exact cohorts or decision documents. Use original public material available through 31 December 2025. No patient advice.",
+  "comparison": "Identical six slots per project and route. Independently complete and freeze all three direct answers and source ledgers before inspecting any Workbench answer text. Normal public discovery under the same questions. One Workbench thread per project. No repository access, library material or clinical records.",
+  "scoring": "Judge each Workbench proposal against the frozen direct set, including cross-slot overlap. One credit maximum per distinct contribution. A new citation for the same decision is corroboration. An addition must change an analysis, interpretation or evidence search. H requires a different testable prediction with a supported premise and a way to discriminate it, never proof of a mechanism. C requires both sides supported plus a different resolution or material unresolved tension. E requires a checked primary or official result and a decision consequence. Tag reused participants or data. A corrected proposal can only earn credit if its central addition survives. Exclude unsupported claims. Score novel relative to this briefing only.",
+  "time": "D = direct scouting, primary checks and synthesis. W = Workbench setup, submission, intervention and monitoring. V = final answer retrieval, verification including new public searches, corrections and dispositions. Use D-W-V as a favourable substitution estimate at equal slot capacity, not a claim of equivalent outputs. Show W+V as incremental cost of adding Workbench to direct research. Also show a conservative sensitivity charging the full direct corpus for verification. Report overlap as work done during observed generation, never as savings. S = shared design, I = other implementation, E = measurement-only and delivery. Subtract blocking tool latency per phase. Field end after claims and dispositions are checked. No external messages, publication or medical advice."
+}

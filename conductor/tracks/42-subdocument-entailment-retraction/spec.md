@@ -1,16 +1,22 @@
-# 42: Sub-document byte-span entailment and transitive retraction propagation
+# 42: Search provenance, integrity notices and independent evidence packages
 
 ## Objective
 
-Extend full-text extraction (`crates/searchright-citeweft`), study aggregation (`crates/searchright-study`), and living updates (`crates/searchright-living`) with proof-carrying sub-document coordinates (`doc_sha256`, page number, exact UTF-8 byte offsets, and PDF bounding boxes), deterministic natural-language entailment verification, and automated transitive retraction/errata poisoning so that every extracted finding is anchored to verifiable source bytes and any post-publication retraction immediately quarantines dependent synthesis claims.
+Searchright owns systematic search and provenance-rich CSL-JSON corpus. Sourceright reconciles references; CiteWeft extracts; ASReview screens; pybibx/bibliometrix/VOSviewer/tobac/voiage analyse.
+
+- Reference-field provenance and rights sidecars with source observation links
+- Deterministic manifest of native query, source, CSL, sidecar, code and environment revisions
+- Correction, withdrawal and retraction notices, without changing downstream conclusions
+- Independent preserved-input replay and missing/tampered asset rejection
+- Evaluate RO-Crate compatibility, optional TLSNotary and OpenLineage
 
 ## Scope
 
-- Proof-carrying sub-document anchor contract binding extracted claims to `doc_sha256`, page index, UTF-8 byte range, bounding box and verbatim quote digest
-- Deterministic byte-slice verifier rejecting fabricated quotes, offset mismatches or out-of-bounds span references before evidence admission
-- Entailment verification gate scoring whether the anchored verbatim span supports, contradicts or is neutral toward the structured extraction claim
-- Retraction Watch and Crossref update-notice ingestion contract classifying retractions, expressions of concern and major errata
-- Transitive retraction poisoning across the Report-to-Study-to-Synthesis graph flagging affected forest-plot rows and PRISMA counts for mandatory human review
+- **42.1** Reference-field provenance and rights sidecars with source observation links
+- **42.2** Deterministic manifest of native query, source, CSL, sidecar, code and environment revisions
+- **42.3** Correction, withdrawal and retraction notices, without changing downstream conclusions
+- **42.4** Independent preserved-input replay and missing/tampered asset rejection
+- **42.5** Evaluate RO-Crate compatibility, optional TLSNotary and OpenLineage
 
 ## Requirements owned
 
@@ -116,3 +122,57 @@ Follow these step-by-step instructions to implement proof-carrying sub-document 
 ## Out of scope
 
 Claims or capabilities owned by later evidence gates remain explicit blockers rather than inferred completion.
+## Implementation ownership
+
+- `crates/searchright-provenance/src/lib.rs`
+- `crates/searchright-living/src/lib.rs`
+- `crates/searchright-interchange/src/csl_corpus.rs`
+
+## Acceptance and exclusions
+
+Document extraction stays with CiteWeft, canonical reference verification with Sourceright.
+
+Source-level planning is not compiler, authorised live, real-consumer or independent methodological evidence. Screening/stopping, extraction/entailment and VOI remain with their downstream owners; track closure requires verified acceptance.
+
+### 42.1: Reference-field provenance and rights sidecars with source observation links
+
+**Prerequisites:** 40.2/38.5; fail unresolved identities and restricted disclosures.
+
+**Acceptance command:** `cargo test --locked -p searchright-provenance`.
+
+**Verification:** Pending exact-head acceptance and applicable external evidence.
+
+### 42.2: Deterministic manifest of native query, source, CSL, sidecar, code and environment revisions
+
+**Prerequisites:** 42.1; cross-platform content and tamper tests.
+
+**Acceptance command:** `cargo test --locked -p searchright-provenance`.
+
+**Verification:** Pending exact-head acceptance and applicable external evidence.
+
+### 42.3: Correction, withdrawal and retraction notices, without changing downstream conclusions
+
+**Prerequisites:** 42.2; notification propagation tests.
+
+**Acceptance command:** `cargo test --locked -p searchright-living`.
+
+**Verification:** Pending exact-head acceptance and applicable external evidence.
+
+### 42.4: Independent preserved-input replay and missing/tampered asset rejection
+
+**Prerequisites:** 42.2–3; non-author verifier fixture.
+
+**Acceptance command:** `./scripts/verify.sh`.
+
+**Verification:** Pending exact-head acceptance and applicable external evidence.
+
+### 42.5: Evaluate RO-Crate compatibility, optional TLSNotary and OpenLineage
+
+**Prerequisites:** 42.4; independently validated versions and no fabricated proof.
+
+**Acceptance command:** `python scripts/validate_repository.py`.
+
+**Verification:** Pending exact-head acceptance and applicable external evidence.
+
+
+Follow `conductor/refinements/38-44-search-scope-20261110.json` for task identity and sequence. Do not advertise an untested source or research result.

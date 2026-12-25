@@ -7,7 +7,11 @@ Canonical task state: **open evidence or implementation task**.
 
 ## Canonical task
 
-- [ ] Define PdfBoundingBox, ProofCarryingSpan, GroundedClaim, IntegrityNotice, and SynthesisQuarantineFlag contracts in crates/searchright-contracts/src/document.rs and crates/searchright-contracts/src/study.rs.
+- [ ] **42.1 — Reference-field provenance and rights sidecars with source observation links**
+  - Prerequisite: 40.2/38.5; fail unresolved identities and restricted disclosures.
+  - Acceptance command: `cargo test --locked -p searchright-provenance`.
+  - Verification: pending exact-head acceptance and any applicable live, consumer or external evidence.
+  - Preserve tested input/output revisions, outcomes and blockers; source presence does not establish live or external evidence.
 
 ## Completion and evidence contract
 

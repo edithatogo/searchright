@@ -77,6 +77,16 @@ HEX_64 = re.compile(r"^[a-f0-9]{64}$")
 ACTION_REF = re.compile(r"^([^@\s]+)@([0-9a-f]{40})$")
 REQUIREMENT_PIN = re.compile(r"^[A-Za-z0-9_.-]+(?:\[[A-Za-z0-9_,.-]+\])?==[^\s;]+$")
 
+# These historical prompt bytes are preserved by the edition's evidence hashes.
+# Adding a newline would change that evidence. Only this rule is relaxed, for these
+# exact paths and digests; all other text-hygiene checks remain in force.
+FROZEN_TEXT_WITHOUT_FINAL_NEWLINE = {
+    "benchmarks/workbench-public/editions/benchmark-v1/audit-question.txt":
+        "0a32cca7c5598d8d4f4b26c08434f5b5a23f9c7d2077b6a83e091e3b5e12f2ab",
+    "benchmarks/workbench-public/editions/benchmark-v1/correction.txt":
+        "8d33fe699ac0d0cc2aeb6d176a05f3c9063fd321144b638b8894714918064518",
+}
+
 
 def error(message: str) -> None:
     """Record one validation failure."""
@@ -1048,6 +1058,10 @@ def validate_rust_sources() -> None:
 
 def validate_text_hygiene() -> None:
     """Check placeholders, trailing whitespace and final newlines in text files."""
+    for name, digest in FROZEN_TEXT_WITHOUT_FINAL_NEWLINE.items():
+        fixture = ROOT / name
+        if not fixture.is_file() or hashlib.sha256(fixture.read_bytes()).hexdigest() != digest:
+            error(f"frozen historical text changed: {name}")
     forbidden_words = ("TO" + "DO", "FIX" + "ME", "T" + "BD", "X" + "XX")
     pattern = re.compile(r"\b(?:" + "|".join(re.escape(item) for item in forbidden_words) + r")\b")
     checked = 0
@@ -1063,7 +1077,10 @@ def validate_text_hygiene() -> None:
                 error(f"trailing whitespace in {relative(path)}:{line_number}")
             if path != Path(__file__).resolve() and pattern.search(line):
                 error(f"unresolved placeholder in {relative(path)}:{line_number}")
-        if text and not text.endswith("\n"):
+        if (
+            text and not text.endswith("\n")
+            and relative(path) not in FROZEN_TEXT_WITHOUT_FINAL_NEWLINE
+        ):
             error(f"text file lacks final newline: {relative(path)}")
     passed("text_files_hygiene_checked", checked)
 

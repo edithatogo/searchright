@@ -24,7 +24,68 @@ PHASES = (
 )
 
 
+def refinement_tasks(entry: dict) -> list[dict] | None:
+    """Read stable task identities without executing acceptance commands.
+
+    The roadmap still owns state. Refinements may not omit or complete gates.
+    """
+    reference = entry.get("refinement_ledger")
+    if reference is None:
+        return None
+    if not isinstance(reference, str) or not reference or Path(reference).is_absolute():
+        raise ValueError("refinement ledger must be a repository-relative JSON path")
+    path = (ROOT / reference).resolve()
+    if not path.is_relative_to(ROOT.resolve()) or path.suffix != ".json":
+        raise ValueError("refinement ledger must stay within the repository")
+    try:
+        ledger = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, ValueError) as exc:
+        raise ValueError("refinement ledger is missing or invalid JSON") from exc
+    if not isinstance(ledger, dict) or ledger.get("schema_version") != "org.searchright.conductor-scope-reconciliation.v1":
+        raise ValueError("unsupported refinement ledger schema")
+    tracks = ledger.get("tracks")
+    if not isinstance(tracks, list) or any(not isinstance(track, dict) for track in tracks):
+        raise ValueError("refinement tracks must be objects")
+    matching = [track for track in tracks if track.get("id") == entry["track_id"]]
+    if len(matching) != 1:
+        raise ValueError("refinement must identify the track exactly once")
+    track = matching[0]
+    if track.get("dir") != f"{entry['track_id']}-{entry['slug']}" or track.get("title") != entry["title"]:
+        raise ValueError("refinement track identity differs from the roadmap")
+    tasks = track.get("tasks")
+    if not isinstance(tasks, list) or not tasks:
+        raise ValueError("refinement must contain ordered tasks")
+    for number, task in enumerate(tasks, start=1):
+        if (
+            not isinstance(task, dict)
+            or task.get("id") != f"{entry['track_id']}.{number}"
+            or any(not isinstance(task.get(key), str) or not task[key].strip()
+                   or task[key].strip() == "undefined"
+                   for key in ("action", "prerequisites", "acceptance"))
+        ):
+            raise ValueError("refinement task identity and acceptance must be explicit")
+    labels = [f"{task['id']}: {task['action']}" for task in tasks]
+    pending = entry.get("blockers", [])
+    completed = entry.get("completed_higher_evidence_gates", [])
+    if any(not isinstance(gates, list) or any(not isinstance(gate, str) for gate in gates)
+           for gates in (pending, completed)):
+        raise ValueError("roadmap gates must be lists of strings")
+    declared = entry.get("phase_3_task_count")
+    if (
+        type(declared) is not int or declared != len(tasks)
+        or len(set(pending + completed)) != len(pending + completed)
+        or set(labels) != set(pending + completed)
+        or (completed and not entry.get("higher_evidence_completed", False))
+        or entry.get("higher_evidence_task_order", labels) != labels
+    ):
+        raise ValueError("refinement must preserve every declared gate and its completion evidence")
+    return tasks
+
+
 def task_counts(entry: dict) -> dict[int, int]:
+    refined = refinement_tasks(entry)
+    if refined is not None:
+        return {1: 1, 2: 2, 3: len(refined), 4: 3 + len(entry.get("additional_closeout_tasks", []))}
     higher_evidence_tasks = max(
         len(entry.get("blockers", [])),
         len(entry.get("completed_higher_evidence_gates", [])),
@@ -120,6 +181,9 @@ def render_evidence(entry: dict) -> str:
 
 
 def render_plan(entry: dict) -> str:
+    refined = refinement_tasks(entry)
+    if refined is not None:
+        return render_refined_plan(entry, refined)
     track_id = entry["track_id"]
     lines = [
         f"# Plan: {track_id} {entry['title']}",
@@ -240,6 +304,60 @@ def render_plan(entry: dict) -> str:
     )
     # Explicit historical tasks retain their identities; ordinary review fixes
     # remain nested under the existing review task and never renumber tracks.
+    for task in entry.get("additional_closeout_tasks", []):
+        lines.append(f"- [x] {task}")
+    if entry.get("additional_closeout_tasks"):
+        lines.append("")
+    return "\n".join(lines)
+
+
+def render_refined_plan(entry: dict, tasks: list[dict]) -> str:
+    """Render the refined three-task closeout without claiming unrun evidence."""
+    track_id = entry["track_id"]
+    implemented = "x" if entry["implementation_state"] == "source_implemented" else " "
+    reviewed = "x" if entry.get("review_completed", False) else " "
+    closed = "x" if entry.get("closeout_completed", False) else " "
+    verified = "x" if entry.get("source_verification_completed", False) else " "
+    fixes_verified = "x" if entry.get("review_fixes_verified", False) else " "
+    lines = [
+        f"# Plan: {track_id} {entry['title']}", "",
+        f"Current status: **{entry['status']}**. Implementation state: **{entry['implementation_state']}**. Evidence level: **{entry['evidence_level']}**.", "",
+    ]
+    if entry.get("lifecycle") == "archived":
+        lines.extend([f"Lifecycle: **archived** on **{entry['archived_on']}**; canonical source and GitHub keys are retained.", ""])
+    lines.extend([
+        f"GitHub issue key: `track-{track_id}`. Task identities are retained from `{entry['refinement_ledger']}`.", "",
+        "## Phase 1: Source implementation", "", f"<!-- github-subissue-key: track-{track_id}-phase-1 -->", "",
+        f"- [{implemented}] Implement every acceptance assertion with source symbols, tests and explicit evidence boundaries.", "",
+        "## Phase 2: Source-level verification", "", f"<!-- github-subissue-key: track-{track_id}-phase-2 -->", "",
+        "- [x] Historical network-free source validation exists; it does not prove the revised behaviour.",
+        f"- [{verified}] Re-run the static source/evidence validators on the exact revised head.", "",
+        "## Phase 3: Higher-evidence gates", "", f"<!-- github-subissue-key: track-{track_id}-phase-3 -->", "",
+    ])
+    completed = entry.get("completed_higher_evidence_gates", [])
+    for task in tasks:
+        mark = "x" if f"{task['id']}: {task['action']}" in completed else " "
+        lines.extend([
+            f"- [{mark}] **{task['id']} — {task['action']}**",
+            f"  - Prerequisite: {task['prerequisites']}.",
+            f"  - Acceptance command: `{task['acceptance']}`.",
+            ("  - Verification: recorded by the roadmap's completion evidence; the command alone is not a receipt."
+             if mark == "x" else "  - Verification: pending exact-head acceptance and any applicable live, consumer or external evidence."),
+            "  - Preserve tested input/output revisions, outcomes and blockers; source presence does not establish live or external evidence.", "",
+        ])
+    lines.extend([
+        "## Phase 4: Review and closeout", "", f"<!-- github-subissue-key: track-{track_id}-phase-4 -->", "",
+        f"- [{reviewed}] Follow the installed Conductor review skill, recording findings and verification limits.",
+        f"- [{fixes_verified}] Apply findings and pass exact-head compiler, security and applicable live/consumer acceptance checks.",
+    ])
+    for fix in entry.get("review_fixes", []):
+        if isinstance(fix, str):
+            lines.append(f"  - [x] Review fix: {fix}")
+        else:
+            lines.append(f"  - Review fix `{fix.get('commit') or fix.get('sha')}`: {fix['summary']}")
+    lines.extend([
+        f"- [{closed}] {entry.get('closeout_gate_label', 'Archive only after every applicable assertion, provenance and external gate is evidenced; otherwise retain active status.')}", "",
+    ])
     for task in entry.get("additional_closeout_tasks", []):
         lines.append(f"- [x] {task}")
     if entry.get("additional_closeout_tasks"):

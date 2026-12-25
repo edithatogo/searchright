@@ -1,8 +1,11 @@
 """Governance and verification unit tests for Track 16: Maximal quality, context and security harness."""
 
+import copy
 import json
 from pathlib import Path
 import unittest
+
+from jsonschema import Draft202012Validator, FormatChecker
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 
@@ -53,6 +56,49 @@ class QualitySecurityHarnessGovernanceTests(unittest.TestCase):
         self.assertTrue(threat_model.exists())
         self.assertTrue(redaction_profile.exists())
         self.assertTrue(cargo_vet_gov.exists())
+
+    def test_complete_cargo_vet_ledger_conforms_to_its_schema(self):
+        schema = json.loads((REPO_ROOT / "supply-chain/exemption-proposal.schema.json").read_text())
+        ledger = json.loads((REPO_ROOT / "supply-chain/exemption-proposals.json").read_text())
+        Draft202012Validator.check_schema(schema)
+        validator = Draft202012Validator(schema, format_checker=FormatChecker())
+        errors = list(validator.iter_errors(ledger))
+        self.assertEqual(errors, [], [error.message for error in errors[:5]])
+        self.assertEqual(len(ledger["proposals"]), 491)
+
+    def test_cargo_vet_schema_remains_closed_to_unknown_authority_fields(self):
+        schema = json.loads((REPO_ROOT / "supply-chain/exemption-proposal.schema.json").read_text())
+        baseline = json.loads((REPO_ROOT / "supply-chain/exemption-proposals.json").read_text())
+        validator = Draft202012Validator(schema, format_checker=FormatChecker())
+        for surface in ("ledger", "proposal", "history_transition"):
+            with self.subTest(surface=surface):
+                changed = copy.deepcopy(baseline)
+                target = changed
+                if surface == "proposal":
+                    target = next(p for p in changed["proposals"] if "owner_decision_id" in p)
+                elif surface == "history_transition":
+                    target = next(p["history_transition"] for p in changed["proposals"] if "history_transition" in p)
+                target["unapproved_wildcard_authority"] = True
+                self.assertTrue(list(validator.iter_errors(changed)))
+
+    def test_cargo_vet_schema_requires_bound_december_identity(self):
+        schema = json.loads((REPO_ROOT / "supply-chain/exemption-proposal.schema.json").read_text())
+        baseline = json.loads((REPO_ROOT / "supply-chain/exemption-proposals.json").read_text())
+        validator = Draft202012Validator(schema, format_checker=FormatChecker())
+        mutations = (("checksum", "invalid"), ("registry_source", "registry+https://example.invalid"),
+                     ("owner_decision_id", "unapproved"), ("inventory_entry_id", "*"))
+        for field, value in mutations:
+            with self.subTest(field=field):
+                changed = copy.deepcopy(baseline)
+                proposal = next(p for p in changed["proposals"] if "owner_decision_id" in p)
+                proposal[field] = value
+                self.assertTrue(list(validator.iter_errors(changed)))
+        for field in ("checksum", "registry_source", "inventory_entry_id"):
+            with self.subTest(missing=field):
+                changed = copy.deepcopy(baseline)
+                proposal = next(p for p in changed["proposals"] if "owner_decision_id" in p)
+                del proposal[field]
+                self.assertTrue(list(validator.iter_errors(changed)))
 
 if __name__ == "__main__":
     unittest.main()

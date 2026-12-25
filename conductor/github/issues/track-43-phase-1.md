@@ -6,7 +6,7 @@ Conductor plan: `conductor/tracks/43-adversarial-multi-agent-deliberation/plan.m
 
 ## Task subissues
 
-- [ ] T01: Complete every acceptance assertion; existing paths are scaffolding or partial implementation only. (`track-43-phase-1-task-01`)
+- [ ] T01: Implement every acceptance assertion with source symbols, tests and explicit evidence boundaries. (`track-43-phase-1-task-01`)
 
 ## Evidence rule
 

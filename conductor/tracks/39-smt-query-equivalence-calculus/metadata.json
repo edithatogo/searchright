@@ -2,15 +2,16 @@
   "schema_version": "conductor.track-metadata.v3",
   "track_id": "39",
   "slug": "smt-query-equivalence-calculus",
-  "title": "Formal BDD/SMT query equivalence and semantic loss calculus",
+  "title": "Conditional dialect semantics and translation fidelity",
   "status": "scaffolded",
   "implementation_state": "scaffolded",
   "created": "2026-08-08",
-  "updated": "2026-08-09",
+  "updated": "2026-12-16",
   "dependencies": [
     "02",
     "21",
-    "26"
+    "26",
+    "38"
   ],
   "horizon": "mature",
   "evidence_level": "source_verified",
@@ -34,10 +35,10 @@
       "track-39-phase-3-task-02",
       "track-39-phase-3-task-03",
       "track-39-phase-3-task-04",
+      "track-39-phase-3-task-05",
       "track-39-phase-4-task-01",
       "track-39-phase-4-task-02",
-      "track-39-phase-4-task-03",
-      "track-39-phase-4-task-04"
+      "track-39-phase-4-task-03"
     ],
     "remote_issue_number": null,
     "remote_phase_issue_numbers": [],

@@ -8,6 +8,7 @@
 
 mod audit;
 mod equivalence;
+mod collection;
 mod provider;
 mod query;
 mod record;
@@ -18,6 +19,10 @@ pub use audit::{Actor, AuditEvent, AuditEventDraft};
 pub use equivalence::{
     LiteralFieldModelProof, LiteralFieldPredicate, LiteralMembershipField, QueryEquivalenceModel,
     QueryEquivalenceUsage, QueryModelCounterassignment, SemanticRelation,
+pub use collection::{
+    DATASET_COLLECTION_MANIFEST_SCHEMA_VERSION, DATASET_COLLECTION_SCHEMA_VERSION,
+    DatasetCollection, DatasetCollectionManifest, DatasetCollectionRequest,
+    DatasetCollectionSource, DatasetCollectionStatus,
 };
 pub use provider::{
     ExecutionPolicy, ProviderCapability, ProviderManifest, ProviderPage, ProviderSupportLevel,
