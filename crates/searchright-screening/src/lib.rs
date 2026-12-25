@@ -2,6 +2,10 @@
 
 #![forbid(unsafe_code)]
 
+mod incremental;
+
+pub use incremental::{replay_criterion_decisions, validate_recorded_criterion_decision};
+
 use std::collections::{BTreeMap, BTreeSet};
 
 use schemars::JsonSchema;
@@ -969,6 +973,9 @@ fn slugify(s: &str) -> String {
 /// Screening-policy error.
 #[derive(Debug, thiserror::Error, PartialEq, Eq)]
 pub enum ScreeningError {
+    /// Criterion replay did not receive matching title/abstract human evidence.
+    #[error("criterion replay requires matching title/abstract human evidence")]
+    InvalidCriterionEvidence,
     /// The policy requested no reviewer at a stage.
     #[error("at least one independent human reviewer is required at each screening stage")]
     InvalidReviewerCount,

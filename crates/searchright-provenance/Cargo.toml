@@ -9,6 +9,7 @@ repository.workspace = true
 publish = false
 
 [dependencies]
+evidence-search-core = { path = "../evidence-search-core", version = "=0.1.0-alpha.1" }
 searchright-contracts = { path = "../searchright-contracts", version = "=0.1.0-alpha.1" }
 schemars.workspace = true
 serde.workspace = true

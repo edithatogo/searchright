@@ -11,10 +11,11 @@ from __future__ import annotations
 import hashlib
 import json
 import re
+import subprocess
 import sys
 import tomllib
 from collections.abc import Iterable, Mapping
-from pathlib import Path
+from pathlib import Path, PurePosixPath
 from typing import Any
 
 try:
@@ -102,10 +103,65 @@ def relative(path: Path) -> str:
     return path.relative_to(ROOT).as_posix()
 
 
+def registered_submodule_roots() -> set[Path]:
+    """Find separately owned trees from registered, stage-zero Git gitlinks.
+
+    Directory names or nested Git metadata do not establish this boundary.
+    Source archives and unreadable metadata retain the wider validation scope.
+    Submodule revision checks remain a separate prerequisite in CI.
+    """
+    if not (ROOT / ".gitmodules").is_file():
+        return set()
+    try:
+        index = subprocess.run(
+            ["git", "ls-files", "--stage", "-z"],
+            cwd=ROOT, capture_output=True, text=True, encoding="utf-8",
+            check=True, timeout=5,
+        ).stdout
+        modules = subprocess.run(
+            ["git", "config", "--null", "--no-includes", "--file", ".gitmodules",
+             "--get-regexp", r"^submodule\..*\.path$"],
+            cwd=ROOT, capture_output=True, text=True, encoding="utf-8",
+            check=True, timeout=5,
+        ).stdout
+    except (OSError, UnicodeError, subprocess.SubprocessError):
+        return set()
+
+    gitlinks = set()
+    for record in index.split("\0"):
+        if not record:
+            continue
+        header, separator, name = record.partition("\t")
+        fields = header.split()
+        if not separator or len(fields) != 3:
+            return set()
+        if fields[0] == "160000" and fields[2] == "0":
+            gitlinks.add(name)
+    registered = set()
+    for record in modules.split("\0"):
+        if not record:
+            continue
+        _key, separator, name = record.partition("\n")
+        if not separator:
+            return set()
+        registered.add(name)
+
+    roots = set()
+    for name in gitlinks & registered:
+        path = PurePosixPath(name)
+        if not name or path.as_posix() != name or path.is_absolute() or ".." in path.parts:
+            continue
+        roots.add(ROOT.joinpath(*path.parts))
+    return roots
+
+
 def repository_files() -> Iterable[Path]:
-    """Yield files in deterministic order, excluding generated/runtime trees."""
+    """Yield first-party files, excluding runtime and registered gitlink trees."""
+    submodule_roots = registered_submodule_roots()
     for path in sorted(ROOT.rglob("*")):
         if not path.is_file() or any(part in SKIP_PARTS for part in path.parts):
+            continue
+        if any(root in path.parents for root in submodule_roots):
             continue
         yield path
 

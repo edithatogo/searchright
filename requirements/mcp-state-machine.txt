@@ -1,0 +1,4 @@
+# Optional native MCP state-machine test dependencies, verified from PyPI wheels.
+# Install validation.txt first, then this file with --no-deps --require-hashes.
+hypothesis==6.148.7 --hash=sha256:94dbd58ebf259afa3bafb1d3bf5761ac1bde6f1477de494798cbf7960aabbdee
+sortedcontainers==2.4.0 --hash=sha256:a163dcaede0f1c021485e957a39245190e74249897e2ae4b2aa38595db237ee0

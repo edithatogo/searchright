@@ -1203,9 +1203,9 @@ checksum = "3eaf3ede3fee6db1a4c2ee091bf8a8b4dccdc6d17f656fb07896ee72867612f2"
 
 [[package]]
 name = "libm"
-version = "0.2.6"
+version = "0.2.16"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "348108ab3fba42ec82ff6e9564fc4ca0247bdccdc68dd8af9764bbc79c3c8ffb"
+checksum = "b6d2cec3eae94f9f509c767b45932f1ada8350c4bdb85af2fcab4a3c14807981"
 
 [[package]]
 name = "linux-raw-sys"
@@ -2085,7 +2085,13 @@ version = "0.1.0-alpha.1"
 dependencies = [
  "blake3",
  "searchright-contracts",
+ "searchright-dedup",
+ "searchright-prisma",
+ "searchright-screening",
+ "searchright-study",
+ "serde",
  "serde_json",
+ "sha2 0.11.0",
  "thiserror",
 ]
 
@@ -2157,6 +2163,7 @@ dependencies = [
 name = "searchright-provenance"
 version = "0.1.0-alpha.1"
 dependencies = [
+ "evidence-search-core",
  "noyalib",
  "schemars",
  "searchright-contracts",
@@ -2204,6 +2211,7 @@ dependencies = [
 name = "searchright-store"
 version = "0.1.0-alpha.1"
 dependencies = [
+ "async-trait",
  "blake3",
  "evidence-search-core",
  "searchright-contracts",
@@ -2213,6 +2221,7 @@ dependencies = [
  "serde_json",
  "sha2 0.11.0",
  "thiserror",
+ "tokio",
  "uuid",
 ]
 
@@ -2424,9 +2433,9 @@ checksum = "0c790de23124f9ab44544d7ac05d60440adc586479ce501c1d6d7da3cd8c9cf5"
 
 [[package]]
 name = "smallvec"
-version = "1.15.2"
+version = "1.16.7"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "8ed6a63f02c8539c91a8685a86f4099661ba3da017932f6ebbea6de3f0fa7c90"
+checksum = "a45c9b37f353e2af7d6d19bee9af91fb0c46dec0cdf92fa014e882ee916cb56b"
 
 [[package]]
 name = "socket2"
