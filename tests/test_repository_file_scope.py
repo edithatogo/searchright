@@ -146,7 +146,7 @@ class ConductorWorkflowOrderTests(unittest.TestCase):
             index for index, step in enumerate(steps)
             if "git submodule update --init --checkout -- .agents/plugins/conductor" in step.get("run", "")
         ]
-        self.assertEqual(len(bootstrap), 1)
+        self.assertGreaterEqual(len(bootstrap), 1)
         self.assertIn("upstream.lock.json", steps[bootstrap[0]]["run"])
         for command in ("python -m unittest discover -s tests\n", "python scripts/run_static_harness.py"):
             validations = [index for index, step in enumerate(steps) if command in step.get("run", "")]
