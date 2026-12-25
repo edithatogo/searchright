@@ -628,6 +628,33 @@
       }
     },
     {
+      "operation": "verify-source-evidence",
+      "cli_variant": "VerifySourceEvidence",
+      "mcp_tool": "verify_source_evidence",
+      "facade_method": "verify_retained_europe_pmc_source",
+      "authority": "read_only",
+      "stability": "alpha",
+      "output_contract": {
+        "root": "object",
+        "schema": null,
+        "fields": {
+          "valid": {"type": "boolean", "const": true},
+          "verification_scope": {
+            "type": "string",
+            "const": "local_request_response_record_binding"
+          },
+          "transport_authenticated": {"type": "boolean", "const": false},
+          "receipt_id": {"type": "string", "minLength": 1},
+          "pages_verified": {"type": "integer", "minimum": 1},
+          "records_verified": {"type": "integer", "minimum": 0}
+        },
+        "required": [
+          "valid", "verification_scope", "transport_authenticated",
+          "receipt_id", "pages_verified", "records_verified"
+        ]
+      }
+    },
+    {
       "operation": "rank",
       "cli_variant": "Rank",
       "mcp_tool": "rank_records",

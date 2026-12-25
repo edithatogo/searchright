@@ -129,6 +129,13 @@
       "implementation_status": "implemented"
     },
     {
+      "name": "verify_source_evidence",
+      "effect": "read_only",
+      "authority": "automatic",
+      "output": "retained-source-verification.candidate.v1",
+      "implementation_status": "implemented"
+    },
+    {
       "name": "rank_records",
       "effect": "read_only",
       "authority": "automatic",

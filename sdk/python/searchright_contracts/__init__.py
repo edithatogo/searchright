@@ -4,7 +4,7 @@ from __future__ import annotations
 from typing import Literal, NotRequired, Required, TypeAlias, TypedDict
 
 JsonValue: TypeAlias = None | bool | int | float | str | list['JsonValue'] | dict[str, 'JsonValue']
-CONTRACT_IDS = ('access-decision', 'access-request', 'agent-handoff', 'agent-workflow', 'architecture-policy', 'audit-event', 'audit-event-registry', 'backup-manifest', 'benchmark-report', 'bibliographic-record', 'compiled-strategy', 'component-health', 'consumer-contract-suite', 'data-handling-decision', 'data-handling-request', 'data-lifecycle-decision', 'data-lifecycle-request', 'dataset-collection', 'dataset-collection-manifest', 'diagnostic', 'discovery-run', 'document-evidence', 'evidence-debt', 'execution-envelope', 'gate-catalog', 'github-control-plane-apply-summary', 'github-issue-hierarchy', 'github-issue-hierarchy-v2', 'github-project', 'github-repository-settings', 'incident-record', 'institutional-policy', 'integration-passport', 'integration-release-train', 'interchange-receipt', 'licensed-adapter', 'living-update', 'named-filter-pack', 'native-search-strategy', 'plan-review-result', 'press-review', 'press-review-result', 'prisma-flow', 'protocol-amendment', 'provider-component', 'provider-component-release-signature', 'provider-component-trust-policy', 'provider-manifest', 'provider-page', 'provider-policy-set', 'query-ast', 'ranking-calibration', 'recovery-rehearsal', 'redaction-profile', 'release-rehearsal', 'research-object-handoff-plan', 'review-bundle-manifest', 'review-plan', 'review-state-snapshot', 'schema-migration-plan', 'schema-migration-registry', 'screening-decision', 'screening-policy', 'search-run', 'search-strategy', 'search-validation', 'source-receipt', 'sourceright-parity-catalogue-v2', 'sourceright-parity-matrix-v2', 'sourceright-parity-report', 'standard-assessment', 'standard-pack', 'study-graph', 'telemetry-policy', 'tenant-policy', 'workflow-trace')
+CONTRACT_IDS = ('access-decision', 'access-request', 'agent-handoff', 'agent-workflow', 'architecture-policy', 'audit-event', 'audit-event-registry', 'backup-manifest', 'benchmark-report', 'bibliographic-record', 'compiled-strategy', 'component-health', 'consumer-contract-suite', 'data-handling-decision', 'data-handling-request', 'data-lifecycle-decision', 'data-lifecycle-request', 'dataset-collection', 'dataset-collection-manifest', 'diagnostic', 'discovery-run', 'document-evidence', 'evidence-debt', 'execution-envelope', 'gate-catalog', 'github-control-plane-apply-summary', 'github-issue-hierarchy', 'github-issue-hierarchy-v2', 'github-project', 'github-repository-settings', 'incident-record', 'institutional-policy', 'integration-passport', 'integration-release-train', 'interchange-receipt', 'licensed-adapter', 'living-update', 'named-filter-pack', 'native-search-strategy', 'plan-review-result', 'press-review', 'press-review-result', 'prisma-flow', 'protocol-amendment', 'provider-component', 'provider-component-release-signature', 'provider-component-trust-policy', 'provider-manifest', 'provider-page', 'provider-policy-set', 'query-ast', 'ranking-calibration', 'recovery-rehearsal', 'redaction-profile', 'reference-collection', 'reference-collection-manifest', 'release-rehearsal', 'research-object-handoff-plan', 'review-bundle-manifest', 'review-plan', 'review-state-snapshot', 'schema-migration-plan', 'schema-migration-registry', 'screening-decision', 'screening-policy', 'search-run', 'search-strategy', 'search-validation', 'source-receipt', 'sourceright-parity-catalogue-v2', 'sourceright-parity-matrix-v2', 'sourceright-parity-report', 'standard-assessment', 'standard-pack', 'study-graph', 'telemetry-policy', 'tenant-policy', 'workflow-trace')
 
 AccessDecision = TypedDict(
     'AccessDecision',
@@ -1949,6 +1949,101 @@ RedactionProfile = TypedDict(
     },
 )
 
+ReferenceCollection = TypedDict(
+    'ReferenceCollection',
+    {
+    'finished_at': Required['str'],
+    'manifest_sha256': Required['str'],
+    'mode': Required["Literal['fixture', 'live']"],
+    'outcomes': Required['list[ReferenceCollectionOutcomesItem]'],
+    'producer_revision': Required['str'],
+    'protocol_sha256': Required['str'],
+    'schema_version': Required["Literal['org.searchright.reference-collection.v1']"],
+    'scientific_admission': Required['Literal[False]'],
+    'source_revision': Required['str'],
+    },
+)
+
+ReferenceCollectionOutcomesItem = TypedDict(
+    'ReferenceCollectionOutcomesItem',
+    {
+    'id': Required['str'],
+    'query_sha256': Required['str'],
+    'result': Required['ReferenceCollectionOutcomesItemResultVariant1 | ReferenceCollectionOutcomesItemResultVariant2'],
+    'started_at': Required['str'],
+    },
+)
+
+ReferenceCollectionOutcomesItemResultVariant1 = TypedDict(
+    'ReferenceCollectionOutcomesItemResultVariant1',
+    {
+    'error': Required['str'],
+    'status': Required["Literal['failed']"],
+    },
+)
+
+ReferenceCollectionOutcomesItemResultVariant2 = TypedDict(
+    'ReferenceCollectionOutcomesItemResultVariant2',
+    {
+    'executed_at': Required['str'],
+    'mode': Required["Literal['fixture', 'live']"],
+    'pages': Required['int'],
+    'provider_id': Required["Literal['geo', 'omicsdi', 'datacite', 'pubmed', 'europe-pmc']"],
+    'provider_version': Required['str'],
+    'query_hash': Required['str'],
+    'receipt_id': Required['str'],
+    'records': Required['int'],
+    'references': Required['list[str | None]'],
+    'result_digest': Required['str'],
+    'review_id': Required['str'],
+    'run_id': Required['str'],
+    'status': Required["Literal['complete', 'partial']"],
+    'strategy_id': Required['str'],
+    'warnings': Required['int'],
+    },
+)
+
+ReferenceCollectionManifest = TypedDict(
+    'ReferenceCollectionManifest',
+    {
+    'page_size': Required['int'],
+    'policy': Required['ReferenceCollectionManifestPolicy'],
+    'profile_id': Required['str'],
+    'protocol_sha256': Required['str'],
+    'requests': Required['list[ReferenceCollectionManifestRequestsItem]'],
+    'schema_version': Required["Literal['org.searchright.reference-collection-manifest.v1']"],
+    'source_revision': Required['str'],
+    },
+)
+
+ReferenceCollectionManifestPolicy = TypedDict(
+    'ReferenceCollectionManifestPolicy',
+    {
+    'cache_write_enabled': Required['Literal[False]'],
+    'live_enabled': Required['bool'],
+    'max_pages': Required['int'],
+    'max_records': Required['int'],
+    'max_response_bytes': Required['int'],
+    'max_retries': Required['int'],
+    'min_interval_ms': Required['int'],
+    'replay_enabled': Required['Literal[False]'],
+    'retry_base_delay_ms': NotRequired['int | None'],
+    'retry_max_delay_ms': NotRequired['int | None'],
+    'timeout_seconds': Required['int'],
+    'total_timeout_seconds': Required['int'],
+    },
+)
+
+ReferenceCollectionManifestRequestsItem = TypedDict(
+    'ReferenceCollectionManifestRequestsItem',
+    {
+    'counts_only': Required['bool'],
+    'native_query': Required['str'],
+    'provider_id': Required["Literal['geo', 'omicsdi', 'datacite', 'pubmed', 'europe-pmc']"],
+    'request_id': Required['str'],
+    },
+)
+
 ReleaseRehearsal = TypedDict(
     'ReleaseRehearsal',
     {
@@ -3046,6 +3141,13 @@ __all__ = [
     'RankingCalibrationCounts',
     'RecoveryRehearsal',
     'RedactionProfile',
+    'ReferenceCollection',
+    'ReferenceCollectionManifest',
+    'ReferenceCollectionManifestPolicy',
+    'ReferenceCollectionManifestRequestsItem',
+    'ReferenceCollectionOutcomesItem',
+    'ReferenceCollectionOutcomesItemResultVariant1',
+    'ReferenceCollectionOutcomesItemResultVariant2',
     'ReleaseRehearsal',
     'ResearchObjectHandoffPlan',
     'ResearchObjectHandoffPlanInputArtifactsItem',

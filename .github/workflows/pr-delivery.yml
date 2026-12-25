@@ -39,8 +39,134 @@ jobs:
       contents: write
       pull-requests: write
     steps:
-      - name: Enable rebase auto-merge
+      - name: Enable permitted auto-merge
         env:
           GH_TOKEN: ${{ github.token }}
-          SEARCHRIGHT_PR_URL: ${{ github.event.pull_request.html_url }}
-        run: gh pr merge --auto --rebase "$SEARCHRIGHT_PR_URL"
+        run: |
+          python3 - <<'PY'
+          import json
+          import os
+          from pathlib import Path
+          import re
+          import subprocess
+
+          def require(condition, message):
+              if not condition:
+                  raise ValueError(message)
+
+          def pr_identity(pr, repository, repository_id):
+              require(isinstance(pr, dict), "PR metadata must be an object")
+              require(pr.get("state") == "open", "PR must still be open")
+              require(pr.get("draft") is False, "PR must still be ready for review")
+              number = pr.get("number")
+              require(type(number) is int and number > 0, "Invalid PR number")
+              node_id = pr.get("node_id")
+              require(isinstance(node_id, str) and bool(node_id), "Missing PR node ID")
+              refs = []
+              for side in ("base", "head"):
+                  ref = pr.get(side)
+                  require(isinstance(ref, dict), f"Missing PR {side} metadata")
+                  repo = ref.get("repo")
+                  require(isinstance(repo, dict), f"Missing PR {side} repository")
+                  require(
+                      repo.get("full_name") == repository and repo.get("id") == repository_id,
+                      f"PR {side} must belong to the workflow repository",
+                  )
+                  require(isinstance(ref.get("ref"), str) and bool(ref["ref"]), "Missing PR ref")
+                  refs.append(ref["ref"])
+              head = pr["head"].get("sha")
+              require(isinstance(head, str) and re.fullmatch(r"[0-9a-f]{40}", head), "Invalid PR head")
+              return number, node_id, head, *refs
+
+          def gh_json(arguments, payload=None):
+              result = subprocess.run(
+                  ["gh", "api", "--hostname", "github.com", *arguments],
+                  input=None if payload is None else json.dumps(payload),
+                  text=True, stdout=subprocess.PIPE, check=True, timeout=60,
+              )
+              response = json.loads(result.stdout)
+              require(isinstance(response, dict), "GitHub response must be an object")
+              require(not response.get("errors"), f"GitHub GraphQL errors: {response.get('errors')}")
+              return response
+
+          def main():
+              require(os.environ.get("GITHUB_EVENT_NAME") == "pull_request", "A PR event is required")
+              require(os.environ.get("GITHUB_SERVER_URL") == "https://github.com", "Unexpected GitHub host")
+              repository = os.environ["GITHUB_REPOSITORY"]
+              require(re.fullmatch(r"[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+", repository), "Invalid repository")
+              event = json.loads(Path(os.environ["GITHUB_EVENT_PATH"]).read_text(encoding="utf-8"))
+              event_repository = event["repository"]
+              require(event_repository.get("full_name") == repository, "Event repository mismatch")
+              repository_id = event_repository.get("id")
+              require(type(repository_id) is int and repository_id > 0, "Invalid repository ID")
+              expected = pr_identity(event["pull_request"], repository, repository_id)
+              number, node_id, head, *_ = expected
+              require(type(event.get("number")) is int and event["number"] == number, "Event PR number mismatch")
+              current = gh_json([f"repos/{repository}/pulls/{number}", "--method", "GET"])
+              require(
+                  pr_identity(current, repository, repository_id) == expected,
+                  "PR identity, head or target changed after the triggering event",
+              )
+              settings = gh_json([f"repos/{repository}", "--method", "GET"])
+              require(
+                  settings.get("full_name") == repository and settings.get("id") == repository_id,
+                  "Repository settings identity mismatch",
+              )
+              require(
+                  type(settings.get("allow_rebase_merge")) is bool
+                  and type(settings.get("allow_squash_merge")) is bool,
+                  "Repository merge-method settings must be explicit booleans",
+              )
+              merge_method = (
+                  "REBASE" if settings["allow_rebase_merge"]
+                  else "SQUASH" if settings["allow_squash_merge"] else None
+              )
+              require(merge_method is not None, "Repository permits no linear auto-merge method")
+              stack = current.get("stack")
+              if stack is None:
+                  subprocess.run(
+                      ["gh", "pr", "merge", "--auto", f"--{merge_method.lower()}", "--match-head-commit", head,
+                       f"https://github.com/{repository}/pull/{number}"],
+                      check=True, timeout=60,
+                  )
+                  return
+
+              require(isinstance(stack, dict), "Invalid stack metadata")
+              require(type(stack.get("id")) is int and stack["id"] > 0, "Invalid stack ID")
+              require(
+                  type(stack.get("position")) is int and type(stack.get("size")) is int
+                  and 1 <= stack["position"] <= stack["size"],
+                  "Invalid stack position",
+              )
+              # gh 2.107.0 omits includeStack; base == main does not exclude a stack.
+              # This requests auto-merge for this member and eligible members below it.
+              # https://docs.github.com/en/graphql/reference/pulls#input-object-enablepullrequestautomergeinput
+              response = gh_json(["graphql", "--input", "-"], {
+                  "query": """mutation($input: EnablePullRequestAutoMergeInput!) {
+                    enablePullRequestAutoMerge(input: $input) {
+                      pullRequest { id number headRefOid }
+                    }
+                  }""",
+                  "variables": {"input": {
+                      "pullRequestId": node_id,
+                      "expectedHeadOid": head,
+                      "mergeMethod": merge_method,
+                      "includeStack": True,
+                  }},
+              })
+              data = response.get("data")
+              require(isinstance(data, dict), "Missing auto-merge response data")
+              enabled = data.get("enablePullRequestAutoMerge")
+              require(isinstance(enabled, dict), "Missing auto-merge response")
+              returned = enabled.get("pullRequest")
+              require(
+                  isinstance(returned, dict)
+                  and (returned.get("id"), returned.get("number"), returned.get("headRefOid"))
+                  == (node_id, number, head),
+                  "Auto-merge response did not identify the requested PR and head",
+              )
+              print(f"Enabled stack {merge_method.lower()} auto-merge for {repository}#{number} at {head}")
+
+          if __name__ == "__main__":
+              main()
+          PY

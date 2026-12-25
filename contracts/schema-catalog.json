@@ -542,6 +542,26 @@
       "evidence_level": "static_verified"
     },
     {
+      "id": "reference-collection",
+      "schema": "contracts/json-schema/reference-collection.v1.schema.json",
+      "example": "contracts/examples/reference-collection.v1.json",
+      "schema_id": "https://schemas.searchright.dev/reference-collection.v1.schema.json",
+      "rust_type": "ReferenceCollection",
+      "owner_track": "20",
+      "stability": "alpha",
+      "evidence_level": "static_verified"
+    },
+    {
+      "id": "reference-collection-manifest",
+      "schema": "contracts/json-schema/reference-collection-manifest.v1.schema.json",
+      "example": "contracts/examples/reference-collection-manifest.v1.json",
+      "schema_id": "https://schemas.searchright.dev/reference-collection-manifest.v1.schema.json",
+      "rust_type": "ReferenceCollectionManifest",
+      "owner_track": "20",
+      "stability": "alpha",
+      "evidence_level": "static_verified"
+    },
+    {
       "id": "release-rehearsal",
       "schema": "contracts/json-schema/release-rehearsal.v1.schema.json",
       "example": "contracts/examples/release-rehearsal.json",

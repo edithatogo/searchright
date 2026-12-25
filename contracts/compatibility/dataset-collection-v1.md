@@ -72,3 +72,15 @@ OmicsDI uses its documented zero-based row offset directly as `start`.
 Its strict count/identity checks remain in force. A failed OmicsDI source
 qualification is retained independently of a qualified DataCite repair; required
 code checks and downstream compatibility still apply to the exact revision.
+
+## Additive public reference projection
+
+`org.searchright.reference-collection-manifest.v1` and
+`org.searchright.reference-collection.v1` are opt-in local interfaces for
+counts and typed public identifiers. The [operation and example](../../docs/dataset-collection.md#collect-public-references-or-counts)
+describe their fields, bounds and failure semantics. The new
+`searchright::references` module and `source references`
+command leave earlier dataset manifests, export schemas, source receipts,
+CLI defaults, stored reviews and hosted interfaces unchanged. Keep the
+dataset command for full catalogue metadata. To roll back, stop invoking
+the additional command and retain its versioned evidence separately.
