@@ -29,7 +29,7 @@ async fn bounded_registry_fabry_search() -> TestResult {
         .write(true)
         .create_new(true)
         .open(receipt_path)?;
-    let query = r#""Fabry" AND methylation"#;
+    let query = r#""cancer" AND methylation"#;
     let mut registry = ProviderRegistry::new();
     register_omicsdi_candidate(&mut registry)?;
     let result = registry

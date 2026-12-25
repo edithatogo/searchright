@@ -218,7 +218,12 @@ fn distribution_documents_are_available_without_filesystem_writes() {
     }
 
     let manpage = run(&["manpage"]);
-    assert!(manpage.status.success());
+    assert!(
+        manpage.status.success(),
+        "manpage failed: {} {}",
+        manpage.status,
+        String::from_utf8_lossy(&manpage.stderr)
+    );
     let manpage = text(&manpage.stdout);
     assert!(manpage.contains(".TH searchright 1"));
     assert!(manpage.contains("searchright\\-completions(1)"));
