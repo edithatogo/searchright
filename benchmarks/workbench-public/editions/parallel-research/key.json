@@ -1,0 +1,174 @@
+{
+  "DAPA": {
+    "trials": 2,
+    "independent_n": 11007,
+    "primary": [
+      [
+        31535829,
+        4744,
+        386,
+        502,
+        0.74,
+        0.65,
+        0.85
+      ],
+      [
+        36027570,
+        6263,
+        512,
+        610,
+        0.82,
+        0.73,
+        0.92
+      ]
+    ],
+    "pooled": [
+      36030328,
+      11007,
+      null,
+      null,
+      0.86,
+      0.76,
+      0.97
+    ],
+    "pooled_cv_death_only": true,
+    "pooled_adds_trial": false
+  },
+  "EMPEROR": {
+    "trials": 2,
+    "independent_n": 9718,
+    "primary": [
+      [
+        32865377,
+        3730,
+        361,
+        462,
+        0.75,
+        0.65,
+        0.86
+      ],
+      [
+        34449189,
+        5988,
+        415,
+        511,
+        0.79,
+        0.69,
+        0.9
+      ]
+    ],
+    "pooled": [
+      34449179,
+      9718,
+      138,
+      170,
+      null,
+      null,
+      null
+    ],
+    "renal_by_trial": [
+      [
+        0.51,
+        0.33,
+        0.79
+      ],
+      [
+        0.95,
+        0.73,
+        1.24
+      ]
+    ],
+    "interaction_p": 0.016,
+    "alternative_preserved": [
+      0.78,
+      0.54,
+      1.13
+    ],
+    "new_participants": 0
+  },
+  "US_SMA": {
+    "abstract_ny": [
+      35835557,
+      null,
+      34,
+      null,
+      null
+    ],
+    "abstract_ma": [
+      34071063,
+      179467,
+      null,
+      9,
+      5.01
+    ],
+    "full_ny": [
+      9576300,
+      null,
+      34,
+      34,
+      5.23
+    ],
+    "ny_rate_approximate": true,
+    "full_ma": [
+      8162354,
+      179467,
+      10,
+      9,
+      5.01
+    ],
+    "ma_false_positive": 1,
+    "can_infer_prevalence_difference": false
+  },
+  "other_SMA": {
+    "australia": [
+      34839535,
+      252081,
+      21,
+      8.33
+    ],
+    "germany": [
+      33789695,
+      297163,
+      43,
+      14.47
+    ],
+    "australian_outcomes_add_denominator": false,
+    "german_participation_percent": 87,
+    "can_rank_national_prevalence": false
+  },
+  "SMA_approvals": {
+    "spinraza": [
+      "2016-12-23",
+      "2017-05-30",
+      false,
+      "intrathecal"
+    ],
+    "zolgensma": [
+      "2019-05-24",
+      "2020-05-18",
+      true,
+      "intravenous"
+    ],
+    "zolgensma_full": "2022-05-17",
+    "payer_coverage": null
+  },
+  "comparators": {
+    "evrysdi": [
+      "2020-08-07",
+      "2021-03-26",
+      "oral",
+      "SMA",
+      2
+    ],
+    "qalsody": [
+      "2023-04-25",
+      "2024-05-29",
+      "intrathecal",
+      "ALS",
+      "SOD1"
+    ],
+    "us_accelerated_qalsody": true,
+    "eu_exceptional_qalsody": true,
+    "payer_coverage": null
+  }
+}

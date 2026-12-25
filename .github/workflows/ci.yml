@@ -36,6 +36,38 @@ jobs:
           npm ci --prefix requirements/bindings --ignore-scripts --no-audit --no-fund
           python -m unittest discover -s tests
           python scripts/run_static_harness.py
+      - name: Verify pinned workspace Conductor checkout
+        shell: bash
+        run: |
+          git submodule update --init --checkout -- .agents/plugins/conductor
+          python - <<'PY'
+          import json
+          import subprocess
+          from pathlib import Path
+
+          workspace = json.loads(Path("conductor/upstream.lock.json").read_text(encoding="utf-8"))["workspace_skills"]
+          conductor_path = Path(".agents/plugins/conductor")
+          checked_out = subprocess.check_output(
+              ["git", "-C", str(conductor_path), "rev-parse", "HEAD"], text=True
+          ).strip()
+          if workspace["path"] != conductor_path.as_posix() or checked_out != workspace["commit"]:
+              raise SystemExit("Workspace Conductor checkout does not match upstream.lock.json")
+          expected = (
+              "conductor-implement", "conductor-new-track", "conductor-revert",
+              "conductor-review", "conductor-setup", "conductor-status",
+          )
+          if sorted(workspace["workspace_entrypoints"]) != sorted(expected):
+              raise SystemExit("Workspace Conductor entrypoints differ from the six required skills")
+          for name in expected:
+              for skill in (
+                  conductor_path / "skills" / name / "SKILL.md",
+                  Path(".agents/skills") / name / "SKILL.md",
+              ):
+                  if not skill.is_file():
+                      raise SystemExit(f"Missing Conductor skill: {skill}")
+          print(f"Verified workspace Conductor checkout {checked_out}: six pinned skills and local entrypoints")
+          PY
+          python -B scripts/conductor_status.py
 
 
   rust:
@@ -77,7 +109,7 @@ jobs:
       - name: Run documentation tests
         run: cargo test --workspace --all-features --doc --locked
       - name: Build documentation
-        run: cargo doc --workspace --all-features --no-deps --locked
+        run: python scripts/build_rust_docs.py
 
   msrv:
     name: Declared Rust version

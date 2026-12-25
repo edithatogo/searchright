@@ -1,0 +1,105 @@
+{
+  "project": "R",
+  "index": "983ab13406183d4c18efa910911fa6b9892de4c0c4718d2c4fa971e4329ee15d",
+  "direct": "86cee3251278829e645dd7dc344251103d65ccc44db5989f920cbb8b64e099d8",
+  "reply": "5a64cb3a1b0f422433ed85b5155b221e567bacec039f6aa218d1c5ae43c0aecb",
+  "additional": [
+    [
+      "fda",
+      "https://www.accessdata.fda.gov/drugsatfda_docs/nda/2022/216660Orig1s000SumR.pdf",
+      "CENTAUR",
+      "2022-12-31",
+      "FDA summary, mean-by-visit and joint rank analyses, external controls and switching"
+    ],
+    [
+      "encals",
+      "https://www.amylyx.com/document/ENCALS-AMX0035.pdf",
+      "PHOENIX",
+      "2025-06-05",
+      "PHOENIX conference presentation, slides 3–6. Date from PDF metadata"
+    ]
+  ],
+  "decisions": [
+    {
+      "id": "R1",
+      "status": "added",
+      "repair": true,
+      "reason": "The FDA comparison gives a useful sensitivity test. The primary model estimated 2.32 points at week 24 (P=0.034), versus 1.86 (P=0.0749) using a mean-by-visit model. These are separate from the monthly slope. The proposed page range does not cover all analyses. Avoid claiming bias or a subgroup null from absence of significance. The PHOENIX sponsor summary alone does not verify the exact handling of deaths.",
+      "refs": [
+        "centaur",
+        "phoenix",
+        "fda"
+      ],
+      "checks": [
+        [
+          "late",
+          "p",
+          0.667,
+          null
+        ],
+        [
+          "enrolled",
+          "count",
+          664,
+          null
+        ]
+      ]
+    },
+    {
+      "id": "R2",
+      "status": "added",
+      "repair": true,
+      "reason": "The PHOENIX conference report adds a randomised survival comparison, HR 0.95 (95% CI 0.76–1.19). The CENTAUR-like survival subgroup had HR 0.82 (0.55–1.23). Neither proves absence of benefit. Preserve the original as-assigned effect separately from assumption-dependent no-switching models. Exclude the categorical causal dismissal and the unverified claim that an unrecensored model failed.",
+      "refs": [
+        "initial",
+        "adjusted",
+        "fda",
+        "encals"
+      ],
+      "checks": [
+        [
+          "surv0",
+          "HR",
+          0.56,
+          null
+        ],
+        [
+          "surv2",
+          "HR",
+          0.39,
+          null
+        ]
+      ]
+    },
+    {
+      "id": "R3",
+      "status": "added",
+      "repair": true,
+      "reason": "ENCALS adds a model-based comparator with predicted median 13.6 months against 23.5 observed in the original treated arm. This is a new sensitivity comparison only. The cited FDA summary does not substantiate the quoted placebo model comparison. PRO-ACT methods define survival from randomisation in both cohorts. The paper reports 85 matches among 89 treated participants and uses a prior ITT curve. Differences in care are possible confounders, not established absences.",
+      "refs": [
+        "matched",
+        "fda"
+      ],
+      "checks": [
+        [
+          "ext",
+          "HR",
+          0.48,
+          null
+        ],
+        [
+          "t",
+          "months",
+          23.54,
+          89
+        ],
+        [
+          "c",
+          "months",
+          13.15,
+          85
+        ]
+      ]
+    }
+  ]
+}

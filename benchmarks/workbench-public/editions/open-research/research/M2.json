@@ -1,0 +1,44 @@
+{
+  "id": "M2",
+  "title": "Can trials of anticoagulation settle the value of detecting silent atrial fibrillation?",
+  "decision": "Keep screening policy and treatment after detection separate. In ARTESiA the approximate reductions per 1,000 patient-years are 4.6 fewer stroke or systemic embolism events against 7.7 more major bleeds. A weight ratio of 7.7/4.6 ≈ 1.67 describes an illustrative break-even value for preventing one event relative to one bleed. Different analysis sets preclude a causal net benefit calculation.",
+  "rival": "Different baseline risks can produce larger absolute benefits after stroke without a relative interaction. A broader composite, shorter follow-up, early stopping and a different comparator may explain NOAH. LOOP includes participants never detected or treated.",
+  "test": "Compare assigned strategies at a common horizon with the same stroke, bleeding, competing-death and crossover rules. Vary severity weights and estimate within-trial prior-stroke interactions. A pre-randomisation outcome imbalance is a negative control for selection in a reconstructed cohort. Independently test screening by assignment.",
+  "sources": [
+    {
+      "id": "M2-1",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/37952132/",
+      "kind": "trial",
+      "locator": "ARTESiA results",
+      "finding": "4,012. Apixaban vs aspirin. Stroke/systemic embolism 0.78 vs 1.24% per year, HR 0.63. On-treatment major bleeding 1.71 vs 0.94%, HR 1.80."
+    },
+    {
+      "id": "M2-2",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/37622677/",
+      "kind": "trial",
+      "locator": "NOAH-AFNET 6 endpoints and results",
+      "finding": "2,536 analysed, 21 months median. Edoxaban vs control. Cardiovascular death/stroke/systemic embolism HR 0.81 (0.60–1.08), death or major bleeding HR 1.31 (1.02–1.67)."
+    },
+    {
+      "id": "M2-3",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/34469766/",
+      "kind": "trial",
+      "locator": "LOOP findings",
+      "finding": "6,004. Monitoring vs usual care, detection 31.8 vs 12.2%, stroke/systemic embolism HR 0.80 (0.61–1.05)."
+    },
+    {
+      "id": "M2-4",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/39862882/",
+      "kind": "analysis",
+      "locator": "ARTESiA prior stroke/TIA subgroup",
+      "finding": "346 with prior events. Estimated 7 percentage points fewer stroke/embolism events and 3 points more major bleeds at 3.5 years, latter interval −1 to 8. Episodes 6 min to 24 h."
+    },
+    {
+      "id": "M2-5",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/39190564/",
+      "kind": "analysis",
+      "locator": "NOAH prior stroke/TIA",
+      "finding": "253 in subgroup. No demonstrated interaction. Both subanalyses reuse their parent trials."
+    }
+  ]
+}

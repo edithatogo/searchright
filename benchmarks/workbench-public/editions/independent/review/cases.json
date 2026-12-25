@@ -1,0 +1,1393 @@
+{
+  "cases": [
+    {
+      "id": "M1W",
+      "topic": "Septic shock",
+      "studies": "ADRENAL, APROCCHSS",
+      "question": "Can discordant 90-day mortality results isolate a fludrocortisone effect?",
+      "first": "ADRENAL randomised 3,800 and assessed 3,658. Hydrocortisone vs placebo gave 90-day mortality 27.9% vs 28.8%, OR 0.95 (0.82–1.10).",
+      "second": "APROCCHSS included 1,241. Combination vs placebo gave 90-day mortality 43.0% vs 49.1%, RR 0.88 (0.78–0.99).",
+      "decision": "Differences across these trials cannot isolate the additional component. Separate direct randomised evidence exists.",
+      "rival": "Differences in baseline severity and steroid delivery can change the apparent contrast.",
+      "test": "Extend the existing direct comparison with a prespecified 90-day primary endpoint and severity strata.",
+      "disposition": "corrected",
+      "review": "Withdraw the claim that no head-to-head trial existed. COIITSS tested the added component as a secondary objective. In-hospital mortality RR 0.94 (0.77–1.14) leaves uncertainty. Overlap between an OR and RR interval is not an interaction test.",
+      "identity": "29347874 29490185",
+      "trial": [
+        {
+          "id": "M1W1",
+          "pmid": "29347874",
+          "doi": "10.1056/nejmoa1705835",
+          "title": "Adjunctive Glucocorticoid Therapy in Patients with Septic Shock.",
+          "author": "Venkatesh B",
+          "firstPublicationDate": "2018-01-19",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/29347874/",
+          "query": "SRC:MED AND PUB_YEAR:2018 AND TITLE:\"adjunctive\" AND TITLE:\"glucocorticoid\" AND TITLE:\"septic\" AND TITLE:\"shock\"",
+          "endpoint": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=SRC%3AMED+AND+PUB_YEAR%3A2018+AND+TITLE%3A%22adjunctive%22+AND+TITLE%3A%22glucocorticoid%22+AND+TITLE%3A%22septic%22+AND+TITLE%3A%22shock%22&format=json&resultType=core&pageSize=15",
+          "when": "2026-12-18T06:10:49.639Z",
+          "abstractHash": "9819ab0329a6e8976b469b81bf46d6ad13dc0516ad2d1437f51125543fd27bc4",
+          "bytes": 2491,
+          "seen": false
+        },
+        {
+          "id": "M1W2",
+          "pmid": "29490185",
+          "doi": "10.1056/nejmoa1705716",
+          "title": "Hydrocortisone plus Fludrocortisone for Adults with Septic Shock.",
+          "author": "Annane D",
+          "firstPublicationDate": "2018-03-01",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/29490185/",
+          "query": "SRC:MED AND PUB_YEAR:2018 AND TITLE:\"hydrocortisone\" AND TITLE:\"fludrocortisone\" AND TITLE:\"shock\"",
+          "endpoint": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=SRC%3AMED+AND+PUB_YEAR%3A2018+AND+TITLE%3A%22hydrocortisone%22+AND+TITLE%3A%22fludrocortisone%22+AND+TITLE%3A%22shock%22&format=json&resultType=core&pageSize=15",
+          "when": "2026-12-18T06:10:51.170Z",
+          "abstractHash": "cf13a179f1d78b5c721525063ca7dde4abb01a0c1aeb198b975dadf4a02f618d",
+          "bytes": 2720,
+          "seen": false
+        }
+      ],
+      "thread": "https://workbench.invalid/science/workbench/projects/00000000-0000-4000-8000-000000000003/threads/00000000-0000-4000-8000-000000000013",
+      "extra": [
+        {
+          "id": "M1W",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/20103758/",
+          "locator": "COIITSS secondary objective, methods and hospital mortality results"
+        }
+      ]
+    },
+    {
+      "id": "M1D",
+      "topic": "Fluid restriction",
+      "studies": "CLASSIC, CLOVERS",
+      "question": "Do two null trials establish interchangeability from presentation through ICU care?",
+      "first": "CLASSIC randomised 1,554 after ≥1 L in ICU septic shock. Restrictive vs standard 90-day mortality was 42.3% vs 42.1% among 1,545 assessed, adjusted difference 0.1 points (95% CI −4.7 to 4.9).",
+      "second": "CLOVERS assigned 1,563 after 1–3 L. Earlier pressors and restriction vs liberal fluids gave 14.0% vs 14.9% death before discharge home by day 90, difference −0.9 points (−4.4 to 2.6).",
+      "decision": "The two contrasts begin after initial fluids. The mortality definitions and care phases differ. Neither establishes interchangeability from presentation.",
+      "rival": "Benefit in a fluid-responsive subgroup could cancel harm with congestion.",
+      "test": "Randomise early and ICU decisions separately, with baseline congestion strata, a common 90-day outcome and a prespecified equivalence margin.",
+      "trial": [
+        {
+          "id": "M1D1",
+          "pmid": "35709019",
+          "doi": "10.1056/nejmoa2202707",
+          "title": "Restriction of Intravenous Fluid in ICU Patients with Septic Shock.",
+          "author": "Meyhoff TS",
+          "firstPublicationDate": "2022-06-17",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/35709019/",
+          "query": "SRC:MED AND PUB_YEAR:2022 AND TITLE:\"restriction\" AND TITLE:\"intravenous\" AND TITLE:\"fluid\" AND TITLE:\"septic\" AND TITLE:\"shock\"",
+          "endpoint": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=SRC%3AMED+AND+PUB_YEAR%3A2022+AND+TITLE%3A%22restriction%22+AND+TITLE%3A%22intravenous%22+AND+TITLE%3A%22fluid%22+AND+TITLE%3A%22septic%22+AND+TITLE%3A%22shock%22&format=json&resultType=core&pageSize=15",
+          "when": "2026-12-18T06:10:53.118Z",
+          "abstractHash": "19ae2f9181593871a8fda56b1017aa81185e2b143b97db464a20f7a7ed976afb",
+          "bytes": 1975,
+          "seen": false
+        },
+        {
+          "id": "M1D2",
+          "pmid": "36688507",
+          "doi": "10.1056/nejmoa2212663",
+          "title": "Early Restrictive or Liberal Fluid Management for Sepsis-Induced Hypotension.",
+          "author": "National Heart",
+          "firstPublicationDate": "2023-01-21",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/36688507/",
+          "query": "SRC:MED AND PUB_YEAR:2023 AND TITLE:\"early\" AND TITLE:\"restrictive\" AND TITLE:\"liberal\" AND TITLE:\"fluid\" AND TITLE:\"sepsis\"",
+          "endpoint": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=SRC%3AMED+AND+PUB_YEAR%3A2023+AND+TITLE%3A%22early%22+AND+TITLE%3A%22restrictive%22+AND+TITLE%3A%22liberal%22+AND+TITLE%3A%22fluid%22+AND+TITLE%3A%22sepsis%22&format=json&resultType=core&pageSize=15",
+          "when": "2026-12-18T06:10:55.120Z",
+          "abstractHash": "9b63a910361b823d7bde275a754471b033ccfd70d743b24a5879c31da7a8f60b",
+          "bytes": 2237,
+          "seen": false
+        }
+      ],
+      "thread": "",
+      "extra": []
+    },
+    {
+      "id": "M2W",
+      "topic": "Arterial pressure",
+      "studies": "SEPSISPAM, 65 trial (Lamontagne)",
+      "question": "Can a benefit of higher pressure in chronic hypertension be inferred across these trials?",
+      "first": "SEPSISPAM allocated 776. Higher vs lower targets gave 28-day mortality 36.6% vs 34.0%, HR 1.07 (0.84–1.38).",
+      "second": "The 65 trial randomised 2,600 and analysed 2,463. Permissive hypotension vs usual care gave 90-day mortality 41.0% vs 43.8%, difference −2.85 points (−6.75 to 1.05).",
+      "decision": "There is no established survival benefit of higher targets for chronic hypertension.",
+      "rival": "Age, shock phenotype and unblinded triggers for dialysis may affect the observed subgroups.",
+      "test": "Test a prespecified hypertension interaction with common pressure strategies and dialysis triggers.",
+      "disposition": "qualified",
+      "review": "Retain distinct comparators. A kidney subgroup result and an exploratory mortality interaction concern different outcomes. Consent removals must be distinguished from the two analysed arm sizes.",
+      "identity": "24635770 32049269",
+      "trial": [
+        {
+          "id": "M2W1",
+          "pmid": "24635770",
+          "doi": "10.1056/nejmoa1312173",
+          "title": "High versus low blood-pressure target in patients with septic shock.",
+          "author": "Asfar P",
+          "firstPublicationDate": "2014-03-18",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/24635770/",
+          "query": "SRC:MED AND PUB_YEAR:2014 AND TITLE:\"high\" AND TITLE:\"low\" AND TITLE:\"blood\" AND TITLE:\"pressure\" AND TITLE:\"target\" AND TITLE:\"septic\"",
+          "endpoint": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=SRC%3AMED+AND+PUB_YEAR%3A2014+AND+TITLE%3A%22high%22+AND+TITLE%3A%22low%22+AND+TITLE%3A%22blood%22+AND+TITLE%3A%22pressure%22+AND+TITLE%3A%22target%22+AND+TITLE%3A%22septic%22&format=json&resultType=core&pageSize=15",
+          "when": "2026-12-18T06:10:54.644Z",
+          "abstractHash": "9f87e4b137bdd7f89acb9e6f4a308a4fc4eccffe72e8ee80f84284dbd123e022",
+          "bytes": 1888,
+          "seen": false
+        },
+        {
+          "id": "M2W2",
+          "pmid": "32049269",
+          "doi": "10.1001/jama.2020.0930",
+          "title": "Effect of Reduced Exposure to Vasopressors on 90-Day Mortality in Older Critically Ill Patients With Vasodilatory Hypotension: A Randomized Clinical Trial.",
+          "author": "Lamontagne F",
+          "firstPublicationDate": "2020-03-01",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/32049269/",
+          "query": "SRC:MED AND PUB_YEAR:2020 AND TITLE:\"reduced\" AND TITLE:\"exposure\" AND TITLE:\"vasopressors\" AND TITLE:\"mortality\"",
+          "endpoint": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=SRC%3AMED+AND+PUB_YEAR%3A2020+AND+TITLE%3A%22reduced%22+AND+TITLE%3A%22exposure%22+AND+TITLE%3A%22vasopressors%22+AND+TITLE%3A%22mortality%22&format=json&resultType=core&pageSize=15",
+          "when": "2026-12-18T06:10:56.150Z",
+          "abstractHash": "4dc86bdf03f3f341dad0b0048b800054d10144ec177b6ae008b7ec55d9fde964",
+          "bytes": 2810,
+          "seen": false
+        }
+      ],
+      "thread": "https://workbench.invalid/science/workbench/projects/00000000-0000-4000-8000-000000000003/threads/00000000-0000-4000-8000-000000000013",
+      "extra": [
+        {
+          "id": "M2W",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7064880/",
+          "locator": "Prespecified subgroup analysis and limitations"
+        }
+      ]
+    },
+    {
+      "id": "M2D",
+      "topic": "ARDS rescue",
+      "studies": "PROSEVA, EOLIA",
+      "question": "Can separate trials rank prone positioning and ECMO for severe ARDS?",
+      "first": "PROSEVA allocated 466 to prolonged prone positioning or supine care in severe ARDS. Day-28 mortality was 16.0% vs 32.8%, HR 0.39 (0.25–0.63).",
+      "second": "EOLIA assigned 249 in very severe ARDS. Early ECMO vs conventional care with rescue gave day-60 mortality 35% vs 46%, RR 0.76 (0.55–1.04). Of 125 controls, 35 crossed to ECMO.",
+      "decision": "These trials address different stages and comparators. They cannot rank proning against ECMO.",
+      "rival": "Rescue in controls could narrow the early ECMO contrast despite a clinically meaningful benefit.",
+      "test": "Compare early ECMO against defined rescue criteria after the same ventilation and prone protocol. Use assigned-arm day-60 mortality.",
+      "trial": [
+        {
+          "id": "M2D1",
+          "pmid": "23688302",
+          "doi": "10.1056/nejmoa1214103",
+          "title": "Prone positioning in severe acute respiratory distress syndrome.",
+          "author": "Guérin C",
+          "firstPublicationDate": "2013-05-20",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/23688302/",
+          "query": "SRC:MED AND PUB_YEAR:2013 AND TITLE:\"prone\" AND TITLE:\"positioning\" AND TITLE:\"severe\" AND TITLE:\"acute\" AND TITLE:\"respiratory\"",
+          "endpoint": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=SRC%3AMED+AND+PUB_YEAR%3A2013+AND+TITLE%3A%22prone%22+AND+TITLE%3A%22positioning%22+AND+TITLE%3A%22severe%22+AND+TITLE%3A%22acute%22+AND+TITLE%3A%22respiratory%22&format=json&resultType=core&pageSize=15",
+          "when": "2026-12-18T06:10:57.506Z",
+          "abstractHash": "a08707ce7c475ec5becced6068272cbd897295f96653d939f732af8fa06cf86d",
+          "bytes": 1901,
+          "seen": false
+        },
+        {
+          "id": "M2D2",
+          "pmid": "29791822",
+          "doi": "10.1056/nejmoa1800385",
+          "title": "Extracorporeal Membrane Oxygenation for Severe Acute Respiratory Distress Syndrome.",
+          "author": "Combes A",
+          "firstPublicationDate": "2018-05-01",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/29791822/",
+          "query": "SRC:MED AND PUB_YEAR:2018 AND TITLE:\"extracorporeal\" AND TITLE:\"membrane\" AND TITLE:\"oxygenation\" AND TITLE:\"severe\" AND TITLE:\"acute\"",
+          "endpoint": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=SRC%3AMED+AND+PUB_YEAR%3A2018+AND+TITLE%3A%22extracorporeal%22+AND+TITLE%3A%22membrane%22+AND+TITLE%3A%22oxygenation%22+AND+TITLE%3A%22severe%22+AND+TITLE%3A%22acute%22&format=json&resultType=core&pageSize=15",
+          "when": "2026-12-18T06:10:58.905Z",
+          "abstractHash": "03605b7610bcd6cfd0cb9b54af6805a1db9f2d1af6911e75d9703c55c689b157",
+          "bytes": 2141,
+          "seen": false
+        }
+      ],
+      "thread": "",
+      "extra": []
+    },
+    {
+      "id": "M3W",
+      "topic": "Dialysis timing",
+      "studies": "AKIKI, STARRT-AKI",
+      "question": "Do the effects on mortality and subsequent dialysis support automatic accelerated treatment?",
+      "first": "AKIKI randomised 620 with 619 in the reported arms. Early vs delayed Kaplan–Meier mortality at 60 days was 48.5% vs 49.7% (P=0.79). Nearly half the delayed group avoided dialysis.",
+      "second": "STARRT-AKI randomised 3,019 and analysed 2,927. Accelerated vs standard day-90 mortality was 43.9% vs 43.7%, RR 1.00 (0.93–1.09). Dependence in assessed survivors was 85/814 vs 49/815.",
+      "decision": "Routine acceleration lacks a demonstrated survival advantage in the studied groups. The dependence comparison conditions on survival.",
+      "rival": "Fluid overload may identify a subgroup with different net benefit.",
+      "test": "Compare protocol-defined triggers in high-risk strata, accounting for death before assessment.",
+      "disposition": "retained",
+      "review": "Primary figures agree. Keep the early AKIKI estimate separate from the raw death fraction. Neither trial establishes that delay is universally safe.",
+      "identity": "27181456 32668114",
+      "trial": [
+        {
+          "id": "M3W1",
+          "pmid": "27181456",
+          "doi": "10.1056/nejmoa1603017",
+          "title": "Initiation Strategies for Renal-Replacement Therapy in the Intensive Care Unit.",
+          "author": "Gaudry S",
+          "firstPublicationDate": "2016-05-15",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/27181456/",
+          "query": "SRC:MED AND PUB_YEAR:2016 AND TITLE:\"initiation\" AND TITLE:\"strategies\" AND TITLE:\"renal\" AND TITLE:\"intensive\"",
+          "endpoint": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=SRC%3AMED+AND+PUB_YEAR%3A2016+AND+TITLE%3A%22initiation%22+AND+TITLE%3A%22strategies%22+AND+TITLE%3A%22renal%22+AND+TITLE%3A%22intensive%22&format=json&resultType=core&pageSize=15",
+          "when": "2026-12-18T06:10:58.990Z",
+          "abstractHash": "4d7cac72012c6f69a69f5f1bb5cc6b4ca576a0d0b76c525a82b17ec7c099c636",
+          "bytes": 2341,
+          "seen": false
+        },
+        {
+          "id": "M3W2",
+          "pmid": "32668114",
+          "doi": "10.1056/nejmoa2000741",
+          "title": "Timing of Initiation of Renal-Replacement Therapy in Acute Kidney Injury.",
+          "author": "STARRT-AKI Investigators",
+          "firstPublicationDate": "2020-07-01",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/32668114/",
+          "query": "SRC:MED AND PUB_YEAR:2020 AND TITLE:\"timing\" AND TITLE:\"initiation\" AND TITLE:\"renal\" AND TITLE:\"acute\" AND TITLE:\"kidney\"",
+          "endpoint": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=SRC%3AMED+AND+PUB_YEAR%3A2020+AND+TITLE%3A%22timing%22+AND+TITLE%3A%22initiation%22+AND+TITLE%3A%22renal%22+AND+TITLE%3A%22acute%22+AND+TITLE%3A%22kidney%22&format=json&resultType=core&pageSize=15",
+          "when": "2026-12-18T06:11:02.347Z",
+          "abstractHash": "a202cf9136368faa57a22a66815757819217810eef223ced8d7e781e93ac8f34",
+          "bytes": 2090,
+          "seen": false
+        }
+      ],
+      "thread": "https://workbench.invalid/science/workbench/projects/00000000-0000-4000-8000-000000000003/threads/00000000-0000-4000-8000-000000000013",
+      "extra": []
+    },
+    {
+      "id": "M3D",
+      "topic": "Shock resuscitation",
+      "studies": "ANDROMEDA-SHOCK original, CENSER",
+      "question": "Do the trials prove an early perfusion signal translates to better survival?",
+      "first": "ANDROMEDA-SHOCK randomised 424. Peripheral perfusion vs lactate targets gave 28-day mortality 34.9% vs 43.4%, HR 0.75 (0.55–1.02).",
+      "second": "CENSER allocated 310. Early norepinephrine vs standard care improved six-hour shock control, 76.1% vs 48.4% (P<0.001). Secondary day-28 mortality was 15.5% vs 21.9% (P=0.15).",
+      "decision": "Early shock control improved in CENSER. Survival remains uncertain, and the trials tested different interventions.",
+      "rival": "A real survival effect may have been missed in small cohorts.",
+      "test": "Test vasopressor timing and perfusion targets factorially, with mortality prespecified and joint assessment of early control.",
+      "trial": [
+        {
+          "id": "M3D1",
+          "pmid": "30772908",
+          "doi": "10.1001/jama.2019.0071",
+          "title": "Effect of a Resuscitation Strategy Targeting Peripheral Perfusion Status vs Serum Lactate Levels on 28-Day Mortality Among Patients With Septic Shock: The ANDROMEDA-SHOCK Randomized Clinical Trial.",
+          "author": "Hernández G",
+          "firstPublicationDate": "2019-02-01",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/30772908/",
+          "query": "SRC:MED AND PUB_YEAR:2019 AND TITLE:\"peripheral\" AND TITLE:\"perfusion\" AND TITLE:\"lactate\" AND TITLE:\"mortality\" AND TITLE:\"shock\"",
+          "endpoint": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=SRC%3AMED+AND+PUB_YEAR%3A2019+AND+TITLE%3A%22peripheral%22+AND+TITLE%3A%22perfusion%22+AND+TITLE%3A%22lactate%22+AND+TITLE%3A%22mortality%22+AND+TITLE%3A%22shock%22&format=json&resultType=core&pageSize=15",
+          "when": "2026-12-18T06:11:04.703Z",
+          "abstractHash": "c18471d757e15140686f0d53edb9198dfc1bfca7b575908817e3e4ebd5eca52d",
+          "bytes": 2404,
+          "seen": false
+        },
+        {
+          "id": "M3D2",
+          "pmid": "30704260",
+          "doi": "10.1164/rccm.201806-1034oc",
+          "title": "Early Use of Norepinephrine in Septic Shock Resuscitation (CENSER). A Randomized Trial.",
+          "author": "Permpikul C",
+          "firstPublicationDate": "2019-05-01",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/30704260/",
+          "query": "SRC:MED AND PUB_YEAR:2019 AND TITLE:\"early\" AND TITLE:\"norepinephrine\" AND TITLE:\"CENSER\"",
+          "endpoint": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=SRC%3AMED+AND+PUB_YEAR%3A2019+AND+TITLE%3A%22early%22+AND+TITLE%3A%22norepinephrine%22+AND+TITLE%3A%22CENSER%22&format=json&resultType=core&pageSize=15",
+          "when": "2026-12-18T06:11:00.603Z",
+          "abstractHash": "ca05f98913bb522d10d8ef0ca1f3432e9b5801c8cf95c4405054c0d7e4d21eb0",
+          "bytes": 2068,
+          "seen": false
+        }
+      ],
+      "thread": "",
+      "extra": []
+    },
+    {
+      "id": "M4W",
+      "topic": "Fluid composition",
+      "studies": "SMART ICU, PLUS (Finfer)",
+      "question": "Do kidney outcomes and mortality support one universal fluid preference?",
+      "first": "SMART enrolled 15,802 in a cluster crossover. Major adverse kidney events by 30 days were 14.3% with balanced fluids vs 15.4% with saline, conditional OR 0.90 (0.82–0.99).",
+      "second": "PLUS assigned 5,037, with mortality assessed in 4,846. Balanced solution vs saline gave day-90 mortality 21.8% vs 22.0%, difference −0.15 points (−3.60 to 3.30).",
+      "decision": "A kidney composite and a mortality endpoint do not establish a universal preference.",
+      "rival": "Exposure before randomisation and different trial designs could dilute effects.",
+      "test": "Use common endpoints, pre-enrolment exposure records and prespecified clinical subgroups.",
+      "disposition": "corrected",
+      "review": "Remove the failed-replication claim. PLUS tested a different primary outcome. A secondary dialysis component cannot stand in for the SMART composite. No subgroup claim is carried forward.",
+      "identity": "29485925 35041780",
+      "trial": [
+        {
+          "id": "M4W1",
+          "pmid": "29485925",
+          "doi": "10.1056/nejmoa1711584",
+          "title": "Balanced Crystalloids versus Saline in Critically Ill Adults.",
+          "author": "Semler MW",
+          "firstPublicationDate": "2018-02-27",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/29485925/",
+          "query": "SRC:MED AND PUB_YEAR:2018 AND TITLE:\"balanced\" AND TITLE:\"crystalloids\" AND TITLE:\"saline\" AND TITLE:\"critically\" AND TITLE:\"adults\"",
+          "endpoint": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=SRC%3AMED+AND+PUB_YEAR%3A2018+AND+TITLE%3A%22balanced%22+AND+TITLE%3A%22crystalloids%22+AND+TITLE%3A%22saline%22+AND+TITLE%3A%22critically%22+AND+TITLE%3A%22adults%22&format=json&resultType=core&pageSize=15",
+          "when": "2026-12-18T06:11:09.387Z",
+          "abstractHash": "84449d56a7975c965812b5b649a1e5bc61fcb066a0bfed0b1b4a1a48a49e1f7e",
+          "bytes": 1902,
+          "seen": false
+        },
+        {
+          "id": "M4W2",
+          "pmid": "35041780",
+          "doi": "10.1056/nejmoa2114464",
+          "title": "Balanced Multielectrolyte Solution versus Saline in Critically Ill Adults.",
+          "author": "Finfer S",
+          "firstPublicationDate": "2022-01-18",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/35041780/",
+          "query": "SRC:MED AND PUB_YEAR:2022 AND TITLE:\"balanced\" AND TITLE:\"multielectrolyte\" AND TITLE:\"saline\" AND TITLE:\"critically\"",
+          "endpoint": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=SRC%3AMED+AND+PUB_YEAR%3A2022+AND+TITLE%3A%22balanced%22+AND+TITLE%3A%22multielectrolyte%22+AND+TITLE%3A%22saline%22+AND+TITLE%3A%22critically%22&format=json&resultType=core&pageSize=15",
+          "when": "2026-12-18T06:11:06.521Z",
+          "abstractHash": "5a382ad62baace47f7de19a6473340c6ad21057a4301b6f52787128b8ae30664",
+          "bytes": 2038,
+          "seen": false
+        }
+      ],
+      "thread": "https://workbench.invalid/science/workbench/projects/00000000-0000-4000-8000-000000000003/threads/00000000-0000-4000-8000-000000000013",
+      "extra": []
+    },
+    {
+      "id": "M4D",
+      "topic": "Temperature after arrest",
+      "studies": "TTM2, HYPERION",
+      "question": "Can results after cardiac arrest be transported to nonshockable rhythms? Address location and endpoint.",
+      "first": "TTM2 assigned 1,900 comatose adults after out-of-hospital arrest. Among 1,850 evaluated, six-month mortality was 50% with cooling vs 48% with targeted normothermia, RR 1.04 (0.94–1.14).",
+      "second": "HYPERION randomised 584 after nonshockable arrest, with 581 analysed. At day 90, 10.2% vs 5.7% were alive with CPC 1–2 at 33°C vs 37°C, difference 4.5 points (0.1–8.9).",
+      "decision": "A survival conclusion from TTM2 does not resolve functional recovery after nonshockable arrest across both locations.",
+      "rival": "The day-90 signal is compatible with few favourable outcomes and a different mix of causes.",
+      "test": "Use a single functional endpoint and prespecified rhythm-by-location interactions under the same fever protocol.",
+      "trial": [
+        {
+          "id": "M4D1",
+          "pmid": "34133859",
+          "doi": "10.1056/nejmoa2100591",
+          "title": "Hypothermia versus Normothermia after Out-of-Hospital Cardiac Arrest.",
+          "author": "Dankiewicz J",
+          "firstPublicationDate": "2021-06-01",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/34133859/",
+          "query": "SRC:MED AND PUB_YEAR:2021 AND TITLE:\"hypothermia\" AND TITLE:\"normothermia\" AND TITLE:\"cardiac\" AND TITLE:\"arrest\"",
+          "endpoint": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=SRC%3AMED+AND+PUB_YEAR%3A2021+AND+TITLE%3A%22hypothermia%22+AND+TITLE%3A%22normothermia%22+AND+TITLE%3A%22cardiac%22+AND+TITLE%3A%22arrest%22&format=json&resultType=core&pageSize=15",
+          "when": "2026-12-18T06:11:11.153Z",
+          "abstractHash": "88569af66d1913c7a3c84fcbdfeb17252a37b133f301224714945de713822610",
+          "bytes": 2185,
+          "seen": false
+        },
+        {
+          "id": "M4D2",
+          "pmid": "31577396",
+          "doi": "10.1056/nejmoa1906661",
+          "title": "Targeted Temperature Management for Cardiac Arrest with Nonshockable Rhythm.",
+          "author": "Lascarrou JB",
+          "firstPublicationDate": "2019-10-02",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/31577396/",
+          "query": "SRC:MED AND PUB_YEAR:2019 AND TITLE:\"temperature\" AND TITLE:\"management\" AND TITLE:\"cardiac\" AND TITLE:\"arrest\" AND TITLE:\"nonshockable\"",
+          "endpoint": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=SRC%3AMED+AND+PUB_YEAR%3A2019+AND+TITLE%3A%22temperature%22+AND+TITLE%3A%22management%22+AND+TITLE%3A%22cardiac%22+AND+TITLE%3A%22arrest%22+AND+TITLE%3A%22nonshockable%22&format=json&resultType=core&pageSize=15",
+          "when": "2026-12-18T06:12:00.527Z",
+          "abstractHash": "e711860281d21450223b8bdc1a74d0d9b67e185a411d2a38c65b16725ac2b120",
+          "bytes": 2188,
+          "seen": false
+        }
+      ],
+      "thread": "",
+      "extra": [
+        {
+          "id": "M4D",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7576314/",
+          "locator": "HYPERION discussion, enrolment locations only",
+          "scope": "In-hospital and out-of-hospital arrests. Counts follow the primary trial."
+        }
+      ]
+    },
+    {
+      "id": "R1W",
+      "topic": "Myasthenia",
+      "studies": "REGAIN eculizumab, ADAPT efgartigimod",
+      "question": "Can the primary analyses support ranking benefit in antibody-positive generalised myasthenia?",
+      "first": "REGAIN counted 126 assignments, including one in error, with 125 treated. Eculizumab vs placebo at week 26 gave a worst-rank MG-ADL difference of −11.7 (−24.3 to 0.96).",
+      "second": "ADAPT assigned 167 and analysed 129 antibody-positive patients for the primary contrast. First-cycle MG-ADL response was 68% vs 30% for efgartigimod vs placebo, OR 4.95 (2.21–11.53).",
+      "decision": "Refractory status, time and outcome definition preclude ranking.",
+      "rival": "Rescue penalties and measurement near peak response may move the estimates differently.",
+      "test": "Compare time-averaged scores and rescue over 26 weeks in the same eligible group.",
+      "disposition": "qualified",
+      "review": "The 126/125 discrepancy is real and reconciled by the disposition record. State the ADAPT rule precisely. Improvement had to begin within one week after the final infusion and persist for at least four weeks.",
+      "identity": "29066163 34146511",
+      "trial": [
+        {
+          "id": "R1W1",
+          "pmid": "29066163",
+          "doi": "10.1016/s1474-4422(17)30369-1",
+          "title": "Safety and efficacy of eculizumab in anti-acetylcholine receptor antibody-positive refractory generalised myasthenia gravis (REGAIN): a phase 3, randomised, double-blind, placebo-controlled, multicentre study.",
+          "author": "Howard JF",
+          "firstPublicationDate": "2017-10-20",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/29066163/",
+          "query": "SRC:MED AND PUB_YEAR:2017 AND TITLE:\"eculizumab\" AND TITLE:\"generalised\" AND TITLE:\"myasthenia\"",
+          "endpoint": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=SRC%3AMED+AND+PUB_YEAR%3A2017+AND+TITLE%3A%22eculizumab%22+AND+TITLE%3A%22generalised%22+AND+TITLE%3A%22myasthenia%22&format=json&resultType=core&pageSize=15",
+          "when": "2026-12-18T06:11:58.931Z",
+          "abstractHash": "5451025cb436f1d42eee7cb6610f5f3ee591c18cf51730f0c0533d641af511d2",
+          "bytes": 3929,
+          "seen": true
+        },
+        {
+          "id": "R1W2",
+          "pmid": "34146511",
+          "doi": "10.1016/s1474-4422(21)00159-9",
+          "title": "Safety, efficacy, and tolerability of efgartigimod in patients with generalised myasthenia gravis (ADAPT): a multicentre, randomised, placebo-controlled, phase 3 trial.",
+          "author": "Howard JF",
+          "firstPublicationDate": "2021-07-01",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/34146511/",
+          "query": "SRC:MED AND PUB_YEAR:2021 AND TITLE:\"ADAPT\" AND TITLE:\"efgartigimod\" AND TITLE:\"myasthenia\"",
+          "endpoint": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=SRC%3AMED+AND+PUB_YEAR%3A2021+AND+TITLE%3A%22ADAPT%22+AND+TITLE%3A%22efgartigimod%22+AND+TITLE%3A%22myasthenia%22&format=json&resultType=core&pageSize=15",
+          "when": "2026-12-18T06:11:13.612Z",
+          "abstractHash": "46b73a1680d319c22bfad4fb5c0630fa9154ad3f69ee5686b10efa78c52e3c1e",
+          "bytes": 3310,
+          "seen": true
+        }
+      ],
+      "thread": "https://workbench.invalid/science/workbench/projects/00000000-0000-4000-8000-000000000005/threads/00000000-0000-4000-8000-000000000014",
+      "extra": [
+        {
+          "id": "R1W",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK567515/",
+          "locator": "Disposition table, erroneous allocation"
+        },
+        {
+          "id": "R1W",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10212825/",
+          "locator": "First-cycle response definition"
+        }
+      ]
+    },
+    {
+      "id": "R1D",
+      "topic": "Complement inhibition",
+      "studies": "PREVENT eculizumab, N-MOmentum inebilizumab",
+      "question": "Can NMOSD relapse prevention be ranked across antibody groups and background therapy?",
+      "first": "PREVENT randomised 143 aquaporin-4-positive adults. First adjudicated relapse occurred in 3/96 with eculizumab vs 20/47 on placebo, HR 0.06 (0.02–0.20). It stopped at 23 events. Background immunosuppression continued in 76%.",
+      "second": "N-MOmentum randomised and dosed 230 across serostatus groups. First attack by 28 weeks or study exit occurred in 21/174 with inebilizumab vs 22/56 on placebo, HR 0.272 (0.150–0.496). Enrolment stopped early.",
+      "decision": "Both comparisons favour active treatment. Differences in serostatus and concomitant care prevent ranking drugs from the hazard ratios.",
+      "rival": "A high baseline relapse risk and combined immunosuppression could amplify apparent separation.",
+      "test": "Use common relapse adjudication, time and background treatment in a head-to-head comparison stratified by antibody status.",
+      "trial": [
+        {
+          "id": "R1D1",
+          "pmid": "31050279",
+          "doi": "10.1056/nejmoa1900866",
+          "title": "Eculizumab in Aquaporin-4-Positive Neuromyelitis Optica Spectrum Disorder.",
+          "author": "Pittock SJ",
+          "firstPublicationDate": "2019-05-03",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/31050279/",
+          "query": "SRC:MED AND PUB_YEAR:2019 AND TITLE:\"eculizumab\" AND TITLE:\"aquaporin\" AND TITLE:\"neuromyelitis\"",
+          "endpoint": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=SRC%3AMED+AND+PUB_YEAR%3A2019+AND+TITLE%3A%22eculizumab%22+AND+TITLE%3A%22aquaporin%22+AND+TITLE%3A%22neuromyelitis%22&format=json&resultType=core&pageSize=15",
+          "when": "2026-12-18T06:11:13.271Z",
+          "abstractHash": "f8f22443c005dcc6c70bf9333d473c40bc4c6f20ba6a895c02d54255ce6e65e9",
+          "bytes": 2509,
+          "seen": false
+        },
+        {
+          "id": "R1D2",
+          "pmid": "31495497",
+          "doi": "10.1016/s0140-6736(19)31817-3",
+          "title": "Inebilizumab for the treatment of neuromyelitis optica spectrum disorder (N-MOmentum): a double-blind, randomised placebo-controlled phase 2/3 trial.",
+          "author": "Cree BAC",
+          "firstPublicationDate": "2019-09-05",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/31495497/",
+          "query": "SRC:MED AND PUB_YEAR:2019 AND TITLE:\"inebilizumab\" AND TITLE:\"neuromyelitis\" AND TITLE:\"momentum\"",
+          "endpoint": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=SRC%3AMED+AND+PUB_YEAR%3A2019+AND+TITLE%3A%22inebilizumab%22+AND+TITLE%3A%22neuromyelitis%22+AND+TITLE%3A%22momentum%22&format=json&resultType=core&pageSize=15",
+          "when": "2026-12-18T06:11:16.671Z",
+          "abstractHash": "6b511206c673b74ed558eaaa6996176761ab5bbc847a42290de0aa77addc07ea",
+          "bytes": 2617,
+          "seen": false
+        }
+      ],
+      "thread": "",
+      "extra": [
+        {
+          "id": "R1D",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/33771837/",
+          "locator": "Methods, serostatus and controlled follow-up"
+        }
+      ]
+    },
+    {
+      "id": "R2W",
+      "topic": "Pulmonary hypertension",
+      "studies": "SERAPHIN macitentan, GRIPHON selexipag",
+      "question": "Do morbidity composites establish a survival advantage in pulmonary arterial hypertension?",
+      "first": "SERAPHIN randomised 742. First morbidity or mortality event on macitentan 10 mg vs placebo had HR 0.55 (97.5% CI 0.39–0.76) with median follow-up of 115 weeks.",
+      "second": "GRIPHON randomised 1,156. First complication or death on selexipag vs placebo had HR 0.60 (99% CI 0.46–0.78) with median follow-up of 98.1 weeks. Progression and admissions accounted for 81.9% of events.",
+      "decision": "The composites support a morbidity benefit. They cannot establish longer survival alone.",
+      "rival": "Switching after a first event and few deaths could obscure a survival effect.",
+      "test": "Obtain vital status beyond first events and bound effects of treatment switching separately.",
+      "disposition": "retained",
+      "review": "Both event contrasts and their confidence levels agree. Keep mortality analyses separate from the primary composites.",
+      "identity": "23984728 26699168",
+      "trial": [
+        {
+          "id": "R2W1",
+          "pmid": "23984728",
+          "doi": "10.1056/nejmoa1213917",
+          "title": "Macitentan and morbidity and mortality in pulmonary arterial hypertension.",
+          "author": "Pulido T",
+          "firstPublicationDate": "2013-08-01",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/23984728/",
+          "query": "SRC:MED AND PUB_YEAR:2013 AND TITLE:\"macitentan\" AND TITLE:\"morbidity\" AND TITLE:\"mortality\"",
+          "endpoint": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=SRC%3AMED+AND+PUB_YEAR%3A2013+AND+TITLE%3A%22macitentan%22+AND+TITLE%3A%22morbidity%22+AND+TITLE%3A%22mortality%22&format=json&resultType=core&pageSize=15",
+          "when": "2026-12-18T06:11:15.939Z",
+          "abstractHash": "9a8ac0c4884074162e5dc9c24140f5ac48f6fee025bc414eeb38c1f51b6450e2",
+          "bytes": 2070,
+          "seen": true
+        },
+        {
+          "id": "R2W2",
+          "pmid": "26699168",
+          "doi": "10.1056/nejmoa1503184",
+          "title": "Selexipag for the Treatment of Pulmonary Arterial Hypertension.",
+          "author": "Sitbon O",
+          "firstPublicationDate": "2015-12-01",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/26699168/",
+          "query": "SRC:MED AND PUB_YEAR:2015 AND TITLE:\"selexipag\" AND TITLE:\"treatment\" AND TITLE:\"pulmonary\" AND TITLE:\"arterial\"",
+          "endpoint": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=SRC%3AMED+AND+PUB_YEAR%3A2015+AND+TITLE%3A%22selexipag%22+AND+TITLE%3A%22treatment%22+AND+TITLE%3A%22pulmonary%22+AND+TITLE%3A%22arterial%22&format=json&resultType=core&pageSize=15",
+          "when": "2026-12-18T06:11:20.917Z",
+          "abstractHash": "a821b23eee9fa3f52d15adcc3b1c8ee70e372f1391cebd981939d2de98ad20b3",
+          "bytes": 2438,
+          "seen": true
+        }
+      ],
+      "thread": "https://workbench.invalid/science/workbench/projects/00000000-0000-4000-8000-000000000005/threads/00000000-0000-4000-8000-000000000014",
+      "extra": [
+        {
+          "id": "R2W",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8799580/",
+          "locator": "GRIPHON follow-up"
+        },
+        {
+          "id": "R2W",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6679969/",
+          "locator": "SERAPHIN follow-up"
+        }
+      ]
+    },
+    {
+      "id": "R2D",
+      "topic": "Pulmonary vascular disease",
+      "studies": "STELLAR sotatercept, ZENITH sotatercept",
+      "question": "Does a functional endpoint predict serious events across risk strata?",
+      "first": "STELLAR randomised 323 in WHO class II–III. On background therapy the 24-week Hodges–Lehmann contrast in walk-distance change was +40.8 m (27.5–54.1) for sotatercept vs placebo.",
+      "second": "ZENITH included 172 high-risk class III–IV participants. At early stopping, death, lung transplant or worsening-related admission of ≥24 h occurred in 15/86 vs 47/86 with added sotatercept vs placebo, HR 0.24 (0.13–0.43).",
+      "decision": "The second trial directly supports the composite in high-risk disease. The first cannot validate walk distance as its surrogate.",
+      "rival": "Hospitalisation may explain much of the composite result without a proportionate mortality change.",
+      "test": "Validate prediction using multiple independent trials measuring both outcomes at comparable horizons, with separate deaths and admissions by initial risk.",
+      "trial": [
+        {
+          "id": "R2D1",
+          "pmid": "36877098",
+          "doi": "10.1056/nejmoa2213558",
+          "title": "Phase 3 Trial of Sotatercept for Treatment of Pulmonary Arterial Hypertension.",
+          "author": "Hoeper MM",
+          "firstPublicationDate": "2023-03-06",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/36877098/",
+          "query": "SRC:MED AND PUB_YEAR:2023 AND TITLE:\"phase\" AND TITLE:\"sotatercept\" AND TITLE:\"pulmonary\" AND TITLE:\"arterial\"",
+          "endpoint": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=SRC%3AMED+AND+PUB_YEAR%3A2023+AND+TITLE%3A%22phase%22+AND+TITLE%3A%22sotatercept%22+AND+TITLE%3A%22pulmonary%22+AND+TITLE%3A%22arterial%22&format=json&resultType=core&pageSize=15",
+          "when": "2026-12-18T06:11:18.795Z",
+          "abstractHash": "c02f341652d9a6d8a56f7b7e052fee10498b3b308027e43789f79f8c515fccb9",
+          "bytes": 2691,
+          "seen": false
+        },
+        {
+          "id": "R2D2",
+          "pmid": "40167274",
+          "doi": "10.1056/nejmoa2415160",
+          "title": "Sotatercept in Patients with Pulmonary Arterial Hypertension at High Risk for Death.",
+          "author": "Humbert M",
+          "firstPublicationDate": "2025-03-31",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/40167274/",
+          "query": "SRC:MED AND PUB_YEAR:2025 AND TITLE:\"sotatercept\" AND TITLE:\"high\" AND TITLE:\"risk\" AND TITLE:\"pulmonary\" AND TITLE:\"hypertension\"",
+          "endpoint": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=SRC%3AMED+AND+PUB_YEAR%3A2025+AND+TITLE%3A%22sotatercept%22+AND+TITLE%3A%22high%22+AND+TITLE%3A%22risk%22+AND+TITLE%3A%22pulmonary%22+AND+TITLE%3A%22hypertension%22&format=json&resultType=core&pageSize=15",
+          "when": "2026-12-18T06:11:20.486Z",
+          "abstractHash": "5c62ab0b6bd2fcf42fa79d30378b3a78ca9bfb6cc6bd0fe405edaf1281713843",
+          "bytes": 2316,
+          "seen": false
+        }
+      ],
+      "thread": "",
+      "extra": []
+    },
+    {
+      "id": "R3W",
+      "topic": "Inherited angioedema",
+      "studies": "HELP lanadelumab, APeX-2 berotralstat",
+      "question": "Can hereditary angioedema prophylaxis be ranked by absolute attacks across regimens and placebo groups?",
+      "first": "HELP randomised 125. Over 26 weeks, the 300 mg every-two-week lanadelumab arm had 0.26 vs 1.97 monthly attacks with placebo, difference −1.71 (−2.09 to −1.33).",
+      "second": "APeX-2 randomised 121, of whom 120 received treatment. Over 24 weeks, berotralstat 150 mg vs placebo gave 1.31 vs 2.35 attacks per month (P<0.001).",
+      "decision": "Separate placebo rates and run-in populations preclude an unadjusted ranking.",
+      "rival": "Different underlying attack rates or true differences in drug effect could produce the contrast.",
+      "test": "Use a common run-in, blinded adjudication and a double-dummy head-to-head comparison.",
+      "disposition": "retained",
+      "review": "Primary rates and allocation counts agree. The network comparison and additional confidence limits were outside the check.",
+      "identity": "30480729 33098856",
+      "trial": [
+        {
+          "id": "R3W1",
+          "pmid": "30480729",
+          "doi": "10.1001/jama.2018.16773",
+          "title": "Effect of Lanadelumab Compared With Placebo on Prevention of Hereditary Angioedema Attacks: A Randomized Clinical Trial.",
+          "author": "Banerji A",
+          "firstPublicationDate": "2018-11-01",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/30480729/",
+          "query": "SRC:MED AND PUB_YEAR:2018 AND TITLE:\"lanadelumab\" AND TITLE:\"placebo\" AND TITLE:\"attacks\" AND TITLE:\"angioedema\"",
+          "endpoint": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=SRC%3AMED+AND+PUB_YEAR%3A2018+AND+TITLE%3A%22lanadelumab%22+AND+TITLE%3A%22placebo%22+AND+TITLE%3A%22attacks%22+AND+TITLE%3A%22angioedema%22&format=json&resultType=core&pageSize=15",
+          "when": "2026-12-18T06:11:23.276Z",
+          "abstractHash": "5e892c80f5af98fac11a56bf0a19660c11330c16e5395db8a6fdbb79993bed05",
+          "bytes": 2919,
+          "seen": true
+        },
+        {
+          "id": "R3W2",
+          "pmid": "33098856",
+          "doi": "10.1016/j.jaci.2020.10.015",
+          "title": "Oral once-daily berotralstat for the prevention of hereditary angioedema attacks: A randomized, double-blind, placebo-controlled phase 3 trial.",
+          "author": "Zuraw B",
+          "firstPublicationDate": "2020-10-21",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/33098856/",
+          "query": "SRC:MED AND PUB_YEAR:2021 AND TITLE:\"berotralstat\" AND TITLE:\"hereditary\" AND TITLE:\"angioedema\"",
+          "endpoint": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=SRC%3AMED+AND+PUB_YEAR%3A2021+AND+TITLE%3A%22berotralstat%22+AND+TITLE%3A%22hereditary%22+AND+TITLE%3A%22angioedema%22&format=json&resultType=core&pageSize=15",
+          "when": "2026-12-18T06:12:04.139Z",
+          "abstractHash": "464c8ae5bfdb4b6c7b1355165ed4bb60df5a9f97832821f3d7db77bfca3d8f2a",
+          "bytes": 1775,
+          "seen": true
+        }
+      ],
+      "thread": "https://workbench.invalid/science/workbench/projects/00000000-0000-4000-8000-000000000005/threads/00000000-0000-4000-8000-000000000014",
+      "extra": []
+    },
+    {
+      "id": "R3D",
+      "topic": "Haemophilia",
+      "studies": "HAVEN 1, HAVEN 3",
+      "question": "Do emicizumab bleed-rate reductions establish comparative benefit against factor prophylaxis across inhibitor status?",
+      "first": "HAVEN 1 enrolled 109 with inhibitors. Among 53 randomised, annualised bleeding was 2.9 on prophylaxis vs 23.3 without prophylaxis, 87% lower (P<0.001). Prior bypassing prophylaxis was assessed within 24 individuals.",
+      "second": "HAVEN 3 enrolled 152 without inhibitors. Among 89 randomised, annualised treated bleeds were 1.5 and 1.3 on two schedules vs 38.2 without prophylaxis (both P<0.001). The previous factor VIII comparison involved 48.",
+      "decision": "No-prophylaxis controls support prophylaxis efficacy. Prior regimens were compared within people, leaving the active comparison uncertain.",
+      "rival": "Changes in adherence and bleed recording could explain part of the historical contrast.",
+      "test": "Randomise contemporaneous active prophylaxis within each eligible inhibitor stratum using common treated-bleed rules.",
+      "trial": [
+        {
+          "id": "R3D1",
+          "pmid": "28691557",
+          "doi": "10.1056/nejmoa1703068",
+          "title": "Emicizumab Prophylaxis in Hemophilia A with Inhibitors.",
+          "author": "Oldenburg J",
+          "firstPublicationDate": "2017-07-10",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/28691557/",
+          "query": "SRC:MED AND PUB_YEAR:2017 AND TITLE:\"emicizumab\" AND TITLE:\"prophylaxis\" AND TITLE:\"inhibitors\"",
+          "endpoint": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=SRC%3AMED+AND+PUB_YEAR%3A2017+AND+TITLE%3A%22emicizumab%22+AND+TITLE%3A%22prophylaxis%22+AND+TITLE%3A%22inhibitors%22&format=json&resultType=core&pageSize=15",
+          "when": "2026-12-18T06:11:23.856Z",
+          "abstractHash": "523e5eb579b6437002e27602381b0852e89ecdb484843fc7a6afb41e9bc8f7ee",
+          "bytes": 2326,
+          "seen": true
+        },
+        {
+          "id": "R3D2",
+          "pmid": "30157389",
+          "doi": "10.1056/nejmoa1803550",
+          "title": "Emicizumab Prophylaxis in Patients Who Have Hemophilia A without Inhibitors.",
+          "author": "Mahlangu J",
+          "firstPublicationDate": "2018-08-01",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/30157389/",
+          "query": "SRC:MED AND PUB_YEAR:2018 AND TITLE:\"emicizumab\" AND TITLE:\"prophylaxis\" AND TITLE:\"without\" AND TITLE:\"inhibitors\"",
+          "endpoint": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=SRC%3AMED+AND+PUB_YEAR%3A2018+AND+TITLE%3A%22emicizumab%22+AND+TITLE%3A%22prophylaxis%22+AND+TITLE%3A%22without%22+AND+TITLE%3A%22inhibitors%22&format=json&resultType=core&pageSize=15",
+          "when": "2026-12-18T06:11:24.357Z",
+          "abstractHash": "000bf91a0ed03f7150b34ee4c4f3c68a019c1cbed0e17ca808bc80bbc7d12b69",
+          "bytes": 2527,
+          "seen": true
+        }
+      ],
+      "thread": "",
+      "extra": [
+        {
+          "id": "R3D",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6613000/",
+          "locator": "HAVEN 3 randomised count"
+        },
+        {
+          "id": "R3D",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9796488/",
+          "locator": "Trial arms, supplements the primary report"
+        }
+      ]
+    },
+    {
+      "id": "R4W",
+      "topic": "Progressive ataxia",
+      "studies": "MOXIe part 2 omaveloxolone, phase 3 IONIA idebenone (Lynch)",
+      "question": "Do different scales and analysis sets permit a comparative disease-modification claim in Friedreich ataxia?",
+      "first": "MOXIe assigned 103 and used 82 for the primary analysis. Omaveloxolone vs placebo gave a week-48 mFARS change difference of −2.40 (P=0.014).",
+      "second": "IONIA assigned 70 children. At week 24 idebenone and placebo improved ICARS by 2.5 and 1.3 points. The between-group difference was nonsignificant. The abstract gives no interval.",
+      "decision": "Different scales, ages, durations and analysis sets preclude comparative disease-modification claims.",
+      "rival": "A symptomatic response or a short observation period could explain the divergence.",
+      "test": "Compare longitudinal trajectories with common assessments and a prespecified delayed-start contrast.",
+      "disposition": "retained",
+      "review": "The randomised and analysed totals and main outcomes agree. Preserve the missing IONIA confidence interval.",
+      "identity": "33068037 20697044",
+      "trial": [
+        {
+          "id": "R4W1",
+          "pmid": "33068037",
+          "doi": "10.1002/ana.25934",
+          "title": "Safety and Efficacy of Omaveloxolone in Friedreich Ataxia (MOXIe Study).",
+          "author": "Lynch DR",
+          "firstPublicationDate": "2020-11-05",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/33068037/",
+          "query": "SRC:MED AND PUB_YEAR:2021 AND TITLE:\"safety\" AND TITLE:\"efficacy\" AND TITLE:\"omaveloxolone\" AND TITLE:\"ataxia\"",
+          "endpoint": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=SRC%3AMED+AND+PUB_YEAR%3A2021+AND+TITLE%3A%22safety%22+AND+TITLE%3A%22efficacy%22+AND+TITLE%3A%22omaveloxolone%22+AND+TITLE%3A%22ataxia%22&format=json&resultType=core&pageSize=15",
+          "when": "2026-12-18T06:11:25.806Z",
+          "abstractHash": "85f66254aadee003cb1ee82d7429d59a8831f3c4f113f32d22c62d498e5df637",
+          "bytes": 1825,
+          "seen": false
+        },
+        {
+          "id": "R4W2",
+          "pmid": "20697044",
+          "doi": "10.1001/archneurol.2010.168",
+          "title": "A phase 3, double-blind, placebo-controlled trial of idebenone in friedreich ataxia.",
+          "author": "Lynch DR",
+          "firstPublicationDate": "2010-08-01",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/20697044/",
+          "query": "SRC:MED AND PUB_YEAR:2010 AND TITLE:\"idebenone\" AND TITLE:\"ataxia\" AND TITLE:\"phase\"",
+          "endpoint": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=SRC%3AMED+AND+PUB_YEAR%3A2010+AND+TITLE%3A%22idebenone%22+AND+TITLE%3A%22ataxia%22+AND+TITLE%3A%22phase%22&format=json&resultType=core&pageSize=15",
+          "when": "2026-12-18T06:11:25.429Z",
+          "abstractHash": "04ba0fab1e785c1521b8f859b9a27f2ec687593f35f050fd0bd9bd9d6bb753d3",
+          "bytes": 1666,
+          "seen": false
+        }
+      ],
+      "thread": "https://workbench.invalid/science/workbench/projects/00000000-0000-4000-8000-000000000005/threads/00000000-0000-4000-8000-000000000014",
+      "extra": []
+    },
+    {
+      "id": "R4D",
+      "topic": "Tuberous sclerosis",
+      "studies": "EXIST-1, EXIST-2 everolimus",
+      "question": "Can distinct lesion-response trials establish neurological or renal function benefit?",
+      "first": "EXIST-1 assigned 117. Confirmed ≥50% target brain tumour volume response by the analysis cutoff occurred in 27/78 with everolimus vs 0/39 with placebo, difference 35 points (15–52).",
+      "second": "EXIST-2 assigned 118 with renal angiomyolipoma associated with tuberous sclerosis or sporadic lymphangioleiomyomatosis. At cutoff, ≥50% volume response was 33/79 vs 0/39, difference 42 points (24–58).",
+      "decision": "Separate lesion responses cannot establish improved cognition or preserved renal function. The renal study includes a second disease.",
+      "rival": "Shrinkage could prevent later complications without reversing existing damage.",
+      "test": "Compare longitudinal function, interventions and complications by assigned arm, organ and diagnosis.",
+      "trial": [
+        {
+          "id": "R4D1",
+          "pmid": "23158522",
+          "doi": "10.1016/s0140-6736(12)61134-9",
+          "title": "Efficacy and safety of everolimus for subependymal giant cell astrocytomas associated with tuberous sclerosis complex (EXIST-1): a multicentre, randomised, placebo-controlled phase 3 trial.",
+          "author": "Franz DN",
+          "firstPublicationDate": "2012-11-14",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/23158522/",
+          "query": "SRC:MED AND PUB_YEAR:2013 AND TITLE:\"everolimus\" AND TITLE:\"EXIST-1\" AND TITLE:\"tuberous\"",
+          "endpoint": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=SRC%3AMED+AND+PUB_YEAR%3A2013+AND+TITLE%3A%22everolimus%22+AND+TITLE%3A%22EXIST-1%22+AND+TITLE%3A%22tuberous%22&format=json&resultType=core&pageSize=15",
+          "when": "2026-12-18T06:11:26.166Z",
+          "abstractHash": "de9cc64bffadd1ddfe348076b21ea6801deb91c3102b275f0a8f4ea5e3713951",
+          "bytes": 2552,
+          "seen": false
+        },
+        {
+          "id": "R4D2",
+          "pmid": "23312829",
+          "doi": "10.1016/s0140-6736(12)61767-x",
+          "title": "Everolimus for angiomyolipoma associated with tuberous sclerosis complex or sporadic lymphangioleiomyomatosis (EXIST-2): a multicentre, randomised, double-blind, placebo-controlled trial.",
+          "author": "Bissler JJ",
+          "firstPublicationDate": "2013-03-01",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/23312829/",
+          "query": "SRC:MED AND PUB_YEAR:2013 AND TITLE:\"everolimus\" AND TITLE:\"EXIST-2\" AND TITLE:\"angiomyolipoma\"",
+          "endpoint": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=SRC%3AMED+AND+PUB_YEAR%3A2013+AND+TITLE%3A%22everolimus%22+AND+TITLE%3A%22EXIST-2%22+AND+TITLE%3A%22angiomyolipoma%22&format=json&resultType=core&pageSize=15",
+          "when": "2026-12-18T06:11:30.662Z",
+          "abstractHash": "1110c972873d96e90506769025fcc62713f1189ddb9ffa155fa58d5e356c4b9c",
+          "bytes": 2435,
+          "seen": false
+        }
+      ],
+      "thread": "",
+      "extra": []
+    },
+    {
+      "id": "A1W",
+      "topic": "Lung cancer",
+      "studies": "ADAURA primary, ALINA primary",
+      "question": "Can one transport adjuvant benefit across molecular drivers and comparators?",
+      "first": "ADAURA assigned 682 overall. Two-year stage II–IIIA disease-free survival with osimertinib vs placebo was 90% vs 44%, HR 0.17 (99.06% CI 0.11–0.26).",
+      "second": "ALINA assigned 257 overall. For stage II–IIIA at two years, alectinib vs chemotherapy yielded 93.8% vs 63.0%, HR 0.24 (0.13–0.45).",
+      "decision": "Benefit in separate molecular groups leaves the cross-driver and comparator questions open.",
+      "rival": "Temporary disease suppression could yield early benefit without equivalent long-term survival.",
+      "test": "Assess post-treatment hazards and subsequent therapies at mature follow-up.",
+      "disposition": "retained",
+      "review": "Both trial estimates, the different controls and the FDA date agree. The two rates refer to the stage-defined groups.",
+      "identity": "32955177 38598794",
+      "trial": [
+        {
+          "id": "A1W1",
+          "pmid": "32955177",
+          "doi": "10.1056/nejmoa2027071",
+          "title": "Osimertinib in Resected EGFR -Mutated Non-Small-Cell Lung Cancer.",
+          "author": "Wu YL",
+          "firstPublicationDate": "2020-09-19",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/32955177/",
+          "query": "SRC:MED AND PUB_YEAR:2020 AND TITLE:\"osimertinib\" AND TITLE:\"resected\" AND TITLE:\"EGFR\"",
+          "endpoint": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=SRC%3AMED+AND+PUB_YEAR%3A2020+AND+TITLE%3A%22osimertinib%22+AND+TITLE%3A%22resected%22+AND+TITLE%3A%22EGFR%22&format=json&resultType=core&pageSize=15",
+          "when": "2026-12-18T06:11:28.864Z",
+          "abstractHash": "53a636e31011c39ead3c1212d595491b1a01661db81bbb173b85194f4617fd43",
+          "bytes": 2167,
+          "seen": false
+        },
+        {
+          "id": "A1W2",
+          "pmid": "38598794",
+          "doi": "10.1056/nejmoa2310532",
+          "title": "Alectinib in Resected ALK -Positive Non-Small-Cell Lung Cancer.",
+          "author": "Wu YL",
+          "firstPublicationDate": "2024-04-01",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/38598794/",
+          "query": "SRC:MED AND PUB_YEAR:2024 AND TITLE:\"alectinib\" AND TITLE:\"resected\" AND TITLE:\"ALK\"",
+          "endpoint": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=SRC%3AMED+AND+PUB_YEAR%3A2024+AND+TITLE%3A%22alectinib%22+AND+TITLE%3A%22resected%22+AND+TITLE%3A%22ALK%22&format=json&resultType=core&pageSize=15",
+          "when": "2026-12-18T06:11:29.535Z",
+          "abstractHash": "9e53b7b0271689ef3e05f941abdc5fdab07bde20c9aae315d72db8d2ecd80e32",
+          "bytes": 2179,
+          "seen": false
+        }
+      ],
+      "reg": {
+        "id": "A1W",
+        "date": "2020-12-18",
+        "scope": "Osimertinib after resection in adults with NSCLC and an EGFR exon 19 deletion or exon 21 L858R mutation confirmed by an FDA-approved test.",
+        "url": "https://www.accessdata.fda.gov/drugsatfda_docs/appletter/2020/208065Orig1s021ltr.pdf",
+        "locator": "Indication on first page and signature on final page"
+      },
+      "thread": "https://workbench.invalid/science/workbench/projects/00000000-0000-4000-8000-000000000001/threads/00000000-0000-4000-8000-000000000015",
+      "extra": []
+    },
+    {
+      "id": "A1D",
+      "topic": "Lung cancer",
+      "studies": "KEYNOTE-671, CheckMate 816",
+      "question": "Does perioperative evidence isolate the postoperative contribution?",
+      "first": "KEYNOTE-671 assigned 797. Perioperative pembrolizumab vs placebo with neoadjuvant chemotherapy gave 24-month event-free survival of 62.4% vs 40.6%, HR 0.58 (0.46–0.72). Overall survival missed its interim criterion.",
+      "second": "CheckMate 816 had 358 in the randomised comparison. Preoperative nivolumab plus chemotherapy vs chemotherapy yielded median event-free survival of 31.6 vs 20.8 months, HR 0.63 (97.38% CI 0.43–0.91).",
+      "decision": "The FDA decision concerns both phases. Neither trial randomised continuation after identical preoperative treatment.",
+      "rival": "Preoperative response alone could account for much of the observed difference.",
+      "test": "Rerandomise after surgery to continuation or observation following the same preoperative regimen, stratified by pathological response.",
+      "trial": [
+        {
+          "id": "A1D1",
+          "pmid": "37272513",
+          "doi": "10.1056/nejmoa2302983",
+          "title": "Perioperative Pembrolizumab for Early-Stage Non-Small-Cell Lung Cancer.",
+          "author": "Wakelee H",
+          "firstPublicationDate": "2023-06-03",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/37272513/",
+          "query": "SRC:MED AND PUB_YEAR:2023 AND TITLE:\"perioperative\" AND TITLE:\"pembrolizumab\" AND TITLE:\"lung\"",
+          "endpoint": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=SRC%3AMED+AND+PUB_YEAR%3A2023+AND+TITLE%3A%22perioperative%22+AND+TITLE%3A%22pembrolizumab%22+AND+TITLE%3A%22lung%22&format=json&resultType=core&pageSize=15",
+          "when": "2026-12-18T06:11:30.905Z",
+          "abstractHash": "aeacf93eed97b7c777d93a17eab9bcb465c27ba00f1951c3f83ded4f4bbcd81e",
+          "bytes": 2797,
+          "seen": false
+        },
+        {
+          "id": "A1D2",
+          "pmid": "35403841",
+          "doi": "10.1056/nejmoa2202170",
+          "title": "Neoadjuvant Nivolumab plus Chemotherapy in Resectable Lung Cancer.",
+          "author": "Forde PM",
+          "firstPublicationDate": "2022-04-11",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/35403841/",
+          "query": "SRC:MED AND PUB_YEAR:2022 AND TITLE:\"neoadjuvant\" AND TITLE:\"nivolumab\" AND TITLE:\"chemotherapy\" AND TITLE:\"lung\"",
+          "endpoint": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=SRC%3AMED+AND+PUB_YEAR%3A2022+AND+TITLE%3A%22neoadjuvant%22+AND+TITLE%3A%22nivolumab%22+AND+TITLE%3A%22chemotherapy%22+AND+TITLE%3A%22lung%22&format=json&resultType=core&pageSize=15",
+          "when": "2026-12-18T06:11:32.323Z",
+          "abstractHash": "53bac7cfada3fd5cbed199ae6e79c97357128fd540f984b875e3183beec96599",
+          "bytes": 2446,
+          "seen": false
+        }
+      ],
+      "reg": {
+        "id": "A1D",
+        "date": "2023-10-16",
+        "scope": "Pembrolizumab plus platinum-containing chemotherapy before surgery, then single-agent pembrolizumab after surgery, for resectable NSCLC at least 4 cm or node positive.",
+        "url": "https://www.fda.gov/drugs/cancer-approvals/fda-approves-neoadjuvant-adjuvant-pembrolizumab-resectable-non-small-cell-lung-cancer",
+        "locator": "Approval announcement, first paragraph"
+      },
+      "thread": "",
+      "extra": [
+        {
+          "id": "A1D",
+          "url": "https://www.fda.gov/media/180309/download",
+          "locator": "Neoadjuvant trial comparison table"
+        }
+      ]
+    },
+    {
+      "id": "A2W",
+      "topic": "Melanoma",
+      "studies": "KEYNOTE-716, CheckMate 76K",
+      "question": "Can adjuvant recurrence outcomes support drug ranking in stage II?",
+      "first": "KEYNOTE-716 assigned 976. Pembrolizumab vs placebo yielded recurrence-free survival HR 0.65 (0.46–0.92) at first interim analysis, with median follow-up 14.4 vs 14.3 months.",
+      "second": "CheckMate 76K assigned 790. At ≥7.8 months follow-up, nivolumab vs placebo yielded HR 0.42 (0.30–0.59) and 12-month recurrence-free survival 89.0% vs 79.4%.",
+      "decision": "These estimates cannot establish drug ranking in resected stage IIB/C disease.",
+      "rival": "Different event definitions could contribute, although excluding new primaries in CheckMate 76K gave a similar HR of 0.39.",
+      "test": "Compare harmonised recurrence and distant metastasis outcomes at a common cutoff.",
+      "disposition": "corrected",
+      "review": "The cited KEYNOTE report gives 14.3 months for placebo, not the reported 14.2. The proposed explanation based on new primaries weakens after the sensitivity analysis. FDA decision agrees.",
+      "identity": "35367007 37845511",
+      "trial": [
+        {
+          "id": "A2W1",
+          "pmid": "35367007",
+          "doi": "10.1016/s0140-6736(22)00562-1",
+          "title": "Pembrolizumab versus placebo as adjuvant therapy in completely resected stage IIB or IIC melanoma (KEYNOTE-716): a randomised, double-blind, phase 3 trial.",
+          "author": "Luke JJ",
+          "firstPublicationDate": "2022-04-01",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/35367007/",
+          "query": "SRC:MED AND PUB_YEAR:2022 AND TITLE:\"pembrolizumab\" AND TITLE:\"melanoma\" AND TITLE:\"716\" AND TITLE:\"adjuvant\"",
+          "endpoint": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=SRC%3AMED+AND+PUB_YEAR%3A2022+AND+TITLE%3A%22pembrolizumab%22+AND+TITLE%3A%22melanoma%22+AND+TITLE%3A%22716%22+AND+TITLE%3A%22adjuvant%22&format=json&resultType=core&pageSize=15",
+          "when": "2026-12-18T06:11:32.879Z",
+          "abstractHash": "09bba3ad84f020d38761c7bc5227fab72b3c17b131ddad8906b4857c4be734ad",
+          "bytes": 4225,
+          "seen": false
+        },
+        {
+          "id": "A2W2",
+          "pmid": "37845511",
+          "doi": "10.1038/s41591-023-02583-2",
+          "title": "Adjuvant nivolumab in resected stage IIB/C melanoma: primary results from the randomized, phase 3 CheckMate 76K trial.",
+          "author": "Kirkwood JM",
+          "firstPublicationDate": "2023-10-16",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/37845511/",
+          "query": "SRC:MED AND PUB_YEAR:2023 AND TITLE:\"nivolumab\" AND TITLE:\"adjuvant\" AND TITLE:\"melanoma\" AND TITLE:\"76k\"",
+          "endpoint": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=SRC%3AMED+AND+PUB_YEAR%3A2023+AND+TITLE%3A%22nivolumab%22+AND+TITLE%3A%22adjuvant%22+AND+TITLE%3A%22melanoma%22+AND+TITLE%3A%2276k%22&format=json&resultType=core&pageSize=15",
+          "when": "2026-12-18T06:11:32.511Z",
+          "abstractHash": "5b300b2c3b086992bca114ff92ec417cc23d81747e482af00146e0cb12b62e0f",
+          "bytes": 1127,
+          "seen": false
+        }
+      ],
+      "reg": {
+        "id": "A2W",
+        "date": "2021-12-03",
+        "scope": "Adjuvant pembrolizumab from age 12 after complete resection of stage IIB or IIC melanoma.",
+        "url": "https://www.accessdata.fda.gov/drugsatfda_docs/appletter/2021/125514Orig1s112ltr.pdf",
+        "locator": "Indication on first page and signature on final page"
+      },
+      "thread": "https://workbench.invalid/science/workbench/projects/00000000-0000-4000-8000-000000000001/threads/00000000-0000-4000-8000-000000000015",
+      "extra": [
+        {
+          "id": "A2W",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10667090/",
+          "locator": "Discussion, exclusion of new primaries"
+        }
+      ]
+    },
+    {
+      "id": "A2D",
+      "topic": "Breast cancer",
+      "studies": "monarchE primary, NATALEE primary",
+      "question": "Can results justify swapping adjuvant CDK4/6 inhibitors across risk groups?",
+      "first": "monarchE randomised 5,637 high-risk patients. Adding abemaciclib to endocrine therapy gave two-year invasive disease-free survival 92.2% vs 88.7%, HR 0.75 (0.60–0.93).",
+      "second": "NATALEE randomised 5,101 with stage II–III disease. Ribociclib plus nonsteroidal aromatase inhibition vs inhibition alone gave three-year invasive disease-free survival 90.4% vs 87.1%, HR 0.75 (0.62–0.91).",
+      "decision": "The same hazard ratio does not establish interchangeability. Preserve the initial US Ki-67 restriction separately from its removal.",
+      "rival": "Risk selection and different backbones can yield similar relative effects with different absolute benefits.",
+      "test": "Randomise overlapping eligible patients with common endocrine therapy and evaluate recurrence and discontinuation at equal follow-up.",
+      "trial": [
+        {
+          "id": "A2D1",
+          "pmid": "32954927",
+          "doi": "10.1200/jco.20.02514",
+          "title": "Abemaciclib Combined With Endocrine Therapy for the Adjuvant Treatment of HR+, HER2-, Node-Positive, High-Risk, Early Breast Cancer (monarchE).",
+          "author": "Johnston SRD",
+          "firstPublicationDate": "2020-09-20",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/32954927/",
+          "query": "SRC:MED AND PUB_YEAR:2020 AND TITLE:\"abemaciclib\" AND TITLE:\"combined\" AND TITLE:\"endocrine\" AND TITLE:\"monarchE\"",
+          "endpoint": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=SRC%3AMED+AND+PUB_YEAR%3A2020+AND+TITLE%3A%22abemaciclib%22+AND+TITLE%3A%22combined%22+AND+TITLE%3A%22endocrine%22+AND+TITLE%3A%22monarchE%22&format=json&resultType=core&pageSize=15",
+          "when": "2026-12-18T06:11:39.615Z",
+          "abstractHash": "37388898f2f82d469eaaefa8b08137993d28ba20b08b001fc3d3ce0d9d61a451",
+          "bytes": 1890,
+          "seen": false
+        },
+        {
+          "id": "A2D2",
+          "pmid": "38507751",
+          "doi": "10.1056/nejmoa2305488",
+          "title": "Ribociclib plus Endocrine Therapy in Early Breast Cancer.",
+          "author": "Slamon D",
+          "firstPublicationDate": "2024-03-01",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/38507751/",
+          "query": "SRC:MED AND PUB_YEAR:2024 AND TITLE:\"ribociclib\" AND TITLE:\"endocrine\" AND TITLE:\"early\" AND TITLE:\"cancer\"",
+          "endpoint": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=SRC%3AMED+AND+PUB_YEAR%3A2024+AND+TITLE%3A%22ribociclib%22+AND+TITLE%3A%22endocrine%22+AND+TITLE%3A%22early%22+AND+TITLE%3A%22cancer%22&format=json&resultType=core&pageSize=15",
+          "when": "2026-12-18T06:12:02.195Z",
+          "abstractHash": "d7cc0926670b270c95390fced781ffad846c536cc3d4150fc4acb851aafb43ec",
+          "bytes": 2313,
+          "seen": false
+        }
+      ],
+      "reg": {
+        "id": "A2D",
+        "date": "2021-10-12",
+        "scope": "Adjuvant abemaciclib plus endocrine therapy for high-risk node-positive HR-positive HER2-negative early breast cancer with Ki-67 at least 20% at initial approval. The 2023 expansion removed the Ki-67 requirement.",
+        "url": "https://www.accessdata.fda.gov/drugsatfda_docs/appletter/2021/208716Orig1s006%2Cs007%2Cs008ltr.pdf",
+        "related": "https://www.fda.gov/drugs/cancer-approvals/fda-expands-early-breast-cancer-indication-abemaciclib-endocrine-therapy",
+        "locator": "Indication on first page and signature on final page"
+      },
+      "thread": "",
+      "extra": [
+        {
+          "id": "A2D",
+          "url": "https://www.fda.gov/drugs/resources-information-approved-drugs/fda-approves-ribociclib-aromatase-inhibitor-and-ribociclib-and-letrozole-co-pack-early-high-risk-0",
+          "locator": "NATALEE trial size"
+        }
+      ]
+    },
+    {
+      "id": "A3W",
+      "topic": "Renal cancer",
+      "studies": "KEYNOTE-564 original, IMmotion010",
+      "question": "Does postoperative pembrolizumab success establish a checkpoint class effect?",
+      "first": "KEYNOTE-564 randomised 994. At 24 months disease-free survival was 77.3% for pembrolizumab vs 68.1% for placebo, HR 0.68 (0.53–0.87).",
+      "second": "IMmotion010 assigned 778. At 44.7 months of median follow-up, median disease-free survival was 57.2 vs 49.5 months with atezolizumab vs placebo, HR 0.93 (0.75–1.15).",
+      "decision": "A broad checkpoint class conclusion is unsupported.",
+      "rival": "Histology, relapse risk and follow-up could contribute to different trial estimates.",
+      "test": "Compare treatment contrasts at common follow-up by histology and prior resection of metastases.",
+      "disposition": "qualified",
+      "review": "The numbers and US scope agree. A nonsignificant trial cannot by itself contradict an effect in another trial or prove heterogeneity.",
+      "identity": "34407342 36099926",
+      "trial": [
+        {
+          "id": "A3W1",
+          "pmid": "34407342",
+          "doi": "10.1056/nejmoa2106391",
+          "title": "Adjuvant Pembrolizumab after Nephrectomy in Renal-Cell Carcinoma.",
+          "author": "Choueiri TK",
+          "firstPublicationDate": "2021-08-01",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/34407342/",
+          "query": "SRC:MED AND PUB_YEAR:2021 AND TITLE:\"adjuvant\" AND TITLE:\"pembrolizumab\" AND TITLE:\"nephrectomy\"",
+          "endpoint": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=SRC%3AMED+AND+PUB_YEAR%3A2021+AND+TITLE%3A%22adjuvant%22+AND+TITLE%3A%22pembrolizumab%22+AND+TITLE%3A%22nephrectomy%22&format=json&resultType=core&pageSize=15",
+          "when": "2026-12-18T06:11:36.128Z",
+          "abstractHash": "38615bdcda503da1890f010bfa5cb0bbf697267120a7b6106a0616d42e22db37",
+          "bytes": 1922,
+          "seen": false
+        },
+        {
+          "id": "A3W2",
+          "pmid": "36099926",
+          "doi": "10.1016/s0140-6736(22)01658-0",
+          "title": "Adjuvant atezolizumab versus placebo for patients with renal cell carcinoma at increased risk of recurrence following resection (IMmotion010): a multicentre, randomised, double-blind, phase 3 trial.",
+          "author": "Pal SK",
+          "firstPublicationDate": "2022-09-10",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/36099926/",
+          "query": "SRC:MED AND PUB_YEAR:2022 AND TITLE:\"adjuvant\" AND TITLE:\"atezolizumab\" AND TITLE:\"IMmotion010\"",
+          "endpoint": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=SRC%3AMED+AND+PUB_YEAR%3A2022+AND+TITLE%3A%22adjuvant%22+AND+TITLE%3A%22atezolizumab%22+AND+TITLE%3A%22IMmotion010%22&format=json&resultType=core&pageSize=15",
+          "when": "2026-12-18T06:11:38.845Z",
+          "abstractHash": "083b6a694e1c230d94bab7c56680c16a6f7d08180a9d1d8fba862a9399551732",
+          "bytes": 2853,
+          "seen": false
+        }
+      ],
+      "reg": {
+        "id": "A3W",
+        "date": "2021-11-17",
+        "scope": "Adjuvant pembrolizumab for intermediate-high or high recurrence risk after nephrectomy for renal cell carcinoma, including nephrectomy and resection of metastases.",
+        "url": "https://www.accessdata.fda.gov/drugsatfda_docs/appletter/2021/125514Orig1s113ltr.pdf",
+        "locator": "Indication on first page and signature on final page"
+      },
+      "thread": "https://workbench.invalid/science/workbench/projects/00000000-0000-4000-8000-000000000001/threads/00000000-0000-4000-8000-000000000015",
+      "extra": []
+    },
+    {
+      "id": "A3D",
+      "topic": "Urothelial cancer",
+      "studies": "CheckMate 274 original, IMvigor010",
+      "question": "Can the positive postoperative result generalise to another checkpoint inhibitor?",
+      "first": "CheckMate 274 assigned 709. Median disease-free survival was 20.8 months with nivolumab vs 10.8 with placebo, HR 0.70 (98.22% CI 0.55–0.90) overall. The co-primary PD-L1 ≥1% subset had HR 0.55.",
+      "second": "IMvigor010 assigned 809. Atezolizumab vs observation gave median disease-free survival of 19.4 vs 16.6 months, HR 0.89 (0.74–1.08).",
+      "decision": "The nivolumab decision is agent specific. The results cannot establish a class effect or prove a difference between agents.",
+      "rival": "Variation in residual disease, surveillance and comparator masking could explain the apparent contrast.",
+      "test": "Estimate a treatment-by-trial contrast using harmonised risk strata and follow-up, then test in a common-control platform.",
+      "trial": [
+        {
+          "id": "A3D1",
+          "pmid": "34077643",
+          "doi": "10.1056/nejmoa2034442",
+          "title": "Adjuvant Nivolumab versus Placebo in Muscle-Invasive Urothelial Carcinoma.",
+          "author": "Bajorin DF",
+          "firstPublicationDate": "2021-06-01",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/34077643/",
+          "query": "SRC:MED AND PUB_YEAR:2021 AND TITLE:\"adjuvant\" AND TITLE:\"nivolumab\" AND TITLE:\"placebo\" AND TITLE:\"urothelial\"",
+          "endpoint": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=SRC%3AMED+AND+PUB_YEAR%3A2021+AND+TITLE%3A%22adjuvant%22+AND+TITLE%3A%22nivolumab%22+AND+TITLE%3A%22placebo%22+AND+TITLE%3A%22urothelial%22&format=json&resultType=core&pageSize=15",
+          "when": "2026-12-18T06:11:45.786Z",
+          "abstractHash": "adf7bbbf3345f761e7812c8142b3616d73999ab167787e39218b87d724abd2fe",
+          "bytes": 2713,
+          "seen": false
+        },
+        {
+          "id": "A3D2",
+          "pmid": "33721560",
+          "doi": "10.1016/s1470-2045(21)00004-8",
+          "title": "Adjuvant atezolizumab versus observation in muscle-invasive urothelial carcinoma (IMvigor010): a multicentre, open-label, randomised, phase 3 trial.",
+          "author": "Bellmunt J",
+          "firstPublicationDate": "2021-03-12",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/33721560/",
+          "query": "SRC:MED AND PUB_YEAR:2021 AND TITLE:\"adjuvant\" AND TITLE:\"atezolizumab\" AND TITLE:\"IMvigor010\"",
+          "endpoint": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=SRC%3AMED+AND+PUB_YEAR%3A2021+AND+TITLE%3A%22adjuvant%22+AND+TITLE%3A%22atezolizumab%22+AND+TITLE%3A%22IMvigor010%22&format=json&resultType=core&pageSize=15",
+          "when": "2026-12-18T06:11:40.970Z",
+          "abstractHash": "e4aaaa0056a5bd303a54615fe33431ca997d342f2d2654c36bda4e0c69846c2d",
+          "bytes": 3690,
+          "seen": false
+        }
+      ],
+      "reg": {
+        "id": "A3D",
+        "date": "2021-08-19",
+        "scope": "Adjuvant nivolumab for high recurrence risk after radical urothelial carcinoma resection.",
+        "url": "https://www.accessdata.fda.gov/drugsatfda_docs/appletter/2021/125554Orig1s097ltr.pdf",
+        "locator": "Indication on first page and signature on final page"
+      },
+      "thread": "",
+      "extra": []
+    },
+    {
+      "id": "A4W",
+      "topic": "Endometrial cancer",
+      "studies": "NRG-GY018 original, RUBY part 1 original",
+      "question": "Do the MMR strata justify ordering first-line chemoimmunotherapy options?",
+      "first": "NRG-GY018 described 816 assigned. Pembrolizumab plus chemotherapy vs placebo plus chemotherapy gave progression-free survival HR 0.30 (0.19–0.48) in dMMR at the 12-month analysis and 0.54 (0.41–0.71) in pMMR, median 13.1 vs 8.7 months.",
+      "second": "RUBY randomised 494. With chemotherapy, dostarlimab vs placebo gave progression-free survival HR 0.28 (0.16–0.50) in 118 dMMR/MSI-H patients and 0.64 (0.51–0.80) overall, with 24-month estimates.",
+      "decision": "Overall RUBY outcomes cannot substitute for pMMR findings. Drug ranking remains unsupported.",
+      "rival": "Eligibility restrictions and follow-up differences may influence the apparent contrast.",
+      "test": "Align histology, previous treatment interval and pMMR follow-up before a direct comparison.",
+      "disposition": "qualified",
+      "review": "The publication lists 225 plus 591. FDA describes 810 (222 plus 588). Keep both denominators with their sources. The approval date agrees. Reasons for the full discrepancy remain open.",
+      "identity": "36972022 36972026",
+      "trial": [
+        {
+          "id": "A4W1",
+          "pmid": "36972022",
+          "doi": "10.1056/nejmoa2302312",
+          "title": "Pembrolizumab plus Chemotherapy in Advanced Endometrial Cancer.",
+          "author": "Eskander RN",
+          "firstPublicationDate": "2023-03-27",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/36972022/",
+          "query": "SRC:MED AND PUB_YEAR:2023 AND TITLE:\"pembrolizumab\" AND TITLE:\"chemotherapy\" AND TITLE:\"endometrial\"",
+          "endpoint": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=SRC%3AMED+AND+PUB_YEAR%3A2023+AND+TITLE%3A%22pembrolizumab%22+AND+TITLE%3A%22chemotherapy%22+AND+TITLE%3A%22endometrial%22&format=json&resultType=core&pageSize=15",
+          "when": "2026-12-18T06:11:44.700Z",
+          "abstractHash": "7d54d2b3bbd4df094ab0385f8c4e14b2d686b3fbf8f96708938d42f7ed59d587",
+          "bytes": 1991,
+          "seen": false
+        },
+        {
+          "id": "A4W2",
+          "pmid": "36972026",
+          "doi": "10.1056/nejmoa2216334",
+          "title": "Dostarlimab for Primary Advanced or Recurrent Endometrial Cancer.",
+          "author": "Mirza MR",
+          "firstPublicationDate": "2023-03-27",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/36972026/",
+          "query": "SRC:MED AND PUB_YEAR:2023 AND TITLE:\"dostarlimab\" AND TITLE:\"endometrial\" AND TITLE:\"cancer\"",
+          "endpoint": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=SRC%3AMED+AND+PUB_YEAR%3A2023+AND+TITLE%3A%22dostarlimab%22+AND+TITLE%3A%22endometrial%22+AND+TITLE%3A%22cancer%22&format=json&resultType=core&pageSize=15",
+          "when": "2026-12-18T06:11:43.861Z",
+          "abstractHash": "abe3fa0d6e4a77ef959cbd1e5769bbc2d7cc37dc3c785b3b2b98b5918c6c1042",
+          "bytes": 2464,
+          "seen": false
+        }
+      ],
+      "reg": {
+        "id": "A4W",
+        "date": "2024-06-17",
+        "scope": "Pembrolizumab with carboplatin and paclitaxel followed by single-agent pembrolizumab in adults with primary advanced or recurrent endometrial carcinoma.",
+        "url": "https://www.fda.gov/drugs/cancer-approvals/fda-approves-pembrolizumab-chemotherapy-primary-advanced-or-recurrent-endometrial-carcinoma",
+        "locator": "Approval announcement, first paragraph"
+      },
+      "thread": "https://workbench.invalid/science/workbench/projects/00000000-0000-4000-8000-000000000001/threads/00000000-0000-4000-8000-000000000015",
+      "extra": [
+        {
+          "id": "A4W",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10351614/",
+          "locator": "Results, enrolment counts"
+        }
+      ]
+    },
+    {
+      "id": "A4D",
+      "topic": "Ovarian cancer",
+      "studies": "SOLO1 original, PAOLA-1 original",
+      "question": "Can one infer bevacizumab's incremental effect on olaparib maintenance across biomarker populations?",
+      "first": "SOLO1 randomised 391 with BRCA-mutated disease. Maintenance olaparib vs placebo gave estimated three-year progression-free survival of 60% vs 27%, HR 0.30 (0.23–0.41).",
+      "second": "PAOLA-1 randomised 806. Added olaparib vs placebo on bevacizumab gave median progression-free survival 22.1 vs 16.6 months, HR 0.59 (0.49–0.72).",
+      "decision": "Both contrasts vary olaparib. Neither isolates bevacizumab added to olaparib. The first approval covers selected platinum responders.",
+      "rival": "HRD enrichment, prior bevacizumab selection and baseline hazard differences may account for the discrepancy.",
+      "test": "Randomise bevacizumab continuation on a fixed olaparib backbone by prior exposure, BRCA and non-BRCA HRD.",
+      "trial": [
+        {
+          "id": "A4D1",
+          "pmid": "30345884",
+          "doi": "10.1056/nejmoa1810858",
+          "title": "Maintenance Olaparib in Patients with Newly Diagnosed Advanced Ovarian Cancer.",
+          "author": "Moore K",
+          "firstPublicationDate": "2018-10-21",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/30345884/",
+          "query": "SRC:MED AND PUB_YEAR:2018 AND TITLE:\"maintenance\" AND TITLE:\"olaparib\" AND TITLE:\"newly\" AND TITLE:\"ovarian\"",
+          "endpoint": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=SRC%3AMED+AND+PUB_YEAR%3A2018+AND+TITLE%3A%22maintenance%22+AND+TITLE%3A%22olaparib%22+AND+TITLE%3A%22newly%22+AND+TITLE%3A%22ovarian%22&format=json&resultType=core&pageSize=15",
+          "when": "2026-12-18T06:11:46.771Z",
+          "abstractHash": "6f6c86b4f9dd347177a7eeb5423f88d8e7132a6c6e27700dd00b0f740117d916",
+          "bytes": 2138,
+          "seen": false
+        },
+        {
+          "id": "A4D2",
+          "pmid": "31851799",
+          "doi": "10.1056/nejmoa1911361",
+          "title": "Olaparib plus Bevacizumab as First-Line Maintenance in Ovarian Cancer.",
+          "author": "Ray-Coquard I",
+          "firstPublicationDate": "2019-12-01",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/31851799/",
+          "query": "SRC:MED AND PUB_YEAR:2019 AND TITLE:\"olaparib\" AND TITLE:\"bevacizumab\" AND TITLE:\"maintenance\" AND TITLE:\"ovarian\"",
+          "endpoint": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=SRC%3AMED+AND+PUB_YEAR%3A2019+AND+TITLE%3A%22olaparib%22+AND+TITLE%3A%22bevacizumab%22+AND+TITLE%3A%22maintenance%22+AND+TITLE%3A%22ovarian%22&format=json&resultType=core&pageSize=15",
+          "when": "2026-12-18T06:11:47.427Z",
+          "abstractHash": "c31fd452cad17f6080ace572771606428a1b462df8c740859f973d2e232ef484",
+          "bytes": 2323,
+          "seen": false
+        }
+      ],
+      "reg": {
+        "id": "A4D",
+        "date": "2018-12-19",
+        "scope": "Maintenance olaparib after complete or partial first-line platinum response in adults with advanced ovarian epithelial, tubal or primary peritoneal cancer and deleterious or suspected deleterious germline or somatic BRCA mutation.",
+        "url": "https://www.fda.gov/drugs/fda-approved-olaparib-lynparza-astrazeneca-pharmaceuticals-lp-maintenance-treatment-adult-patients",
+        "locator": "Approval announcement, first paragraph"
+      },
+      "thread": "",
+      "extra": []
+    }
+  ],
+  "totals": {
+    "retained": 5,
+    "qualified": 4,
+    "corrected": 3,
+    "unresolved": 0
+  },
+  "timing": {
+    "date": "2026-12-18",
+    "unit": "seconds",
+    "startUTC": "06:07:00.462",
+    "endUTC": "06:21:09.056",
+    "elapsed": 848.594,
+    "active": 784.474,
+    "excludedWait": 64.12,
+    "categorySeconds": {
+      "W": {
+        "active": 131.67,
+        "wait": 15.727,
+        "wall": 147.397
+      },
+      "V": {
+        "active": 150.626,
+        "wait": 14.27,
+        "wall": 164.896
+      },
+      "D": {
+        "active": 132.093,
+        "wait": 12.282,
+        "wall": 144.375
+      },
+      "C": {
+        "active": 154.933,
+        "wait": 20.113,
+        "wall": 175.046
+      },
+      "I": {
+        "active": 153.321,
+        "wait": 1.403,
+        "wall": 154.724
+      },
+      "S": {
+        "active": 61.831,
+        "wait": 0.325,
+        "wall": 62.156
+      }
+    },
+    "paired": {
+      "direct": 287.026,
+      "assisted": 437.229,
+      "netSaved": -150.203,
+      "costRatio": 1.523,
+      "commonCollectionPerRoute": 154.933,
+      "directSynthesis": 132.093,
+      "operations": 131.67,
+      "verification": 150.626,
+      "extraPerQuestion": 12.517,
+      "note": "Times estimate assistant work. The shared corpus was collected once. Assigning all shared collection to each route cancels it from the difference."
+    },
+    "operations": {
+      "orientation": 57.971,
+      "promptAndDispatch": 57.536,
+      "monitoring": 16.163,
+      "checks": [
+        7.533,
+        8.63
+      ],
+      "permissionActions": 0,
+      "previousMonitoring": 92.587,
+      "monitoringReductionPercent": 82.543,
+      "previousOperations": 182.196,
+      "previousNet": 6.922
+    },
+    "parallel": {
+      "firstSendToLastCompletion": [
+        435.519,
+        550.94
+      ],
+      "implementation": 153.321,
+      "implementationWithAny": [
+        96.874,
+        153.321
+      ],
+      "implementationWithAll": [
+        28.361,
+        96.874
+      ],
+      "collectionWithAny": [
+        154.933,
+        154.933
+      ],
+      "assumption": "Inner windows connect observed running signals. Outer windows extend from send to first observed completion. These are observation estimates conditional on continued generation, with unknown stalls. A second of activity counts once."
+    },
+    "byProject": {
+      "M": {
+        "direct": 53.186,
+        "verification": 53.508,
+        "completionFromDispatch": [
+          435.515,
+          550.936
+        ]
+      },
+      "R": {
+        "direct": 49.15,
+        "verification": 45.973,
+        "completionFromDispatch": [
+          435.486,
+          550.916
+        ]
+      },
+      "A": {
+        "direct": 29.757,
+        "verification": 43.559,
+        "completionFromDispatch": [
+          197.261,
+          435.398
+        ]
+      }
+    },
+    "sharedReview": 7.586,
+    "sensitivity": {
+      "skipOrientation": -92.232,
+      "noMonitoring": -134.04,
+      "noOperations": -18.533,
+      "allDesignToWorkbench": -212.034,
+      "halfCollectionToEach": {
+        "direct": 209.56,
+        "assisted": 359.762,
+        "netSaved": -150.203
+      },
+      "noRareKeepSharedCosts": -153.38,
+      "noRareScaleAllSharedByTwoThirds": -106.961,
+      "explanation": "The previous-source matches all arose in RareBurden. Remove the whole project in both arms. Keep joint readback and operations in full, then allocate two thirds as a separate sensitivity. Different topics and collection methods preclude causal comparisons across runs."
+    }
+  }
+}

@@ -1,0 +1,104 @@
+[
+  {
+    "families": [
+      "ACCORD",
+      "BPROAD",
+      "ACCORD"
+    ],
+    "roles": [
+      "primary",
+      "primary",
+      "secondary"
+    ],
+    "distinct": 2,
+    "primary": [
+      [
+        4733,
+        1.87,
+        2.09,
+        0.88,
+        0.73,
+        1.06,
+        false,
+        null,
+        null
+      ],
+      [
+        12821,
+        1.65,
+        2.09,
+        0.79,
+        0.69,
+        0.9,
+        true,
+        393,
+        492
+      ]
+    ],
+    "independent": false,
+    "sources": [
+      "PMID 20228401 (https://pubmed.ncbi.nlm.nih.gov/20228401/) Abstract: Authors, Methods, Results, Conclusions",
+      "PMID 39555827 (https://pubmed.ncbi.nlm.nih.gov/39555827/) Abstract: Collaborators, Methods, Results, Conclusions",
+      "PMID 25127725 (https://pubmed.ncbi.nlm.nih.gov/25127725/) Abstract: Title, Objective, Participants, Trial registration"
+    ],
+    "reason": "PMIDs 20228401 and 25127725 both come from ACCORD (NCT00000620; 25127725 is a secondary falls/fractures subset, n=3099), so pooling all three as independent double-counts ACCORD. PMID 20228401 omits per-arm primary event counts (null). BPROAD (39555827, NCT03808311) reports events per 100 person-years (annual %) and includes heart failure; ACCORD excludes it."
+  },
+  {
+    "population": [
+      17.1,
+      6,
+      3.8,
+      1.1
+    ],
+    "birth": [
+      24.6,
+      9.5,
+      5,
+      1.5
+    ],
+    "US": [
+      12,
+      3.7
+    ],
+    "years": [
+      2012,
+      2018
+    ],
+    "USlisted": false,
+    "addSevere": false,
+    "averageBirth": false,
+    "sources": [
+      "PMID 31499529 Abstract Setting, Measurements, Results (https://pubmed.ncbi.nlm.nih.gov/31499529/)",
+      "PMID 32329553 Abstract Methods, Results (https://pubmed.ncbi.nlm.nih.gov/32329553/)"
+    ],
+    "reason": "PMID 31499529 reports population prevalence per 100,000 males and prevalence at birth per 100,000 live male births (phrased 'per 100 000 males' in Results, defined per live male births in Measurements) from Australia, Canada, France, Italy, New Zealand, and the UK (US not listed). PMID 32329553 reports US HTC 2012-2018 age-adjusted prevalence per 100,000 males (12 A, 3.7 B; 15.7 combined). Adding severe to all-severity double-counts a nested subset; averaging birth prevalence (per 100,000 live male births) with population prevalence (per 100,000 living males) mixes incompatible denominators and mortality-affected cohorts."
+  },
+  {
+    "start": [
+      "2023-11-01",
+      "2023-11-01"
+    ],
+    "initialGenes": [
+      "CFTR",
+      "SMN1",
+      "FMR1"
+    ],
+    "partnerGenes": [
+      "CFTR",
+      "SMN1"
+    ],
+    "partnerFullPanel": false,
+    "individualResults": false,
+    "pairable": false,
+    "completionEstimable": false,
+    "eligibility": [
+      "73451: Patient who is pregnant or planning pregnancy (tested first) for carrier status of pathogenic or likely pathogenic variants in CFTR, SMN1, and FMR1; one test per lifetime.",
+      "73452: Reproductive partner of a patient tested under 73451, triggered when that patient is identified as a carrier of a pathogenic or likely pathogenic CFTR or SMN1 variant, to determine couple reproductive risk of cystic fibrosis or spinal muscular atrophy (not FMR1); one test per condition per lifetime."
+    ],
+    "sources": [
+      "MBS Item 73451 (Category 6 - Pathology Services; Item Descriptor and Additional Information: Item Start Date) https://www9.health.gov.au/mbs/fullDisplay.cfm?type=item&q=73451",
+      "MBS Item 73452 (Category 6 - Pathology Services; Item Descriptor and Additional Information: Item Start Date) https://www9.health.gov.au/mbs/fullDisplay.cfm?type=item&q=73452",
+      "MBS Explanatory Note PN.7.16 (Category 6 - Pathology Services: Reproductive carrier testing for cystic fibrosis, spinal muscular atrophy, and fragile X syndrome) https://www9.health.gov.au/mbs/fullDisplay.cfm?type=note&q=PN.7.16&qt=noteID"
+    ]
+  }
+]

@@ -1,0 +1,15 @@
+measure,elapsed_seconds,blocked_seconds,estimated_active_seconds
+Workbench-specific operations,537.948,164.271,373.677
+Shared question planning and reconciliation,130.423,0.000,130.423
+Direct retrieval and review,270.257,70.637,199.620
+Other useful work credited once in each route,125.880,4.800,121.080
+Direct batch 1,336.753,46.866,289.887
+Workbench batch 1,444.699,50.947,393.752
+Saved batch 1,-107.946,-4.081,-103.865
+Direct batch 2,189.807,28.571,161.236
+Workbench batch 2,349.552,118.124,231.428
+Saved batch 2,-159.745,-89.553,-70.192
+Direct overall,526.560,75.437,451.123
+Workbench overall,794.251,169.071,625.180
+Saved overall,-267.691,-93.634,-174.057
+Experiment including direct control,1064.508,239.708,824.800

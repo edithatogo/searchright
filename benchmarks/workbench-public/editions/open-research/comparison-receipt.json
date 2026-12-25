@@ -1,0 +1,27 @@
+{
+  "counts": {
+    "questions": 12,
+    "projects": 3,
+    "anchors": 73,
+    "checked": 65,
+    "additional": 11,
+    "documents": 73,
+    "totals": {
+      "retained": 4,
+      "qualified": 5,
+      "corrected": 3,
+      "unresolved": 0
+    }
+  },
+  "hashes": {
+    "additional.csv": "637e9bf512349ae891956bd58de2ccb84b0436988f3b56defa20d30028e24d06",
+    "index.html": "1696ccf7d446c3dcac567c74c4fdba472a2d339f041fae8089b14a41604ae426",
+    "review.json": "a8befbf5a8c011bdf0969a7d6ba4d9e9940b7028f44b5d15226fe9af176e0bd6",
+    "questions.csv": "6a8a2112f0f6136efc527ac6a1f2f66a4ef4d31304f88f6ddf9f56af5b55004d",
+    "sources.csv": "4eeb8cbc8ab11b20c4a69494696cf84c179da58a5a47eedc0afbbfb8bd8e24d0"
+  },
+  "output": {
+    "files": 5,
+    "manifest": "9fd9fb0c173dce27e233ca496cc0eb0c27984f340ecceb8fb7bcdee7784a49de"
+  }
+}

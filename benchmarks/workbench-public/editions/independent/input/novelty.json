@@ -1,0 +1,23 @@
+{
+  "sources": [
+    {
+      "file": "../Workbench-batched/data/seen.json",
+      "sha256": "e3338831462cb331ff45ceb92045ab9992588393d1c6204ad19a52340da82bf3"
+    },
+    {
+      "file": "../Workbench-batched/analysis/evidence.csv",
+      "sha256": "3191509577448fb52f2764267c52a94ef757cfbb1727804d1026493fcd05fc7f"
+    }
+  ],
+  "compared": 48,
+  "priorIdentifiers": [
+    "R1W1",
+    "R1W2",
+    "R2W1",
+    "R2W2",
+    "R3W1",
+    "R3W2",
+    "R3D1",
+    "R3D2"
+  ]
+}

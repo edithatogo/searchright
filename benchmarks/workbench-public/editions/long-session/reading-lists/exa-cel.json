@@ -1,0 +1,110 @@
+{
+  "topic": "exa-cel",
+  "question": "Which original decisions covered which disease? Do not assign a first product date to every later indication.",
+  "links": [
+    {
+      "report": "pairs:23",
+      "product": "products:10",
+      "substance": "exagamglogene autotemcel"
+    },
+    {
+      "report": "pairs:24",
+      "product": "products:10",
+      "substance": "exagamglogene autotemcel"
+    }
+  ],
+  "overlap": [],
+  "scope": "Curated topical links for reading only. No inference of common participants, treatment eligibility, approval evidence, reimbursement or effects across populations.",
+  "sources": [
+    {
+      "id": "pairs:23",
+      "project": "methods",
+      "name": "exa-cel sickle cell NEJM",
+      "data": {
+        "id": "pairs:23",
+        "pmid": "38661449",
+        "label": "exa-cel sickle cell NEJM",
+        "collection": "pair-12",
+        "participants": 44,
+        "basis": "treated",
+        "scope": "primary",
+        "outcome": null,
+        "measure": null,
+        "unit": "text",
+        "active": null,
+        "control": null,
+        "estimate": null,
+        "low": null,
+        "high": null,
+        "note": "Severe crisis-free 12 months 29/30 evaluable, no concurrent control | Distinct conditions and success criteria"
+      },
+      "sources": [
+        {
+          "role": "source",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/38661449/"
+        }
+      ]
+    },
+    {
+      "id": "products:10",
+      "project": "atlas",
+      "name": "casgevy / exagamglogene autotemcel",
+      "data": {
+        "id": "products:10",
+        "us": "casgevy",
+        "eu": "casgevy",
+        "substance": "exagamglogene autotemcel",
+        "us_day": "2023-12-08",
+        "eu_day": "2024-02-09",
+        "conversion": null,
+        "population": "Sickle cell disease US first",
+        "original_status": "EU conditional",
+        "later_event": null,
+        "date_note": null,
+        "reimbursement": "unknown",
+        "eu_minus_us_days": 63,
+        "to_conversion_days": null,
+        "earlier": "US"
+      },
+      "sources": [
+        {
+          "role": "EMA",
+          "url": "https://www.ema.europa.eu/en/medicines/human/EPAR/casgevy"
+        },
+        {
+          "role": "FDA",
+          "url": "https://www.fda.gov/news-events/press-announcements/fda-approves-first-gene-therapies-treat-patients-sickle-cell-disease"
+        }
+      ]
+    },
+    {
+      "id": "pairs:24",
+      "project": "methods",
+      "name": "exa-cel beta thalassaemia NEJM",
+      "data": {
+        "id": "pairs:24",
+        "pmid": "38657265",
+        "label": "exa-cel beta thalassaemia NEJM",
+        "collection": "pair-12",
+        "participants": 52,
+        "basis": "treated",
+        "scope": "primary",
+        "outcome": null,
+        "measure": null,
+        "unit": "text",
+        "active": null,
+        "control": null,
+        "estimate": null,
+        "low": null,
+        "high": null,
+        "note": "Transfusion independent 12 months 32/35 evaluable, no concurrent control | Distinct conditions and success criteria"
+      },
+      "sources": [
+        {
+          "role": "source",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/38657265/"
+        }
+      ]
+    }
+  ]
+}

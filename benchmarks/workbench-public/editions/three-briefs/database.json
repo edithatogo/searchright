@@ -1,0 +1,28 @@
+{
+  "records": 213,
+  "summary": [
+    {
+      "project": "atlas",
+      "records": 56,
+      "groups_seen": 56,
+      "candidate_new_groups": 20,
+      "annotated": 11
+    },
+    {
+      "project": "methods",
+      "records": 97,
+      "groups_seen": 88,
+      "candidate_new_groups": 20,
+      "annotated": 58
+    },
+    {
+      "project": "rare",
+      "records": 60,
+      "groups_seen": 55,
+      "candidate_new_groups": 19,
+      "annotated": 27
+    }
+  ],
+  "sha256": "fcd3366dba0bf5883b344b877bec8f5fc5b922a7e6ed88c935ce6c9b6fda2ef7",
+  "integrity": "ok"
+}

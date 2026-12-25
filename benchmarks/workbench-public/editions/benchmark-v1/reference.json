@@ -1,0 +1,103 @@
+[
+  {
+    "families": [
+      "ACCORD",
+      "BPROAD",
+      "ACCORD"
+    ],
+    "roles": [
+      "primary",
+      "primary",
+      "secondary"
+    ],
+    "distinct": 2,
+    "primary": [
+      [
+        4733,
+        1.87,
+        2.09,
+        0.88,
+        0.73,
+        1.06,
+        false,
+        null,
+        null
+      ],
+      [
+        12821,
+        1.65,
+        2.09,
+        0.79,
+        0.69,
+        0.9,
+        true,
+        393,
+        492
+      ]
+    ],
+    "independent": false,
+    "sources": [
+      "20228401 Methods, Results, Conclusions",
+      "39555827 Methods, Results, Conclusions",
+      "25127725 Objective and Participants"
+    ],
+    "reason": "The 3099-person falls cohort is drawn from ACCORD. BPROAD includes heart failure and reports events per 100 person-years. ACCORD reports annual percentages and gives no composite arm counts in its abstract."
+  },
+  {
+    "population": [
+      17.1,
+      6,
+      3.8,
+      1.1
+    ],
+    "birth": [
+      24.6,
+      9.5,
+      5,
+      1.5
+    ],
+    "US": [
+      12,
+      3.7
+    ],
+    "years": [
+      2012,
+      2018
+    ],
+    "USlisted": false,
+    "addSevere": false,
+    "averageBirth": false,
+    "sources": [
+      "31499529 Setting, Measurements and Results",
+      "32329553 Methods and Results"
+    ],
+    "reason": "Severe is nested. Population per 100000 males differs from birth per 100000 live male births. No US registry listed among the six countries."
+  },
+  {
+    "start": [
+      "2023-11-01",
+      "2023-11-01"
+    ],
+    "initialGenes": [
+      "CFTR",
+      "SMN1",
+      "FMR1"
+    ],
+    "partnerGenes": [
+      "CFTR",
+      "SMN1"
+    ],
+    "partnerFullPanel": false,
+    "individualResults": false,
+    "pairable": false,
+    "completionEstimable": false,
+    "eligibility": [
+      "Pregnant or planning pregnancy, once per lifetime, first test under the FMR1 transmission criterion.",
+      "Reproductive partner after a pathogenic or likely pathogenic CFTR or SMN1 carrier result under 73451. Once per condition per lifetime. Note distinguishes FMR1 transmission risk."
+    ],
+    "sources": [
+      "73451 and 73452 Additional Information and descriptors",
+      "PN.7.16 Intention of items"
+    ]
+  }
+]

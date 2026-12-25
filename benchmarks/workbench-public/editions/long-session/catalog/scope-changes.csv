@@ -1,0 +1,4 @@
+"condition","site","first_id","second_id","first_scope","second_scope","first_n","second_n","first_positive","second_positive","first_cases","second_cases","first_rate","second_rate"
+"MLD","German pilot","mld:1","mld:2","PubMed","NEJM",,"109259",,,,"3",,"2.75"
+"SMA","New York","sma:1","sma:3","abstract","full text","650000","650000","34","34",,"34",,"5.23"
+"SMA","Massachusetts","sma:2","sma:4","abstract","full text","179467","179467",,"10","9","9","5.01","5.01"

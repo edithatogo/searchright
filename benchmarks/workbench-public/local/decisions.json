@@ -1,0 +1,37 @@
+{
+  "project": "M",
+  "name": "Research Methods Laboratory",
+  "cutoff": "2025-12-31",
+  "pins": {
+    "M.json": "61219e9172953ad03e76f2ceefbc4d9f471d3da262cbb1b858d0bae0c402a437",
+    "M.index.json": "787fe2f26aab7d9d252270a1d75078604d4737580007e3e42905946db5adb560",
+    "M.receipts.json": "e551109310860883d1e401a6b1107ee75306920d6fef88fe002227fc7807f00d",
+    "M.bounds.json": "c883dc52683909c9c1c23b877fdc0f2052578ec7c89d5acc079c07c2e29aae20",
+    "M.groups.json": "aa7b0fd75230592723b49f83fd6aa6df5f477a5417430fb353999e2fce00ab71"
+  },
+  "decisions": {
+    "M1": {
+      "title": "EXCEL and NOBLE at five years",
+      "route": "local",
+      "decision": "Separate endpoint definitions, analysis sets and survival estimators. EXCEL reported 22.0% for PCI. The crude 203/948 answers a different question. A between-trial mortality contrast alone cannot demonstrate heterogeneity.",
+      "reopen": "a common endpoint is reported with consistent procedural MI rules, censoring and vital status follow-up.",
+      "receipts": [
+        0
+      ]
+    },
+    "M2": {
+      "title": "Procedural infarction definitions",
+      "route": "local",
+      "decision": "The direction reverses in the same treated cohort. Margins allow 3–71 classification changes for PCI and 36–76 for CABG. These bounds cannot establish individual transitions, mediation or how the entire composite changes.",
+      "reopen": "a joint classification table or first-event reanalysis links both definitions to the same participants.",
+      "receipts": []
+    },
+    "M3": {
+      "title": "Pooled left main outcomes",
+      "route": "hold",
+      "decision": "The pooled analysis reuses both trials. Mortality and spontaneous infarction are separate outcomes. Neither the pooled hazard ratios nor follow-up from the same trials establishes mediation.",
+      "reopen": "a public analysis specifies event ordering, competing risks and a causal estimand or provides an independent cohort.",
+      "receipts": []
+    }
+  }
+}
