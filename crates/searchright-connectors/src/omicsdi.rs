@@ -40,7 +40,10 @@ impl OmicsDiRequest {
         endpoint
             .query_pairs_mut()
             .append_pair("query", &self.query)
-            .append_pair("start", &self.offset.to_string())
+            .append_pair(
+                "start",
+                &(self.offset / u64::from(self.page_size)).to_string(),
+            )
             .append_pair("size", &self.page_size.to_string());
         Ok(endpoint)
     }

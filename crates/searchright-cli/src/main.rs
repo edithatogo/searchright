@@ -1518,6 +1518,8 @@ fn completion_document(shell: CompletionShell) -> Vec<u8> {
 fn manpage_document() -> Result<Vec<u8>> {
     let mut document = Vec::new();
     clap_mangen::Man::new(Cli::command())
+        .title("searchright")
+        .section("1")
         .render(&mut document)
         .context("could not render the searchright manual page")?;
     Ok(document)
