@@ -5,6 +5,7 @@ use evidence_search_contracts::{
 use serde_json::json;
 
 use crate::audit::canonical_json;
+use crate::{QueryEquivalenceBudget, QueryEquivalenceError, analyze_query_equivalence};
 
 /// Version embedded in compilation receipts and snapshots.
 pub const COMPILER_VERSION: &str = "evidence-search-compiler/0.1.0";
@@ -14,6 +15,32 @@ pub const COMPILER_VERSION: &str = "evidence-search-compiler/0.1.0";
 pub struct QueryCompiler;
 
 impl QueryCompiler {
+    /// Compare portable strategy expressions in the bounded literal-field model.
+    ///
+    /// Actual restrictions are rejected until their theories are implemented.
+    /// Dialects and workflow metadata do not supply provider-semantic evidence.
+    /// This method does not render/parse either provider query or alter existing
+    /// compilation receipts, warnings, fidelity, loss codes, or expert-review
+    /// requirements. A model proof alone cannot authorize a translation.
+    pub fn analyze_translation_model(
+        source: &SearchStrategy,
+        target: &SearchStrategy,
+        budget: QueryEquivalenceBudget,
+    ) -> Result<evidence_search_contracts::LiteralFieldModelProof, QueryEquivalenceError> {
+        for strategy in [source, target] {
+            if strategy.limits.publication_date.is_some()
+                || !strategy.limits.languages.is_empty()
+                || !strategy.limits.publication_types.is_empty()
+                || !strategy.limits.filters.is_empty()
+            {
+                return Err(QueryEquivalenceError::Unsupported {
+                    construct: "strategy restrictions, dates, publication types, or filters",
+                });
+            }
+        }
+        analyze_query_equivalence(&source.query, &target.query, budget)
+    }
+
     /// Compile a strategy into the requested dialect.
     pub fn compile(
         strategy: &SearchStrategy,

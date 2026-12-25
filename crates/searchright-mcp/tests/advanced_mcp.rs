@@ -146,7 +146,7 @@ async fn preview_tools_do_not_create_the_local_store() -> anyhow::Result<()> {
 async fn resources_prompts_cache_pagination_and_mrtr_are_bounded() -> anyhow::Result<()> {
     let (client, server) = current_client(false).await?;
     let tools = client.list_tools(None).await?;
-    assert_eq!(tools.tools.len(), 35);
+    assert_eq!(tools.tools.len(), 36);
     assert_eq!(tools.ttl_ms, Some(60_000));
     assert_eq!(tools.cache_scope, Some(CacheScope::Public));
 
