@@ -19,6 +19,7 @@ fd53e4c245cce3db0bb996c9ff19a11d4a2ef2cd5094130163b9aea2df88412a  ./.github/work
 342dd0894aad3adc3e63a354a9493586724bfbe71ae643a237060a89c85b4605  ./.github/workflows/formal.yml
 dcc4f716f40899549c76b2b5ef80bdfaf41004b4ff641bbe3a0e713a6930c03d  ./.github/workflows/fuzz.yml
 d621b202cac6771726ea2b77313c2e820d2e9a93a910f021a91aa470a7b7d7f4  ./.github/workflows/github-control-plane.yml
+6cfddd1a9e49a8839a3746a958e363e251fceb3691dc31b0278c25be8b87da04  ./.github/workflows/grype.yml
 cce714669169df331306081360d5d495e972a1278bb5afdd4b4056bf74fa249a  ./.github/workflows/integration-drift.yml
 3eecaf638e0d04618c3931fdd0ed68f25eee1af352963a3c0481f990059e45d8  ./.github/workflows/integration-release-train.yml
 49502be90d24abcf52e8a6b8891bb1532fc7786c48f9a422cd9e197bfc45776a  ./.github/workflows/issue-sync.yml
@@ -30,7 +31,7 @@ a568e0bbcfbce5a848f154e0485453981054e051a315a1b4359f952bd686f943  ./.github/work
 5f71581713713528210e56dd91dd603934ea95701b5388f4a564d8ecf1c9c2c2  ./.github/workflows/privacy-secrets.yml
 5995257bccc044979cf2147ab57eb9b1e2165c41ba0af201dcf0668a061601de  ./.github/workflows/public-api.yml
 1e48bc62ad1aba1910929f477815dd9793c201f17645177f99e8f30b77bab26b  ./.github/workflows/release-candidate.yml
-0c784c5a44198e1a8953b17ef434010a0740c8c1da0e2232923660b34aaca9cd  ./.github/workflows/release.yml
+c5f9271d83a6da6c47822640e0167a30d3f21a9a70968632b2ecabf41007cd7e  ./.github/workflows/release.yml
 0c53e108c6b7d1231cf2b744fc2520544674564e7beeb169fa092773f875d3c4  ./.github/workflows/resilience.yml
 67b3f34eba2b46a43668696a7237605a65ce15ac27dc63cbef834fb80a9bb7ac  ./.github/workflows/rmcp-chrono-poc.yml
 a1215d82ed47ff42199278f00306cc0c40bf0aa63d17cbffff634b3de5ba3461  ./.github/workflows/security.yml
@@ -1564,6 +1565,7 @@ e1726b02d79af51ad2b112793ed8f3e2843659617f9fc409679d7fcb7220a86a  ./conductor/tr
 fe9be537cf9c30f813a5ec937416d41c3e94fec19882df955ba4407877d8e1d8  ./conductor/tracks/15-estate-migration/traceability.json
 6ea63eaed7fe1b823120696cc8768c62d32f95cb347cbd96e61af14e47a6c8be  ./conductor/tracks/16-quality-security-harness/document-confidence-regression-20261220.md
 fb1d37194fd6d897718e228e5a6e1b952629d99b7e1797d54fabacd0180238db  ./conductor/tracks/16-quality-security-harness/evidence.json
+24bce292128dd61f3bc3c9c0f3ebee942e28a369798fb0acac3dd6e2c4c749a0  ./conductor/tracks/16-quality-security-harness/grype-maintenance-20261120.md
 0ffd70788543f2238d0b4aa0b87d06284bd8e374102c956127f147a4cecc2ff4  ./conductor/tracks/16-quality-security-harness/metadata.json
 b169439598c97baf697f3a71d144eb4843ec65fe510e1fd516fa8f682f6a327d  ./conductor/tracks/16-quality-security-harness/nightly-execution-repair-20261217.md
 ff5942b758810cce28753d2b3d76758af4f49e1863c1bbe21e79194d4fa913ac  ./conductor/tracks/16-quality-security-harness/nightly-layout-repair-20261220.md
@@ -2218,6 +2220,7 @@ acceca4ad9d544627ae0200c0e522ee1611a67973fb5a55e6ffc2e2ee273498e  ./docs/screeni
 07405161d28019142617280fcc7b93eb91c85ae32080902f71b7e841c14cc08f  ./docs/security/cargo-vet-december-triage-2026-12-05.md
 1d1d63cd8ec1a11a1c0ee7cbe0012a2ed019ddf7e85be4208c8a70414ca6df59  ./docs/security/cargo-vet-governance.md
 a1e8fd4d94e76048d8dbbdd90396512562c8ecca67812e2ee23ae2246d68d8ac  ./docs/security/egress-policy.md
+2d099f9444db12a0db184416b1e6564af998aba7dd78e8e22372008de4cfc36f  ./docs/security/grype.md
 c59bc292d8b8d896738a7a75517d281b85c91fdad33ace0a29f422f24fc03e48  ./docs/security/redaction-and-data-minimisation.md
 fb05da51497e9c1a8bb98bdaf8b3937db7cb4007e9afa9a5c2edc60950cd5e5a  ./docs/security/rmcp-3.9.0-source-review.md
 2dd364a23999902f3fe1b32ca6e54dc7b2e2eea4de54959f8efd3e03982892bf  ./docs/security/supply-chain.md
@@ -2392,7 +2395,7 @@ fe79df466a1b891ee1d270ffa55dac8f26d7a71418dc067a108dd1c1d6d6e6a9  ./scripts/chec
 12582999f1c16acc854f560885a23f25afb7d42bc5ee38f9d06a618a10a4cc25  ./scripts/generate_contract_bindings.py
 c40f2393f3cb87569f279987e3a1055d28b7a550cbe8c581a962cbcd943512f1  ./scripts/generate_evidence_debt.py
 042d4449ce3f884c44d97e9ffb183e9aa17c7c180f281f96d26d56ce8a1efb73  ./scripts/generate_source_hash_manifest.py
-25101275c8f06ac667032c01b7b63ce6e1a34e29c13b52e459a825848a073eee  ./scripts/generate_source_sbom.py
+5a5c6e480e884ffb8ec25295c46b74673451bff2de95747f2965fe929ea566fc  ./scripts/generate_source_sbom.py
 c266acaa70e776855cf58a636d2b89301f1532bab0a2a3fecd3dde1b7fa9f3db  ./scripts/github_common.py
 e0e758587825df1dcb098dd51ea9661495365c903ed5dfad89bf030420340dca  ./scripts/install-conductor.ps1
 d55d734b171de9170029dd90cec9ae62a97c36ef6fc46a3f090ee9acf0086c2b  ./scripts/install-conductor.sh
@@ -2527,6 +2530,7 @@ c4947c1214f79cfd17acd4b8927c5a19fbd46fc1d917d29efbf6f84034fd6cb8  ./tests/test_r
 29041c59a8a93d6ad3c4aa67fd4f8a619a7db58f07e794ba362e68d4bee643f2  ./tests/test_sdk_docs_adoption_governance.py
 d60434562916fdb6851b29f1452c685649eac2f0b9d806d9014253eea5b7aabc  ./tests/test_serde_json_security_lock.py
 983457bb23a6f2b8ebcc19c466013989bfb84df0878575a1e94b160c1b9e68c1  ./tests/test_shared_provider_runtime_governance.py
+680cd2bbd29421d1ee6f1e1fd8489892f3bbfaf88b36dac65e7f5fe1ecefe770  ./tests/test_source_sbom_resolution.py
 02fc6daeca4071a3a3e5a35badcbd2658282c2b2d1ec76c3728121417c8a048e  ./tests/test_source_catalogue.py
 55d2be12a0cbce5904880324e8519d34f005b0fdab73cb330f0e6bc9b7a88144  ./tests/test_source_directories.py
 9abbcebca553ec96c7f4d5b6d15c30453598e579210ce4a6cc2a6eee022b81ab  ./tests/test_sourceright_migration.py
