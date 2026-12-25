@@ -2007,7 +2007,7 @@ b503f92bf185ad03e8a0d3144ccb3e64e31eb82e29f8e1ce31970a1a7237143a  ./crates/searc
 18ef8401b9acdf5655f45ad6f58a7f0b7712ff015292c730781978a77b5e757a  ./crates/searchright-connectors/src/datasets.rs
 4ea5396c6c7270456b312a20e71f5218b15239aad401d2a2868b3fa4e6c4e948  ./crates/searchright-connectors/src/efetch.rs
 6dec11ccfc2edc2918a2b22fd693f413c68283c2501cb15807231e22ffb52c83  ./crates/searchright-connectors/src/lib.rs
-a889d78f99794946860867fca080c9066da88acb008bd56a614dbce2a84db38d  ./crates/searchright-connectors/src/omicsdi.rs
+950d07dd59b7ab5ed9103134655bc8ad55e527e348ad4359136a657d5b3f2308  ./crates/searchright-connectors/src/omicsdi.rs
 8e948953f42474daa4ad4802ae7fcf37e6a2f1994a5906f599c28b948acb52af  ./crates/searchright-connectors/src/pubmed_orchestration_tests.rs
 99e2d16bbed40c933990fd056d33e8755bf50b39499899660254f84b923bba9b  ./crates/searchright-connectors/src/regulatory.rs
 7d53e35a1a1f40ed55fa9d81447736e11f0ae9d2fc16c120b00a8cbcf58a98aa  ./crates/searchright-connectors/tests/cache_parser_version.rs
@@ -2022,7 +2022,7 @@ c68fcd2c6cdec1093c64597b0b5078f651784045d88b4fd78462bacdffb00a29  ./crates/searc
 5b67c8535a7ef64eed6349880d80501bd7ca0982e37abf770ee6c04e6518f93c  ./crates/searchright-connectors/tests/fixtures/pubmed-efetch-page.json
 d02f5cd062196d7544f6b09d88dbc1eb7234b4893be507f5456ab55c0220bdd3  ./crates/searchright-connectors/tests/fixtures/pubmed-efetch.xml
 81b1e0e0883fbad8dc67a2eb9d973995261ecb19e5fbd57a7ab712d79aeff563  ./crates/searchright-connectors/tests/fixtures/pubmed-summary-page.json
-d04ca8e71b9035569e631cdd9670d1a008e65c5e6b16dbaa67554be18c52dd20  ./crates/searchright-connectors/tests/omicsdi_live.rs
+97bc7f50a5b31552b420addf712cc3a5bdbea1ea0b92d5f92280c7939b080abb  ./crates/searchright-connectors/tests/omicsdi_live.rs
 ae9fcda20d62dd042de844e5cadd3c995e11e61d3207b2ccfe89231d13bfb4ad  ./crates/searchright-connectors/tests/omicsdi_parser.rs
 9036de025b0d3b61bd888270fc33780a8fc276d3267ea1a982ac83394eba2bba  ./crates/searchright-connectors/tests/parser_integrity.rs
 2d3dd0a2ada250906bf9625ae2cf8900ca9dd238360ddbd83c7396aa4a60988b  ./crates/searchright-connectors/tests/runtime_receipts.rs
