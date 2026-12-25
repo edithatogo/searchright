@@ -1,0 +1,368 @@
+{
+  "date": "2026-12-18",
+  "directDraftStarted": "11:01:14.026",
+  "jobs": [
+    {
+      "id": "M",
+      "sent": "10:59:12.813",
+      "resumes": [
+        "11:03:28.422",
+        "11:07:11.799"
+      ],
+      "events": [
+        [
+          "10:59:13.254",
+          "running"
+        ],
+        [
+          "11:03:21.737",
+          "extension offer"
+        ],
+        [
+          "11:03:28.855",
+          "running"
+        ],
+        [
+          "11:06:59.225",
+          "public database request"
+        ],
+        [
+          "11:07:12.111",
+          "running"
+        ],
+        [
+          "11:10:04.681",
+          "running"
+        ],
+        [
+          "11:10:11.876",
+          "running"
+        ],
+        [
+          "11:11:21.451",
+          "response"
+        ]
+      ]
+    },
+    {
+      "id": "R",
+      "sent": "10:59:12.813",
+      "resumes": [
+        "11:03:28.422",
+        "11:07:11.799",
+        "11:10:11.567",
+        "11:11:44.998"
+      ],
+      "events": [
+        [
+          "10:59:13.223",
+          "running"
+        ],
+        [
+          "11:03:21.718",
+          "extension offer"
+        ],
+        [
+          "11:03:28.831",
+          "running"
+        ],
+        [
+          "11:06:59.351",
+          "public database request"
+        ],
+        [
+          "11:07:12.329",
+          "running"
+        ],
+        [
+          "11:10:04.686",
+          "public database request"
+        ],
+        [
+          "11:10:11.875",
+          "running"
+        ],
+        [
+          "11:11:36.490",
+          "public database request"
+        ],
+        [
+          "11:11:45.317",
+          "running"
+        ],
+        [
+          "11:13:09.755",
+          "running"
+        ],
+        [
+          "11:14:36.841",
+          "running"
+        ],
+        [
+          "11:15:53.042",
+          "running"
+        ],
+        [
+          "11:16:21.976",
+          "running"
+        ],
+        [
+          "11:16:39.388",
+          "running"
+        ],
+        [
+          "11:16:58.343",
+          "running"
+        ],
+        [
+          "11:17:20.375",
+          "running"
+        ],
+        [
+          "11:30:32.068",
+          "response"
+        ]
+      ]
+    },
+    {
+      "id": "A",
+      "sent": "10:59:12.813",
+      "resumes": [
+        "11:03:28.422",
+        "11:07:11.799",
+        "11:10:11.567"
+      ],
+      "events": [
+        [
+          "10:59:13.168",
+          "running"
+        ],
+        [
+          "11:03:21.649",
+          "extension offer"
+        ],
+        [
+          "11:03:28.777",
+          "running"
+        ],
+        [
+          "11:06:59.310",
+          "public database request"
+        ],
+        [
+          "11:07:12.166",
+          "running"
+        ],
+        [
+          "11:10:04.688",
+          "public database request"
+        ],
+        [
+          "11:10:11.874",
+          "running"
+        ],
+        [
+          "11:11:36.489",
+          "running"
+        ],
+        [
+          "11:11:45.316",
+          "running"
+        ],
+        [
+          "11:13:05.394",
+          "response"
+        ]
+      ]
+    }
+  ],
+  "gaps": [
+    [
+      "11:17:20.375",
+      "11:29:51.335"
+    ]
+  ],
+  "phases": [
+    [
+      "10:57:07.549",
+      "W",
+      "Access and qualification",
+      12.035
+    ],
+    [
+      "10:57:41.371",
+      "I",
+      "Validate the frozen workflow, worktrees and assignment",
+      11.378
+    ],
+    [
+      "10:58:14.702",
+      "S",
+      "Choose cases, cutoff, credit and timing rules",
+      0.095
+    ],
+    [
+      "10:58:30.111",
+      "W",
+      "Launch all three threads",
+      5.826
+    ],
+    [
+      "10:59:20.931",
+      "I",
+      "Implement evidence lineage checks",
+      0.229
+    ],
+    [
+      "11:00:07.068",
+      "D",
+      "Independently collect and assess evidence and freeze direct packet",
+      16.247
+    ],
+    [
+      "11:02:20.193",
+      "V",
+      "Index sources before reading answers",
+      0.382
+    ],
+    [
+      "11:02:35.564",
+      "I",
+      "Link arm reuse and add separate decimal diagnostic",
+      2.875
+    ],
+    [
+      "11:03:17.618",
+      "W",
+      "Skip optional extensions",
+      1.33
+    ],
+    [
+      "11:03:36.094",
+      "I",
+      "Implement batch review queue",
+      0.473
+    ],
+    [
+      "11:04:24.374",
+      "V",
+      "Verify participant counts against full text",
+      2.574
+    ],
+    [
+      "11:04:46.743",
+      "I",
+      "Implement sensitivity bounds and tests",
+      2.851
+    ],
+    [
+      "11:06:36.343",
+      "V",
+      "Check historical status and outcome definitions",
+      6.55
+    ],
+    [
+      "11:06:56.235",
+      "W",
+      "Collect status and allow public sources",
+      1.755
+    ],
+    [
+      "11:07:20.545",
+      "I",
+      "Handle interrupted clocks, numerical validation and interactive scenarios",
+      0.446
+    ],
+    [
+      "11:10:01.229",
+      "W",
+      "Check batch and resolve two public database requests",
+      0.964
+    ],
+    [
+      "11:10:20.540",
+      "I",
+      "Implement optional comparison with corrected decimal representation",
+      2.6
+    ],
+    [
+      "11:11:16.252",
+      "W",
+      "Wait and collect first answer, handle final permission",
+      16.094
+    ],
+    [
+      "11:11:59.965",
+      "V",
+      "Reconcile methods registry and journal estimates",
+      1.65
+    ],
+    [
+      "11:12:34.836",
+      "I",
+      "Implement estimator guard",
+      0.4
+    ],
+    [
+      "11:13:01.228",
+      "W",
+      "Collect second answer and check background task",
+      0.491
+    ],
+    [
+      "11:13:24.678",
+      "V",
+      "Verify registry periods, dates and denominators",
+      7.8
+    ],
+    [
+      "11:14:23.333",
+      "W",
+      "Review unresolved background operation",
+      0.883
+    ],
+    [
+      "11:14:43.362",
+      "I",
+      "Implement registry-window checks and receipts",
+      2.1
+    ],
+    [
+      "11:15:48.514",
+      "W",
+      "Inspect delayed task and request only original answers",
+      46.6
+    ],
+    [
+      "11:17:20.375",
+      "W",
+      "Interruption between last in-progress sample and reconnection check",
+      750.96
+    ],
+    [
+      "11:29:51.335",
+      "W",
+      "Recover the original internal browser thread and log",
+      6.3
+    ],
+    [
+      "11:30:32.068",
+      "W",
+      "Restore interrupted timing record from observations",
+      0.027
+    ],
+    [
+      "11:31:20.954",
+      "V",
+      "Verify ALS response and final decisions",
+      7.893
+    ],
+    [
+      "11:32:26.623",
+      "E",
+      "All nine questions resolved for scoring and verified with the frozen automation",
+      0
+    ]
+  ],
+  "recovery": "The browser session was interrupted. Timing was reconstructed from recorded phase starts and tool durations. Some blocked seconds are approximate. Time from the last running observation until browser recovery was excluded from active time. The final response could have completed during the gap. No additional contributions were requested."
+}

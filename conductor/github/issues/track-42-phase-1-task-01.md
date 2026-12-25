@@ -7,14 +7,7 @@ Canonical task state: **open evidence or implementation task**.
 
 ## Canonical task
 
-- [ ] Complete every acceptance assertion; existing paths are scaffolding or partial implementation only.
-  - [x] Present source path: `conductor/tracks/42-subdocument-entailment-retraction/spec.md`
-  - [x] Present source path: `crates/searchright-contracts/src/document.rs`
-  - [x] Present source path: `crates/searchright-contracts/src/study.rs`
-  - [x] Present source path: `crates/searchright-citeweft/src/lib.rs`
-  - [x] Present source path: `crates/searchright-study/src/lib.rs`
-  - [x] Present source path: `crates/searchright-living/src/lib.rs`
-  - [x] Assertion ledger: `conductor/tracks/42-subdocument-entailment-retraction/traceability.json`
+- [ ] Implement every acceptance assertion with source symbols, tests and explicit evidence boundaries.
 
 ## Completion and evidence contract
 

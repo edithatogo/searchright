@@ -1,0 +1,128 @@
+{
+  "date": "2026-12-18",
+  "unit": "seconds",
+  "startUTC": "06:07:00.462",
+  "endUTC": "06:21:09.056",
+  "elapsed": 848.594,
+  "active": 784.474,
+  "excludedWait": 64.12,
+  "categorySeconds": {
+    "W": {
+      "active": 131.67,
+      "wait": 15.727,
+      "wall": 147.397
+    },
+    "V": {
+      "active": 150.626,
+      "wait": 14.27,
+      "wall": 164.896
+    },
+    "D": {
+      "active": 132.093,
+      "wait": 12.282,
+      "wall": 144.375
+    },
+    "C": {
+      "active": 154.933,
+      "wait": 20.113,
+      "wall": 175.046
+    },
+    "I": {
+      "active": 153.321,
+      "wait": 1.403,
+      "wall": 154.724
+    },
+    "S": {
+      "active": 61.831,
+      "wait": 0.325,
+      "wall": 62.156
+    }
+  },
+  "paired": {
+    "direct": 287.026,
+    "assisted": 437.229,
+    "netSaved": -150.203,
+    "costRatio": 1.523,
+    "commonCollectionPerRoute": 154.933,
+    "directSynthesis": 132.093,
+    "operations": 131.67,
+    "verification": 150.626,
+    "extraPerQuestion": 12.517,
+    "note": "Times estimate assistant work. The shared corpus was collected once. Assigning all shared collection to each route cancels it from the difference."
+  },
+  "operations": {
+    "orientation": 57.971,
+    "promptAndDispatch": 57.536,
+    "monitoring": 16.163,
+    "checks": [
+      7.533,
+      8.63
+    ],
+    "permissionActions": 0,
+    "previousMonitoring": 92.587,
+    "monitoringReductionPercent": 82.543,
+    "previousOperations": 182.196,
+    "previousNet": 6.922
+  },
+  "parallel": {
+    "firstSendToLastCompletion": [
+      435.519,
+      550.94
+    ],
+    "implementation": 153.321,
+    "implementationWithAny": [
+      96.874,
+      153.321
+    ],
+    "implementationWithAll": [
+      28.361,
+      96.874
+    ],
+    "collectionWithAny": [
+      154.933,
+      154.933
+    ],
+    "assumption": "Inner windows connect observed running signals. Outer windows extend from send to first observed completion. These are observation estimates conditional on continued generation, with unknown stalls. A second of activity counts once."
+  },
+  "byProject": {
+    "M": {
+      "direct": 53.186,
+      "verification": 53.508,
+      "completionFromDispatch": [
+        435.515,
+        550.936
+      ]
+    },
+    "R": {
+      "direct": 49.15,
+      "verification": 45.973,
+      "completionFromDispatch": [
+        435.486,
+        550.916
+      ]
+    },
+    "A": {
+      "direct": 29.757,
+      "verification": 43.559,
+      "completionFromDispatch": [
+        197.261,
+        435.398
+      ]
+    }
+  },
+  "sharedReview": 7.586,
+  "sensitivity": {
+    "skipOrientation": -92.232,
+    "noMonitoring": -134.04,
+    "noOperations": -18.533,
+    "allDesignToWorkbench": -212.034,
+    "halfCollectionToEach": {
+      "direct": 209.56,
+      "assisted": 359.762,
+      "netSaved": -150.203
+    },
+    "noRareKeepSharedCosts": -153.38,
+    "noRareScaleAllSharedByTwoThirds": -106.961,
+    "explanation": "The previous-source matches all arose in RareBurden. Remove the whole project in both arms. Keep joint readback and operations in full, then allocate two thirds as a separate sensitivity. Different topics and collection methods preclude causal comparisons across runs."
+  }
+}

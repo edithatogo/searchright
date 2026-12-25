@@ -7,7 +7,11 @@ Canonical task state: **open evidence or implementation task**.
 
 ## Canonical task
 
-- [ ] Define DeliberationRole, CriterionArgument, ArbiterDisposition, and DeliberationTranscript contracts in crates/searchright-contracts/src/screening.rs.
+- [ ] **43.1 — Evidence-location-aware PRESS/PRISMA-S strategy audit**
+  - Prerequisite: Existing standards; distinguish missing, ambiguous, contradictory, inaccessible.
+  - Acceptance command: `cargo test --locked -p searchright-validation`.
+  - Verification: pending exact-head acceptance and any applicable live, consumer or external evidence.
+  - Preserve tested input/output revisions, outcomes and blockers; source presence does not establish live or external evidence.
 
 ## Completion and evidence contract
 

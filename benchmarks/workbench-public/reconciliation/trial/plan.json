@@ -1,0 +1,26 @@
+{
+  "time": "2026-12-18T10:30:50.870Z",
+  "cutoff": "2025-12-31",
+  "tasks": {
+    "M": [
+      "DANISH primary prevention ICD in nonischaemic heart failure",
+      "All-cause versus sudden death in the original trial",
+      "Survival by age, including the age cut and interaction",
+      "Longest follow-up versus earlier age effects and endpoints"
+    ],
+    "R": [
+      "Trofinetide in Rett syndrome",
+      "LAVENDER caregiver versus clinician scores and effect sizes",
+      "Communication improvement versus preservation in the placebo comparison",
+      "LILAC long-term estimates versus the randomised comparison, denominators and selection"
+    ],
+    "A": [
+      "Andexanet alfa reversal",
+      "ANNEXA-4 versus ANNEXA-I haemostatic success and denominator",
+      "ANNEXA-I thrombotic harm versus clinical outcomes, reconcile regulator and journal counts",
+      "US versus EU regulatory status and timing at cutoff, distinguish intent from legal effect"
+    ]
+  },
+  "rules": "Use public primary articles and official documents available by 31 Dec 2025 only. Find one apparent contradiction per slot. Return exactly THREE compact lines in order. Each line: slot | estimates or dates with units | explanation or unresolved rival | consequence | PMID or official URL and locator. Under 65 words per line. No other proposals, files or follow-up questions. No extensions, private materials, libraries, uploads, privileged tools, network permissions or clinical advice. Unknown if unsupported.",
+  "design": "Freeze independent public comparison before reading responses. Count a verified new decision or test once per slot, flag material repairs separately, hold unsupported claims, no credit for citations alone. Active proxy and calculator from the previous round, W setup/monitor, V collect, parse, verify and decide, D direct, I implementation, S common design. Net D-W-V. Also report D-W-V-I and comparison with prior round. Counterfactual assumes equal work per slot. Public papers only. Keep unverified machine classifications separate."
+}

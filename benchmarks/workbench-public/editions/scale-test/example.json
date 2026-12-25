@@ -1,0 +1,328 @@
+{
+  "version": 1,
+  "trials": [
+    {
+      "id": "DAPA-HF",
+      "families": [
+        "DAPA-HF"
+      ],
+      "new": true,
+      "n": 4744,
+      "arms": [
+        2373,
+        2371
+      ],
+      "events": [
+        386,
+        502
+      ],
+      "effect": [
+        0.74,
+        0.65,
+        0.85
+      ],
+      "outcome": "worsening HF or CV death",
+      "measure": "HR",
+      "unit": "people",
+      "source": "https://pubmed.ncbi.nlm.nih.gov/31535829/"
+    },
+    {
+      "id": "DELIVER",
+      "families": [
+        "DELIVER"
+      ],
+      "new": true,
+      "n": 6263,
+      "arms": [
+        3131,
+        3132
+      ],
+      "events": [
+        512,
+        610
+      ],
+      "effect": [
+        0.82,
+        0.73,
+        0.92
+      ],
+      "outcome": "worsening HF or CV death",
+      "measure": "HR",
+      "unit": "people",
+      "source": "https://pubmed.ncbi.nlm.nih.gov/36027570/"
+    },
+    {
+      "id": "Jhund pooled",
+      "families": [
+        "DAPA-HF",
+        "DELIVER"
+      ],
+      "new": false,
+      "n": 11007,
+      "arms": [
+        null,
+        null
+      ],
+      "events": [
+        null,
+        null
+      ],
+      "effect": [
+        0.86,
+        0.76,
+        0.97
+      ],
+      "outcome": "CV death",
+      "measure": "HR",
+      "unit": "people",
+      "source": "https://pubmed.ncbi.nlm.nih.gov/36030328/"
+    },
+    {
+      "id": "EMPEROR-Reduced",
+      "families": [
+        "EMPEROR-Reduced"
+      ],
+      "new": true,
+      "n": 3730,
+      "arms": [
+        1863,
+        1867
+      ],
+      "events": [
+        361,
+        462
+      ],
+      "effect": [
+        0.75,
+        0.65,
+        0.86
+      ],
+      "outcome": "CV death or HF hospitalisation",
+      "measure": "HR",
+      "unit": "people",
+      "source": "https://pubmed.ncbi.nlm.nih.gov/32865377/"
+    },
+    {
+      "id": "EMPEROR-Preserved",
+      "families": [
+        "EMPEROR-Preserved"
+      ],
+      "new": true,
+      "n": 5988,
+      "arms": [
+        2997,
+        2991
+      ],
+      "events": [
+        415,
+        511
+      ],
+      "effect": [
+        0.79,
+        0.69,
+        0.9
+      ],
+      "outcome": "CV death or HF hospitalisation",
+      "measure": "HR",
+      "unit": "people",
+      "source": "https://pubmed.ncbi.nlm.nih.gov/34449189/"
+    },
+    {
+      "id": "EMPEROR pooled",
+      "families": [
+        "EMPEROR-Reduced",
+        "EMPEROR-Preserved"
+      ],
+      "new": false,
+      "n": 9718,
+      "arms": [
+        4860,
+        4858
+      ],
+      "events": [
+        138,
+        170
+      ],
+      "effect": [
+        null,
+        null,
+        null
+      ],
+      "outcome": "major adverse renal outcomes",
+      "measure": "HR",
+      "unit": "people",
+      "source": "https://pubmed.ncbi.nlm.nih.gov/34449179/"
+    }
+  ],
+  "screening": [
+    {
+      "id": "New York abstract",
+      "cohort": "New York",
+      "scope": "abstract",
+      "denominator": 650000,
+      "approx": true,
+      "positive": 34,
+      "cases": null,
+      "yield100k": null,
+      "precision": "unknown",
+      "source": "https://pubmed.ncbi.nlm.nih.gov/35835557/"
+    },
+    {
+      "id": "Massachusetts abstract",
+      "cohort": "Massachusetts",
+      "scope": "abstract",
+      "denominator": 179467,
+      "approx": false,
+      "positive": null,
+      "cases": 9,
+      "yield100k": 5.01,
+      "precision": "rounded",
+      "source": "https://pubmed.ncbi.nlm.nih.gov/34071063/"
+    },
+    {
+      "id": "New York full text",
+      "cohort": "New York",
+      "scope": "full text",
+      "denominator": 650000,
+      "approx": true,
+      "positive": 34,
+      "cases": 34,
+      "yield100k": 5.23,
+      "precision": "approximate",
+      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9576300/"
+    },
+    {
+      "id": "Massachusetts full text",
+      "cohort": "Massachusetts",
+      "scope": "full text",
+      "denominator": 179467,
+      "approx": false,
+      "positive": 10,
+      "cases": 9,
+      "yield100k": 5.01,
+      "precision": "rounded",
+      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8162354/#IJNS-07-00026-t001"
+    },
+    {
+      "id": "Australia abstract",
+      "cohort": "Australia",
+      "scope": "abstract",
+      "denominator": 252081,
+      "approx": false,
+      "positive": null,
+      "cases": 21,
+      "yield100k": 8.33,
+      "precision": "rounded",
+      "source": "https://pubmed.ncbi.nlm.nih.gov/34839535/"
+    },
+    {
+      "id": "Germany pilot report",
+      "cohort": "Germany",
+      "scope": "pilot report",
+      "denominator": 297163,
+      "approx": false,
+      "positive": null,
+      "cases": 43,
+      "yield100k": 14.47,
+      "precision": "rounded",
+      "source": "https://pubmed.ncbi.nlm.nih.gov/33789695/"
+    }
+  ],
+  "decisions": [
+    {
+      "id": "Spinraza US",
+      "brand": "Spinraza",
+      "region": "US",
+      "first": "2016-12-23",
+      "conversion": null,
+      "funding": null,
+      "source": "https://www.accessdata.fda.gov/drugsatfda_docs/nda/2016/209531Orig1s000Approv.pdf"
+    },
+    {
+      "id": "Spinraza EU",
+      "brand": "Spinraza",
+      "region": "EU",
+      "first": "2017-05-30",
+      "conversion": null,
+      "funding": null,
+      "source": "https://www.ema.europa.eu/en/medicines/human/EPAR/spinraza"
+    },
+    {
+      "id": "Zolgensma US",
+      "brand": "Zolgensma",
+      "region": "US",
+      "first": "2019-05-24",
+      "conversion": null,
+      "funding": null,
+      "source": "https://www.fda.gov/media/126130/download"
+    },
+    {
+      "id": "Zolgensma EU",
+      "brand": "Zolgensma",
+      "region": "EU",
+      "first": "2020-05-18",
+      "conversion": "2022-05-17",
+      "funding": null,
+      "source": "https://www.ema.europa.eu/en/medicines/human/EPAR/zolgensma"
+    },
+    {
+      "id": "Evrysdi US",
+      "brand": "Evrysdi",
+      "region": "US",
+      "first": "2020-08-07",
+      "conversion": null,
+      "funding": null,
+      "source": "https://www.fda.gov/news-events/press-announcements/fda-approves-oral-treatment-spinal-muscular-atrophy"
+    },
+    {
+      "id": "Evrysdi EU",
+      "brand": "Evrysdi",
+      "region": "EU",
+      "first": "2021-03-26",
+      "conversion": null,
+      "funding": null,
+      "source": "https://www.ema.europa.eu/en/medicines/human/EPAR/evrysdi"
+    },
+    {
+      "id": "Qalsody US",
+      "brand": "Qalsody",
+      "region": "US",
+      "first": "2023-04-25",
+      "conversion": null,
+      "funding": null,
+      "source": "https://www.fda.gov/drugs/drug-trials-snapshots/drug-trials-snapshots-qalsody"
+    },
+    {
+      "id": "Qalsody EU",
+      "brand": "Qalsody",
+      "region": "EU",
+      "first": "2024-05-29",
+      "conversion": null,
+      "funding": null,
+      "source": "https://www.ema.europa.eu/en/medicines/human/EPAR/qalsody"
+    }
+  ],
+  "syntheses": [
+    {
+      "id": "DAPA",
+      "records": [
+        "DAPA-HF",
+        "DELIVER"
+      ],
+      "n": 11007
+    },
+    {
+      "id": "EMPEROR",
+      "records": [
+        "EMPEROR-Reduced",
+        "EMPEROR-Preserved"
+      ],
+      "n": 9718
+    }
+  ],
+  "origin": {
+    "authorisations.csv": "8ab81b9aa8f2cc65a890d6b4cdf1e47cbf33f26b42637d877b8686d127a4b076",
+    "screening.csv": "d3f72e7d4f66286a3229f6de0981c81e2f47eeede0e7f79b1bbacba591cf7fc8",
+    "trial-families.csv": "1a4a546713d2a74493e5c5ebbe41f6eea51ffef1ccb11165d314cb91fb64a58c"
+  }
+}

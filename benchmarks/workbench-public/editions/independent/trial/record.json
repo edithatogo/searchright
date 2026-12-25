@@ -1,0 +1,217 @@
+{
+  "phases": [
+    [
+      "06:07:00.462",
+      "W",
+      "Access, CLI qualification and prior edition check, including initial orientation",
+      6
+    ],
+    [
+      "06:08:04.433",
+      "S",
+      "Match the new comparisons, fix scoring criteria, create separate output directory and plan",
+      0.325
+    ],
+    [
+      "06:09:06.589",
+      "W",
+      "Prepare and start three independent native batches with public search only",
+      8.899
+    ],
+    [
+      "06:10:13.024",
+      "C",
+      "Build the two-route public evidence collection from independently specified titles and years",
+      19.57
+    ],
+    [
+      "06:12:50.421",
+      "I",
+      "Build an evidence auditor for transparent denominator and effect checks, independent of the two research routes",
+      0.113
+    ],
+    [
+      "06:13:18.895",
+      "W",
+      "Single consolidated interruption check after independent source lock",
+      0.366
+    ],
+    [
+      "06:13:26.794",
+      "I",
+      "Test the numerical bounds exhaustively and expose reproducible research checks",
+      0.556
+    ],
+    [
+      "06:14:31.274",
+      "C",
+      "Prepare symmetric source views and verify both sets are locked before interpretation",
+      0.117
+    ],
+    [
+      "06:14:38.187",
+      "D",
+      "M direct synthesis, ICU resuscitation and cardiac arrest",
+      7.012
+    ],
+    [
+      "06:15:38.385",
+      "C",
+      "Repair mathematical inequality handling in source digests, relock same records before Workbench readback",
+      0.426
+    ],
+    [
+      "06:15:49.121",
+      "D",
+      "R direct synthesis, recurrent events and response populations",
+      2.628
+    ],
+    [
+      "06:16:40.899",
+      "D",
+      "A direct synthesis, oncology endpoints and US decisions",
+      2.642
+    ],
+    [
+      "06:17:13.298",
+      "I",
+      "Implement date-aware regulatory scope and evidence validation using the locked identifiers",
+      0
+    ],
+    [
+      "06:17:17.887",
+      "W",
+      "Check all projects for interruptions at the independent control freeze",
+      0.462
+    ],
+    [
+      "06:17:26.979",
+      "I",
+      "Implement temporal eligibility and evidence scope checks on a fictional formulary",
+      0.734
+    ],
+    [
+      "06:18:24.160",
+      "V",
+      "A readback, original trial denominators and date-specific regulatory verification",
+      0.248
+    ],
+    [
+      "06:18:35.064",
+      "V",
+      "A verify publication follow-up, subgroup and denominator details",
+      3.297
+    ],
+    [
+      "06:19:11.264",
+      "V",
+      "M and R joint readback and control check",
+      1.441
+    ],
+    [
+      "06:19:26.457",
+      "V",
+      "M verify intensive-care trials, test negative claims and compare endpoint definitions",
+      2.778
+    ],
+    [
+      "06:20:08.991",
+      "V",
+      "R check randomised, treated, analysis and component populations against the locked extracts",
+      6.316
+    ],
+    [
+      "06:21:01.280",
+      "V",
+      "Validate all source and thread mappings and freeze final assessments",
+      0.19
+    ],
+    [
+      "06:21:09.056",
+      "E",
+      "Field measurement closes. Analysis, reusable presentation and archive tests follow.",
+      0
+    ]
+  ],
+  "jobs": [
+    {
+      "id": "M",
+      "url": "https://workbench.invalid/science/workbench/projects/00000000-0000-4000-8000-000000000003/threads/00000000-0000-4000-8000-000000000013",
+      "sent": "06:10:05.635",
+      "events": [
+        [
+          "06:10:06.047",
+          "running"
+        ],
+        [
+          "06:13:23.027",
+          "running"
+        ],
+        [
+          "06:17:21.150",
+          "running"
+        ],
+        [
+          "06:19:16.571",
+          "response"
+        ]
+      ]
+    },
+    {
+      "id": "R",
+      "url": "https://workbench.invalid/science/workbench/projects/00000000-0000-4000-8000-000000000005/threads/00000000-0000-4000-8000-000000000014",
+      "sent": "06:10:05.635",
+      "events": [
+        [
+          "06:10:06.021",
+          "running"
+        ],
+        [
+          "06:13:22.994",
+          "running"
+        ],
+        [
+          "06:17:21.121",
+          "running"
+        ],
+        [
+          "06:19:16.551",
+          "response"
+        ]
+      ]
+    },
+    {
+      "id": "A",
+      "url": "https://workbench.invalid/science/workbench/projects/00000000-0000-4000-8000-000000000001/threads/00000000-0000-4000-8000-000000000015",
+      "sent": "06:10:05.631",
+      "events": [
+        [
+          "06:10:05.920",
+          "running"
+        ],
+        [
+          "06:13:22.892",
+          "running"
+        ],
+        [
+          "06:17:21.029",
+          "response"
+        ]
+      ]
+    }
+  ],
+  "gaps": [],
+  "date": "2026-12-18",
+  "notes": {
+    "columns": [
+      "UTC start (end at next row)",
+      "category",
+      "task",
+      "excluded synchronous wall seconds"
+    ],
+    "method": "Local assistant activity proxy from wall-clock intervals with synchronous tool latencies removed. First exclusion rounded to six seconds. The first phase includes orientation and the public source service probe. No user time or Workbench server work is counted as savings.",
+    "scope": "Access and dispatch plus two consolidated checks are W. Receipt and comparison of all answers including new public corroboration, corrections and source identifier checks are V. Direct control completion is D. Full common evidence work C is counted once per standalone workflow. S is shared experiment design. I is standalone coding. E marks the end of the comparison, before timing replay and packaging.",
+    "freeze": "Source selection locked by 06:12:43 UTC. The correction to preserve mathematical inequality symbols in normalized text was applied to identical source records by 06:15:49. Direct controls fixed by 06:17:13. First substantive Workbench read at 06:18:29 UTC.",
+    "permissions": "Built-in public search requested. No prompts, approvals, extension installation or settings changes observed. One mid-run check and one at control completion. The two remaining batches were read at the next review step."
+  }
+}

@@ -1,0 +1,218 @@
+{
+  "schema_version": "org.searchright.dependency-admission.v1",
+  "primary_conductor_track": "16",
+  "candidate_parent_revision": "83431d632ec01ce51af1ea5eb49e9feb86cf6a5b",
+  "recorded_at_utc": "2026-12-17T10:01:50.129723+00:00",
+  "status": "native_candidate_passed_hosted_admission_pending",
+  "owner_decision": "verification/receipts/track-16-dependency-risk-approval-20261217.json",
+  "approved_inventory": "verification/receipts/track-16-dependency-risk-inventory-20261217.json",
+  "approved_inventory_sha256": "cec90b4644f0282a34b4263f9983abed13ee7b9f08a37daf8974bca20c6194b3",
+  "approved_exemption_records": 232,
+  "expiry": "2026-12-31",
+  "native_toolchain": "rustc 1.97.1 (8bab26f4f 2026-07-14)",
+  "cargo_vet_installation": {
+    "installation": "cargo install cargo-vet --version 0.10.2 --locked",
+    "version": "cargo-vet 0.10.2",
+    "binary_sha256": "745993cdd5d8dc0afa0463131b7a8b61298523eec6d00671c23ad352356f3345",
+    "rust_version": "rustc 1.97.1 (8bab26f4f 2026-07-14)",
+    "installation_log_sha256": "9a0d3fd6734d519318edee288d05448576a4f935f9d2b2aad3d0036304aebebe"
+  },
+  "cargo_deny_installation": {
+    "source": "https://github.com/EmbarkStudios/cargo-deny/releases/download/0.19.9/cargo-deny-0.19.9-x86_64-unknown-linux-musl.tar.gz",
+    "archive_sha256": "f1f8eedc2a3ac297c540873f93785d4104b102c0079506b2a6b3221b7ec956af",
+    "binary_sha256": "df554c960ac6e6db83047e6d06e1451dcb48201553299935ffdf4216d413e6e3",
+    "version": "0.19.9"
+  },
+  "locked_metadata": {
+    "command": "cargo metadata --locked --all-features --format-version 1",
+    "exit_code": 0,
+    "packages": 327,
+    "workspace_members": 30,
+    "lock_sha256": "8bbb29a9386fc2bbd13a96197271e85552bb814b3e8f9da89ead7a6448387e85"
+  },
+  "test_build": {
+    "command": "cargo test --workspace --all-features --locked --no-run",
+    "started_at_utc": "2026-12-17T09:44:57.106082+00:00",
+    "ended_at_utc": "2026-12-17T09:47:09.988796+00:00",
+    "exit_code": 0,
+    "claim_boundary": "Compilation only; tests have not run in this invocation."
+  },
+  "cargo_vet_format": {
+    "command": "cargo-vet 0.10.2 vet fmt",
+    "exit_code": 0,
+    "all_values_preserved_except_exemption_entry_order": true,
+    "changes": {
+      "supply-chain/config.toml": {
+        "before": "823934ea32171feb836549b380ec9fa9a48476dca206d95ec3b77d2db8615b86",
+        "after": "2b93fea6735584f11d34d9e4f6f6fc57a681b348b0bbb8ee181e24e05802ecd9"
+      }
+    }
+  },
+  "cargo_vet": {
+    "command": "cargo-vet 0.10.2 vet --locked --no-minimize-exemptions",
+    "started_at_utc": "2026-12-17T09:49:29.926909+00:00",
+    "ended_at_utc": "2026-12-17T09:49:30.271812+00:00",
+    "exit_code": 0,
+    "input_sha256": {
+      "Cargo.lock": "8bbb29a9386fc2bbd13a96197271e85552bb814b3e8f9da89ead7a6448387e85",
+      "Cargo.toml": "19a34d73dfdac034eed5d3eeda51beaf0667e15fdb3e1223738aa581d65d39db",
+      ".cargo/config.toml": "1e13bb8db48456e0de1abda9de45cc10fe61d6747ff97320492d1f1624f4dd64",
+      "supply-chain/config.toml": "2b93fea6735584f11d34d9e4f6f6fc57a681b348b0bbb8ee181e24e05802ecd9",
+      "supply-chain/audits.toml": "edf1711d66e05e65056c232fff7d1e7f79374e78ddb86721df1c470a4311057f",
+      "supply-chain/imports.lock": "49dc91ae08cd23f874fb967a5bea9e74d5649dd4d738086622e7bcf16e5a266e",
+      "crates/evidence-search-contracts/Cargo.toml": "ac67cab67ee7526d62aa3967b49b5173158d9659d0ceea859528902368a6fb6c",
+      "crates/evidence-search-core/Cargo.toml": "1c850f68d625642c6aeb1e4b85d074cb02832cb976db03393117d2923b39ffff",
+      "crates/searchright-access/Cargo.toml": "598bd4b816129b0427210846d9a3f87975bf3559cadb4133ef966325e4a6e37b",
+      "crates/searchright-agent/Cargo.toml": "2ba8c29f60751b66a682c2f552a8d97127e8a5dc64add61b23bf7b20e654126d",
+      "crates/searchright-assurance/Cargo.toml": "4806b3a3d4f6ccc00697c160851946e500e912fcbc873f0f0d4b9f353ec2f299",
+      "crates/searchright-bench/Cargo.toml": "bbf4533997b9f1e47552e478ff1bf34b9e6ea5b078304b52aea6825d07aae642",
+      "crates/searchright-citeweft/Cargo.toml": "05e31b77575c98705d49cb06f567ece6a8cf07c50494268e0ad4475b8022f256",
+      "crates/searchright-cli/Cargo.toml": "ddfb5b6de9b015b52208feaae831375f2829e0b1313bbcbbcf8ae3638e1139d3",
+      "crates/searchright-connectors/Cargo.toml": "7aa3bb62274ac7a124db022e8b2dd4e1a572680c2f0359a8f2e4e2b2f4ea4736",
+      "crates/searchright-contracts/Cargo.toml": "89c0decabd36a7c1eb31b8d0c30b91978a9d56b7117655d81f536d0d25dd7e26",
+      "crates/searchright-dedup/Cargo.toml": "ac1e1418d31d32492fc635fb6a6768ff608904ef2896470a249a539958f2dd36",
+      "crates/searchright-diagnostics/Cargo.toml": "51d3778d191f51bae179c282d769f8a7c2cfec0ac2e284f8796f1aaaaa0d63d5",
+      "crates/searchright-discovery/Cargo.toml": "9e5896df0c5ae1c9675dc3ed1d2b58ec15ea72ba71a87a2ea47fb1690f7e9770",
+      "crates/searchright-governance/Cargo.toml": "288d974a6c0c5973e3d7cf2a0215617420c03f8580fef58aed0fd71b3a101e50",
+      "crates/searchright-interchange/Cargo.toml": "dc08697cbba5a225793267093734068fe2e4a247c3b94e85c61669aa8104c026",
+      "crates/searchright-licensed/Cargo.toml": "8afcdeca85e100838c56290285642691947fc74b299f8b7bd798f1365e0e8b32",
+      "crates/searchright-living/Cargo.toml": "1d1629cb5c2467807539ead9ad08b05be6190a755b33f3f3f99759aab0ff0730",
+      "crates/searchright-mcp/Cargo.toml": "f492b560eb4132d643d8eefa32c694bf4ca0500932cd6cf25a5ed8507353b5e6",
+      "crates/searchright-ops/Cargo.toml": "279a68319858f647f450e3b8a9f75656438c6a78586898fb700722fdf2dfd23b",
+      "crates/searchright-plugin-sdk/Cargo.toml": "9c943c03709d78ee6fcf28e43f77dcdd3a71eb67473186acbc8c137f4289b60b",
+      "crates/searchright-policy/Cargo.toml": "3dd96976e8914a94a4b7fddb1e31bb5fdf5dd3041a0b9082f1398fc3e12f4da1",
+      "crates/searchright-prisma/Cargo.toml": "9a09288ea30cec5e368d4161753ab1a4f41363146f8981ab089bd226a172c2e6",
+      "crates/searchright-provenance/Cargo.toml": "3decc90e8bcfb0f506ceb27bea2055e828cbef2bc5768b21b7e62e3e9c5b7980",
+      "crates/searchright-ranking/Cargo.toml": "23007def65ce7245e791c5c682096ca8976acb0897bc6222e99b6982344ac628",
+      "crates/searchright-screening/Cargo.toml": "eb5058fd68c8e4f05fd9e31e74a75706d8aee2b5fe706d18c99c46a1de35e181",
+      "crates/searchright-sourceright-compat/Cargo.toml": "30d5bb37f3d05a485355c625a47bb9b3b8b6bdc8b7c154ec0bc1c4649b51a3c1",
+      "crates/searchright-store/Cargo.toml": "f7bec7b242621f444575ecd04c646bb3db1ba19dce607140060d2f480762c8ae",
+      "crates/searchright-study/Cargo.toml": "ff2c9432063b31071b15586d854086c6fa327441f241be12fb3323a7a5d5a817",
+      "crates/searchright-validation/Cargo.toml": "f4c63af09f8ff76eafe9d3f8f0ca635dfd90a30f73758b9a27fee2675dd9fb57",
+      "crates/searchright/Cargo.toml": "0835d72d1e2edf1b0673b504a3cd00907e07f8356be18a31663aadd0a5e3c8df",
+      "third_party/noyalib/Cargo.toml": "14b118e8e26ebcce0f80c6ea5410a59a423714e9fb10ae232eba4bd2bfa91f26"
+    },
+    "input_mutations": {},
+    "log_sha256": "b8d13c212d164fcaec4ae19fc4829d76d062460adda1eae795b2410d3833a041"
+  },
+  "cargo_vet_output": "Vetting Succeeded (64 fully audited, 1 partially audited, 231 exempted)",
+  "cargo_vet_count_boundary": "Resolver category counts differ from the 232 effective exemption decision records; no new source audit is claimed by owner approval.",
+  "peer_retirement_qualification": {
+    "command_tool_version": "cargo-vet 0.10.2",
+    "futures-sink 0.3.34": {
+      "criterion": "safe-to-deploy",
+      "exit_code": 0,
+      "path": [
+        "bytecode-alliance full 0.3.27",
+        "mozilla delta 0.3.27 -> 0.3.28",
+        "bytecode-alliance delta 0.3.28 -> 0.3.31",
+        "bytecode-alliance delta 0.3.31 -> 0.3.34"
+      ]
+    },
+    "pastey 0.2.3": {
+      "criterion": "safe-to-deploy",
+      "exit_code": 0,
+      "path": [
+        "bytecode-alliance full 0.2.1",
+        "mozilla delta 0.2.1 -> 0.2.3"
+      ]
+    },
+    "inputs": "The same unchanged committed audit/import store and lockfile as the native Cargo Vet check."
+  },
+  "governance_regressions": {
+    "status": "passed",
+    "tests": 59,
+    "checker_approved": 232,
+    "checker_effective": 232,
+    "errors": []
+  },
+  "full_candidate_verification": {
+    "command": "bash scripts/verify.sh",
+    "started_at_utc": "2026-12-17T09:58:14.412789+00:00",
+    "ended_at_utc": "2026-12-17T10:00:40.328770+00:00",
+    "exit_code": 0,
+    "qualification_revision": "4f95b9fe368b15780ea72b12bcd4cf4c15e48719",
+    "log_sha256": "6a8e47bd3e676fedffe83bd15120e61fac29928cfc9e43e9acef567f48458209",
+    "source_manifest_sha256": "fac50ffbbbf1f41afbaa1f0b26f8409c75b983eb2167cb5040d38812066b3706",
+    "environment": {
+      "rust": "1.97.1",
+      "python": "3.12.16",
+      "node": "v24.24.0",
+      "python_requirements": "requirements/validation.txt exact pins",
+      "node_requirements": "requirements/bindings/package-lock.json via npm ci --ignore-scripts",
+      "cargo_deny": "0.19.9",
+      "build_jobs": 2,
+      "dev_and_test_debug_symbols": 0,
+      "incremental": false,
+      "test_runner": "cargo test (nextest not installed)"
+    },
+    "status": "passed",
+    "python_tests_passed": 349,
+    "static_gates_passed": 57,
+    "rust_tests_passed": 935,
+    "rust_tests_failed": 0,
+    "cargo_deny_result": "advisories ok, bans ok, licenses ok, sources ok"
+  },
+  "hosted_admission": {
+    "status": "pending_published_head",
+    "required_contexts": [
+      "Static contracts and roadmap evidence",
+      "Rust (ubuntu-latest)",
+      "Declared Rust version",
+      "Rust supply-chain policy",
+      "CodeQL",
+      "Workflow policy",
+      "PR scope and merge policy"
+    ],
+    "strict_up_to_date_branch": true,
+    "observed_ruleset_id": 20701733
+  },
+  "claim_boundary": "Exact dependency admission evidence and temporary risk acceptance only. No release, publication, methodological validation, new source-audit claim or merged-main claim follows from this local record.",
+  "source_manifest_sha256": "fac50ffbbbf1f41afbaa1f0b26f8409c75b983eb2167cb5040d38812066b3706",
+  "prechecks": [
+    {
+      "command": "python scripts/sync_track_evidence.py --check",
+      "exit_code": 0,
+      "log_sha256": "510089dc48a3b86da8f92daf36d7b0469447337ff68527b9c38a511988b62d5d"
+    },
+    {
+      "command": "python scripts/generate_source_sbom.py --check",
+      "exit_code": 0,
+      "log_sha256": "e26f7c709b51ca060bfb6fe083503d96c2bb5430e3dbf29dfa55ae1a974dbf89"
+    },
+    {
+      "command": "python scripts/generate_source_hash_manifest.py",
+      "exit_code": 0,
+      "log_sha256": "afeebca2bae5c7916c312148d84992672a45ee1e3b556b7f5e74e2723c63750e"
+    },
+    {
+      "command": "python scripts/generate_source_hash_manifest.py --check",
+      "exit_code": 0,
+      "log_sha256": "337e5cacf502ee67bf9995de1bb4a945bd2badb4e7ef01add743c72f2153c612"
+    },
+    {
+      "command": "python scripts/test_cargo_vet_governance.py",
+      "exit_code": 0,
+      "log_sha256": "312b5e4d82e030cfccd8ddd9d3f4a484f07478b690aa53e99e964e3daf159fcb"
+    },
+    {
+      "command": "python scripts/check_cargo_vet_governance.py",
+      "exit_code": 0,
+      "log_sha256": "4fd5677ee821d87d4e55c1a2f5f9a44b24adbac18ed7efd673072b150ecc32e0"
+    }
+  ],
+  "independent_agent_review": {
+    "status": "no_remaining_findings",
+    "reviewer": "separate review agent in this conversation",
+    "scope": "Exact approval, 259 historical records, 101 source bindings, expiry and combined-removal failure case, strict schema and CI test integration.",
+    "claim_boundary": "Agent review; no GitHub human review approval or institutional independence implied."
+  },
+  "validation_preparation": {
+    "initial_full_suite": "349 Python tests passed; 55 of 57 static gates passed. Missing pinned Node validation packages and a dirty source-packaging checkout stopped the initial run.",
+    "binding_tools": "npm ci --prefix requirements/bindings --ignore-scripts --no-audit --no-fund; pyright 1.1.408 and TypeScript 5.9.3",
+    "contract_binding_recheck_exit_code": 0,
+    "clean_checkout": "A local qualification commit is used to meet the packaging clean-tree requirement before any remote publication."
+  },
+  "canonical_owner_receipt_sha256": "c1ff8a5059ef2ba484c8bd031c0471d0328f90d962416a26237879813cab3dde",
+  "post_validation_record_update": "Only this derived admission receipt is updated after the clean qualification run. All non-receipt source inputs retain the recorded source-manifest digest; owner receipt, inventory, lock and tool-specific input hashes are separately bound. Published-head hosted gates remain required."
+}
