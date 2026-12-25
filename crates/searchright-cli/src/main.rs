@@ -1516,6 +1516,15 @@ fn completion_document(shell: CompletionShell) -> Vec<u8> {
 }
 
 fn manpage_document() -> Result<Vec<u8>> {
+    std::thread::Builder::new()
+        .stack_size(16 * 1024 * 1024)
+        .spawn(render_manpage_document)
+        .context("could not start manual page rendering")?
+        .join()
+        .map_err(|_| anyhow::anyhow!("manual page rendering panicked"))?
+}
+
+fn render_manpage_document() -> Result<Vec<u8>> {
     let mut document = Vec::new();
     clap_mangen::Man::new(Cli::command())
         .title("searchright")
