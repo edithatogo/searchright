@@ -437,6 +437,22 @@
       "owner_track": "28"
     },
     {
+      "id": "reference-collection",
+      "schema_id": "https://schemas.searchright.dev/reference-collection.v1.schema.json",
+      "path": "contracts/json-schema/reference-collection.v1.schema.json",
+      "sha256": "41408c2d832d5ebcb317f37c7cad0b82bbc12e9ebbf120e28a85f8332911b8be",
+      "stability": "alpha",
+      "owner_track": "20"
+    },
+    {
+      "id": "reference-collection-manifest",
+      "schema_id": "https://schemas.searchright.dev/reference-collection-manifest.v1.schema.json",
+      "path": "contracts/json-schema/reference-collection-manifest.v1.schema.json",
+      "sha256": "9f85067f7ef256a544c51d3b29d2111288ad5f7a082797ece04fdcc779f0278b",
+      "stability": "alpha",
+      "owner_track": "20"
+    },
+    {
       "id": "release-rehearsal",
       "schema_id": "https://schemas.searchright.dev/release-rehearsal.v1.schema.json",
       "path": "contracts/json-schema/release-rehearsal.v1.schema.json",

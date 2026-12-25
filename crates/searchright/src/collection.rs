@@ -32,7 +32,7 @@ pub struct DatasetCollectionFixtures {
     pub requests: Vec<DatasetSourceFixture>,
 }
 
-fn invalid(message: &str) -> ProviderError {
+pub(crate) fn invalid(message: &str) -> ProviderError {
     ProviderError::InvalidRequest(message.to_owned())
 }
 
@@ -371,7 +371,7 @@ fn malformed_failure_code(provider: &str, message: &str) -> &'static str {
     }
 }
 
-fn failure_code(error: &ProviderError) -> String {
+pub(crate) fn failure_code(error: &ProviderError) -> String {
     match error {
         ProviderError::HttpStatus { status, .. } => format!("http_status_{status}"),
         ProviderError::Timeout { .. } => "timeout".to_owned(),

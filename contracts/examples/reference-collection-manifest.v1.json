@@ -1,0 +1,53 @@
+{
+  "schema_version": "org.searchright.reference-collection-manifest.v1",
+  "profile_id": "reviewed-public-example",
+  "source_revision": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "protocol_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+  "page_size": 50,
+  "policy": {
+    "live_enabled": false,
+    "max_records": 300,
+    "max_pages": 6,
+    "timeout_seconds": 15,
+    "total_timeout_seconds": 30,
+    "max_retries": 1,
+    "min_interval_ms": 1000,
+    "retry_base_delay_ms": 1500,
+    "retry_max_delay_ms": 5000,
+    "max_response_bytes": 2097152,
+    "replay_enabled": false,
+    "cache_write_enabled": false
+  },
+  "requests": [
+    {
+      "request_id": "survey.pubmed",
+      "provider_id": "pubmed",
+      "native_query": "public health surveys",
+      "counts_only": true
+    },
+    {
+      "request_id": "survey.europe-pmc",
+      "provider_id": "europe-pmc",
+      "native_query": "public health surveys",
+      "counts_only": false
+    },
+    {
+      "request_id": "survey.datacite",
+      "provider_id": "datacite",
+      "native_query": "public health surveys",
+      "counts_only": true
+    },
+    {
+      "request_id": "survey.geo",
+      "provider_id": "geo",
+      "native_query": "public health surveys",
+      "counts_only": false
+    },
+    {
+      "request_id": "survey.omicsdi",
+      "provider_id": "omicsdi",
+      "native_query": "public health surveys",
+      "counts_only": false
+    }
+  ]
+}

@@ -2,6 +2,10 @@
 
 #![forbid(unsafe_code)]
 
+mod incremental;
+
+pub use incremental::living_screening_counts;
+
 use std::collections::BTreeSet;
 
 mod render;
@@ -556,6 +560,9 @@ pub fn evidence_from_run(run: &SearchRun) -> SearchReportingEvidence {
 /// PRISMA arithmetic/reporting error.
 #[derive(Debug, thiserror::Error, PartialEq, Eq)]
 pub enum PrismaError {
+    /// A partial projection repeated the same screening unit.
+    #[error("duplicate candidate screening unit `{0}`")]
+    DuplicateScreeningUnit(String),
     /// A shared contract failed semantic validation before rendering.
     #[error(transparent)]
     Contract(#[from] searchright_contracts::ContractError),

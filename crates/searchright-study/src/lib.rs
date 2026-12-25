@@ -2,6 +2,10 @@
 
 #![forbid(unsafe_code)]
 
+mod incremental;
+
+pub use incremental::study_screening_frontier;
+
 use std::collections::{BTreeMap, BTreeSet};
 
 use searchright_contracts::{

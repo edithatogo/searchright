@@ -3,6 +3,8 @@ Contract-first systematic-search infrastructure
 Usage: searchright <COMMAND>
 
 Commands:
+  collect-references            Preview or collect counts and public references from a bounded
+                                manifest
   collect-datasets              Preview or explicitly collect bounded public dataset metadata for a
                                 local export
   init                          Preview or apply creation of a conservative local CLI configuration

@@ -66,3 +66,9 @@ Track 21 owns licensed BYO-adapter contracts. Track 30 retains priority and
 evidence gating. No archived track is reopened and no external rights or
 methodological/live-source evidence is inferred from catalogue entries or issue
 state. The normal Python unittest discovery gate checks catalogue invariants.
+
+## Conditional local-model consumer refinement — 23 December 2026
+
+Within the active corpus and consumer handoff work (Tracks 40 and 44), assess small local-model assistance for PICO, study-design and metadata proposals only if the existing pipeline shows a measured gap. Reuse [models_lang C1–C7](https://github.com/edithatogo/models_lang/pull/33) and the proposed [Repository Standards profile](https://github.com/edithatogo/repository-standards/pull/656); LFM3 text and optional DFlash2/DSpark are candidates, not dependencies. CiteWeft remains the extraction owner, Sourceright the reference-reconciliation owner and ASReview the screening owner. Do not reopen archived screening tracks or implement a duplicate model runner.
+
+Compare source-bound deterministic extraction, conventional baselines and the unaccelerated/qualified accelerated target on frozen synthetic or rights-cleared records. Assess field/span fidelity, screening-prioritisation recall where the existing consumer permits, abstention, omissions, latency, review burden and cost per correct record. Preserve CSL-JSON identity, provenance and uncertainty; proposals never silently alter source records, translate search strategies, substitute for provider retrieval, or automatically exclude studies. Use accepted upstream receipts and explicit downstream acceptance, including independent agent-panel review. No model download, inference, new dependency, source acquisition or acceptance is implied by this planning amendment.

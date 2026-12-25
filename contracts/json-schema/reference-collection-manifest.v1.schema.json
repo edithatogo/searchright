@@ -1,0 +1,155 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.searchright.dev/reference-collection-manifest.v1.schema.json",
+  "title": "Reference Collection Manifest",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "profile_id",
+    "protocol_sha256",
+    "source_revision",
+    "page_size",
+    "policy",
+    "requests"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "org.searchright.reference-collection-manifest.v1"
+    },
+    "profile_id": {
+      "type": "string",
+      "pattern": "^[a-zA-Z0-9_.-]{1,128}$"
+    },
+    "protocol_sha256": {
+      "type": "string",
+      "pattern": "^(?!0{64}$)[0-9a-f]{64}$"
+    },
+    "source_revision": {
+      "type": "string",
+      "pattern": "^(?!0{40}$)[0-9a-f]{40}$"
+    },
+    "page_size": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 50
+    },
+    "policy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "live_enabled",
+        "max_records",
+        "max_pages",
+        "timeout_seconds",
+        "max_retries",
+        "min_interval_ms",
+        "replay_enabled",
+        "cache_write_enabled",
+        "total_timeout_seconds",
+        "max_response_bytes"
+      ],
+      "properties": {
+        "live_enabled": {
+          "type": "boolean"
+        },
+        "max_records": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 300
+        },
+        "max_pages": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 6
+        },
+        "timeout_seconds": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 15
+        },
+        "max_retries": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "min_interval_ms": {
+          "type": "integer",
+          "minimum": 1000,
+          "maximum": 30000
+        },
+        "replay_enabled": {
+          "const": false
+        },
+        "cache_write_enabled": {
+          "const": false
+        },
+        "total_timeout_seconds": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 30
+        },
+        "retry_base_delay_ms": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 1,
+          "maximum": 5000
+        },
+        "retry_max_delay_ms": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 1,
+          "maximum": 5000
+        },
+        "max_response_bytes": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 2097152
+        }
+      }
+    },
+    "requests": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 32,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "request_id",
+          "provider_id",
+          "native_query",
+          "counts_only"
+        ],
+        "properties": {
+          "request_id": {
+            "type": "string",
+            "pattern": "^[a-zA-Z0-9_.-]{1,128}$"
+          },
+          "provider_id": {
+            "enum": [
+              "geo",
+              "omicsdi",
+              "datacite",
+              "pubmed",
+              "europe-pmc"
+            ]
+          },
+          "native_query": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 1024,
+            "pattern": "^(?=.*\\S)[^\\u0000-\\u001f\\u007f]+$"
+          },
+          "counts_only": {
+            "type": "boolean"
+          }
+        }
+      }
+    }
+  }
+}
