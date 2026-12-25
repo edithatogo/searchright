@@ -1,0 +1,16 @@
+{
+  "measure": "mean events per interval",
+  "event": "Synthetic episodes",
+  "population": "Example cohort",
+  "control": 3,
+  "active": 1.5,
+  "intervalDays": 56,
+  "source": "Fictional example",
+  "comparator": "Simulated usual care",
+  "basis": "model estimate",
+  "baselinesPer28Days": [
+    0.25,
+    1.5,
+    3
+  ]
+}

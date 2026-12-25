@@ -1,0 +1,94 @@
+{
+  "base_revision": "b3a0435d45fcb8d0268bf3a2c4b71e0c5fd7e593",
+  "callee": {
+    "bytes": 3496,
+    "fixed_inputs": {
+      "standards_revision": "3723466f0686592669a08f1d5f0df8f0b5e0cfa0"
+    },
+    "git_blob_sha1": "d63877df190fcf1fc0ab3e91d91c70144d552582",
+    "inert_snapshot": "verification/workflows/reusable-merge-conflict-reconcile-3723466.yml.txt",
+    "job_timeouts": {
+      "reconcile": 12
+    },
+    "revision": "3723466f0686592669a08f1d5f0df8f0b5e0cfa0",
+    "sha256": "742ec8df3eca6ccb9685eab3995240d61cd003f0597d277c05e56e9ebff90653",
+    "source_path": ".github/workflows/reusable-merge-conflict-reconcile.yml"
+  },
+  "caller": {
+    "bytes": 1105,
+    "git_blob_sha1": "a2ed7e5d5b7be8c9755c9ee566042bee1c9270e9",
+    "inert_snapshot": "verification/workflows/searchright-merge-conflict-caller-8327fab.yml.txt",
+    "revision": "8327fab96a513a40700407f18036d4132efe62dc",
+    "sha256": "a7e63d8f8da8fa50e020f1d623ff8c15fb44c1207bd6a2989d000a50ce0b2367",
+    "source_path": ".github/workflows/merge-conflict-reconcile.yml"
+  },
+  "checker_after": {
+    "bytes": 13540,
+    "git_blob_sha1": "04534e83df92b5608fdbbe6b20f204e0a33890ef",
+    "sha256": "2901b4d2383f90ba540fa45ac835ba2500d416ec4aa1cee0ba0e671dfabaa384"
+  },
+  "checker_before": {
+    "bytes": 5133,
+    "git_blob_sha1": "6ba767593cedbf6fa8e3a284e3337163394c65b6",
+    "sha256": "c468894cb100f9a9c9fd6cbff05ab9b66b9254e10f6a42f0927353628c280aae"
+  },
+  "claim_boundary": "Network-independent source validation only. No caller/callee activation, GitHub runtime receiving, deployment or scientific qualification is asserted.",
+  "date": "2026-12-20",
+  "existing_governance_tests": {
+    "command": "python3 -m unittest discover -s tests -p test_quality_security_harness_governance.py -v",
+    "errors": 0,
+    "exit_code": 0,
+    "failures": 0,
+    "reuse": "Executed before adding only the inert caller fixture; these governance inputs and implementation are unchanged.",
+    "skips": 0,
+    "tests": 8
+  },
+  "focused_tests": {
+    "command": "python3 -m unittest discover -s tests -p test_workflow_hardening.py -v",
+    "errors": 0,
+    "exit_code": 0,
+    "failures": 0,
+    "skips": 0,
+    "test_source_sha256": "59f06b42773375b9d580da604ee70e8f65e4a3bf1970c2b65d8295aa9c6a3770",
+    "tests": 24
+  },
+  "observations": {
+    "after": {
+      "exit_code": 0,
+      "report": {
+        "checkouts_checked": 0,
+        "errors": [],
+        "jobs_checked": 1,
+        "limitations": [
+          "Static workflow review only; GitHub environment protection, rulesets and runner state require remote evidence.",
+          "Reusable snapshots qualify exact source and fixed inputs only; they neither run nor activate the caller or callee."
+        ],
+        "qualified_callee_checkouts_checked": 1,
+        "qualified_callee_jobs_checked": 1,
+        "reusable_qualifications_checked": 1,
+        "schema_version": "org.searchright.workflow-hardening-receipt.v1",
+        "status": "passed",
+        "workflows_checked": 1
+      }
+    },
+    "before": {
+      "exit_code": 1,
+      "report": {
+        "checkouts_checked": 0,
+        "errors": [
+          "merge-conflict-reconcile.yml/reconcile: timeout-minutes is required"
+        ],
+        "jobs_checked": 1,
+        "limitations": [
+          "Static workflow review only; GitHub environment protection, rulesets and runner state require remote evidence."
+        ],
+        "schema_version": "org.searchright.workflow-hardening-receipt.v1",
+        "status": "failed",
+        "workflows_checked": 1
+      }
+    }
+  },
+  "official_caller_syntax": "https://docs.github.com/en/actions/reference/workflows-and-actions/reusing-workflow-configurations#supported-keywords-for-jobs-that-call-a-reusable-workflow",
+  "python": "3.12.16",
+  "schema_version": "org.searchright.reusable-workflow-source-qualification.v1"
+}

@@ -15,6 +15,7 @@ pub use datasets::{
     parse_geo_summary_page,
 };
 pub use efetch::{PubMedFetchRequest, parse_pubmed_fetch_page};
+pub use evidence_search_contracts::compute_response_merkle_root;
 pub use omicsdi::{OMICSDI_ENDPOINT, OmicsDiRequest, parse_omicsdi_page};
 
 use std::{
@@ -214,6 +215,17 @@ pub struct EuropePmcRequest {
 }
 
 impl EuropePmcRequest {
+    /// Build the canonical application request used by local evidence verification.
+    ///
+    /// This representation is not a captured TLS transcript. It has no
+    /// credentials or optional transport headers and performs no network I/O.
+    pub fn canonical_retained_request(&self) -> Result<String, url::ParseError> {
+        let endpoint = self.endpoint()?;
+        let target = &endpoint[url::Position::BeforePath..url::Position::AfterQuery];
+        let host = &endpoint[url::Position::BeforeHost..url::Position::AfterHost];
+        Ok(format!("GET {target} HTTP/1.1\r\nHost: {host}\r\n\r\n"))
+    }
+
     /// Build the official REST search endpoint without performing a request.
     pub fn endpoint(&self) -> Result<url::Url, url::ParseError> {
         let mut url = url::Url::parse("https://www.ebi.ac.uk/europepmc/webservices/rest/search")?;
@@ -1706,7 +1718,7 @@ mod live {
     impl SearchProvider for OmicsDiProvider {
         fn manifest(&self) -> ProviderManifest {
             let mut manifest = open_manifest("omicsdi", "OmicsDI", &["www.omicsdi.org"], 1_000);
-            concat!(env!("CARGO_PKG_VERSION"), ".omicsdi.parser.6")
+            concat!(env!("CARGO_PKG_VERSION"), ".omicsdi.parser.7")
                 .clone_into(&mut manifest.version);
             manifest.support_level = ProviderSupportLevel::Planned;
             manifest.policy_notes.push(

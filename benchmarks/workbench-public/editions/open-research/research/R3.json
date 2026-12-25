@@ -1,0 +1,44 @@
+{
+  "id": "R3",
+  "title": "Does a long-term walking comparison replicate the randomised eteplirsen contrast?",
+  "decision": "No. After week 24 the placebo group crossed over. Count the original trial and its extension once. The external comparison addresses a different question. Dystrophin production and maintained walking are distinct endpoints.",
+  "rival": "Age-dependent decline, genotype, baseline function, steroid regimen, loss of ambulation coding and selection of historical controls can produce an apparent treatment advantage. A genuine slow effect could also escape a 24-week comparison.",
+  "test": "Use incident, contemporaneous mutation-eligible controls selected without outcome knowledge. Align steroid history, pre-treatment slope and assessment windows. Require balance of pre-index decline, count nonwalkers consistently and bound losses. Deduplicate registry controls before independent validation.",
+  "sources": [
+    {
+      "id": "R3-1",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/23907995/",
+      "kind": "trial",
+      "locator": "Study 201 methods",
+      "finding": "12 boys assigned 4 per group to two doses and placebo. Placebo switched at week 25."
+    },
+    {
+      "id": "R3-2",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/26573217/",
+      "kind": "follow-up",
+      "locator": "Three-year 6-minute walk comparison",
+      "finding": "12 compared with 13 exon-51-amenable historical controls, reported 151 m advantage."
+    },
+    {
+      "id": "R3-3",
+      "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2022/206488s027s028s029lbl.pdf#page=10",
+      "kind": "regulator",
+      "locator": "Clinical studies 1 and 2",
+      "finding": "Dystrophin primary in Study 1. No significant walking difference in the placebo phase. All 12 continued. FDA found clinical benefit unestablished against the external group."
+    },
+    {
+      "id": "R3-4",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/34120909/",
+      "kind": "trial",
+      "locator": "PROMOVI results and post hoc comparison",
+      "finding": "78 of 79 completed treatment versus 15 of 30 in unsuitable untreated group. Post hoc 96-week change −68.9 m vs −133.8 m in external controls. Do not assign those means to the enrolled control group."
+    },
+    {
+      "id": "R3-5",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/34420980/",
+      "kind": "follow-up",
+      "locator": "Long-term combined analysis",
+      "finding": "Original 12 included again with further data available for 10. Patient-level reuse across comparison sets still needs linkage."
+    }
+  ]
+}

@@ -1,16 +1,22 @@
-# 42: Sub-document byte-span entailment and transitive retraction propagation
+# 42: Search provenance, integrity notices and independent evidence packages
 
 ## Objective
 
-Extend full-text extraction (`crates/searchright-citeweft`), study aggregation (`crates/searchright-study`), and living updates (`crates/searchright-living`) with proof-carrying sub-document coordinates (`doc_sha256`, page number, exact UTF-8 byte offsets, and PDF bounding boxes), deterministic natural-language entailment verification, and automated transitive retraction/errata poisoning so that every extracted finding is anchored to verifiable source bytes and any post-publication retraction immediately quarantines dependent synthesis claims.
+Searchright owns systematic search and provenance-rich CSL-JSON corpus. Sourceright reconciles references; CiteWeft extracts; ASReview screens; pybibx/bibliometrix/VOSviewer/tobac/voiage analyse.
+
+- Reference-field provenance and rights sidecars with source observation links
+- Deterministic manifest of native query, source, CSL, sidecar, code and environment revisions
+- Correction, withdrawal and retraction notices, without changing downstream conclusions
+- Independent preserved-input replay and missing/tampered asset rejection
+- Evaluate RO-Crate compatibility, optional TLSNotary and OpenLineage
 
 ## Scope
 
-- Proof-carrying sub-document anchor contract binding extracted claims to `doc_sha256`, page index, UTF-8 byte range, bounding box and verbatim quote digest
-- Deterministic byte-slice verifier rejecting fabricated quotes, offset mismatches or out-of-bounds span references before evidence admission
-- Entailment verification gate scoring whether the anchored verbatim span supports, contradicts or is neutral toward the structured extraction claim
-- Retraction Watch and Crossref update-notice ingestion contract classifying retractions, expressions of concern and major errata
-- Transitive retraction poisoning across the Report-to-Study-to-Synthesis graph flagging affected forest-plot rows and PRISMA counts for mandatory human review
+- **42.1** Reference-field provenance and rights sidecars with source observation links
+- **42.2** Deterministic manifest of native query, source, CSL, sidecar, code and environment revisions
+- **42.3** Correction, withdrawal and retraction notices, without changing downstream conclusions
+- **42.4** Independent preserved-input replay and missing/tampered asset rejection
+- **42.5** Evaluate RO-Crate compatibility, optional TLSNotary and OpenLineage
 
 ## Requirements owned
 
@@ -32,15 +38,18 @@ Follow these step-by-step instructions to implement proof-carrying sub-document 
 1. **Target Files**:
    - `crates/searchright-contracts/src/document.rs`
    - `crates/searchright-contracts/src/study.rs`
-2. **Data Structures to Add**:
+2. **Contract Extensions**:
+   - Reuse `DocumentSpan`, `DocumentEvidence` and extraction provenance for existing coordinates and source identity. Add only missing bindings below, with explicit schema compatibility.
    - In `crates/searchright-contracts/src/document.rs`:
      - `PdfBoundingBox`:
        - `page_number: u32` (1-indexed)
        - `x0_pt: f32`, `y0_pt: f32`, `x1_pt: f32`, `y1_pt: f32`
      - `ProofCarryingSpan`:
-       - `doc_sha256: String`
-       - `byte_start: usize`
-       - `byte_end: usize`
+       - `doc_sha256: String` (digest of the original source artifact, such as a PDF)
+       - `text_sha256: String` (digest of the exact retained UTF-8 text artifact)
+       - Reference to extraction evidence binding both digests to the extraction backend/version and configuration
+       - `byte_start: usize` (offset into the text artifact)
+       - `byte_end: usize` (exclusive offset into the text artifact)
        - `verbatim_quote: String`
        - `quote_sha256: String`
        - `bbox: Option<PdfBoundingBox>`
@@ -78,19 +87,20 @@ Follow these step-by-step instructions to implement proof-carrying sub-document 
 
 1. **Target Files**:
    - `crates/searchright-citeweft/src/lib.rs`
-2. **Functions to Implement**:
-   - `pub fn verify_proof_carrying_span(document_bytes: &[u8], span: &ProofCarryingSpan) -> Result<(), CiteweftError>`:
-     - Compute SHA-256 of `document_bytes` and assert exact match with `span.doc_sha256`.
-     - Check `span.byte_start < span.byte_end && span.byte_end <= document_bytes.len()`.
-     - Extract `&document_bytes[span.byte_start..span.byte_end]`, validate UTF-8, and assert exact byte equality with `span.verbatim_quote.as_bytes()`.
-     - Compute SHA-256 of `span.verbatim_quote.as_bytes()` and assert exact match with `span.quote_sha256`.
-     - If `span.bbox` is `Some(b)`, assert `b.page_number >= 1 && b.x0_pt < b.x1_pt && b.y0_pt < b.y1_pt`.
-   - `pub fn verify_claim_entailment(claim: &GroundedClaim, min_score_bps: u16) -> Result<EntailmentVerdict, CiteweftError>`:
-     - Verify that key numeric tokens or controlled clinical terms in `claim.extracted_value` appear in `claim.supporting_span.verbatim_quote` without negation markers (`"not"`, `"no"`, `"excluded"`, `"failed to"`) immediately preceding the value when `claim.extracted_value` asserts a positive presence.
-     - Reject any claim where `claim.entailment_verdict == EntailmentVerdict::Contradicted` or `claim.entailment_score_bps < min_score_bps`.
+2. **Verification Boundaries to Implement**:
+   - `verify_proof_carrying_span` must receive or resolve the original source bytes, retained text bytes and verified extraction evidence binding them:
+     - Match the source digest to `doc_sha256` and the retained text digest to `text_sha256`; verify their extraction-evidence relationship. Two independently supplied hashes do not establish that relationship.
+     - Apply offsets to the exact retained UTF-8 text, not to compressed PDF bytes. Do not normalize, reflow or otherwise change text after computing its digest.
+     - Check `byte_start < byte_end <= text_bytes.len()`, UTF-8 boundaries and exact byte equality with `verbatim_quote`; verify its `quote_sha256`.
+     - Validate finite bounding-box coordinates, page bounds and the coordinate convention against extraction evidence. A geometrically valid box alone does not prove that a quote came from that page.
+   - Keep literal consistency checks distinct from `verify_claim_entailment`:
+     - Numeric/term mismatches and negation checks may reject or flag a claim. Their success cannot alone establish `Entailed`; matching tokens can refer to different subjects, outcomes or relations.
+     - Bind an entailment result to the exact claim and verified span, verifier method/model/configuration and evaluated threshold. Support `Entailed`, `Neutral`, `Contradicted` and `Unverified`; unavailable or unqualified verification must remain `Unverified` or fail admission.
+     - A score/verdict supplied inside `GroundedClaim` is not self-authenticating. The full evaluated entailment gate remains required; byte matching and literal consistency are only prerequisites and do not grant final research authority.
 3. **Unit Tests to Add**:
-   - Test off-by-one byte offset or single-character hallucination in `verbatim_quote` fails closed with `CiteweftError::SpanByteMismatch`.
-   - Test numeric mismatch (e.g. `extracted_value = "n=450"` when span text says `"enrolled 405 patients"`) fails entailment check.
+   - Test off-by-one/out-of-range offsets, split UTF-8 characters, altered quotes and altered retained text fail closed, including changed extraction text with unchanged original PDF bytes.
+   - Test numeric mismatch (e.g. `n=450` against `enrolled 405 patients`) fails the consistency check. Shared numbers/terms with different subjects, relationships or negation must not become entailment solely through token matching.
+   - Test unavailable or mismatched verifier evidence cannot admit an `Entailed` claim; exercise all verdicts on labelled cases with declared thresholds. Report byte-integrity results separately from semantic-verification performance.
 4. **Verification Command**:
    - `cargo test --locked -p searchright-citeweft`
 
@@ -112,3 +122,57 @@ Follow these step-by-step instructions to implement proof-carrying sub-document 
 ## Out of scope
 
 Claims or capabilities owned by later evidence gates remain explicit blockers rather than inferred completion.
+## Implementation ownership
+
+- `crates/searchright-provenance/src/lib.rs`
+- `crates/searchright-living/src/lib.rs`
+- `crates/searchright-interchange/src/csl_corpus.rs`
+
+## Acceptance and exclusions
+
+Document extraction stays with CiteWeft, canonical reference verification with Sourceright.
+
+Source-level planning is not compiler, authorised live, real-consumer or independent methodological evidence. Screening/stopping, extraction/entailment and VOI remain with their downstream owners; track closure requires verified acceptance.
+
+### 42.1: Reference-field provenance and rights sidecars with source observation links
+
+**Prerequisites:** 40.2/38.5; fail unresolved identities and restricted disclosures.
+
+**Acceptance command:** `cargo test --locked -p searchright-provenance`.
+
+**Verification:** Pending exact-head acceptance and applicable external evidence.
+
+### 42.2: Deterministic manifest of native query, source, CSL, sidecar, code and environment revisions
+
+**Prerequisites:** 42.1; cross-platform content and tamper tests.
+
+**Acceptance command:** `cargo test --locked -p searchright-provenance`.
+
+**Verification:** Pending exact-head acceptance and applicable external evidence.
+
+### 42.3: Correction, withdrawal and retraction notices, without changing downstream conclusions
+
+**Prerequisites:** 42.2; notification propagation tests.
+
+**Acceptance command:** `cargo test --locked -p searchright-living`.
+
+**Verification:** Pending exact-head acceptance and applicable external evidence.
+
+### 42.4: Independent preserved-input replay and missing/tampered asset rejection
+
+**Prerequisites:** 42.2–3; non-author verifier fixture.
+
+**Acceptance command:** `./scripts/verify.sh`.
+
+**Verification:** Pending exact-head acceptance and applicable external evidence.
+
+### 42.5: Evaluate RO-Crate compatibility, optional TLSNotary and OpenLineage
+
+**Prerequisites:** 42.4; independently validated versions and no fabricated proof.
+
+**Acceptance command:** `python scripts/validate_repository.py`.
+
+**Verification:** Pending exact-head acceptance and applicable external evidence.
+
+
+Follow `conductor/refinements/38-44-search-scope-20261110.json` for task identity and sequence. Do not advertise an untested source or research result.

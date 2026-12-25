@@ -1,0 +1,50 @@
+{
+  "label": "Direct source records and contrasts for A. Conservative grouping by named cohort or trial. The legal decisions are outside the patient evidence set.",
+  "rows": [
+    {
+      "id": "A1",
+      "cohorts": [
+        "POISE"
+      ]
+    },
+    {
+      "id": "A2-randomised",
+      "cohorts": [
+        "COBALT"
+      ]
+    },
+    {
+      "id": "A2-external",
+      "cohorts": [
+        "COBALT",
+        "COBALT external"
+      ]
+    },
+    {
+      "id": "A3-global",
+      "cohorts": [
+        "POISE",
+        "Global PBC"
+      ]
+    },
+    {
+      "id": "A3-UK",
+      "cohorts": [
+        "POISE",
+        "UK-PBC"
+      ]
+    },
+    {
+      "id": "A4",
+      "cohorts": [
+        "VA"
+      ]
+    },
+    {
+      "id": "A5",
+      "cohorts": [
+        "COBALT"
+      ]
+    }
+  ]
+}

@@ -320,3 +320,80 @@ async fn datacite_later_cursor_end_below_reported_total_is_partial()
     }
     Ok(())
 }
+
+#[tokio::test]
+async fn relationship_projection_does_not_change_query_completion()
+-> Result<(), Box<dyn std::error::Error>> {
+    use searchright::connectors::{DataCiteRequest, parse_datacite_page};
+    use serde_json::json;
+
+    for (total, more, expected) in [
+        (129, false, DatasetCollectionStatus::Complete),
+        (1, true, DatasetCollectionStatus::Partial),
+    ] {
+        let (mut manifest, mut fixtures) = inputs()?;
+        manifest.policy.max_records = 1;
+        let request = manifest
+            .requests
+            .iter_mut()
+            .find(|request| request.provider_id == "datacite")
+            .ok_or("DataCite request missing")?;
+        request.page_size = 1;
+        let native = DataCiteRequest {
+            query: request.native_query.clone(),
+            cursor: None,
+            page_size: 1,
+        };
+        let next = DataCiteRequest {
+            cursor: Some("second".to_owned()),
+            ..native.clone()
+        }
+        .endpoint()?;
+        let relation = json!({
+            "relationType": "HasPart",
+            "relatedIdentifierType": "DOI",
+            "relatedIdentifier": "10.1234/part"
+        });
+        let page = parse_datacite_page(
+            &json!({
+                "data": [{"id": "10.1234/dataset", "type": "dois", "attributes": {
+                    "doi": "10.1234/dataset", "state": "findable",
+                    "types": {"resourceTypeGeneral": "Dataset"},
+                    "titles": [{"title": "Synthetic dataset"}],
+                    "relatedIdentifiers": vec![relation; total]
+                }}],
+                "meta": {"total": if more { 2 } else { 1 }},
+                "links": {"next": more.then(|| next.to_string())}
+            }),
+            &native,
+        )?;
+        fixtures
+            .requests
+            .iter_mut()
+            .find(|fixture| fixture.request_id == request.request_id)
+            .ok_or("DataCite fixture missing")?
+            .pages = vec![page];
+        let export = collect_dataset_fixtures(&manifest, REVISION, &fixtures).await?;
+        export.validate()?;
+        let source = export
+            .sources
+            .iter()
+            .find(|source| source.provider_id == "datacite")
+            .ok_or("DataCite result missing")?;
+        assert_eq!(source.status, expected);
+        let receipt = source.receipt.as_ref().ok_or("DataCite receipt missing")?;
+        assert_eq!(receipt.records_retrieved, 1);
+        let record = export
+            .records
+            .iter()
+            .find(|record| record.source_receipt_id == receipt.receipt_id)
+            .ok_or("DataCite record missing")?;
+        assert_eq!(record.provider_metadata["related_identifiers_total"], total);
+        assert_eq!(
+            record.provider_metadata["related_identifiers_truncated"],
+            total > 128
+        );
+        assert!(!export.scientific_admission);
+    }
+    Ok(())
+}

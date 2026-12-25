@@ -1,0 +1,185 @@
+{
+  "version": 1,
+  "editionDate": "2026-12-17",
+  "dateBasis": "Local extraction packet date in Brisbane. Not the publication date.",
+  "files": [
+    {
+      "key": "trials",
+      "edition": "Workbench-scale-test",
+      "file": "trial-results.csv",
+      "sha256": "8424f0e0358e2e0f8ae20127ef2a89a810c2d16f8eb36e4a4b6ab808394f9a83",
+      "header": [
+        "assignment",
+        "publication",
+        "PMID",
+        "randomised_n_if_explicit",
+        "active_events",
+        "control_events",
+        "estimate",
+        "lower_95",
+        "upper_95",
+        "definition_or_weight_results",
+        "measure",
+        "source"
+      ],
+      "count": 12
+    },
+    {
+      "key": "cohorts",
+      "edition": "Workbench-scale-test",
+      "file": "screening.csv",
+      "sha256": "acf721a4cb9054ed00c237aa94b8b4cd31ef4c9a67043faf67aef416d4ed4e08",
+      "header": [
+        "assignment",
+        "report",
+        "PMID",
+        "denominator",
+        "numerator",
+        "unit_and_limit",
+        "yield_per_100000_if_applicable",
+        "source",
+        "additional_source"
+      ],
+      "count": 12
+    },
+    {
+      "key": "products",
+      "edition": "Workbench-scale-test",
+      "file": "medicines.csv",
+      "sha256": "cb69246c55de83e2360e5435b50579b09bc7c2605dfcbf56b541e6978e1da6d8",
+      "header": [
+        "assignment",
+        "US_name",
+        "EU_name",
+        "substance",
+        "first_US",
+        "first_EU",
+        "condition_and_status",
+        "FDA_identifier",
+        "FDA",
+        "EMA",
+        "verification"
+      ],
+      "count": 12
+    },
+    {
+      "key": "pairs",
+      "edition": "Workbench-scale-test",
+      "file": "paired-trials.csv",
+      "sha256": "fb6d41d90907d3bfe72996f8253b1af2ff98a70bbec18cc6d8bf7c8c63e0524c",
+      "header": [
+        "pair",
+        "report",
+        "pmid",
+        "source",
+        "locator",
+        "n",
+        "basis",
+        "result",
+        "limit"
+      ],
+      "count": 36
+    },
+    {
+      "key": "families",
+      "edition": "Workbench-parallel-research",
+      "file": "trial-families.csv",
+      "sha256": "1a4a546713d2a74493e5c5ebbe41f6eea51ffef1ccb11165d314cb91fb64a58c",
+      "header": [
+        "report",
+        "pmid",
+        "trial_membership",
+        "adds_independent_trial",
+        "drug",
+        "randomised",
+        "drug_n",
+        "drug_events",
+        "placebo_n",
+        "placebo_events",
+        "outcome",
+        "HR",
+        "CI95_low",
+        "CI95_high",
+        "pubmed",
+        "additional_source",
+        "locator_and_limit"
+      ],
+      "count": 6
+    },
+    {
+      "key": "renal",
+      "edition": "Workbench-parallel-research",
+      "file": "renal-outcomes.csv",
+      "sha256": "0f0fa4d220052a5d2cb33dd7c06ad61baf23c8504ef0a4127e4299013b2831ce",
+      "header": [
+        "trial",
+        "endpoint",
+        "HR",
+        "low95",
+        "high95",
+        "source",
+        "locator",
+        "interpretation"
+      ],
+      "count": 3
+    },
+    {
+      "key": "sma",
+      "edition": "Workbench-parallel-research",
+      "file": "screening.csv",
+      "sha256": "d3f72e7d4f66286a3229f6de0981c81e2f47eeede0e7f79b1bbacba591cf7fc8",
+      "header": [
+        "jurisdiction",
+        "evidence_scope",
+        "period",
+        "screened_exact",
+        "screened_approx",
+        "screen_positive_or_out_of_range",
+        "confirmed_or_identified",
+        "yield_per_100000",
+        "precision",
+        "source",
+        "locator_and_limit"
+      ],
+      "count": 6
+    },
+    {
+      "key": "mld",
+      "edition": "Workbench-parallel-research",
+      "file": "mld-source-scope.csv",
+      "sha256": "e645da41b4c93fba4eef1c427d15aae3c9cb3ac34faeaa85258378c04bbbf88e",
+      "header": [
+        "record",
+        "doi",
+        "source",
+        "locator",
+        "screened",
+        "identified",
+        "per_100000",
+        "comment"
+      ],
+      "count": 2
+    },
+    {
+      "key": "decisions",
+      "edition": "Workbench-parallel-research",
+      "file": "authorisations.csv",
+      "sha256": "8ab81b9aa8f2cc65a890d6b4cdf1e47cbf33f26b42637d877b8686d127a4b076",
+      "header": [
+        "brand",
+        "substance",
+        "route",
+        "first_US",
+        "first_EU",
+        "original_US_population",
+        "regulatory_status_at_first_decision",
+        "EU_full_conversion",
+        "reimbursement",
+        "FDA",
+        "EMA_overview",
+        "FDA_crosscheck_or_locator"
+      ],
+      "count": 4
+    }
+  ]
+}

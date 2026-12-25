@@ -1,16 +1,24 @@
-# 38: Verifiable live two-source execution and zkTLS provenance receipts
+# 38: Bounded live search, recovery and source receipts
 
 ## Objective
 
-Wire real, resumable two-source live retrieval (PubMed E-utilities and Europe PMC REST) through the shared `evidence-search-core` runtime, CLI and MCP surfaces, and upgrade `.srpack` execution receipts with cryptographic zkTLS/TLSNotary transcript commitments so a third party can verify wire-level search authenticity without trusting the executing host.
+Searchright owns systematic search and provenance-rich CSL-JSON corpus. Sourceright reconciles references; CiteWeft extracts; ASReview screens; pybibx/bibliometrix/VOSviewer/tobac/voiage analyse.
+
+- Authorised provider contracts and explicit query/source/budget policy
+- PubMed and Europe PMC cursor paging through the existing shared runtime
+- Atomic checkpoints, resume and idempotent record emission
+- CLI/MCP parity with denied-by-default consequential operations
+- Canonical CSL export plus source-record retention and loss receipts
+- Authorised two-source live run and independent retained-input replay
 
 ## Scope
 
-- Stateful cursor pagination, HTTP 429 Retry-After backoff and token-bucket rate governance in the shared live provider runtime
-- Durable checkpoint and resume state machine preventing duplicate record emission or lost decisions across interrupted runs
-- Live two-source execution wiring for PubMed and Europe PMC through CLI and MCP under explicit local authority and budget guards
-- Cryptographic zkTLS transcript commitment and redacted server-certificate chain attestation structures in provenance receipts
-- Independent offline `.srpack` verifier checking TLS transcript Merkle commitments, query hashes and retrieved record digests
+- **38.1** Authorised provider contracts and explicit query/source/budget policy
+- **38.2** PubMed and Europe PMC cursor paging through the existing shared runtime
+- **38.3** Atomic checkpoints, resume and idempotent record emission
+- **38.4** CLI/MCP parity with denied-by-default consequential operations
+- **38.5** Canonical CSL export plus source-record retention and loss receipts
+- **38.6** Authorised two-source live run and independent retained-input replay
 
 ## Requirements owned
 
@@ -51,36 +59,27 @@ This playbook is written for deterministic, step-by-step execution by an autonom
 4. **Verification Command**:
    - `cargo test --locked -p evidence-search-contracts -p searchright-contracts`
 
-### Task 2: Implement Resumable Cursor Pagination and 429 Backoff State Machine (`crates/evidence-search-core`)
+### Task 2: Extend Shared Pagination, Retry Admission and Resume State (`crates/evidence-search-core`)
 
 1. **Target Files**:
-   - `crates/evidence-search-core/src/lib.rs`
-2. **Data Structures to Add**:
-   - `PaginationCheckpoint`:
-     - `run_id: String`
-     - `provider_id: String`
-     - `query_sha256: String`
-     - `page_index: u32`
-     - `next_cursor: Option<String>`
-     - `numeric_offset: u64`
-     - `emitted_record_hashes: Vec<String>`
-     - `accumulated_commitments: Vec<TlsTranscriptCommitment>`
-   - `RetryDirective`:
-     - `attempt: u32`
-     - `backoff_ms: u64`
-     - `reason: String`
-3. **Functions to Implement**:
-   - `pub fn compute_429_backoff_ms(attempt: u32, retry_after_header: Option<&str>, base_delay_ms: u64, max_delay_ms: u64) -> u64`:
-     - If `retry_after_header` parses as a positive integer $s$, use $\min(\text{max\_delay\_ms}, s \times 1000)$.
-     - Otherwise compute full-jitter deterministic exponential backoff: $\min(\text{max\_delay\_ms}, \text{base\_delay\_ms} \times 2^{\min(\text{attempt}, 10)})$.
-   - `pub fn resume_from_checkpoint(checkpoint: &PaginationCheckpoint, incoming_record_id: &str) -> bool`:
-     - Compute SHA-256 of `incoming_record_id` and return `false` if already present in `checkpoint.emitted_record_hashes` (preventing duplicate emission on mid-page crash recovery).
+   - `crates/evidence-search-core/src/provider.rs`
+   - `crates/evidence-search-core/src/lib.rs` only for required exports
+2. **Shared Runtime and Checkpoint Extensions**:
+   - Extend `ProviderRegistry`, `PageExecutionContext` and the existing page-cache path. Reuse `execute_page_with_retries`; do not introduce a second retry calculator or a separate record-ID hashing scheme.
+   - Persist the minimum `PaginationCheckpoint` needed to resume the original run: existing request fingerprint, run/provider/version and authority-policy bindings, next cursor, validated completed-page and receipt/transcript-commitment bindings, and cumulative request/retry/time consumption. Reuse existing canonical record digests and storage primitives.
+   - Reserve or conservatively account for work that may have occurred before interruption. Reopening a checkpoint must not reset budgets or refund an uncertain request; a process-local monotonic instant is not a portable persisted deadline.
+   - Replay validated saved pages without duplicate emission. Retain existing fail-closed behavior for unexpected cursor repetition, record overlap or inconsistent cached-page bindings.
+3. **Retry Behavior to Preserve**:
+   - An admitted `Retry-After: 3` requires at least `3000` ms before another attempt, subject also to any stricter shared rate-limit floor.
+   - If the server-directed wait exceeds the configured maximum or remaining total deadline, stop retrying with the appropriate error. Never clamp it to an earlier retry time.
+   - With no usable server delay, retain the existing saturating, capped exponential fallback and shared retry, subrequest, cancellation and deadline guards. A deterministic exponential delay is not full jitter.
+   - Reuse the current shared rate limiter. The token-bucket behavior required by this track's scope remains an implementation and evidence obligation; do not label the existing spacing limiter as a token bucket.
 4. **Unit Tests to Add**:
-   - Test `Retry-After: 3` yields `3000` ms.
-   - Test exponential growth caps at `max_delay_ms`.
-   - Test `resume_from_checkpoint` skips previously emitted records and accepts unseen records.
+   - Test an admitted server delay is honored, an excessive delay permits no further provider operation, and the existing fallback remains capped.
+   - Test reopened runs retain cumulative limits and validated page replay produces the same record sequence without duplicate emission; unexpected overlap still fails.
+   - Distinguish cache reopening, interrupted-process recovery and deployment-level crash durability in the evidence. A cache-hit test alone does not establish the latter outcomes.
 5. **Verification Command**:
-   - `cargo test --locked -p evidence-search-core`
+   - `cargo test --locked -p evidence-search-core -p searchright-store`
 
 ### Task 3: Wire Two-Source Live Adapter for PubMed and Europe PMC (`crates/searchright-connectors` & `crates/searchright-store`)
 
@@ -127,3 +126,67 @@ This playbook is written for deterministic, step-by-step execution by an autonom
 ## Out of scope
 
 Claims or capabilities owned by later evidence gates remain explicit blockers rather than inferred completion.
+## Implementation ownership
+
+- `crates/evidence-search-core/src/lib.rs`
+- `crates/searchright-connectors/src/lib.rs`
+- `crates/searchright/src/engine.rs`
+- `crates/searchright-cli/src/main.rs`
+- `crates/searchright-mcp/src/lib.rs`
+
+## Acceptance and exclusions
+
+TLSNotary optional and must be real notary evidence, not local Merkle/hash claims.
+
+Source-level planning or implementation is not compiler, authorised live, real-consumer or independent methodological evidence. Screening/stopping, extraction/entailment and VOI remain with their own tools; track closure requires independently verifiable admission.
+
+### 38.1: Authorised provider contracts and explicit query/source/budget policy
+
+**Prerequisites:** Provider contract fixtures; fail-closed unauthorized requests.
+
+**Acceptance command:** `cargo test --locked -p evidence-search-core`.
+
+**Verification:** Pending exact-head acceptance and applicable external evidence.
+
+### 38.2: PubMed and Europe PMC cursor paging through the existing shared runtime
+
+**Prerequisites:** 38.1; retry/429, failed-page, duplicate-page fixtures.
+
+**Acceptance command:** `cargo test --locked -p searchright-connectors`.
+
+**Verification:** Pending exact-head acceptance and applicable external evidence.
+
+### 38.3: Atomic checkpoints, resume and idempotent record emission
+
+**Prerequisites:** 38.2; crash/restart and cancellation fixture.
+
+**Acceptance command:** `cargo test --locked -p evidence-search-core -p searchright-store`.
+
+**Verification:** Pending exact-head acceptance and applicable external evidence.
+
+### 38.4: CLI/MCP parity with denied-by-default consequential operations
+
+**Prerequisites:** 38.3; same query, source, identity and approval semantics.
+
+**Acceptance command:** `cargo test --locked -p searchright-cli -p searchright-mcp`.
+
+**Verification:** Pending exact-head acceptance and applicable external evidence.
+
+### 38.5: Canonical CSL export plus source-record retention and loss receipts
+
+**Prerequisites:** 38.4 and 40.1; no dropped/native source records.
+
+**Acceptance command:** `cargo test --locked -p searchright-interchange`.
+
+**Verification:** Pending exact-head acceptance and applicable external evidence.
+
+### 38.6: Authorised two-source live run and independent retained-input replay
+
+**Prerequisites:** 38.5, rights and access; externally checked redacted receipts.
+
+**Acceptance command:** `./scripts/verify.sh`.
+
+**Verification:** Pending exact-head acceptance and applicable external evidence.
+
+
+Follow `conductor/refinements/38-44-search-scope-20261110.json` for task identity and sequence. Keep any optional integration outside the critical path and never advertise an untested source or a paper result.

@@ -8,6 +8,7 @@
 mod authority;
 pub mod collection;
 mod engine;
+mod source_evidence;
 
 pub use authority::{
     EffectAuthorityAttestation, EffectAuthorityError, EffectAuthorityRequest,
@@ -19,6 +20,10 @@ pub use engine::{
     LocalReviewOperation, PLAN_REVIEW_RESULT_SCHEMA_VERSION, PRESS_REVIEW_RESULT_SCHEMA_VERSION,
     PlanAssessment, PlanReviewOutcome, PressReviewOutcome, PrismaArtifact, PrismaOutput,
     SearchExecutionOperation, SearchrightEngine, StudyGraphAssessment,
+};
+
+pub use source_evidence::{
+    RETAINED_SOURCE_EVIDENCE_VERSION, RetainedSourceEvidence, RetainedSourceExchange,
 };
 
 pub use evidence_search_core as core;

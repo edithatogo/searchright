@@ -1,0 +1,369 @@
+[
+  {
+    "id": "M1.1",
+    "pmid": "26551272",
+    "n": 9361,
+    "numericPrimaryProvided": true
+  },
+  {
+    "id": "M1.2",
+    "pmid": "20228401",
+    "n": 4733,
+    "numericPrimaryProvided": true
+  },
+  {
+    "id": "M1.3",
+    "pmid": "18378519",
+    "n": 3845,
+    "numericPrimaryProvided": false
+  },
+  {
+    "id": "M1.4",
+    "pmid": "34491661",
+    "n": 8511,
+    "numericPrimaryProvided": true
+  },
+  {
+    "id": "M2.1",
+    "pmid": "26039521",
+    "n": 18144,
+    "numericPrimaryProvided": true
+  },
+  {
+    "id": "M2.2",
+    "pmid": "36876740",
+    "n": 13970,
+    "numericPrimaryProvided": true
+  },
+  {
+    "id": "M2.3",
+    "pmid": "30415628",
+    "n": 8179,
+    "numericPrimaryProvided": true
+  },
+  {
+    "id": "M2.4",
+    "pmid": "33190147",
+    "n": 13078,
+    "numericPrimaryProvided": true
+  },
+  {
+    "id": "M3.1",
+    "pmid": "19717844",
+    "n": 18113,
+    "numericPrimaryProvided": true
+  },
+  {
+    "id": "M3.2",
+    "pmid": "24251359",
+    "n": 21105,
+    "numericPrimaryProvided": true
+  },
+  {
+    "id": "M3.3",
+    "pmid": "21309657",
+    "n": 5599,
+    "numericPrimaryProvided": true
+  },
+  {
+    "id": "M3.4",
+    "pmid": "32865374",
+    "n": 984,
+    "numericPrimaryProvided": false
+  },
+  {
+    "id": "M4.1",
+    "pmid": "34758252",
+    "n": 5661,
+    "numericPrimaryProvided": true
+  },
+  {
+    "id": "M4.2",
+    "pmid": "38320489",
+    "n": 4017,
+    "numericPrimaryProvided": true
+  },
+  {
+    "id": "M4.3",
+    "pmid": "38587237",
+    "n": 6522,
+    "numericPrimaryProvided": true
+  },
+  {
+    "id": "M4.4",
+    "pmid": "33200892",
+    "n": 1222,
+    "numericPrimaryProvided": false
+  },
+  {
+    "id": "M5.1",
+    "pmid": "32227755",
+    "n": 5179,
+    "numericPrimaryProvided": true
+  },
+  {
+    "id": "M5.2",
+    "pmid": "17387127",
+    "n": 2287,
+    "numericPrimaryProvided": true
+  },
+  {
+    "id": "M5.3",
+    "pmid": "29103656",
+    "n": 200,
+    "numericPrimaryProvided": true
+  },
+  {
+    "id": "M5.4",
+    "pmid": "38015442",
+    "n": 301,
+    "numericPrimaryProvided": true
+  },
+  {
+    "id": "R1.1",
+    "n": 278,
+    "pmid": "16291984",
+    "analysisN": 277,
+    "numericPrimaryProvided": true
+  },
+  {
+    "id": "R1.2",
+    "n": 405,
+    "pmid": "19470885",
+    "analysisN": null,
+    "numericPrimaryProvided": true
+  },
+  {
+    "id": "R1.3",
+    "n": 443,
+    "pmid": "23883378",
+    "analysisN": 380,
+    "numericPrimaryProvided": true
+  },
+  {
+    "id": "R1.4",
+    "n": 261,
+    "pmid": "23883377",
+    "analysisN": 261,
+    "numericPrimaryProvided": true
+  },
+  {
+    "id": "R2.1",
+    "n": 173,
+    "pmid": "29972757",
+    "analysisN": 172,
+    "numericPrimaryProvided": true
+  },
+  {
+    "id": "R2.2",
+    "n": 164,
+    "pmid": "35875890",
+    "analysisN": 199,
+    "numericPrimaryProvided": false
+  },
+  {
+    "id": "R2.3",
+    "n": 632,
+    "pmid": "38197816",
+    "analysisN": 611,
+    "numericPrimaryProvided": true
+  },
+  {
+    "id": "R2.4",
+    "n": 655,
+    "pmid": "39213194",
+    "analysisN": 654,
+    "numericPrimaryProvided": true
+  },
+  {
+    "id": "R3.1",
+    "n": 67,
+    "pmid": "27509102",
+    "analysisN": 64,
+    "numericPrimaryProvided": true
+  },
+  {
+    "id": "R3.2",
+    "n": 60,
+    "pmid": "27834756",
+    "analysisN": 53,
+    "numericPrimaryProvided": false
+  },
+  {
+    "id": "R3.3",
+    "n": 40,
+    "pmid": "25688781",
+    "analysisN": 40,
+    "numericPrimaryProvided": true
+  },
+  {
+    "id": "R3.4",
+    "n": 160,
+    "pmid": "25819691",
+    "analysisN": 146,
+    "numericPrimaryProvided": true
+  },
+  {
+    "id": "R4.1",
+    "n": 198,
+    "pmid": "27959701",
+    "analysisN": 132,
+    "numericPrimaryProvided": true
+  },
+  {
+    "id": "R4.2",
+    "n": 274,
+    "pmid": "31199090",
+    "analysisN": 274,
+    "numericPrimaryProvided": false
+  },
+  {
+    "id": "R4.3",
+    "n": 230,
+    "pmid": "30021096",
+    "analysisN": 230,
+    "numericPrimaryProvided": true
+  },
+  {
+    "id": "R4.4",
+    "n": 159,
+    "pmid": "26670617",
+    "analysisN": 121,
+    "numericPrimaryProvided": true,
+    "basis": "enrolled",
+    "randomised": 121
+  },
+  {
+    "id": "R5.1",
+    "n": 80,
+    "pmid": "33730455",
+    "analysisN": 80,
+    "numericPrimaryProvided": true
+  },
+  {
+    "id": "R5.2",
+    "n": 97,
+    "pmid": "38477987",
+    "analysisN": 97,
+    "numericPrimaryProvided": true,
+    "secondStudy": {
+      "label": "APPOINT-PNH",
+      "n": 40,
+      "evaluable": 33
+    }
+  },
+  {
+    "id": "R5.3",
+    "n": 87,
+    "pmid": "16990386",
+    "analysisN": 87,
+    "numericPrimaryProvided": true
+  },
+  {
+    "id": "R5.4",
+    "n": 246,
+    "pmid": "30510080",
+    "analysisN": 246,
+    "numericPrimaryProvided": true
+  },
+  {
+    "id": "A1.1",
+    "us": "2005-06-03",
+    "eu": "2005-10-28"
+  },
+  {
+    "id": "A1.2",
+    "us": "2009-05-22",
+    "eu": "2009-11-30"
+  },
+  {
+    "id": "A1.3",
+    "us": "2013-10-08",
+    "eu": "2014-03-27"
+  },
+  {
+    "id": "A1.4",
+    "us": "2024-03-26",
+    "eu": "2024-08-22"
+  },
+  {
+    "id": "A2.1",
+    "us": "2018-08-10",
+    "eu": "2018-08-27"
+  },
+  {
+    "id": "A2.2",
+    "us": "2018-10-05",
+    "eu": "2018-07-06"
+  },
+  {
+    "id": "A2.3",
+    "us": "2023-12-21",
+    "eu": "2025-03-06"
+  },
+  {
+    "id": "A2.4",
+    "us": "2024-11-22",
+    "eu": "2025-02-10"
+  },
+  {
+    "id": "A3.1",
+    "us": "2018-08-10",
+    "eu": "2016-05-26"
+  },
+  {
+    "id": "A3.2",
+    "us": "2014-08-19",
+    "eu": "2015-01-19"
+  },
+  {
+    "id": "A3.3",
+    "us": "2003-04-24",
+    "eu": "2001-08-03"
+  },
+  {
+    "id": "A3.4",
+    "us": "2012-05-01",
+    "eu": null
+  },
+  {
+    "id": "A4.1",
+    "us": "2019-11-15",
+    "eu": "2020-10-28"
+  },
+  {
+    "id": "A4.2",
+    "us": "2017-07-07",
+    "eu": null
+  },
+  {
+    "id": "A4.3",
+    "us": null,
+    "eu": "2019-04-26"
+  },
+  {
+    "id": "A4.4",
+    "us": "2019-11-08",
+    "eu": "2020-06-25"
+  },
+  {
+    "id": "A5.1",
+    "us": "2011-11-16",
+    "eu": "2012-08-23"
+  },
+  {
+    "id": "A5.2",
+    "us": "2008-11-20",
+    "eu": "2010-03-11"
+  },
+  {
+    "id": "A5.3",
+    "us": "2018-05-21",
+    "eu": "2019-06-20"
+  },
+  {
+    "id": "A5.4",
+    "us": "2018-04-17",
+    "eu": "2020-01-09"
+  }
+]

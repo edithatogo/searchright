@@ -1,0 +1,55 @@
+{
+  "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8248057/",
+  "locator": "Arjunan et al. Results on partner compliance and Figure 3A",
+  "unit": "Index individuals eligible for partner screening, each counted once. Linked means a distinct eligible index with a recorded completed partner test.",
+  "assumptions": [
+    "Fixed time window and eligible population. Each unlinked candidate can resolve at most one additional eligible index. Linkages already counted are valid. Known misses cannot be completed.",
+    "Set unlinked to null if the candidate pool is unknown. Zero asserts that no other matches are possible. The range covers observable linkage scenarios. It does not capture care outside the system unless counted as possible completions.",
+    "A claims count need not represent distinct people. Do not supply index claims as eligible unless eligibility and deduplication have been established. No transport of published rates to the Australian MBS population."
+  ],
+  "records": [
+    {
+      "label": "Sequential, published possible matches",
+      "eligible": 70429,
+      "linked": 18166,
+      "unlinked": 32498
+    },
+    {
+      "label": "Tandem reflex, reported linked numerator with remaining tests assumed incomplete",
+      "eligible": 1762,
+      "linked": 1690,
+      "unlinked": 0
+    },
+    {
+      "label": "Tandem, published paired records",
+      "eligible": 8432,
+      "linked": 8432,
+      "unlinked": 0
+    },
+    {
+      "label": "Synthetic unlinked service counts only",
+      "eligible": null,
+      "linked": 0,
+      "unlinked": 65
+    },
+    {
+      "label": "Synthetic fixed cohort, no known links",
+      "eligible": 100,
+      "linked": 0,
+      "unlinked": 65
+    },
+    {
+      "label": "Synthetic same candidate pool, 40 of 65 linked",
+      "eligible": 100,
+      "linked": 40,
+      "unlinked": 25
+    },
+    {
+      "label": "Synthetic with 12 known misses and surplus candidates",
+      "eligible": 100,
+      "linked": 40,
+      "unlinked": 110,
+      "knownMisses": 12
+    }
+  ]
+}

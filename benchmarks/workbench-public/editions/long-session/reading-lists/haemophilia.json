@@ -1,0 +1,146 @@
+{
+  "topic": "haemophilia",
+  "question": "Which evidence measures bleeds and which measures factor activity? Check historical status and safety follow-up separately.",
+  "links": [
+    {
+      "report": "pairs:17",
+      "product": "products:8",
+      "substance": "etranacogene dezaparvovec"
+    },
+    {
+      "report": "pairs:18",
+      "product": "products:9",
+      "substance": "valoctocogene roxaparvovec"
+    }
+  ],
+  "overlap": [],
+  "scope": "Curated topical links for reading only. No inference of common participants, treatment eligibility, approval evidence, reimbursement or effects across populations.",
+  "sources": [
+    {
+      "id": "pairs:17",
+      "project": "methods",
+      "name": "HOPE-B etranacogene",
+      "data": {
+        "id": "pairs:17",
+        "pmid": "36812434",
+        "label": "HOPE-B etranacogene",
+        "collection": "pair-9",
+        "participants": 54,
+        "basis": "treated",
+        "scope": "primary",
+        "outcome": null,
+        "measure": null,
+        "unit": "text",
+        "active": null,
+        "control": null,
+        "estimate": null,
+        "low": null,
+        "high": null,
+        "note": "Annual bleed rate 4.19 lead-in to 1.51 after infusion | Different factors and endpoints"
+      },
+      "sources": [
+        {
+          "role": "source",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/36812434/"
+        }
+      ]
+    },
+    {
+      "id": "products:8",
+      "project": "atlas",
+      "name": "hemgenix / etranacogene dezaparvovec",
+      "data": {
+        "id": "products:8",
+        "us": "hemgenix",
+        "eu": "hemgenix",
+        "substance": "etranacogene dezaparvovec",
+        "us_day": "2022-11-22",
+        "eu_day": "2023-02-20",
+        "conversion": null,
+        "population": "Haemophilia B",
+        "original_status": "EU conditional",
+        "later_event": null,
+        "date_note": null,
+        "reimbursement": "unknown",
+        "eu_minus_us_days": 90,
+        "to_conversion_days": null,
+        "earlier": "US"
+      },
+      "sources": [
+        {
+          "role": "EMA",
+          "url": "https://www.ema.europa.eu/en/medicines/human/EPAR/hemgenix"
+        },
+        {
+          "role": "FDA",
+          "url": "https://www.fda.gov/vaccines-blood-biologics/vaccines/hemgenix"
+        }
+      ]
+    },
+    {
+      "id": "pairs:18",
+      "project": "methods",
+      "name": "GENEr8-1 valoctocogene 2022",
+      "data": {
+        "id": "pairs:18",
+        "pmid": "35294811",
+        "label": "GENEr8-1 valoctocogene 2022",
+        "collection": "pair-9",
+        "participants": 134,
+        "basis": "treated",
+        "scope": "primary",
+        "outcome": null,
+        "measure": null,
+        "unit": "text",
+        "active": null,
+        "control": null,
+        "estimate": null,
+        "low": null,
+        "high": null,
+        "note": "FVIII +41.9 IU/dL vs baseline in 132 HIV-negative participants | Different factors and endpoints"
+      },
+      "sources": [
+        {
+          "role": "source",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/35294811/"
+        }
+      ]
+    },
+    {
+      "id": "products:9",
+      "project": "atlas",
+      "name": "roctavian / valoctocogene roxaparvovec",
+      "data": {
+        "id": "products:9",
+        "us": "roctavian",
+        "eu": "roctavian",
+        "substance": "valoctocogene roxaparvovec",
+        "us_day": "2023-06-29",
+        "eu_day": "2022-08-24",
+        "conversion": null,
+        "population": "Haemophilia A",
+        "original_status": "EU conditional",
+        "later_event": null,
+        "date_note": "Effective on 29 June. The letter of 30 June replaced the original.",
+        "reimbursement": "unknown",
+        "eu_minus_us_days": -309,
+        "to_conversion_days": null,
+        "earlier": "EU"
+      },
+      "sources": [
+        {
+          "role": "EMA",
+          "url": "https://www.ema.europa.eu/en/medicines/human/EPAR/roctavian"
+        },
+        {
+          "role": "FDA",
+          "url": "https://www.fda.gov/vaccines-blood-biologics/roctavian"
+        },
+        {
+          "role": "verification",
+          "url": "https://www.fda.gov/files/vaccines%2C%20blood%20%26%20biologics/published/June%2030%2C%202023%20Approval%20Letter%20-%20ROCTAVIAN.pdf#page=1"
+        }
+      ]
+    }
+  ]
+}
