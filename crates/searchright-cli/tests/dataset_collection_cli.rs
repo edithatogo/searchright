@@ -91,3 +91,53 @@ fn source_collect_live_requires_manifest_permission() -> Result<(), Box<dyn std:
     assert_eq!(error["partial_output_safe"], false);
     Ok(())
 }
+
+#[test]
+fn public_references_are_explicit_and_evidence_bound() -> Result<(), Box<dyn std::error::Error>> {
+    let manifest = root().join("contracts/examples/reference-collection-manifest.v1.json");
+    let command = |flags: &[&str]| {
+        Command::new(env!("CARGO_BIN_EXE_searchright"))
+            .args(["source", "references"])
+            .arg(&manifest)
+            .arg("--producer-revision")
+            .arg(REVISION)
+            .args(flags)
+            .output()
+    };
+    let preview = command(&[])?;
+    assert!(
+        preview.status.success(),
+        "{}",
+        String::from_utf8_lossy(&preview.stderr)
+    );
+    let summary: serde_json::Value = serde_json::from_slice(&preview.stdout)?;
+    assert_eq!(summary["mode"], "preview");
+    assert_eq!(summary["requests"], 5);
+    assert!(summary.get("outcomes").is_none());
+    let fixture = command(&["--fixture"])?;
+    assert!(
+        fixture.status.success(),
+        "{}",
+        String::from_utf8_lossy(&fixture.stderr)
+    );
+    let result: serde_json::Value = serde_json::from_slice(&fixture.stdout)?;
+    assert_eq!(result["manifest_sha256"], summary["manifest_sha256"]);
+    assert_eq!(result["mode"], "fixture");
+    assert_eq!(result["scientific_admission"], false);
+    let rows = result["outcomes"].as_array().ok_or("absent outcomes")?;
+    assert_eq!(rows.len(), 5);
+    for row in rows {
+        let receipt = &row["result"];
+        assert_eq!(receipt["mode"], "fixture");
+        assert_eq!(receipt["status"], "complete");
+        assert_eq!(receipt["records"], 0);
+        assert_eq!(receipt["pages"], 1);
+        assert_eq!(receipt["strategy_id"], row["id"]);
+        assert_eq!(receipt["references"], serde_json::json!([]));
+        assert_eq!(receipt["run_id"], result["source_revision"]);
+    }
+    assert!(!command(&["--fixture", "--live"])?.status.success());
+    // The submitted manifest denies live operation even in a live-capable build.
+    assert!(!command(&["--live"])?.status.success());
+    Ok(())
+}

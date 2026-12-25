@@ -349,3 +349,24 @@ rules or selected merge method. Operational re-enablement and fresh current-
 candidate checks remain required before protected receiving. Old-head passes
 cannot substitute for the absent new-head checks. The consumer producer pin
 and the original collection manifest remain unchanged.
+
+## Public reference batch for existing providers, 25 December 2026
+
+Track 20 owns the incremental local collection contract. Tracks 03, 04,
+06, 11 and 38 share one outcome, a finite cross-provider search with
+an explicit count-only option and typed, source-bound identifiers.
+The consumer defines its own questions and the upstream registry runs
+all requests. This avoids a second provider implementation downstream.
+The existing dataset command and its qualification history remain intact.
+
+The actual CLI regression in `dataset_collection_cli.rs` first failed
+with `cli.usage` on the preceding interface. The added command passed
+preview, offline empty-page execution, mode conflict and manifest-denial
+checks. Library tests cover partial pages, isolated failures, bounded
+identifiers, withheld source text and rejected inputs. An offline
+consumer exercise accounted for 32 queries across the five adapters.
+See the [operator contract](../../../docs/dataset-collection.md#collect-public-references-or-counts)
+and [compatibility note](../../../contracts/compatibility/dataset-collection-v1.md#additive-public-reference-projection).
+The candidate CI and consumer receipts carry the exact revisions and
+verified outcomes. Live provider support, recall, screening, archive
+transfer and new scientific claims remain unqualified by fixture tests.

@@ -1,0 +1,122 @@
+{
+  "schema_version": "org.searchright.reference-collection.v1",
+  "manifest_sha256": "fedc7699334ca5ae3cc186c0f50a595e5bc99169abed8df762439ac326fd37ec",
+  "protocol_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+  "producer_revision": "0123456789abcdef0123456789abcdef01234567",
+  "source_revision": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "mode": "fixture",
+  "outcomes": [
+    {
+      "id": "survey.pubmed",
+      "query_sha256": "fa30fbb6e20cae89fe77bda3f1bf2000a56f896f85289ebde7ca2f97f273daa9",
+      "started_at": "2026-12-25T06:20:48.529603105Z",
+      "result": {
+        "status": "complete",
+        "receipt_id": "01a2abdb-f411-7282-9891-42b9fd11d6bf",
+        "executed_at": "2026-12-25T06:20:48.529815272Z",
+        "mode": "fixture",
+        "provider_id": "pubmed",
+        "strategy_id": "survey.pubmed",
+        "review_id": "reviewed-public-example",
+        "run_id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "records": 0,
+        "pages": 1,
+        "warnings": 0,
+        "provider_version": "0.1.0-alpha.1",
+        "query_hash": "249d9c3d23cb5d3411e9ce851d7270cc7157b0d9c97010a442f211e2b266624d",
+        "result_digest": "d53d18c23212ea7b6300594bb89bce60218f6eff2b9d628b8cc42d3e79bbd5ab",
+        "references": []
+      }
+    },
+    {
+      "id": "survey.europe-pmc",
+      "query_sha256": "fa30fbb6e20cae89fe77bda3f1bf2000a56f896f85289ebde7ca2f97f273daa9",
+      "started_at": "2026-12-25T06:20:48.530036752Z",
+      "result": {
+        "status": "complete",
+        "receipt_id": "01a2abdb-f412-77c0-b118-d065d64c98be",
+        "executed_at": "2026-12-25T06:20:48.530083241Z",
+        "mode": "fixture",
+        "provider_id": "europe-pmc",
+        "strategy_id": "survey.europe-pmc",
+        "review_id": "reviewed-public-example",
+        "run_id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "records": 0,
+        "pages": 1,
+        "warnings": 0,
+        "provider_version": "0.1.0-alpha.1",
+        "query_hash": "c82aef4b28f05fd435e26bf2f8aecef9a1411df0e9e6e0fe1424a221be655b54",
+        "result_digest": "d53d18c23212ea7b6300594bb89bce60218f6eff2b9d628b8cc42d3e79bbd5ab",
+        "references": []
+      }
+    },
+    {
+      "id": "survey.datacite",
+      "query_sha256": "fa30fbb6e20cae89fe77bda3f1bf2000a56f896f85289ebde7ca2f97f273daa9",
+      "started_at": "2026-12-25T06:20:48.530143111Z",
+      "result": {
+        "status": "complete",
+        "receipt_id": "01a2abdb-f412-77c0-b118-d07ed1f4450d",
+        "executed_at": "2026-12-25T06:20:48.530179715Z",
+        "mode": "fixture",
+        "provider_id": "datacite",
+        "strategy_id": "survey.datacite",
+        "review_id": "reviewed-public-example",
+        "run_id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "records": 0,
+        "pages": 1,
+        "warnings": 0,
+        "provider_version": "0.1.0-alpha.1",
+        "query_hash": "aaeb6f0c45e1c4fd78d0584facc9339586de8220b6b791c6713cd4bc55222acb",
+        "result_digest": "d53d18c23212ea7b6300594bb89bce60218f6eff2b9d628b8cc42d3e79bbd5ab",
+        "references": []
+      }
+    },
+    {
+      "id": "survey.geo",
+      "query_sha256": "fa30fbb6e20cae89fe77bda3f1bf2000a56f896f85289ebde7ca2f97f273daa9",
+      "started_at": "2026-12-25T06:20:48.530224662Z",
+      "result": {
+        "status": "complete",
+        "receipt_id": "01a2abdb-f412-77c0-b118-d08d5db3914f",
+        "executed_at": "2026-12-25T06:20:48.53027649Z",
+        "mode": "fixture",
+        "provider_id": "geo",
+        "strategy_id": "survey.geo",
+        "review_id": "reviewed-public-example",
+        "run_id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "records": 0,
+        "pages": 1,
+        "warnings": 0,
+        "provider_version": "0.1.0-alpha.1",
+        "query_hash": "aacbaf01582af3f7f4387a31cfa91b6b6cd20bdbfcb7225c3c70938e19de7d49",
+        "result_digest": "d53d18c23212ea7b6300594bb89bce60218f6eff2b9d628b8cc42d3e79bbd5ab",
+        "references": []
+      }
+    },
+    {
+      "id": "survey.omicsdi",
+      "query_sha256": "fa30fbb6e20cae89fe77bda3f1bf2000a56f896f85289ebde7ca2f97f273daa9",
+      "started_at": "2026-12-25T06:20:48.530336359Z",
+      "result": {
+        "status": "complete",
+        "receipt_id": "01a2abdb-f412-77c0-b118-d09df755334b",
+        "executed_at": "2026-12-25T06:20:48.530373755Z",
+        "mode": "fixture",
+        "provider_id": "omicsdi",
+        "strategy_id": "survey.omicsdi",
+        "review_id": "reviewed-public-example",
+        "run_id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "records": 0,
+        "pages": 1,
+        "warnings": 0,
+        "provider_version": "0.1.0-alpha.1",
+        "query_hash": "babfef79e960c4e133564cd1345c29b1c26212ef3b093e3e06607ff64b98b8ee",
+        "result_digest": "d53d18c23212ea7b6300594bb89bce60218f6eff2b9d628b8cc42d3e79bbd5ab",
+        "references": []
+      }
+    }
+  ],
+  "finished_at": "2026-12-25T06:20:48.53041741Z",
+  "scientific_admission": false
+}
