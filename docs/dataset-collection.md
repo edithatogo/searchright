@@ -130,6 +130,54 @@ the initial collection export carries the existing normalized result digest,
 not a byte-replay snapshot. The outer exact-file SHA-256 binds the exported
 artifact. `scientific_admission` is always false.
 
+## Collect public references or counts
+
+Use `source references` for a finite set of public native queries across
+PubMed, Europe PMC, GEO, OmicsDI and DataCite. The caller owns the reviewed
+search protocol. Searchright owns execution, pagination, rate limits and
+retries. The two NCBI connectors share a rate group.
+
+```sh
+manifest=contracts/examples/reference-collection-manifest.v1.json
+searchright source references "$manifest" --producer-revision "$(git rev-parse HEAD)"
+searchright source references "$manifest" --producer-revision "$(git rev-parse HEAD)" --fixture
+```
+
+Preview validates the manifest offline. The built-in fixture requires
+`live_enabled` to be false. It runs one empty synthetic page per request,
+which checks integration without measuring retrieval. Live mode requires
+the existing `searchright/live` build feature, an operator-approved
+manifest with `live_enabled` set to true and the explicit `--live` flag.
+The local CLI prints JSON. It has no review-store or archive write.
+Generic review and hosted MCP execution policies remain unchanged.
+
+The [example manifest](../contracts/examples/reference-collection-manifest.v1.json)
+supplies the consumer revision, profile, protocol digest, policy and uniquely
+named requests. Supply the exact checked-out producer commit. The operator
+must validate those identities against the reviewed sources. Searchright
+binds the exact submitted bytes and each native query with SHA-256.
+A native query passes through unchanged. Different indexes may interpret
+the same text differently. Keep the original manifest with the export.
+
+The limit is 32 requests with up to six pages of 50 observations each,
+300 records, 30 seconds total per query, one retry and 2 MiB per response.
+No implicit cache, ad hoc endpoints, licensed sources or credentials are
+accepted. Each outcome retains its request ID, query digest, start time
+and either a redacted failure or a bounded projection of the source receipt.
+A capped or inconsistent page sequence stays partial. A complete empty
+page is distinct from a failed request. Warning counts cannot recover
+the provider's interpretation or full diagnostics.
+
+Each request must set `counts_only`. When true the response retains
+aggregate evidence and an empty reference array. Otherwise the array
+has one slot per observation. Allowed values are a PMID, PMCID, GEO
+series accession or DataCite dataset DOI in the documented namespaces
+`pmid:`, `pmcid:`, `geo:` and `doi:`. The producer restricts identifier
+syntax and uses null for records it cannot safely project. An unmatched
+identifier can remain unresolved after the last page. Source text stays
+inside the parser and never enters this export. Observations and identifier
+matches do not establish distinct studies or permission to obtain files.
+
 ## Validation and scope
 
 The additive schema and local-only boundary are documented in

@@ -8,6 +8,7 @@
 mod authority;
 pub mod collection;
 mod engine;
+pub mod references;
 
 pub use authority::{
     EffectAuthorityAttestation, EffectAuthorityError, EffectAuthorityRequest,

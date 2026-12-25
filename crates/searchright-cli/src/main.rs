@@ -58,6 +58,8 @@ enum CompletionShell {
 
 #[derive(Debug, Subcommand)]
 enum Command {
+    /// Preview or collect counts and public references from a bounded manifest.
+    CollectReferences(ReferenceOptions),
     /// Preview or explicitly collect bounded public dataset metadata for a local export.
     CollectDatasets {
         manifest: PathBuf,
@@ -302,8 +304,23 @@ enum PlanCommand {
     Workflow,
 }
 
+#[derive(Debug, clap::Args)]
+struct ReferenceOptions {
+    manifest: PathBuf,
+    #[arg(long)]
+    producer_revision: String,
+    /// Check all requests against synthetic empty pages without network calls.
+    #[arg(long, conflicts_with = "live")]
+    fixture: bool,
+    /// Requires the live build and a live-enabled manifest.
+    #[arg(long)]
+    live: bool,
+}
+
 #[derive(Debug, Subcommand)]
 enum SourceCommand {
+    /// Preview or collect counts and public references without retaining source text.
+    References(ReferenceOptions),
     /// Preview or explicitly collect bounded dataset metadata (local CLI, no archive write).
     Collect {
         manifest: PathBuf,
@@ -641,6 +658,7 @@ fn main() -> ExitCode {
 
 const fn command_stage(command: &Command) -> &'static str {
     match command {
+        Command::CollectReferences(_) => "collect-references",
         Command::CollectDatasets { .. } => "collect-datasets",
         Command::Init { .. } => "init",
         Command::PlanReview { .. } => "plan-review",
@@ -713,6 +731,7 @@ fn canonical_command(command: Command) -> Command {
             PlanCommand::Workflow => Command::Workflow,
         },
         Command::Source { command } => match command {
+            SourceCommand::References(options) => Command::CollectReferences(options),
             SourceCommand::Collect {
                 manifest,
                 producer_revision,
@@ -885,6 +904,25 @@ fn canonical_command(command: Command) -> Command {
 
 fn execute(command: Command) -> Result<()> {
     match command {
+        Command::CollectReferences(options) => {
+            use searchright::references::{ReferenceMode, collect_public_references};
+            let raw = read_collection_bytes(&options.manifest, 1_048_576)?;
+            let mode = if options.live {
+                ReferenceMode::Live
+            } else if options.fixture {
+                ReferenceMode::Fixture
+            } else {
+                ReferenceMode::Preview
+            };
+            let runtime = tokio::runtime::Builder::new_current_thread()
+                .enable_all()
+                .build()?;
+            print_json(&runtime.block_on(collect_public_references(
+                &raw,
+                &options.producer_revision,
+                mode,
+            ))?)?;
+        }
         Command::CollectDatasets {
             manifest,
             producer_revision,
@@ -1227,6 +1265,12 @@ fn read_collection_document<T: serde::de::DeserializeOwned>(
     path: &Path,
     maximum: u64,
 ) -> Result<T> {
+    Ok(serde_json::from_slice(&read_collection_bytes(
+        path, maximum,
+    )?)?)
+}
+
+fn read_collection_bytes(path: &Path, maximum: u64) -> Result<Vec<u8>> {
     use std::io::Read;
     let mut bytes = Vec::new();
     fs::File::open(path)?
@@ -1235,7 +1279,7 @@ fn read_collection_document<T: serde::de::DeserializeOwned>(
     if bytes.len() as u64 > maximum {
         bail!("collection input exceeds byte budget");
     }
-    Ok(serde_json::from_slice(&bytes)?)
+    Ok(bytes)
 }
 
 fn collect_datasets(

@@ -1245,6 +1245,52 @@
       "downstream_consumer_conformance": "not_evidenced"
     },
     {
+      "id": "reference-collection",
+      "owner_track": "20",
+      "stability": "alpha",
+      "schema": {
+        "path": "contracts/json-schema/reference-collection.v1.schema.json",
+        "present": true,
+        "catalogued_id": "https://schemas.searchright.dev/reference-collection.v1.schema.json",
+        "canonical_digest_matches": true
+      },
+      "example": {
+        "path": "contracts/examples/reference-collection.v1.json",
+        "present": true,
+        "static_validation": true
+      },
+      "rust": {
+        "declared_type": "ReferenceCollection",
+        "registry_status": "not_registered",
+        "compiler_conformance": "not_evidenced",
+        "round_trip_conformance": "not_evidenced"
+      },
+      "downstream_consumer_conformance": "not_evidenced"
+    },
+    {
+      "id": "reference-collection-manifest",
+      "owner_track": "20",
+      "stability": "alpha",
+      "schema": {
+        "path": "contracts/json-schema/reference-collection-manifest.v1.schema.json",
+        "present": true,
+        "catalogued_id": "https://schemas.searchright.dev/reference-collection-manifest.v1.schema.json",
+        "canonical_digest_matches": true
+      },
+      "example": {
+        "path": "contracts/examples/reference-collection-manifest.v1.json",
+        "present": true,
+        "static_validation": true
+      },
+      "rust": {
+        "declared_type": "ReferenceCollectionManifest",
+        "registry_status": "not_registered",
+        "compiler_conformance": "not_evidenced",
+        "round_trip_conformance": "not_evidenced"
+      },
+      "downstream_consumer_conformance": "not_evidenced"
+    },
+    {
       "id": "release-rehearsal",
       "owner_track": "36",
       "stability": "alpha",
