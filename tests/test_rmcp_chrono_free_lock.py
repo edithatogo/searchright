@@ -12,8 +12,8 @@ import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
 REGISTRY = "registry+https://github.com/rust-lang/crates.io-index"
-RMCP_VERSION = "3.12.0"
-MACROS_VERSION = "3.12.1"
+RMCP_VERSION = "3.16.0"
+MACROS_VERSION = "3.16.0"
 
 
 class ChronoFreeRmcpLockTests(unittest.TestCase):

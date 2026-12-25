@@ -1,3 +1,10 @@
+// rmcp `RunningService::waiting`/`cancel` consume the service, so an explicit
+// early drop after last use is not possible in these conformance tests.
+#![allow(
+    clippy::significant_drop_tightening,
+    reason = "rmcp waiting and cancel consume the service"
+)]
+
 //! Official rmcp client coverage for the bounded local advanced profile.
 
 use std::{

@@ -1925,8 +1925,10 @@ impl ServerHandler for SearchrightServer {
                 .and_then(|schema| schema.get("type"))
                 .and_then(serde_json::Value::as_str)
                 == Some("array");
-        let call = rmcp::handler::server::tool::ToolCallContext::new(self, request, context);
-        let mut response = self.tool_router.call(call).await?;
+        let mut response = {
+            let call = rmcp::handler::server::tool::ToolCallContext::new(self, request, context);
+            self.tool_router.call(call).await?
+        };
         if legacy_array
             && let CallToolResponse::Complete(result) = &mut response
             && !result.is_error.unwrap_or(false)
@@ -2766,8 +2768,10 @@ pub async fn run_stdio() -> anyhow::Result<()> {
         )
         .with_writer(std::io::stderr)
         .init();
-    let service = SearchrightServer::default().serve(stdio()).await?;
-    service.waiting().await?;
+    {
+        let handler = SearchrightServer::default();
+        handler.serve(stdio()).await?.waiting().await?;
+    }
     Ok(())
 }
 
@@ -3362,6 +3366,11 @@ mod tests {
         CallToolRequestParams, ClientCapabilities, ClientConfig, ErrorCode, Implementation,
     };
 
+    // `cancel` consumes the client, so an explicit early drop is not possible.
+    #[allow(
+        clippy::significant_drop_tightening,
+        reason = "rmcp cancel consumes the client"
+    )]
     async fn call_legacy_array_fixture(
         result: CallToolResult,
     ) -> anyhow::Result<Result<CallToolResponse, rmcp::service::ServiceError>> {
@@ -3379,25 +3388,29 @@ mod tests {
         });
         let (server_transport, client_transport) = tokio::io::duplex(64 * 1024);
         let server = tokio::spawn(async move {
-            let service = handler.serve(server_transport).await?;
-            service.waiting().await?;
+            {
+                handler.serve(server_transport).await?.waiting().await?;
+            }
             anyhow::Ok(())
         });
-        let client = ClientConfig::new(
+        let client_handler = ClientConfig::new(
             ClientCapabilities::default(),
             Implementation::new("track16-legacy-array-test", "1.0.0"),
         )
-        .with_protocol_version(ProtocolVersion::V_2025_11_25)
-        .serve(client_transport)
-        .await?;
-        let response = tokio::time::timeout(
-            Duration::from_secs(5),
-            client
-                .peer()
-                .call_tool_once(CallToolRequestParams::new("list_providers")),
-        )
-        .await;
-        client.cancel().await?;
+        .with_protocol_version(ProtocolVersion::V_2025_11_25);
+        let response = {
+            let client = client_handler.serve(client_transport).await?;
+            let response = tokio::time::timeout(
+                Duration::from_secs(5),
+                client
+                    .peer()
+                    .call_tool_once(CallToolRequestParams::new("list_providers")),
+            )
+            .await;
+            let cancel = client.cancel();
+            cancel.await?;
+            response
+        };
         server.await??;
         Ok(response?)
     }

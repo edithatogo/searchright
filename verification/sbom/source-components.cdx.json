@@ -272,7 +272,7 @@
       "type": "library"
     },
     {
-      "bom-ref": "cargo-requirement:rmcp@=3.12.0",
+      "bom-ref": "cargo-requirement:rmcp@=3.16.0",
       "name": "rmcp",
       "properties": [
         {
@@ -281,13 +281,10 @@
         },
         {
           "name": "searchright:version-requirement",
-          "value": "=3.9.0"
+          "value": "=3.16.0"
         }
       ],
-      "purl": "pkg:cargo/rmcp@=3.12.0",
-      "scope": "required",
-      "type": "library",
-      "version": "=3.12.0"
+      "type": "library"
     },
     {
       "bom-ref": "cargo-requirement:rustls@0.23",
@@ -1193,7 +1190,7 @@
       "version": "3d3c42e5aac5ba805825da76410c181273ba90b1"
     },
     {
-      "bom-ref": "github-action:actions/dependency-review-action@a1d282b36b6f3519aa1f3fc636f609c47dddb294",
+      "bom-ref": "github-action:actions/dependency-review-action@bbc44d14a204704ccc493733616cd1e93a0321ec",
       "name": "actions/dependency-review-action",
       "properties": [
         {
@@ -1202,7 +1199,7 @@
         }
       ],
       "type": "application",
-      "version": "a1d282b36b6f3519aa1f3fc636f609c47dddb294"
+      "version": "bbc44d14a204704ccc493733616cd1e93a0321ec"
     },
     {
       "bom-ref": "github-action:actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c",
@@ -1265,7 +1262,7 @@
       "version": "fb8b3582c8e4def4969c97caa2f19720cb33a72f"
     },
     {
-      "bom-ref": "github-action:dtolnay/rust-toolchain@29eef336d9b2848a0b548edc03f92a220660cdb8",
+      "bom-ref": "github-action:dtolnay/rust-toolchain@e3de266d830a87de7ef0d2a8fd0427848d6e58f1",
       "name": "dtolnay/rust-toolchain",
       "properties": [
         {
@@ -1274,7 +1271,43 @@
         }
       ],
       "type": "application",
-      "version": "29eef336d9b2848a0b548edc03f92a220660cdb8"
+      "version": "e3de266d830a87de7ef0d2a8fd0427848d6e58f1"
+    },
+    {
+      "bom-ref": "github-action:edithatogo/repository-standards/.github/actions/cargo-lock-sbom@bc76f1fbe0fa87a1371eadc06b08f54b48c623f7",
+      "name": "edithatogo/repository-standards/.github/actions/cargo-lock-sbom",
+      "properties": [
+        {
+          "name": "searchright:component-kind",
+          "value": "github-action"
+        }
+      ],
+      "type": "application",
+      "version": "bc76f1fbe0fa87a1371eadc06b08f54b48c623f7"
+    },
+    {
+      "bom-ref": "github-action:edithatogo/repository-standards/.github/actions/download-release-sbom@610f76cb8267b45cadf18310a973233e293960ab",
+      "name": "edithatogo/repository-standards/.github/actions/download-release-sbom",
+      "properties": [
+        {
+          "name": "searchright:component-kind",
+          "value": "github-action"
+        }
+      ],
+      "type": "application",
+      "version": "610f76cb8267b45cadf18310a973233e293960ab"
+    },
+    {
+      "bom-ref": "github-action:edithatogo/repository-standards/.github/actions/grype-scan@bc76f1fbe0fa87a1371eadc06b08f54b48c623f7",
+      "name": "edithatogo/repository-standards/.github/actions/grype-scan",
+      "properties": [
+        {
+          "name": "searchright:component-kind",
+          "value": "github-action"
+        }
+      ],
+      "type": "application",
+      "version": "bc76f1fbe0fa87a1371eadc06b08f54b48c623f7"
     },
     {
       "bom-ref": "github-action:edithatogo/repository-standards/.github/actions/privacy-secrets@15ec5996e45710bc0d22649b492fb1f7870cff93",
@@ -1325,7 +1358,7 @@
       "version": "4c11146488125aa6e1531184eed51d781bcd5871"
     },
     {
-      "bom-ref": "github-action:github/codeql-action/upload-sarif@5595ccaf912efad79be6eef63a5619ff05969be3",
+      "bom-ref": "github-action:github/codeql-action/upload-sarif@536ab0cf61cdc964bbc218ac93b5274e7c297b2c",
       "name": "github/codeql-action/upload-sarif",
       "properties": [
         {
@@ -1334,7 +1367,7 @@
         }
       ],
       "type": "application",
-      "version": "5595ccaf912efad79be6eef63a5619ff05969be3"
+      "version": "536ab0cf61cdc964bbc218ac93b5274e7c297b2c"
     },
     {
       "bom-ref": "github-action:model-checking/kani-github-action@69d357bade1eb7b32bc3fc3d5c3d173c5bfa5237",
@@ -1567,7 +1600,7 @@
         "cargo-requirement:blake3@1.8",
         "cargo-requirement:jsonwebtoken@11",
         "cargo-requirement:noyalib@=0.0.58",
-        "cargo-requirement:rmcp@=3.12.0",
+        "cargo-requirement:rmcp@=3.16.0",
         "cargo-requirement:serde@1.0",
         "cargo-requirement:serde_json@1.0",
         "cargo-requirement:sha2@0.11",
@@ -1764,7 +1797,7 @@
       }
     ]
   },
-  "serialNumber": "urn:uuid:a538f3a7-bd08-5903-92b0-c0aa649d0eb9",
+  "serialNumber": "urn:uuid:dbc55ba2-4586-5caf-b880-318d7564b623",
   "specVersion": "1.6",
   "version": 1
 }

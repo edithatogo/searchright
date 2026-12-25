@@ -813,6 +813,7 @@ impl ProviderRegistry {
                     message: "provider repeated a record identity across pages".to_owned(),
                 });
             }
+        }
         // A missing next cursor is not sufficient evidence of exhaustion when
         // the same run reported more records. Keep the bounded sequence, but
         // make the inconsistency explicit. Resumed cursors have no known prefix
