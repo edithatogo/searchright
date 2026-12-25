@@ -7,7 +7,11 @@ Canonical task state: **open evidence or implementation task**.
 
 ## Canonical task
 
-- [ ] Implement prove_translation_equivalence and lexicographically minimal counterexample witness document synthesis across PubMed, Ovid MEDLINE, and Scopus in crates/evidence-search-core/src/compiler.rs.
+- [ ] **39.3 — Property and metamorphic differential tests with verified witnesses**
+  - Prerequisite: 39.2; independently evaluated counterexamples.
+  - Acceptance command: `cargo test --locked -p searchright-validation`.
+  - Verification: pending exact-head acceptance and any applicable live, consumer or external evidence.
+  - Preserve tested input/output revisions, outcomes and blockers; source presence does not establish live or external evidence.
 
 ## Completion and evidence contract
 

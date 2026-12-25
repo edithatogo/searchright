@@ -1,13 +1,17 @@
-<!-- searchright-issue-key: track-40-phase-4-task-04 -->
-# Track 40 / Phase 4 / Task 04
+<!-- searchright-issue-key: track-40-phase-3-task-06 -->
+# Track 40 / Phase 3 / Task 06
 
-Parent phase key: `track-40-phase-4`
+Parent phase key: `track-40-phase-3`
 Conductor plan: `conductor/tracks/40-martingale-conformal-stopping/plan.md`
 Canonical task state: **open evidence or implementation task**.
 
 ## Canonical task
 
-- [ ] Close the track only when all applicable live, downstream, human and external gates are evidenced.
+- [ ] **40.6 — Negative round-trip tests across consumers and immutable revision-bound return events**
+  - Prerequisite: 40.3–40.5; no canonical overwrite or silent loss.
+  - Acceptance command: `./scripts/verify.sh`.
+  - Verification: pending exact-head acceptance and any applicable live, consumer or external evidence.
+  - Preserve tested input/output revisions, outcomes and blockers; source presence does not establish live or external evidence.
 
 ## Completion and evidence contract
 

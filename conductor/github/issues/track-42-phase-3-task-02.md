@@ -7,7 +7,11 @@ Canonical task state: **open evidence or implementation task**.
 
 ## Canonical task
 
-- [ ] Implement deterministic UTF-8 byte-slice verification and negation-aware claim entailment checking in crates/searchright-citeweft/src/lib.rs.
+- [ ] **42.2 — Deterministic manifest of native query, source, CSL, sidecar, code and environment revisions**
+  - Prerequisite: 42.1; cross-platform content and tamper tests.
+  - Acceptance command: `cargo test --locked -p searchright-provenance`.
+  - Verification: pending exact-head acceptance and any applicable live, consumer or external evidence.
+  - Preserve tested input/output revisions, outcomes and blockers; source presence does not establish live or external evidence.
 
 ## Completion and evidence contract
 

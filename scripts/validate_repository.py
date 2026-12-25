@@ -11,10 +11,11 @@ from __future__ import annotations
 import hashlib
 import json
 import re
+import subprocess
 import sys
 import tomllib
 from collections.abc import Iterable, Mapping
-from pathlib import Path
+from pathlib import Path, PurePosixPath
 from typing import Any
 
 try:
@@ -76,6 +77,16 @@ HEX_64 = re.compile(r"^[a-f0-9]{64}$")
 ACTION_REF = re.compile(r"^([^@\s]+)@([0-9a-f]{40})$")
 REQUIREMENT_PIN = re.compile(r"^[A-Za-z0-9_.-]+(?:\[[A-Za-z0-9_,.-]+\])?==[^\s;]+$")
 
+# These historical prompt bytes are preserved by the edition's evidence hashes.
+# Adding a newline would change that evidence. Only this rule is relaxed, for these
+# exact paths and digests; all other text-hygiene checks remain in force.
+FROZEN_TEXT_WITHOUT_FINAL_NEWLINE = {
+    "benchmarks/workbench-public/editions/benchmark-v1/audit-question.txt":
+        "0a32cca7c5598d8d4f4b26c08434f5b5a23f9c7d2077b6a83e091e3b5e12f2ab",
+    "benchmarks/workbench-public/editions/benchmark-v1/correction.txt":
+        "8d33fe699ac0d0cc2aeb6d176a05f3c9063fd321144b638b8894714918064518",
+}
+
 
 def error(message: str) -> None:
     """Record one validation failure."""
@@ -92,10 +103,65 @@ def relative(path: Path) -> str:
     return path.relative_to(ROOT).as_posix()
 
 
+def registered_submodule_roots() -> set[Path]:
+    """Find separately owned trees from registered, stage-zero Git gitlinks.
+
+    Directory names or nested Git metadata do not establish this boundary.
+    Source archives and unreadable metadata retain the wider validation scope.
+    Submodule revision checks remain a separate prerequisite in CI.
+    """
+    if not (ROOT / ".gitmodules").is_file():
+        return set()
+    try:
+        index = subprocess.run(
+            ["git", "ls-files", "--stage", "-z"],
+            cwd=ROOT, capture_output=True, text=True, encoding="utf-8",
+            check=True, timeout=5,
+        ).stdout
+        modules = subprocess.run(
+            ["git", "config", "--null", "--no-includes", "--file", ".gitmodules",
+             "--get-regexp", r"^submodule\..*\.path$"],
+            cwd=ROOT, capture_output=True, text=True, encoding="utf-8",
+            check=True, timeout=5,
+        ).stdout
+    except (OSError, UnicodeError, subprocess.SubprocessError):
+        return set()
+
+    gitlinks = set()
+    for record in index.split("\0"):
+        if not record:
+            continue
+        header, separator, name = record.partition("\t")
+        fields = header.split()
+        if not separator or len(fields) != 3:
+            return set()
+        if fields[0] == "160000" and fields[2] == "0":
+            gitlinks.add(name)
+    registered = set()
+    for record in modules.split("\0"):
+        if not record:
+            continue
+        _key, separator, name = record.partition("\n")
+        if not separator:
+            return set()
+        registered.add(name)
+
+    roots = set()
+    for name in gitlinks & registered:
+        path = PurePosixPath(name)
+        if not name or path.as_posix() != name or path.is_absolute() or ".." in path.parts:
+            continue
+        roots.add(ROOT.joinpath(*path.parts))
+    return roots
+
+
 def repository_files() -> Iterable[Path]:
-    """Yield files in deterministic order, excluding generated/runtime trees."""
+    """Yield first-party files, excluding runtime and registered gitlink trees."""
+    submodule_roots = registered_submodule_roots()
     for path in sorted(ROOT.rglob("*")):
         if not path.is_file() or any(part in SKIP_PARTS for part in path.parts):
+            continue
+        if any(root in path.parents for root in submodule_roots):
             continue
         yield path
 
@@ -992,6 +1058,10 @@ def validate_rust_sources() -> None:
 
 def validate_text_hygiene() -> None:
     """Check placeholders, trailing whitespace and final newlines in text files."""
+    for name, digest in FROZEN_TEXT_WITHOUT_FINAL_NEWLINE.items():
+        fixture = ROOT / name
+        if not fixture.is_file() or hashlib.sha256(fixture.read_bytes()).hexdigest() != digest:
+            error(f"frozen historical text changed: {name}")
     forbidden_words = ("TO" + "DO", "FIX" + "ME", "T" + "BD", "X" + "XX")
     pattern = re.compile(r"\b(?:" + "|".join(re.escape(item) for item in forbidden_words) + r")\b")
     checked = 0
@@ -1007,7 +1077,10 @@ def validate_text_hygiene() -> None:
                 error(f"trailing whitespace in {relative(path)}:{line_number}")
             if path != Path(__file__).resolve() and pattern.search(line):
                 error(f"unresolved placeholder in {relative(path)}:{line_number}")
-        if text and not text.endswith("\n"):
+        if (
+            text and not text.endswith("\n")
+            and relative(path) not in FROZEN_TEXT_WITHOUT_FINAL_NEWLINE
+        ):
             error(f"text file lacks final newline: {relative(path)}")
     passed("text_files_hygiene_checked", checked)
 

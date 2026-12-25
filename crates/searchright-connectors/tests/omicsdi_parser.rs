@@ -7,7 +7,7 @@ use serde_json::json;
 type TestResult = Result<(), Box<dyn std::error::Error>>;
 
 #[test]
-fn exact_query_and_page_index_are_encoded_on_fixed_https_host() -> TestResult {
+fn exact_query_and_row_offset_are_encoded_on_fixed_https_host() -> TestResult {
     let endpoint = OmicsDiRequest {
         query: "Fabry AND methylation & other".to_owned(),
         offset: 20,
@@ -24,7 +24,7 @@ fn exact_query_and_page_index_are_encoded_on_fixed_https_host() -> TestResult {
         pairs.get("query").map(std::borrow::Cow::as_ref),
         Some("Fabry AND methylation & other")
     );
-    assert_eq!(pairs.get("start").map(std::borrow::Cow::as_ref), Some("2"));
+    assert_eq!(pairs.get("start").map(std::borrow::Cow::as_ref), Some("20"));
     assert_eq!(pairs.get("size").map(std::borrow::Cow::as_ref), Some("10"));
     assert!(
         OmicsDiRequest {
@@ -39,8 +39,8 @@ fn exact_query_and_page_index_are_encoded_on_fixed_https_host() -> TestResult {
 }
 
 #[test]
-fn page_indices_follow_aligned_logical_offsets() -> TestResult {
-    for (offset, expected) in [(0, "0"), (2, "1"), (4, "2")] {
+fn wire_offsets_preserve_the_first_record_ordinal() -> TestResult {
+    for (offset, expected) in [(0, "0"), (1, "1"), (2, "2"), (4, "4")] {
         let request = OmicsDiRequest {
             query: "synthetic".to_owned(),
             offset,
@@ -55,15 +55,6 @@ fn page_indices_follow_aligned_logical_offsets() -> TestResult {
             Some(expected.to_owned())
         );
     }
-    assert!(
-        OmicsDiRequest {
-            query: "synthetic".to_owned(),
-            offset: 1,
-            page_size: 2,
-        }
-        .endpoint()
-        .is_err()
-    );
     Ok(())
 }
 

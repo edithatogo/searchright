@@ -22,7 +22,7 @@ on:
   workflow_dispatch:
     inputs:
       replay_held_queries:
-        description: Replay the eight held Rare Venomics queries (metadata diagnostics only)
+        description: Replay eight held queries and a bounded DataCite page-size comparison
         type: boolean
         default: false
 permissions:
@@ -144,7 +144,7 @@ jobs:
             ${{ runner.temp }}/dataset-collection-export.sha256
           if-no-files-found: warn
           retention-days: 14
-      - name: Replay the reviewed held-query subset with unchanged source budgets
+      - name: Replay held queries and compare smaller DataCite pages within the same limits
         if: >-
           !cancelled() &&
           ((github.event_name == 'pull_request' &&
@@ -157,9 +157,11 @@ jobs:
           export DIAGNOSTIC_MANIFEST="$RUNNER_TEMP/held-query-manifest.json"
           export DIAGNOSTIC_EXPORT="$RUNNER_TEMP/held-query-export.json"
           export DIAGNOSTIC_REVISION="$(git rev-parse HEAD)"
-          # Exact eight-request subset of the archived consumer profile:
+          # Preserve the exact eight-request subset of the archived consumer profile:
           # rare-venomics commit 3ef7e465b7fd4c9f82a69424d32e87ea69c3da9a
           # research/registries/searchright-collection.json
+          # Append two distinct DataCite page-size comparisons. Only page_size
+          # differs; ten pages can return at most 100 records at size 10.
           cat > "$DIAGNOSTIC_MANIFEST" <<'JSON'
           {
             "schema_version": "org.searchright.dataset-collection-manifest.v1",
@@ -221,6 +223,20 @@ jobs:
                 "source_label": "DataCite",
                 "native_query": "Gaucher",
                 "page_size": 50
+              },
+              {
+                "request_id": "datacite-fabry-page10",
+                "provider_id": "datacite",
+                "source_label": "DataCite",
+                "native_query": "Fabry",
+                "page_size": 10
+              },
+              {
+                "request_id": "datacite-gaucher-page10",
+                "provider_id": "datacite",
+                "source_label": "DataCite",
+                "native_query": "Gaucher",
+                "page_size": 10
               }
             ],
             "policy": {
@@ -257,7 +273,7 @@ jobs:
           assert value["collection_id"] == manifest["collection_id"]
           assert value["profile_id"] == manifest["profile_id"]
           expected = {r["request_id"]: r for r in manifest["requests"]}
-          assert len(value["sources"]) == len(expected) == 8
+          assert len(value["sources"]) == len(expected) == 10
           outcomes = []
           for source in value["sources"]:
               request = expected.pop(source["request_id"])
@@ -269,6 +285,7 @@ jobs:
               status, code, receipt = source["status"], source["error_code"], source["receipt"]
               outcome = {"request_id": request["request_id"],
                          "provider_id": request["provider_id"],
+                         "page_size": request["page_size"],
                          "status": status, "error_code": code}
               if status == "failed":
                   assert receipt is None
@@ -277,6 +294,22 @@ jobs:
                   assert status in ("complete", "partial") and code is None
                   assert receipt["execution_mode"] == "live"
                   outcome["records_retrieved"] = receipt["records_retrieved"]
+                  if source["provider_id"] == "datacite":
+                      records = [r for r in value["records"]
+                                 if r["source_receipt_id"] == receipt["receipt_id"]]
+                      assert len(records) == receipt["records_retrieved"]
+                      outcome["records_with_truncated_relationships"] = sum(
+                          r["provider_metadata"].get("related_identifiers_truncated") is True
+                          for r in records
+                      )
+                      outcome["related_identifiers_reported"] = sum(
+                          r["provider_metadata"].get("related_identifiers_total", 0)
+                          for r in records
+                      )
+                      outcome["related_identifiers_retained"] = sum(
+                          len(r["provider_metadata"].get("related_identifiers", []))
+                          for r in records
+                      )
                   outcome["receipt_sha256"] = hashlib.sha256(
                       json.dumps(receipt, sort_keys=True, separators=(",", ":")).encode()
                   ).hexdigest()
@@ -293,6 +326,8 @@ jobs:
           Path(os.environ["RUNNER_TEMP"], "held-query-diagnostics.json").write_text(
               json.dumps(report, indent=2) + "\n"
           )
+          # The same fixed, redacted projection is readable through job-log APIs.
+          print(json.dumps(report, sort_keys=True))
           PY
       - name: Retain redacted held-query outcomes and exact input manifest
         if: >-
@@ -309,3 +344,57 @@ jobs:
             ${{ runner.temp }}/held-query-diagnostics.json
           if-no-files-found: error
           retention-days: 14
+
+      - name: Verify the independently recovered DataCite queries
+        if: >-
+          !cancelled() &&
+          ((github.event_name == 'pull_request' &&
+          contains(github.event.pull_request.labels.*.name, 'track:20') &&
+          contains(github.event.pull_request.labels.*.name, 'state:evidence-open')) ||
+          (github.event_name == 'workflow_dispatch' && inputs.replay_held_queries))
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import json
+          import os
+          from pathlib import Path
+          report = json.loads(
+              Path(os.environ["RUNNER_TEMP"], "held-query-diagnostics.json").read_text()
+          )
+          outcomes = [o for o in report["outcomes"]
+                      if o["provider_id"] == "datacite" and o["page_size"] == 50]
+          assert {o["request_id"] for o in outcomes} == {"datacite-fabry", "datacite-gaucher"}
+          for outcome in outcomes:
+              assert outcome["status"] in ("complete", "partial"), outcome["error_code"]
+              assert outcome["records_retrieved"] > 0
+          # This does not convert the separate strict OmicsDI failure to success.
+          PY
+
+      - name: Verify the bounded smaller-page DataCite comparison
+        if: >-
+          !cancelled() &&
+          ((github.event_name == 'pull_request' &&
+          contains(github.event.pull_request.labels.*.name, 'track:20') &&
+          contains(github.event.pull_request.labels.*.name, 'state:evidence-open')) ||
+          (github.event_name == 'workflow_dispatch' && inputs.replay_held_queries))
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import json
+          import os
+          from pathlib import Path
+          report = json.loads(
+              Path(os.environ["RUNNER_TEMP"], "held-query-diagnostics.json").read_text()
+          )
+          outcomes = [o for o in report["outcomes"]
+                      if o["provider_id"] == "datacite" and o["page_size"] == 10]
+          assert {o["request_id"] for o in outcomes} == {
+              "datacite-fabry-page10", "datacite-gaucher-page10"
+          }
+          for outcome in outcomes:
+              assert outcome["status"] in ("complete", "partial"), outcome["error_code"]
+              assert outcome["records_retrieved"] > 0
+          # Success here does not qualify the original page-size-50 profile.
+          PY
