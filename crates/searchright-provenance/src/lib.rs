@@ -3,10 +3,76 @@
 #![forbid(unsafe_code)]
 
 use schemars::JsonSchema;
-use searchright_contracts::{AuditEvent, ReviewPlan, SourceReceipt};
+use searchright_contracts::{
+    AuditEvent, BibliographicRecord, ContractError, ReviewPlan, SearchRequest, SourceReceipt,
+    TlsTranscriptCommitment,
+};
 use serde::{Deserialize, Serialize};
 use serde_json::{Value, json};
 use std::collections::{BTreeMap, BTreeSet};
+
+/// Verify retained request and response bytes against commitments in order.
+///
+/// This is byte integrity, not `zkTLS` proof verification. No certificate or
+/// notary authenticity is inferred.
+pub fn verify_retained_transcript_chain(
+    commitments: &[TlsTranscriptCommitment],
+    retained: &[(&[u8], &[u8])],
+) -> Result<(), ContractError> {
+    if commitments.is_empty() || commitments.len() != retained.len() {
+        return Err(ContractError::Invariant(
+            "retained transcript count must match nonempty commitments".to_owned(),
+        ));
+    }
+    for (commitment, (request, response)) in commitments.iter().zip(retained) {
+        commitment.verify_retained_bytes(request, response)?;
+    }
+    Ok(())
+}
+
+/// Verify retained local source inputs and their transcript byte commitments.
+///
+/// This is not a `TLSNotary` verifier. It checks the original request and
+/// normalized records against the source receipt, checks the independently
+/// selected provider's allowed server name, and verifies retained bytes.
+/// It does not establish that the response produced those normalized records
+/// or that the executing host or an independent notary is trustworthy.
+pub fn verify_retained_source_evidence(
+    receipt: &SourceReceipt,
+    original: &SearchRequest,
+    provider_id: &str,
+    provider_version: &str,
+    records: &[BibliographicRecord],
+    commitments: &[TlsTranscriptCommitment],
+    retained: &[(&[u8], &[u8])],
+) -> Result<(), ContractError> {
+    evidence_search_core::verify_source_receipt_inputs(
+        receipt,
+        original,
+        provider_id,
+        provider_version,
+        records,
+    )
+    .map_err(|_| ContractError::Invariant("source receipt input binding failed".to_owned()))?;
+    let expected_server = match provider_id {
+        "pubmed" | "pubmed-efetch" => "eutils.ncbi.nlm.nih.gov",
+        "europe-pmc" => "www.ebi.ac.uk",
+        _ => {
+            return Err(ContractError::Invariant(
+                "source is outside the two-provider transcript profile".to_owned(),
+            ));
+        }
+    };
+    if commitments
+        .iter()
+        .any(|commitment| commitment.server_name != expected_server)
+    {
+        return Err(ContractError::Invariant(
+            "claimed transcript server does not match retained source".to_owned(),
+        ));
+    }
+    verify_retained_transcript_chain(commitments, retained)
+}
 
 /// One serialisable provenance bundle.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize, JsonSchema)]

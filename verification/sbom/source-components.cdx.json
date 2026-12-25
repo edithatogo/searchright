@@ -1547,9 +1547,15 @@
     {
       "dependsOn": [
         "cargo-requirement:blake3@1.8",
+        "cargo-requirement:serde@1.0",
         "cargo-requirement:serde_json@1.0",
+        "cargo-requirement:sha2@0.11",
         "cargo-requirement:thiserror@2.0",
-        "cargo:searchright-contracts@0.1.0-alpha.1"
+        "cargo:searchright-contracts@0.1.0-alpha.1",
+        "cargo:searchright-dedup@0.1.0-alpha.1",
+        "cargo:searchright-prisma@0.1.0-alpha.1",
+        "cargo:searchright-screening@0.1.0-alpha.1",
+        "cargo:searchright-study@0.1.0-alpha.1"
       ],
       "ref": "cargo:searchright-living@0.1.0-alpha.1"
     },
@@ -1619,6 +1625,7 @@
         "cargo-requirement:serde@1.0",
         "cargo-requirement:serde_json@1.0",
         "cargo-requirement:thiserror@2.0",
+        "cargo:evidence-search-core@0.1.0-alpha.1",
         "cargo:searchright-contracts@0.1.0-alpha.1"
       ],
       "ref": "cargo:searchright-provenance@0.1.0-alpha.1"
@@ -1657,11 +1664,13 @@
     },
     {
       "dependsOn": [
+        "cargo-requirement:async-trait@0.1.89",
         "cargo-requirement:blake3@1.8",
         "cargo-requirement:serde@1.0",
         "cargo-requirement:serde_json@1.0",
         "cargo-requirement:sha2@0.11",
         "cargo-requirement:thiserror@2.0",
+        "cargo-requirement:tokio@1",
         "cargo-requirement:uuid@1.18",
         "cargo:evidence-search-core@0.1.0-alpha.1",
         "cargo:searchright-contracts@0.1.0-alpha.1",

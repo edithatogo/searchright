@@ -2085,7 +2085,13 @@ version = "0.1.0-alpha.1"
 dependencies = [
  "blake3",
  "searchright-contracts",
+ "searchright-dedup",
+ "searchright-prisma",
+ "searchright-screening",
+ "searchright-study",
+ "serde",
  "serde_json",
+ "sha2 0.11.0",
  "thiserror",
 ]
 
@@ -2157,6 +2163,7 @@ dependencies = [
 name = "searchright-provenance"
 version = "0.1.0-alpha.1"
 dependencies = [
+ "evidence-search-core",
  "noyalib",
  "schemars",
  "searchright-contracts",
@@ -2204,6 +2211,7 @@ dependencies = [
 name = "searchright-store"
 version = "0.1.0-alpha.1"
 dependencies = [
+ "async-trait",
  "blake3",
  "evidence-search-core",
  "searchright-contracts",
@@ -2213,6 +2221,7 @@ dependencies = [
  "serde_json",
  "sha2 0.11.0",
  "thiserror",
+ "tokio",
  "uuid",
 ]
 
