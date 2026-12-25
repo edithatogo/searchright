@@ -1,0 +1,123 @@
+[
+  {
+    "pmid": "pmid:27571011",
+    "doi": "doi:10.1056/nejmoa1608029",
+    "title": "Defibrillator Implantation in Patients with Nonischemic Systolic Heart Failure.",
+    "date": "2016 Sep 29",
+    "accessed": "2026-12-18",
+    "abstractSHA256": "c3d25379aae21f0bf14111f5ebb63e77c4239ac82d73ac5d5671cb3852973ccd",
+    "anchors": [
+      {
+        "row": "ac",
+        "value": 0.87,
+        "measure": "HR",
+        "n": 1116,
+        "occurrences": [
+          1190
+        ],
+        "denominatorOccurrences": 0
+      },
+      {
+        "row": "sc",
+        "value": 0.5,
+        "measure": "HR",
+        "n": 1116,
+        "occurrences": [
+          1380
+        ],
+        "denominatorOccurrences": 0
+      }
+    ]
+  },
+  {
+    "pmid": "pmid:28877914",
+    "doi": "doi:10.1161/circulationaha.117.028829",
+    "title": "Age and Outcomes of Primary Prevention Implantable Cardioverter-Defibrillators in Patients With Nonischemic Systolic Heart Failure.",
+    "date": "2017 Nov 07",
+    "accessed": "2026-12-18",
+    "abstractSHA256": "94decba0f1a14626a219c2869accf277a79d706a72ad48c0e8b54a2d8be59c90",
+    "anchors": [
+      {
+        "row": "young",
+        "value": 0.7,
+        "measure": "HR",
+        "n": null,
+        "occurrences": [
+          1470
+        ],
+        "denominatorOccurrences": null
+      },
+      {
+        "row": "older",
+        "value": 1.05,
+        "measure": "HR",
+        "n": null,
+        "occurrences": [
+          1545
+        ],
+        "denominatorOccurrences": null
+      },
+      {
+        "row": "slope",
+        "value": 0.03,
+        "measure": "p",
+        "n": 1116,
+        "occurrences": [
+          1291,
+          1497
+        ],
+        "denominatorOccurrences": 1
+      }
+    ]
+  },
+  {
+    "pmid": "pmid:41123523",
+    "doi": "doi:10.1016/j.jacc.2025.08.089",
+    "title": "Long-Term Effect of ICDs in Nonischemic Heart Failure With Reduced Ejection Fraction: Extended Follow-Up Analysis of DANISH.",
+    "date": "2025 Dec 16",
+    "accessed": "2026-12-18",
+    "abstractSHA256": "745654d928b0657480153c66bfe966d05586077cc781ba2eef6472beb2b5c79c",
+    "anchors": [
+      {
+        "row": "lateall",
+        "value": 0.96,
+        "measure": "HR",
+        "n": 1116,
+        "occurrences": [
+          1503
+        ],
+        "denominatorOccurrences": 0
+      },
+      {
+        "row": "latesc",
+        "value": 0.54,
+        "measure": "HR",
+        "n": 1116,
+        "occurrences": [
+          1602
+        ],
+        "denominatorOccurrences": 0
+      },
+      {
+        "row": "allp",
+        "value": 0.89,
+        "measure": "p",
+        "n": 1116,
+        "occurrences": [
+          1727
+        ],
+        "denominatorOccurrences": 0
+      },
+      {
+        "row": "scp",
+        "value": 0.01,
+        "measure": "p",
+        "n": 1116,
+        "occurrences": [
+          2018
+        ],
+        "denominatorOccurrences": 0
+      }
+    ]
+  }
+]

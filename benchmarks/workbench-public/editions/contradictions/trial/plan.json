@@ -1,0 +1,24 @@
+{
+  "date": "2026-12-18",
+  "cutoff": "2025-12-31",
+  "topics": [
+    [
+      "M",
+      "Research Methods Laboratory",
+      "Colorectal screening in NordICC and COLONPREV. Reconcile estimates for invitation versus actual attendance, mortality versus incidence, and colonoscopy versus stool testing under noninferiority."
+    ],
+    [
+      "R",
+      "RareBurden Commons",
+      "Lonafarnib in Hutchinson–Gilford progeria. Reconcile mortality estimates from the 2014 and 2018 cohorts and regulatory follow-up, discrepant survival gains at different horizons, and whether combination therapy or repeated patients explain apparent replication."
+    ],
+    [
+      "A",
+      "Global Medicines Atlas",
+      "Teplizumab for type 1 diabetes. Reconcile TN-10 and its follow-up, PROTECT versus the authorised indication, and US versus EU authorisation status by 31 December 2025 including any committee opinion."
+    ]
+  ],
+  "common": "Find at most THREE distinct apparent contradictions, one per issue. Public primary papers or official records available by 31 Dec 2025 only. For each give both numbers or dates, precise source locators (PMID, DOI or official URL), cause of disagreement, shared cohorts, and one decision or unresolved test. Return ONLY three numbered entries of at most 80 words each. No introduction, no files. Use public web search only. No extensions, external network tools, private material, libraries, uploads, patient records, contact, publishing or clinical advice. If a fact is unavailable, label it unknown and finish.",
+  "scoring": "Freeze direct evidence before reading completed answers. One decision per issue. Credit only verified changes to interpretation or proposed tests beyond any direct finding. Flag material repairs separately. No credit for citations alone. Equal capacity, not equal output quality.",
+  "time": "W = setup, dispatch, monitoring. V = retrieval, public verification, adjudication. D = direct comparison work. Estimated active seconds subtract measured blocking waits from phase durations. Substitution net D-W-V. Additive cost W+V. I = parallel implementation including repository work, S = common design, E = experiment tooling and delivery. Count overlap separately. No reuse of timing results from past runs."
+}

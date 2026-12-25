@@ -1302,7 +1302,7 @@
       "version": "29eef336d9b2848a0b548edc03f92a220660cdb8"
     },
     {
-      "bom-ref": "github-action:edithatogo/repository-standards/.github/actions/privacy-secrets@985503bc8eae58e7d6ef36a6e5427d0077e0193c",
+      "bom-ref": "github-action:edithatogo/repository-standards/.github/actions/privacy-secrets@15ec5996e45710bc0d22649b492fb1f7870cff93",
       "name": "edithatogo/repository-standards/.github/actions/privacy-secrets",
       "properties": [
         {
@@ -1311,7 +1311,31 @@
         }
       ],
       "type": "application",
-      "version": "985503bc8eae58e7d6ef36a6e5427d0077e0193c"
+      "version": "15ec5996e45710bc0d22649b492fb1f7870cff93"
+    },
+    {
+      "bom-ref": "github-action:edithatogo/repository-standards/.github/workflows/reusable-ai-sec-pipeline.yml@36362fa872e4ce747266a6e795fcefa3dd343f67",
+      "name": "edithatogo/repository-standards/.github/workflows/reusable-ai-sec-pipeline.yml",
+      "properties": [
+        {
+          "name": "searchright:component-kind",
+          "value": "github-action"
+        }
+      ],
+      "type": "application",
+      "version": "36362fa872e4ce747266a6e795fcefa3dd343f67"
+    },
+    {
+      "bom-ref": "github-action:edithatogo/repository-standards/.github/workflows/reusable-merge-conflict-reconcile.yml@3723466f0686592669a08f1d5f0df8f0b5e0cfa0",
+      "name": "edithatogo/repository-standards/.github/workflows/reusable-merge-conflict-reconcile.yml",
+      "properties": [
+        {
+          "name": "searchright:component-kind",
+          "value": "github-action"
+        }
+      ],
+      "type": "application",
+      "version": "3723466f0686592669a08f1d5f0df8f0b5e0cfa0"
     },
     {
       "bom-ref": "github-action:fair-software/howfairis-github-action@4c11146488125aa6e1531184eed51d781bcd5871",
@@ -1326,42 +1350,6 @@
       "version": "4c11146488125aa6e1531184eed51d781bcd5871"
     },
     {
-      "bom-ref": "github-action:github/codeql-action/analyze@5595ccaf912efad79be6eef63a5619ff05969be3",
-      "name": "github/codeql-action/analyze",
-      "properties": [
-        {
-          "name": "searchright:component-kind",
-          "value": "github-action"
-        }
-      ],
-      "type": "application",
-      "version": "5595ccaf912efad79be6eef63a5619ff05969be3"
-    },
-    {
-      "bom-ref": "github-action:github/codeql-action/autobuild@5595ccaf912efad79be6eef63a5619ff05969be3",
-      "name": "github/codeql-action/autobuild",
-      "properties": [
-        {
-          "name": "searchright:component-kind",
-          "value": "github-action"
-        }
-      ],
-      "type": "application",
-      "version": "5595ccaf912efad79be6eef63a5619ff05969be3"
-    },
-    {
-      "bom-ref": "github-action:github/codeql-action/init@5595ccaf912efad79be6eef63a5619ff05969be3",
-      "name": "github/codeql-action/init",
-      "properties": [
-        {
-          "name": "searchright:component-kind",
-          "value": "github-action"
-        }
-      ],
-      "type": "application",
-      "version": "5595ccaf912efad79be6eef63a5619ff05969be3"
-    },
-    {
       "bom-ref": "github-action:github/codeql-action/upload-sarif@5595ccaf912efad79be6eef63a5619ff05969be3",
       "name": "github/codeql-action/upload-sarif",
       "properties": [
@@ -1372,18 +1360,6 @@
       ],
       "type": "application",
       "version": "5595ccaf912efad79be6eef63a5619ff05969be3"
-    },
-    {
-      "bom-ref": "github-action:gitleaks/gitleaks-action@e0c47f4f8be36e29cdc102c57e68cb5cbf0e8d1e",
-      "name": "gitleaks/gitleaks-action",
-      "properties": [
-        {
-          "name": "searchright:component-kind",
-          "value": "github-action"
-        }
-      ],
-      "type": "application",
-      "version": "e0c47f4f8be36e29cdc102c57e68cb5cbf0e8d1e"
     },
     {
       "bom-ref": "github-action:model-checking/kani-github-action@69d357bade1eb7b32bc3fc3d5c3d173c5bfa5237",
@@ -1804,7 +1780,7 @@
       }
     ]
   },
-  "serialNumber": "urn:uuid:695e0acb-3d78-5e59-8f7f-201440402f18",
+  "serialNumber": "urn:uuid:a538f3a7-bd08-5903-92b0-c0aa649d0eb9",
   "specVersion": "1.6",
   "version": 1
 }

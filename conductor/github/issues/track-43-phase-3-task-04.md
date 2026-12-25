@@ -7,7 +7,11 @@ Canonical task state: **open evidence or implementation task**.
 
 ## Canonical task
 
-- [ ] Add adversarial hallucinated-quote rejection, high-divergence human escalation, and non-human-consensus invariant tests.
+- [ ] **43.4 — Optional agent audits with deterministic verification and human amendments**
+  - Prerequisite: 43.1–3; prompt injection and false expert-independence tests.
+  - Acceptance command: `cargo test --locked -p searchright-agent`.
+  - Verification: pending exact-head acceptance and any applicable live, consumer or external evidence.
+  - Preserve tested input/output revisions, outcomes and blockers; source presence does not establish live or external evidence.
 
 ## Completion and evidence contract
 

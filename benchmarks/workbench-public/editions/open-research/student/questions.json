@@ -1,0 +1,202 @@
+{
+  "fingerprint": "9faa471dd3f2ae338c320e61e1a44db294255d3f36a2e72e0de78c08e88ee4cc",
+  "format": 1,
+  "guide": {
+    "supported": "The supplied evidence establishes the statement, including any required arithmetic.",
+    "contradicted": "The evidence establishes an incompatible fact for the same scope.",
+    "undetermined": "The evidence cannot settle the statement. Absence alone does not establish the opposite.",
+    "abstain": "No judgement supplied. Distinct from a judgement of insufficient evidence."
+  },
+  "instructions": "Use only the supplied facts within the specified case. Cite fact IDs in evidence. For undetermined claims, identify the missing fact. Do not infer missing data from analogous cases.",
+  "responseFields": [
+    "id",
+    "answer",
+    "evidence",
+    "reason"
+  ],
+  "cases": [
+    {
+      "id": "c-0ea89a8119546ac",
+      "facts": [
+        {
+          "id": "f-565a4e50cd4c692",
+          "text": "MITRA-FR 2 years, methods and results. Same 304. Death or unplanned heart failure admission in 97/152 versus 102/152. HR 1.01 (0.77–1.34). Entry LVEF 15–40%."
+        },
+        {
+          "id": "f-5fec434c3419ad3",
+          "text": "MITRA-FR abstract, methods and results. 12 months. Repair 83/152 versus 78/152. Reported odds ratio 1.16 (0.73–1.84)."
+        },
+        {
+          "id": "f-8152f734ba92086",
+          "text": "COAPT abstract, methods and results. 302 versus 312. Heart failure admissions through 24 months at 35.8 versus 67.9 per 100 patient-years. Reported HR 0.53 (0.40–0.70)."
+        },
+        {
+          "id": "f-8c57f21150074bd",
+          "text": "COAPT orifice area and volume analysis, design and conclusions. 56 MITRA-FR-like versus 492 other evaluable patients. The exploratory results weaken a single proportionality explanation."
+        },
+        {
+          "id": "f-90d23efd3238f1f",
+          "text": "RESHAPE-HF2 abstract, methods and results. 250 versus 255. At 24 months recurrent or first heart failure admissions plus cardiovascular death, 37.0 versus 58.9 per 100 patient-years, rate ratio 0.64. Admissions alone 26.9 versus 46.6."
+        },
+        {
+          "id": "f-9ccb3df24c29a3f",
+          "text": "COAPT hospitalisations, results. Time to first heart failure admission at two years, 34.8% versus 56.4%, HR 0.51. Reuses COAPT."
+        },
+        {
+          "id": "f-a4f664c3a1751f0",
+          "text": "COAPT 3 years, results and conclusions. 58 control patients crossed to repair in this report. A comparison of survivors by treatment received loses randomisation."
+        }
+      ]
+    },
+    {
+      "id": "c-8d44b836ee1a403",
+      "facts": [
+        {
+          "id": "f-2590c279645a712",
+          "text": "START extension results at June 2020 cut. 13 returning children, 3 low and 10 therapeutic. Ten therapeutic-dose participants remained alive without permanent ventilation at the cut."
+        },
+        {
+          "id": "f-654496e30e1c186",
+          "text": "Pooled analysis, statistical analysis, natural history comparison and Table 1. 12 + 22 + 33 pooled. PNCR 23 plus NeuroNEXT 16. NeuroNEXT counts death or tracheostomy. Other studies allow sustained ventilation, 16 hours per day excluding acute reversible or perioperative support. Check ≥14 days versus more than two weeks."
+        },
+        {
+          "id": "f-c3c05eee4673360",
+          "text": "STR1VE EU methods and findings. 33 treated, 32 in the reported ITT set. One dosed at day 181. Age 14 months 31/32 versus PNCR 6/23. Sitting for 10 seconds by 18 months was primary."
+        },
+        {
+          "id": "f-d2ae05a82d4683b",
+          "text": "PNCR original observational results. 34 enrolled of 54 eligible. Do not use the full cohort denominator for the 23-child comparison."
+        },
+        {
+          "id": "f-d46794c0c4b6cf2",
+          "text": "START results at August 2017 cut. 15/15 alive free of the event at age 20 months, including 12 high-dose participants. Historical figure 8%."
+        },
+        {
+          "id": "f-f0f6bb41fc0562a",
+          "text": "STR1VE US, methods and findings. 22 treated in the US. At age 14 months, 20/22 versus PNCR 6/23 free of death or permanent ventilation. Sitting required 30 seconds at 18 months."
+        }
+      ]
+    },
+    {
+      "id": "c-ead7a83bb71e2d1",
+      "facts": [
+        {
+          "id": "f-240fda56f738081",
+          "text": "EMA information for patients and more about the medicine. Includes other pregnancy, fertility and gynaecological uses. Austria, France and Italy listed. Progesterone unaffected."
+        },
+        {
+          "id": "f-54c7c3979608fef",
+          "text": "PROLONG, results. 1130 versus 578. Before 35 weeks 11.0% versus 11.5%, RR 0.95 (0.71–1.26). Neonatal morbidity index 5.6% versus 5.0%."
+        },
+        {
+          "id": "f-842e86291d8de0c",
+          "text": "Referral procedure dates, overview and more about the procedure. Referral began 12 May 2023. PRAC 16 May 2024, consensus CMDh position 26 June 2024, summary published 28 June. Member states implement."
+        },
+        {
+          "id": "f-8cdfa73bcbe0495",
+          "text": "FDA questions and answers, effectiveness and high-risk groups. Prior spontaneous singleton preterm birth with current singleton pregnancy. FDA found no demonstrated effective subgroup."
+        },
+        {
+          "id": "f-ca18ba0c7ee3a2f",
+          "text": "88 FR 30986–30987, Dates, Background and Table 1. NDA 021945 approved 3 February 2011. Proposal 5 October 2020. Hearing 17–19 October 2022. Effective withdrawal 6 April 2023, notice 15 May 2023, includes eight ANDAs."
+        },
+        {
+          "id": "f-d70613e25b70260",
+          "text": "Meis, methods and results. 310 versus 153 assigned. Delivery before 37 weeks 36.3% versus 54.9% (RR 0.66). Before 35 weeks 20.6% versus 30.7%."
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "q-026014bfe5b499a",
+      "case": "c-0ea89a8119546ac",
+      "claim": "At least 40 of the 58 crossover patients would have died by 36 months without repair."
+    },
+    {
+      "id": "q-06bb211aba3f09a",
+      "case": "c-ead7a83bb71e2d1",
+      "claim": "Baseline risk alone explains the difference between trials."
+    },
+    {
+      "id": "q-2a442b1832a6c7a",
+      "case": "c-8d44b836ee1a403",
+      "claim": "All sixteen NeuroNEXT participants are proven distinct from all 23 PNCR participants."
+    },
+    {
+      "id": "q-350e4944b5a05fc",
+      "case": "c-8d44b836ee1a403",
+      "claim": "The pooled treatment population equals 12 plus 22 plus the reported European ITT count."
+    },
+    {
+      "id": "q-39e7c19adff07dc",
+      "case": "c-0ea89a8119546ac",
+      "claim": "The 24-month MITRA-FR results add a new cohort of 304 participants."
+    },
+    {
+      "id": "q-3cbd1aba34bb086",
+      "case": "c-ead7a83bb71e2d1",
+      "claim": "The EMA review explicitly extended to natural progesterone."
+    },
+    {
+      "id": "q-4a731d4542e988d",
+      "case": "c-ead7a83bb71e2d1",
+      "claim": "The placebo birth frequency below 35 weeks differed by 19.2 percentage points across the two trials."
+    },
+    {
+      "id": "q-4c7e1145cd1d7bd",
+      "case": "c-ead7a83bb71e2d1",
+      "claim": "The US notice was issued 39 calendar days after withdrawal took effect."
+    },
+    {
+      "id": "q-622f582d7b47d1a",
+      "case": "c-ead7a83bb71e2d1",
+      "claim": "Every relevant national suspension took effect on 26 June 2024."
+    },
+    {
+      "id": "q-64efec7e577a5e5",
+      "case": "c-0ea89a8119546ac",
+      "claim": "The reported RESHAPE-HF2 admission-only rate is lower than the composite rate in each arm."
+    },
+    {
+      "id": "q-6caa1469a0a57e7",
+      "case": "c-8d44b836ee1a403",
+      "claim": "The two STR1VE reports used the same sitting duration at the same fixed visit."
+    },
+    {
+      "id": "q-72133ac162dfeb4",
+      "case": "c-0ea89a8119546ac",
+      "claim": "The reported COAPT subanalysis groups cover 66 fewer participants than the two arms originally assigned."
+    },
+    {
+      "id": "q-72134c14aff8ba0",
+      "case": "c-ead7a83bb71e2d1",
+      "claim": "The FDA action concerned only the branded application."
+    },
+    {
+      "id": "q-824b63c3ea1ff3e",
+      "case": "c-8d44b836ee1a403",
+      "claim": "Both original high-dose participants absent from the extension were event-free at its cutoff."
+    },
+    {
+      "id": "q-8ea41d0f8e5dced",
+      "case": "c-0ea89a8119546ac",
+      "claim": "The primary COAPT figure of 35.8 is the percentage of participants with a first heart failure admission at 24 months."
+    },
+    {
+      "id": "q-ad2e1c790b3f755",
+      "case": "c-8d44b836ee1a403",
+      "claim": "One treated European infant is outside the reported 32-person analysis."
+    },
+    {
+      "id": "q-cb7deae35e315cb",
+      "case": "c-0ea89a8119546ac",
+      "claim": "Among people eligible for all three studies, the 12-month all-cause mortality risk difference was identical in each trial."
+    },
+    {
+      "id": "q-e76a5f34dc5cbc6",
+      "case": "c-8d44b836ee1a403",
+      "claim": "Two of the high-dose START participants are outside the extension cohort."
+    }
+  ]
+}

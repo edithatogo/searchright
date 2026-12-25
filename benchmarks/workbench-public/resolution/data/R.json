@@ -1,0 +1,171 @@
+{
+  "project": "R",
+  "cutoff": "2025-12-31",
+  "sources": [
+    [
+      "centaur",
+      "32877582",
+      "CENTAUR",
+      "2020-12-31",
+      "Methods and modified intention-to-treat ALSFRS-R analysis"
+    ],
+    [
+      "phoenix",
+      "https://www.sec.gov/Archives/edgar/data/1658551/000119312524062878/d787565dex991.htm",
+      "PHOENIX",
+      "2024-03-08",
+      "Exhibit 99.1, study results and subset meeting CENTAUR criteria"
+    ],
+    [
+      "initial",
+      "33063909",
+      "CENTAUR",
+      "2021-12-31",
+      "All randomised participants, 35-month cutoff"
+    ],
+    [
+      "adjusted",
+      "35508892",
+      "CENTAUR",
+      "2022-12-31",
+      "Results, ITT and on-treatment RPSFTM"
+    ],
+    [
+      "matched",
+      "37807839",
+      "CENTAUR",
+      "2023-12-31",
+      "Statistical analysis and results, PRO-ACT match and time origin"
+    ]
+  ],
+  "slots": [
+    {
+      "id": "R1",
+      "decision": "CENTAUR randomised 137. Its modified analysis found a 0.42 point per month slope difference (95% CI 0.03–0.81) over 24 weeks. PHOENIX found no significant difference in 48-week change or the subset meeting CENTAUR criteria. The sponsor summary leaves the subgroup estimate and heterogeneity test open. A slope extrapolation cannot reconcile these measures.",
+      "facts": [
+        [
+          "slope",
+          "centaur",
+          "modified ITT",
+          "ALSFRS-R",
+          "24w",
+          "points/month",
+          "PB vs placebo",
+          0.42,
+          null
+        ],
+        [
+          "early",
+          "centaur",
+          "modified ITT",
+          "ALSFRS-R",
+          "24w",
+          "p",
+          "slope difference",
+          0.03,
+          null
+        ],
+        [
+          "late",
+          "phoenix",
+          "PHOENIX enrolled",
+          "ALSFRS-R",
+          "48w",
+          "p",
+          "change difference",
+          0.667,
+          null
+        ],
+        [
+          "enrolled",
+          "phoenix",
+          "PHOENIX enrolled",
+          "enrolment",
+          "baseline",
+          "count",
+          "both arms",
+          664,
+          664
+        ]
+      ]
+    },
+    {
+      "id": "R2",
+      "decision": "Original 35-month maximum follow-up as assigned gave HR 0.56 (135 of 137 with known status). In a subsequent analysis HR 0.57 as assigned became 0.39 assuming no switching. RPSFTM needs assumptions about treatment effects across initiation times. Extension participation selects survivors. None independently identifies uninterrupted use.",
+      "facts": [
+        [
+          "surv0",
+          "initial",
+          "CENTAUR",
+          "death",
+          "35mo max",
+          "HR",
+          "original ITT",
+          0.56,
+          137
+        ],
+        [
+          "surv1",
+          "adjusted",
+          "CENTAUR",
+          "death",
+          "crossover analysis",
+          "HR",
+          "later ITT",
+          0.57,
+          null
+        ],
+        [
+          "surv2",
+          "adjusted",
+          "CENTAUR",
+          "death",
+          "crossover analysis",
+          "HR",
+          "on-treatment RPSFTM",
+          0.39,
+          null
+        ]
+      ]
+    },
+    {
+      "id": "R3",
+      "decision": "External match used 89 originally treated participants and 85 PRO-ACT controls. Survival ran from randomisation in the respective trials. HR 0.48 (0.31–0.72) therefore depends on between-trial exchangeability and censoring comparability. Only the comparator changes. Reconcile match counts before treating as one-to-one pairs.",
+      "facts": [
+        [
+          "ext",
+          "matched",
+          "matched",
+          "death",
+          "from randomisation",
+          "HR",
+          "external control",
+          0.48,
+          null
+        ],
+        [
+          "t",
+          "matched",
+          "CENTAUR",
+          "death",
+          "from randomisation",
+          "months",
+          "median treated",
+          23.54,
+          89
+        ],
+        [
+          "c",
+          "matched",
+          "PRO-ACT",
+          "death",
+          "from randomisation",
+          "months",
+          "median control",
+          13.15,
+          85
+        ]
+      ]
+    }
+  ]
+}

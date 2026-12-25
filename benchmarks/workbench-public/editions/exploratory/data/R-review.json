@@ -1,0 +1,168 @@
+{
+  "sources": [
+    {
+      "id": "R8",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/41035763/",
+      "title": "Paediatric conversion cohort",
+      "locator": "Results on new nephrocalcinosis, calcium excretion and hormone changes",
+      "family": "Retrospective study, 13 children"
+    },
+    {
+      "id": "R9",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK612742/",
+      "title": "Canadian clinical review of burosumab",
+      "locator": "Matched Disease Monitoring Program results, exposure timing and year-one outcomes",
+      "family": "XLH-DMP and trial summaries"
+    },
+    {
+      "id": "R10",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/40314226/",
+      "title": "Florenzano and colleagues, 2025",
+      "locator": "Year-one weighted adult comparison of 65 initiators and 74 conventional therapy participants",
+      "family": "XLH-DMP, adult subset"
+    },
+    {
+      "id": "R11",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9664523/",
+      "title": "Gadion and colleagues, dental abscesses",
+      "locator": "Rates per month and regression adjusted for sex and age at starting treatment",
+      "family": "Paediatric dental follow-up cohort"
+    },
+    {
+      "id": "R12",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9980374/",
+      "title": "BUR02 extension",
+      "locator": "CL303 subset, treatment during gap and entry phosphate",
+      "family": "CL303 and CL304 participants"
+    },
+    {
+      "id": "R13",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11425691/",
+      "title": "Baseline nephrocalcinosis analysis",
+      "locator": "Methods and patient disposition, initial trial or programme enrolment",
+      "family": "Pooled trial and XLH-DMP baseline sample"
+    },
+    {
+      "id": "R14",
+      "url": "https://academic.oup.com/jbmr/article/40/12/1332/8161541",
+      "title": "Ward and colleagues, 2025",
+      "locator": "Treatment before programme entry, leg alignment and surgical exclusions",
+      "family": "XLH-DMP, paediatric subgroup"
+    },
+    {
+      "id": "R15",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12446407/",
+      "title": "UK early access programme",
+      "locator": "Figure 1, available-case phosphate values, opioid and analgesic use",
+      "family": "UK multicentre early access"
+    },
+    {
+      "id": "R16",
+      "url": "https://www.nice.org.uk/guidance/ta993/documents/674#page=16",
+      "title": "NICE TA993 appraisal record",
+      "locator": "Committee discussion of UCLH early access and modelled excess mortality",
+      "family": "UK early access subset, overlap unresolved"
+    },
+    {
+      "id": "R17",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9282253/",
+      "title": "CL301 age analysis, full report",
+      "locator": "Dental adverse events by age and treatment",
+      "family": "NCT02915705"
+    }
+  ],
+  "leads": [
+    {
+      "id": "RH1",
+      "title": "Structural joint disease may limit improvement",
+      "native": "Workbench predicts more sustained relief with active pseudofractures and little established joint disease. Residual hypophosphataemia is the rival explanation.",
+      "decision": "The direct hypothesis already separates focal healing from persistent joint symptoms. Imaging joint disease is a useful refinement. Check whether the gradient persists with comparable phosphate control. No established treatment interaction follows.",
+      "status": "overlap",
+      "matched": [
+        "RH1",
+        "RC1"
+      ],
+      "refs": [
+        "R1",
+        "R7",
+        "R15"
+      ],
+      "correction": false
+    },
+    {
+      "id": "RH2",
+      "title": "Look for renal changes despite phosphate control",
+      "native": "Workbench proposes that early parathyroid hormone suppression may precede urinary calcium increases and new renal calcification. Prior treatment and surveillance intensity could instead explain the pattern.",
+      "decision": "Two of 13 children developed new nephrocalcinosis. Larger PTH falls tracked higher urinary calcium ratios. The vitamin D association was absent. Compare untreated-at-entry and previously treated groups with standardised imaging. A precise absence of the predicted temporal gradient would weaken the hypothesis. The full causal chain remains unproven.",
+      "status": "added",
+      "matched": [],
+      "refs": [
+        "R8",
+        "R13"
+      ],
+      "correction": true
+    },
+    {
+      "id": "RC1",
+      "title": "Same monitoring programme, different symptom results",
+      "native": "Workbench contrasts a matched review with a later weighted analysis. Both assess adult outcomes after one year.",
+      "decision": "In the matched analysis 58.3% versus 28.6% met the phosphate criterion, without significant WOMAC contrasts. Mean initiation lag was 245.8 days. The weighted publication reported pain changes of −7.50 versus +4.47 and function −5.68 versus +6.77. Reconcile data cuts, eligible time, geography and baseline balance. Shared programme, unknown exact overlap, no randomised replication.",
+      "status": "added",
+      "matched": [
+        "RC1"
+      ],
+      "refs": [
+        "R9",
+        "R10",
+        "R1"
+      ],
+      "correction": false
+    },
+    {
+      "id": "RC2",
+      "title": "Dental events change direction across designs",
+      "native": "Workbench contrasts trial dental events with lower monthly abscess rates under burosumab in a separate 71-child report.",
+      "decision": "In older CL301 children, 8/15 versus 0/20 had abscesses. The dental cohort reported 0.01 versus 0.04 per month, with no significant association after sex and treatment-start age adjustment. Compare first events and recurrent rates at similar ages and exposure times. Overall participant overlap is unknown. The week-64 pain interval also cannot establish that benefit vanished.",
+      "status": "added",
+      "matched": [
+        "RE1",
+        "RC2"
+      ],
+      "refs": [
+        "R17",
+        "R11",
+        "R4"
+      ],
+      "correction": true
+    },
+    {
+      "id": "RE1",
+      "title": "Count rollovers and retain surgical outcomes",
+      "native": "Workbench traces extension and monitoring programme reuse, interruption and exclusions following surgery.",
+      "decision": "The BUR02 analysis followed 31 CL303 participants, eight without interim treatment over gaps reported as 6–26 months. The baseline study classified 284/514 by trial-first enrolment, which does not establish 284 rollovers. Ward documents 45/127 starting in prior trials and about 11% excluded for later surgery. Track trial origin and test alternative surgical outcome definitions before pooling.",
+      "status": "added",
+      "matched": [
+        "RC1"
+      ],
+      "refs": [
+        "R12",
+        "R13",
+        "R14"
+      ],
+      "correction": true
+    },
+    {
+      "id": "RE2",
+      "title": "Stopping opioids and use at a visit are different outcomes",
+      "native": "Workbench compares a single-centre early access subgroup with the UK multicentre programme.",
+      "decision": "NICE describes 9/20 baseline users stopping by one year. Multicentre opioid use was 30/134 at baseline and 15–24% at follow-up. Phosphate denominators fell from 82 to 51 at six and eighteen months. Estimate starts, stops and persistence in the same people. Overlap remains uncertain. The 25% mortality reduction was a modelling assumption.",
+      "status": "added",
+      "matched": [],
+      "refs": [
+        "R15",
+        "R16"
+      ],
+      "correction": false
+    }
+  ]
+}

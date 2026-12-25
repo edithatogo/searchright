@@ -1,0 +1,20 @@
+{
+  "design": "parallel-binary",
+  "measure": "crude proportion",
+  "population": "Randomly assigned, simulated",
+  "endpoint": "At least one event",
+  "definition": "Confirmed during follow-up",
+  "horizon": "30 days",
+  "arms": [
+    {
+      "assigned": 100,
+      "observed": 92,
+      "events": 10
+    },
+    {
+      "assigned": 100,
+      "observed": 97,
+      "events": 16
+    }
+  ]
+}

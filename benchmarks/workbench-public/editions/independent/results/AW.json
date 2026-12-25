@@ -1,0 +1,46 @@
+[
+  {
+    "id": "A1W",
+    "first": "ADAURA assigned 682 overall. Two-year stage II–IIIA disease-free survival with osimertinib vs placebo was 90% vs 44%, HR 0.17 (99.06% CI 0.11–0.26).",
+    "second": "ALINA assigned 257 overall. For stage II–IIIA at two years, alectinib vs chemotherapy yielded 93.8% vs 63.0%, HR 0.24 (0.13–0.45).",
+    "decision": "Benefit in separate molecular groups leaves the cross-driver and comparator questions open.",
+    "rival": "Temporary disease suppression could yield early benefit without equivalent long-term survival.",
+    "test": "Assess post-treatment hazards and subsequent therapies at mature follow-up.",
+    "disposition": "retained",
+    "review": "Both trial estimates, the different controls and the FDA date agree. The two rates refer to the stage-defined groups.",
+    "identity": "32955177 38598794"
+  },
+  {
+    "id": "A2W",
+    "first": "KEYNOTE-716 assigned 976. Pembrolizumab vs placebo yielded recurrence-free survival HR 0.65 (0.46–0.92) at first interim analysis, with median follow-up 14.4 vs 14.3 months.",
+    "second": "CheckMate 76K assigned 790. At ≥7.8 months follow-up, nivolumab vs placebo yielded HR 0.42 (0.30–0.59) and 12-month recurrence-free survival 89.0% vs 79.4%.",
+    "decision": "These estimates cannot establish drug ranking in resected stage IIB/C disease.",
+    "rival": "Different event definitions could contribute, although excluding new primaries in CheckMate 76K gave a similar HR of 0.39.",
+    "test": "Compare harmonised recurrence and distant metastasis outcomes at a common cutoff.",
+    "disposition": "corrected",
+    "review": "The cited KEYNOTE report gives 14.3 months for placebo, not the reported 14.2. The proposed explanation based on new primaries weakens after the sensitivity analysis. FDA decision agrees.",
+    "identity": "35367007 37845511"
+  },
+  {
+    "id": "A3W",
+    "first": "KEYNOTE-564 randomised 994. At 24 months disease-free survival was 77.3% for pembrolizumab vs 68.1% for placebo, HR 0.68 (0.53–0.87).",
+    "second": "IMmotion010 assigned 778. At 44.7 months of median follow-up, median disease-free survival was 57.2 vs 49.5 months with atezolizumab vs placebo, HR 0.93 (0.75–1.15).",
+    "decision": "A broad checkpoint class conclusion is unsupported.",
+    "rival": "Histology, relapse risk and follow-up could contribute to different trial estimates.",
+    "test": "Compare treatment contrasts at common follow-up by histology and prior resection of metastases.",
+    "disposition": "qualified",
+    "review": "The numbers and US scope agree. A nonsignificant trial cannot by itself contradict an effect in another trial or prove heterogeneity.",
+    "identity": "34407342 36099926"
+  },
+  {
+    "id": "A4W",
+    "first": "NRG-GY018 described 816 assigned. Pembrolizumab plus chemotherapy vs placebo plus chemotherapy gave progression-free survival HR 0.30 (0.19–0.48) in dMMR at the 12-month analysis and 0.54 (0.41–0.71) in pMMR, median 13.1 vs 8.7 months.",
+    "second": "RUBY randomised 494. With chemotherapy, dostarlimab vs placebo gave progression-free survival HR 0.28 (0.16–0.50) in 118 dMMR/MSI-H patients and 0.64 (0.51–0.80) overall, with 24-month estimates.",
+    "decision": "Overall RUBY outcomes cannot substitute for pMMR findings. Drug ranking remains unsupported.",
+    "rival": "Eligibility restrictions and follow-up differences may influence the apparent contrast.",
+    "test": "Align histology, previous treatment interval and pMMR follow-up before a direct comparison.",
+    "disposition": "qualified",
+    "review": "The publication lists 225 plus 591. FDA describes 810 (222 plus 588). Keep both denominators with their sources. The approval date agrees. Reasons for the full discrepancy remain open.",
+    "identity": "36972022 36972026"
+  }
+]
