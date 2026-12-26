@@ -14,13 +14,14 @@
     {
       "matchManagers": ["cargo"],
       "rangeStrategy": "bump",
+      "prBodyNotes": ["- Conductor track: `16`"],
       "automerge": false
     },
     {
       "description": "Keep the approved workspace minimums when updating the standalone noyalib lock.",
       "matchManagers": ["cargo"],
       "matchFileNames": ["third_party/noyalib/Cargo.toml"],
-      "matchPackageNames": ["hashbrown", "itoa", "memchr", "rustc-hash"],
+      "matchPackageNames": ["hashbrown", "itoa", "memchr", "rustc-hash", "serde_json"],
       "rangeStrategy": "update-lockfile",
       "automerge": false
     },
