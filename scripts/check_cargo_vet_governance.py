@@ -42,18 +42,18 @@ TRACK06_RATIONALE = (
 TRACK06_RECEIPT = "verification/receipts/track-06-dependency-risk-approval.json"
 TRACK06_CHECKSUM = "e660451e55124f798a69a5af3f49ccfbefbd41910eefd25caf2393e1f3473ec1"
 
-DECEMBER_ID = "SR-20261217-232"
-DECEMBER_RECEIPT = "verification/receipts/track-16-dependency-risk-approval-20261217.json"
-DECEMBER_RECEIPT_SHA256 = "c1ff8a5059ef2ba484c8bd031c0471d0328f90d962416a26237879813cab3dde"
-DECEMBER_INVENTORY = "verification/receipts/track-16-dependency-risk-inventory-20261217.json"
-DECEMBER_INVENTORY_SHA256 = "cec90b4644f0282a34b4263f9983abed13ee7b9f08a37daf8974bca20c6194b3"
-DECEMBER_BASELINE = "83431d632ec01ce51af1ea5eb49e9feb86cf6a5b"
-DECEMBER_LOCK_SHA256 = "8bbb29a9386fc2bbd13a96197271e85552bb814b3e8f9da89ead7a6448387e85"
-DECEMBER_RECORDED_AT = "2026-12-17T09:36:03Z"
-DECEMBER_START = dt.date(2026, 12, 17)
+DECEMBER_ID = 'SR-20261226-232'
+DECEMBER_RECEIPT = 'verification/receipts/track-16-dependency-risk-approval-20261226.json'
+DECEMBER_RECEIPT_SHA256 = 'de7c835a5b9d947988524829679e0b38b9f6b3a7a21a17aa77e13536f85ab1a8'
+DECEMBER_INVENTORY = 'verification/receipts/track-16-dependency-risk-inventory-20261226.json'
+DECEMBER_INVENTORY_SHA256 = 'b99ec332a81e5f3afeff02c50847661af89b8bad3d34c29087861f758d3528a0'
+DECEMBER_BASELINE = 'c09c3272d7d1a4689c5d0e0da2c2ab2fd6f726c5'
+DECEMBER_LOCK_SHA256 = 'd02351e420838e46d3f819be30fea5e863661d70ad6093b96bc27c6f1b59e618'
+DECEMBER_RECORDED_AT = '2026-12-26T14:27:03Z'
+DECEMBER_START = dt.date(2026, 12, 26)
 DECEMBER_EXPIRY = dt.date(2026, 12, 31)
 DECEMBER_RATIONALE = (
-    "Owner-approved exact current dependency-risk acceptance for SR-20261217-232 "
+    "Owner-approved exact current dependency-risk acceptance for SR-20261226-232 "
     "through 2026-12-31; unresolved source-review backlog, not an audit or safety certification"
 )
 DECEMBER_REPLACEMENT_PLAN = (
