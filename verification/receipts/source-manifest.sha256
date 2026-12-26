@@ -54,8 +54,8 @@ f899d720ed6467bafb457cff0eb078383dbc7d3ef74b054ad4c11e0b19ccc4fc  ./CODEX_HANDOF
 351060d7767cbc42843c916eb98d1e72a2cc5917a11141012d5fd6305fb850cb  ./CODE_OF_CONDUCT.md
 a4c85be1e44f9b9ce9e3c9d0dec7fb8b80910779adddcd63df504d576f183867  ./CONTEXT.md
 9b5b27869e89bb695a1d0d236df8f7f006ee31840a690e643ab08a6536e868f9  ./CONTRIBUTING.md
-ffb2b056b8a5383e7535e285c12c62812241f7ec1289dacbc59e114b4cc6ef44  ./Cargo.lock
-1973c0cca82e0aabd30e7e9885cb7fcaa12bc13e02033db0d9d0cd49944c4092  ./Cargo.toml
+feb9c05e692dc2c5b46c7f2cdf58859a969bbc76b668dd9727f95813de64c6d6  ./Cargo.lock
+68ebe6a97dd505dcfce2dc6d82f93ac86571bb7f31ca801a68491da344404bc0  ./Cargo.toml
 94699f8b682f547d0e7cdfb024227d98391ef383b1f11fc3cd7417e7afdc2313  ./Dockerfile
 578a4b18c4f2cb587a64af04b36d81ca8fdb30eb63de45233728adf4cd2c7bdf  ./GEMINI.md
 e80ed3e27f0f4e6c140a76d8e77192856f0d9906a1af13e53f0fe01c63d3277b  ./GOVERNANCE.md
@@ -2572,8 +2572,8 @@ ab384ed8a58a2bc341bc82c32a0fb7f7eb285cc2114840891d0c39b8979a70c7  ./tests/test_t
 3d40e75bcbbe700ef0de82282ae37d55ff8b6169d0249c7d566e93e689144074  ./tests/test_wasi_http_scale_governance.py
 5069c7f2a790bfe5210d63771fded98ebd2b157c0f062d268e5af2b06d038f3a  ./tests/test_workflow_hardening.py
 4aadcb49a899ade93825544e752212623674c8af567e0c4559cefb5333a5b96e  ./third_party/noyalib/.cargo_vcs_info.json
-4998e7ed0e4a113bf1752374c3689d52c2cab457efe457a787a524cc880e63b7  ./third_party/noyalib/Cargo.lock
-8777fef621066eba8f696f92f85dfd89e433e16cd9b6df8ced8352532c06dbf2  ./third_party/noyalib/Cargo.toml
+2856eca95627e3c467f291bbc0ea842020a8f285dd6347172a2c122eb168c32c  ./third_party/noyalib/Cargo.lock
+094e02b97d28319adfc5e1fe97676b753dfaa433a7f4df0f625a9c119df659ee  ./third_party/noyalib/Cargo.toml
 cf97e32f397694a54ffbc4a5a213d34d005311ba2310452524e733bc1f5bf2cd  ./third_party/noyalib/Cargo.toml.orig
 96bd8666cb191d86e4108d674120391148d050afaaed373dbcca29d41af310e4  ./third_party/noyalib/LICENSE-APACHE
 0bbbd45c3890a3dbdc4614f1dac05de29053165039aedf71ffc7adb85e2ad810  ./third_party/noyalib/LICENSE-MIT
@@ -3519,7 +3519,7 @@ b24e136202659c3a75512e621400f7f3ba2b1968166839c3f419fe7abd21db48  ./verification
 7602b331629a6d0f7e3352005c30b449b27358b76c42efa0281ef7bbc746ff06  ./verification/reviews/track-16-rustls-native-certs-0.8.4/security_safety.md
 0acf33c9f2412b8842e1568f0b01c4ab9aa3d7df5f55e1e7244e5cd3ba27db22  ./verification/reviews/track-16-rustls-native-certs-0.8.4/source-manifest.json
 3c80d96641b9cb0c62ab8911e670058ccae332cf22a3231c180dd7bc26c45a9a  ./verification/reviews/track-16-rustls-native-certs-0.8.4/testing.md
-d1c97c7d1bec6e32c8eaf77b8dbf909ee77ad1971c40242780d6a70349c914a9  ./verification/sbom/source-components.cdx.json
+e1a3264e2e07ed029f2480d747b1ae0284028ef1dc41f773a77fb1d507282cce  ./verification/sbom/source-components.cdx.json
 d3fbe3c21aac0c0d1e8baa26989ba9167b54faa8d7ef96f469f24d2821518a01  ./verification/vertical-slice/README.md
 70d7370a20bb7ff9a0f3972ebd318d3f465ac74b3cdc75b8402fee236d685ec2  ./verification/vertical-slice/decisions.json
 c511ace5eda3be3c253e80549755a5e30c9b6a6af0ab2a9189a27fd6a92be697  ./verification/vertical-slice/expected.json
