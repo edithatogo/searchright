@@ -298,7 +298,7 @@ class CargoVetGovernanceTests(unittest.TestCase):
 class DecemberDay(dt.date):
     @classmethod
     def today(cls):
-        return cls(2026, 12, 17)
+        return cls(2026, 12, 26)
 
 
 class DecemberCargoVetDecisionTests(unittest.TestCase):
@@ -381,7 +381,7 @@ class DecemberCargoVetDecisionTests(unittest.TestCase):
         class PriorDay(DecemberDay):
             @classmethod
             def today(cls):
-                return cls(2026, 12, 16)
+                return cls(2026, 12, 25)
         self.assert_rejected("predates the December owner decision", PriorDay)
 
     def test_deadline_and_maximum_duration_cannot_expand(self):
