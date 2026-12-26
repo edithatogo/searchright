@@ -67,7 +67,7 @@ csv = "=1.4.0"
 futures = "0.3.34"
 indexmap = { version = "2.12", features = ["serde"] }
 jsonwebtoken = { version = "11", features = ["aws_lc_rs"] }
-loom = "0.7.2"
+loom = "0.7.3"
 proptest = "1.8"
 quick-xml = "=0.42.0"
 rustls = { version = "0.23", default-features = false, features = ["aws_lc_rs"] }
