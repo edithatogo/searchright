@@ -107,7 +107,7 @@
       "type": "library"
     },
     {
-      "bom-ref": "cargo-requirement:clap@4.5",
+      "bom-ref": "cargo-requirement:clap@4.6.10",
       "name": "clap",
       "properties": [
         {
@@ -116,7 +116,7 @@
         },
         {
           "name": "searchright:version-requirement",
-          "value": "4.5"
+          "value": "4.6.10"
         }
       ],
       "type": "library"
@@ -152,7 +152,7 @@
       "type": "library"
     },
     {
-      "bom-ref": "cargo-requirement:futures@0.3",
+      "bom-ref": "cargo-requirement:futures@0.3.34",
       "name": "futures",
       "properties": [
         {
@@ -161,7 +161,7 @@
         },
         {
           "name": "searchright:version-requirement",
-          "value": "0.3"
+          "value": "0.3.34"
         }
       ],
       "type": "library"
@@ -1472,7 +1472,7 @@
     {
       "dependsOn": [
         "cargo-requirement:anyhow@1.0.105",
-        "cargo-requirement:clap@4.5",
+        "cargo-requirement:clap@4.6.10",
         "cargo-requirement:clap_mangen@0.2",
         "cargo-requirement:noyalib@=0.0.58",
         "cargo-requirement:serde@1.0",
@@ -1797,7 +1797,7 @@
       }
     ]
   },
-  "serialNumber": "urn:uuid:573c7a46-5abe-5f82-9387-6f7dc5daca68",
+  "serialNumber": "urn:uuid:a99adfa1-1d04-51f4-b910-47261f9ee76c",
   "specVersion": "1.6",
   "version": 1
 }
