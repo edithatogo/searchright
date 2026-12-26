@@ -1,0 +1,27 @@
+name: temp-vet-reapprove
+on:
+  push:
+    branches: [security/cargo-vet-reapprove-20261227]
+    paths: [.github/workflows/temp-vet-reapprove.yml]
+permissions:
+  contents: write
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: security/cargo-vet-reapprove-20261227
+      - name: Inspect governance records
+        run: |
+          echo '== files with decision id =='
+          grep -rl 'SR-20261226-232' . --exclude-dir=.git | sort
+          echo '== checker constants =='
+          sed -n '1,160p' scripts/check_cargo_vet_governance.py
+          echo '== ledger/decision files =='
+          find . -path ./.git -prune -o -type f \( -iname '*exemption*' -o -iname '*cargo-vet*' -o -iname '*dependency-risk*' \) -print | sort
+          echo '== decision head =='
+          head -c 4000 verification/security/decisions/2026-12-26-cargo-vet-graph-reapproval.json; echo
+          echo '== config exemptions for new crates =='
+          grep -n -A3 -E 'libm|rmcp-macros|unicode-width' supply-chain/config.toml || true
+          sha256sum Cargo.lock supply-chain/config.toml
