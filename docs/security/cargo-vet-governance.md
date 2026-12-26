@@ -283,3 +283,8 @@ qualification and receiving-head CI status belong in the single
 The owner decision does not waive Cargo Vet, advisory, build, test, coverage,
 thread-resolution or branch-protection gates, and does not promote the archived
 Track 16 evidence level. The substantive source-review campaign remains open.
+
+
+## 2026-12-26 graph re-approval
+
+Dylan approved re-approval of the current cargo-vet graph on 2026-12-26. Decision `SR-20261226-232` supersedes `SR-20261217-232` for the current graph; expiry remains 2026-12-31 with no automatic renewal. Receipt: `verification/receipts/track-16-dependency-risk-approval-20261226.json`. Inventory: `verification/receipts/track-16-dependency-risk-inventory-20261226.json`. Baseline: `c09c3272d7d1a4689c5d0e0da2c2ab2fd6f726c5`. Approved tuples: 232. Identity updates: [('anyhow', '1.0.104', '1.0.105'), ('blake3', '1.8.6', '1.8.9'), ('constant_time_eq', '0.4.2', '0.6.2'), ('rmcp', '3.12.0', '3.16.0'), ('smallvec', '1.15.2', '1.16.7')]. Temporary acceptance of unresolved source-review risk, not an audit or safety certification.
