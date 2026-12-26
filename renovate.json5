@@ -17,6 +17,14 @@
       "automerge": false
     },
     {
+      "description": "Keep the approved workspace minimums when updating the standalone noyalib lock.",
+      "matchManagers": ["cargo"],
+      "matchFileNames": ["third_party/noyalib/Cargo.toml"],
+      "matchPackageNames": ["hashbrown"],
+      "rangeStrategy": "update-lockfile",
+      "automerge": false
+    },
+    {
       "matchDepTypes": ["devDependencies"],
       "matchUpdateTypes": ["patch", "minor"],
       "automerge": true
