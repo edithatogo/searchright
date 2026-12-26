@@ -3,7 +3,7 @@
   "decision_id": "SR-20261226-232",
   "decision": "approved",
   "accountable_owner": "edithatogo",
-  "recorded_at_utc": "2026-12-26T13:38:41Z",
+  "recorded_at_utc": "2026-12-26T14:27:03Z",
   "recorded_local_date": "2026-12-17",
   "timezone": "Australia/Brisbane",
   "timestamp_basis": "Time of the assistant recording the received decision; the exact user-message send timestamp is not supplied.",
@@ -13,9 +13,9 @@
     "context": "Direct response to the exact232-entry temporary dependency-risk decision, its SHA-256, expiry and scoped validator update presented in the immediately preceding assistant reply."
   },
   "approved_inventory_filename": "searchright-232-dependency-decision-20261217.json",
-  "approved_inventory_sha256": "f85241094b8daa7baba5205d7b536238ef73d8c96ece05502be49faba5aea3a9",
-  "baseline_source_revision": "b1ff55c6b6e1766158f71da41c4c0e97ddc2ac65",
-  "cargo_lock_sha256": "feb9c05e692dc2c5b46c7f2cdf58859a969bbc76b668dd9727f95813de64c6d6",
+  "approved_inventory_sha256": "0f3771bbc9a36eb9944cd39d8ff883ca33c41c49c74c42742572d8e113596eb5",
+  "baseline_source_revision": "c09c3272d7d1a4689c5d0e0da2c2ab2fd6f726c5",
+  "cargo_lock_sha256": "d02351e420838e46d3f819be30fea5e863661d70ad6093b96bc27c6f1b59e618",
   "approved_tuple_count": 232,
   "required_criteria_counts": {
     "safe-to-deploy": 214,
@@ -41,7 +41,7 @@
     "files_sha256": {
       ".cargo/config": null,
       ".cargo/config.toml": "1e13bb8db48456e0de1abda9de45cc10fe61d6747ff97320492d1f1624f4dd64",
-      "Cargo.toml": "68ebe6a97dd505dcfce2dc6d82f93ac86571bb7f31ca801a68491da344404bc0",
+      "Cargo.toml": "7556f743952e7b9943f72d34bc0150c036d17bb6e0981cdd32f087898ecc6de1",
       "crates/.cargo/config": null,
       "crates/.cargo/config.toml": null,
       "crates/evidence-search-contracts/.cargo/config": null,
