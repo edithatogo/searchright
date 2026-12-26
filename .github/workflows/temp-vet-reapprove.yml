@@ -12,16 +12,26 @@ jobs:
       - uses: actions/checkout@v6
         with:
           ref: security/cargo-vet-reapprove-20261227
-      - name: Inspect governance records
+      - name: Inspect structures
         run: |
-          echo '== files with decision id =='
-          grep -rl 'SR-20261226-232' . --exclude-dir=.git | sort
-          echo '== checker constants =='
-          sed -n '1,160p' scripts/check_cargo_vet_governance.py
-          echo '== ledger/decision files =='
-          find . -path ./.git -prune -o -type f \( -iname '*exemption*' -o -iname '*cargo-vet*' -o -iname '*dependency-risk*' \) -print | sort
-          echo '== decision head =='
-          head -c 4000 verification/security/decisions/2026-12-26-cargo-vet-graph-reapproval.json; echo
-          echo '== config exemptions for new crates =='
-          grep -n -A3 -E 'libm|rmcp-macros|unicode-width' supply-chain/config.toml || true
-          sha256sum Cargo.lock supply-chain/config.toml
+          python3 - <<'PY'
+          import json, pathlib
+          led=json.loads(pathlib.Path('verification/security/cargo-vet-exemption-ledger.json').read_text())
+          print('LEDGER KEYS', list(led))
+          for k,v in led.items():
+              print(k, type(v).__name__, len(v) if hasattr(v,'__len__') else v)
+          props=[p for p in led.get('proposals',[]) if p.get('owner_decision_id')=='SR-20261226-232']
+          print('DEC PROPOSALS', len(props))
+          print('SAMPLE PROPOSAL', json.dumps(props[0], indent=1)[:3000])
+          print('LEDGER OTHER', json.dumps({k:v for k,v in led.items() if k!='proposals'}, indent=1)[:4000])
+          for name in ['verification/receipts/track-16-dependency-risk-decision-20261226.json','verification/receipts/track-16-dependency-risk-inventory-20261226.json']:
+              d=json.loads(pathlib.Path(name).read_text())
+              print(name, list(d))
+              print(json.dumps({k:(v if not isinstance(v,(list,dict)) else f'<{type(v).__name__} {len(v)}>') for k,v in d.items()}, indent=1)[:4000])
+          PY
+          echo '== config sample =='
+          grep -n -m3 -A5 '^\[\[exemptions\.' supply-chain/config.toml
+          echo '== checker bindings =='
+          grep -n -E 'DECEMBER_|232|20261226|2026-12-26' scripts/check_cargo_vet_governance.py | head -60
+          echo '== tests refs =='
+          grep -rn -E 'SR-20261226-232|20261226|232' tests/ --include='*.py' | grep -i -E 'vet|exempt|232' | head -40
