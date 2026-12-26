@@ -135,7 +135,7 @@
           "format": "date"
         },
         "owner_decision_id": {
-          "const": "SR-20261217-232"
+          "const": "SR-20261226-232"
         },
         "inventory_entry_id": {
           "type": "string",
@@ -160,7 +160,7 @@
           ],
           "properties": {
             "decision_id": {
-              "const": "SR-20261217-232"
+              "const": "SR-20261226-232"
             },
             "previous_status": {
               "const": "approved"
@@ -170,7 +170,7 @@
               "format": "date-time"
             },
             "evidence": {
-              "const": "verification/receipts/track-16-dependency-risk-approval-20261217.json"
+              "const": "verification/receipts/track-16-dependency-risk-approval-20261226.json"
             },
             "reason": {
               "type": "string",

@@ -1994,7 +1994,7 @@ d837d10c583d00700047552ff4eb13be58a0c8e287db085068c72a3182264500  ./crates/searc
 ba8d10541b25dbf09e2b6b1a6d49b9bcb811bfd7baebac6844fa594581309160  ./crates/searchright-cli/assets/completions/searchright.fish
 4b4033cafd56e0525417a33fed9a97c4955d5f9b68c429b1153d65394a49d99b  ./crates/searchright-cli/assets/completions/searchright.powershell
 5ee9f2b8180e5491362fe946057e5dbadc11105362458e769b9f9a92fc2a658d  ./crates/searchright-cli/assets/completions/searchright.zsh
-3ebbbb1d4ce23287554a8e839067eec51c8edbc365b8dc8a95e51e9dafa762ab  ./crates/searchright-cli/src/main.rs
+777525280396311bd6c264c9b09b183878dc986ae79e479ff51894979db0dfe8  ./crates/searchright-cli/src/main.rs
 6f16bb08b6140e6f177263bd3d84f443c97c29e600ffd4db5336e987688c6b6e  ./crates/searchright-cli/tests/cli_e2e.rs
 e848f987e2e97a1669c537f1433c64d2d04c8e3b9809dbb9a69cee59cc8d6ad9  ./crates/searchright-cli/tests/dataset_collection_cli.rs
 6cbac7dc7b31fa7e069567c5be0fd4fb5e966536785fd18f8c3b11348983204b  ./crates/searchright-cli/tests/snapshots/help.txt
@@ -2488,7 +2488,7 @@ ffa3116397f555294b1773519c24be879318001a0e50ddd5f0f16813fc7864fb  ./skills/syste
 b7c5338dd5e4e7b610c66f1d1172a0890e5f75de24e8ae199edb12b4802d636d  ./supply-chain/README.md
 edf1711d66e05e65056c232fff7d1e7f79374e78ddb86721df1c470a4311057f  ./supply-chain/audits.toml
 66848defe807dd444e4a8eb90ccb2277710945c931c25f2eb19d461d55ae8671  ./supply-chain/config.toml
-ae54cbb5c524a534f5bd0ca2e6b6deb04cf91554682aa877216e0cd6348be480  ./supply-chain/exemption-proposal.schema.json
+d79a749aea61c0132abc8759e481a1e5a119fd23268a5cedde1c2a4810248558  ./supply-chain/exemption-proposal.schema.json
 0c9e1d7dc32dffb992d32ddb7b3365004ad769c21cf14c71707f15fee74fb159  ./supply-chain/exemption-proposals.json
 49dc91ae08cd23f874fb967a5bea9e74d5649dd4d738086622e7bcf16e5a266e  ./supply-chain/imports.lock
 0488ff964b842bafbcf36b561b8ec46e00651d3bc89797a3464fb07b875ca900  ./taplo.toml

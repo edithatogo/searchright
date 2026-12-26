@@ -638,7 +638,25 @@ struct ProvenanceInput {
     events: Vec<AuditEvent>,
 }
 
+// Building the full clap command tree can exhaust the Windows main stack in debug builds.
+const CLI_STACK_BYTES: usize = 16 * 1024 * 1024;
+
 fn main() -> ExitCode {
+    if !cfg!(windows) {
+        return run_cli();
+    }
+    match std::thread::Builder::new()
+        .stack_size(CLI_STACK_BYTES)
+        .spawn(run_cli)
+    {
+        Ok(worker) => worker
+            .join()
+            .unwrap_or_else(|_| emit_error("command execution failed", 3)),
+        Err(_) => emit_error("could not start command execution", 3),
+    }
+}
+
+fn run_cli() -> ExitCode {
     match Cli::try_parse() {
         Ok(cli) => {
             let command = canonical_command(cli.command);
@@ -1517,7 +1535,7 @@ fn completion_document(shell: CompletionShell) -> Vec<u8> {
 
 fn manpage_document() -> Result<Vec<u8>> {
     std::thread::Builder::new()
-        .stack_size(16 * 1024 * 1024)
+        .stack_size(CLI_STACK_BYTES)
         .spawn(render_manpage_document)
         .context("could not start manual page rendering")?
         .join()
