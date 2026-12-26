@@ -2,7 +2,7 @@
   "bomFormat": "CycloneDX",
   "components": [
     {
-      "bom-ref": "cargo-requirement:anyhow@1.0",
+      "bom-ref": "cargo-requirement:anyhow@1.0.105",
       "name": "anyhow",
       "properties": [
         {
@@ -11,13 +11,13 @@
         },
         {
           "name": "searchright:version-requirement",
-          "value": "1.0"
+          "value": "1.0.105"
         }
       ],
       "type": "library"
     },
     {
-      "bom-ref": "cargo-requirement:async-trait@0.1.89",
+      "bom-ref": "cargo-requirement:async-trait@0.1.92",
       "name": "async-trait",
       "properties": [
         {
@@ -26,7 +26,7 @@
         },
         {
           "name": "searchright:version-requirement",
-          "value": "0.1.89"
+          "value": "0.1.92"
         }
       ],
       "type": "library"
@@ -47,7 +47,7 @@
       "type": "library"
     },
     {
-      "bom-ref": "cargo-requirement:axum@0.8",
+      "bom-ref": "cargo-requirement:axum@0.8.9",
       "name": "axum",
       "properties": [
         {
@@ -56,13 +56,13 @@
         },
         {
           "name": "searchright:version-requirement",
-          "value": "0.8"
+          "value": "0.8.9"
         }
       ],
       "type": "library"
     },
     {
-      "bom-ref": "cargo-requirement:base64@0.23",
+      "bom-ref": "cargo-requirement:base64@0.23.1",
       "name": "base64",
       "properties": [
         {
@@ -71,13 +71,13 @@
         },
         {
           "name": "searchright:version-requirement",
-          "value": "0.23"
+          "value": "0.23.1"
         }
       ],
       "type": "library"
     },
     {
-      "bom-ref": "cargo-requirement:blake3@1.8",
+      "bom-ref": "cargo-requirement:blake3@1.8.9",
       "name": "blake3",
       "properties": [
         {
@@ -86,7 +86,7 @@
         },
         {
           "name": "searchright:version-requirement",
-          "value": "1.8"
+          "value": "1.8.9"
         }
       ],
       "type": "library"
@@ -107,7 +107,7 @@
       "type": "library"
     },
     {
-      "bom-ref": "cargo-requirement:clap@4.5",
+      "bom-ref": "cargo-requirement:clap@4.6.10",
       "name": "clap",
       "properties": [
         {
@@ -116,7 +116,7 @@
         },
         {
           "name": "searchright:version-requirement",
-          "value": "4.5"
+          "value": "4.6.10"
         }
       ],
       "type": "library"
@@ -152,7 +152,7 @@
       "type": "library"
     },
     {
-      "bom-ref": "cargo-requirement:futures@0.3",
+      "bom-ref": "cargo-requirement:futures@0.3.34",
       "name": "futures",
       "properties": [
         {
@@ -161,7 +161,7 @@
         },
         {
           "name": "searchright:version-requirement",
-          "value": "0.3"
+          "value": "0.3.34"
         }
       ],
       "type": "library"
@@ -1407,8 +1407,8 @@
     },
     {
       "dependsOn": [
-        "cargo-requirement:async-trait@0.1.89",
-        "cargo-requirement:blake3@1.8",
+        "cargo-requirement:async-trait@0.1.92",
+        "cargo-requirement:blake3@1.8.9",
         "cargo-requirement:proptest@1.8",
         "cargo-requirement:schemars@1.2.3",
         "cargo-requirement:serde@1.0",
@@ -1471,8 +1471,8 @@
     },
     {
       "dependsOn": [
-        "cargo-requirement:anyhow@1.0",
-        "cargo-requirement:clap@4.5",
+        "cargo-requirement:anyhow@1.0.105",
+        "cargo-requirement:clap@4.6.10",
         "cargo-requirement:clap_mangen@0.2",
         "cargo-requirement:noyalib@=0.0.58",
         "cargo-requirement:serde@1.0",
@@ -1484,8 +1484,8 @@
     },
     {
       "dependsOn": [
-        "cargo-requirement:async-trait@0.1.89",
-        "cargo-requirement:blake3@1.8",
+        "cargo-requirement:async-trait@0.1.92",
+        "cargo-requirement:blake3@1.8.9",
         "cargo-requirement:quick-xml@=0.42.0",
         "cargo-requirement:reqwest@0.13.2",
         "cargo-requirement:rustls@0.23",
@@ -1511,7 +1511,7 @@
     },
     {
       "dependsOn": [
-        "cargo-requirement:blake3@1.8",
+        "cargo-requirement:blake3@1.8.9",
         "cargo-requirement:proptest@1.8",
         "cargo-requirement:schemars@1.2.3",
         "cargo-requirement:serde@1.0",
@@ -1531,7 +1531,7 @@
     },
     {
       "dependsOn": [
-        "cargo-requirement:blake3@1.8",
+        "cargo-requirement:blake3@1.8.9",
         "cargo-requirement:schemars@1.2.3",
         "cargo-requirement:serde@1.0",
         "cargo-requirement:serde_json@1.0",
@@ -1552,7 +1552,7 @@
     },
     {
       "dependsOn": [
-        "cargo-requirement:blake3@1.8",
+        "cargo-requirement:blake3@1.8.9",
         "cargo-requirement:csv@=1.4.0",
         "cargo-requirement:proptest@1.8",
         "cargo-requirement:quick-xml@=0.42.0",
@@ -1579,7 +1579,7 @@
     },
     {
       "dependsOn": [
-        "cargo-requirement:blake3@1.8",
+        "cargo-requirement:blake3@1.8.9",
         "cargo-requirement:serde@1.0",
         "cargo-requirement:serde_json@1.0",
         "cargo-requirement:sha2@0.11",
@@ -1594,10 +1594,10 @@
     },
     {
       "dependsOn": [
-        "cargo-requirement:anyhow@1.0",
-        "cargo-requirement:axum@0.8",
-        "cargo-requirement:base64@0.23",
-        "cargo-requirement:blake3@1.8",
+        "cargo-requirement:anyhow@1.0.105",
+        "cargo-requirement:axum@0.8.9",
+        "cargo-requirement:base64@0.23.1",
+        "cargo-requirement:blake3@1.8.9",
         "cargo-requirement:jsonwebtoken@11",
         "cargo-requirement:noyalib@=0.0.58",
         "cargo-requirement:rmcp@=3.16.0",
@@ -1625,8 +1625,8 @@
     {
       "dependsOn": [
         "cargo-requirement:aws-lc-rs@1.18.0",
-        "cargo-requirement:base64@0.23",
-        "cargo-requirement:blake3@1.8",
+        "cargo-requirement:base64@0.23.1",
+        "cargo-requirement:blake3@1.8.9",
         "cargo-requirement:serde_json@1.0",
         "cargo-requirement:thiserror@2.0",
         "cargo-requirement:time@0.3.55",
@@ -1685,7 +1685,7 @@
     },
     {
       "dependsOn": [
-        "cargo-requirement:blake3@1.8",
+        "cargo-requirement:blake3@1.8.9",
         "cargo-requirement:schemars@1.2.3",
         "cargo-requirement:serde@1.0",
         "cargo-requirement:serde_json@1.0",
@@ -1697,8 +1697,8 @@
     },
     {
       "dependsOn": [
-        "cargo-requirement:async-trait@0.1.89",
-        "cargo-requirement:blake3@1.8",
+        "cargo-requirement:async-trait@0.1.92",
+        "cargo-requirement:blake3@1.8.9",
         "cargo-requirement:serde@1.0",
         "cargo-requirement:serde_json@1.0",
         "cargo-requirement:sha2@0.11",
@@ -1797,7 +1797,7 @@
       }
     ]
   },
-  "serialNumber": "urn:uuid:dbc55ba2-4586-5caf-b880-318d7564b623",
+  "serialNumber": "urn:uuid:a99adfa1-1d04-51f4-b910-47261f9ee76c",
   "specVersion": "1.6",
   "version": 1
 }
