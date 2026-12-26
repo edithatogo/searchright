@@ -2269,7 +2269,7 @@ bb7d280f9f726eb21516080a80fca7b84735b8d4e5b003a10c3f47ad76bd2e2e  ./examples/rev
 5b680dd98715a04ecf4ec71947e134f40d7ab7c6f610eaf829188233e0542eeb  ./examples/review-bundle/input/protocol/review-plan.json
 4a4f2991262059cd8c70dc8d8a5601662fc8b919ffdb5fe244fef297cae6bed0  ./examples/review-plans/README.md
 35cc87a5ee52a76afc5a52fa43b73e2fb59b6d1b0ef03692595c244dc09ae4a0  ./examples/review-plans/scope-of-agency-scoping-review.yaml
-c029f02ea352ac771a78d05c5969d07a671c9135d0ef020a53a338abc27842e3  ./fuzz/Cargo.toml
+5f6115a0fab75c1ae9722c4c9c23ecb0dcc8f227052aea4b5e5a8690b6f779fc  ./fuzz/Cargo.toml
 5ee871a1ce2d94843f7ababb64d9d1e3f061426144cc514929d1a22a835ecd20  ./fuzz/corpus/audit_event/valid.json
 808f8a56f7e160ca2ff4f70bce2bbabbd7bc9eeb84b921d04ae72fa59c87006e  ./fuzz/corpus/document_evidence/valid.json
 2382519427f538f861acf548ab5dcffafab6e90736f13153b4946c706ddf482d  ./fuzz/corpus/query_contract/valid.json
@@ -2338,7 +2338,7 @@ efb61f208fd74ee1ec22cadc8e68f25697dcf4659699e9cd7cc6c52dd37a169f  ./registry/ski
 64eaf13e58dc55a07f9270399427977e024e959f927969514c1237595fddb090  ./registry/status.json
 6321ec318a8e48965317fdc7f0bac90d2b49e2b91e8dddc682497974756b8aee  ./release/public-packages.json
 197eb2b8f2db0b830d27fe9a42110a2c37fb9a02d2d3787aaec62afbe3b97c82  ./release/rehearsal.json
-7ee7ad4e8e3fbb6eee14baf9fe78f41dd40294c4a8e1c236562e926364c178ff  ./renovate.json5
+15e8f81bc348b42ad64871a372ddba8a21a899fffeb76106cf931c57a5dbae53  ./renovate.json5
 3b22b9a0551f64707cea3b7dd46ce9c01d399f8c6c23e5b5f518257fc648c352  ./requirements/README.md
 c0eaa789af04b8ede36c3172e3e8b58eeb3c6f9c2cb700222c69a53f052129f7  ./requirements/bindings/package-lock.json
 7c66b4f857093658a79b25a2d767897a4892eee1d3dd79c624a389e1a0492bd3  ./requirements/bindings/package.json
@@ -2572,7 +2572,7 @@ ab384ed8a58a2bc341bc82c32a0fb7f7eb285cc2114840891d0c39b8979a70c7  ./tests/test_t
 3d40e75bcbbe700ef0de82282ae37d55ff8b6169d0249c7d566e93e689144074  ./tests/test_wasi_http_scale_governance.py
 5069c7f2a790bfe5210d63771fded98ebd2b157c0f062d268e5af2b06d038f3a  ./tests/test_workflow_hardening.py
 4aadcb49a899ade93825544e752212623674c8af567e0c4559cefb5333a5b96e  ./third_party/noyalib/.cargo_vcs_info.json
-ef307ed81f3326f0672d5934edf9560193be423d3683de116244e5387ae8a284  ./third_party/noyalib/Cargo.lock
+74cbed006639c1b419ca22eb6cfe2173008d9bcc7cef506e09a26b562864f87e  ./third_party/noyalib/Cargo.lock
 094e02b97d28319adfc5e1fe97676b753dfaa433a7f4df0f625a9c119df659ee  ./third_party/noyalib/Cargo.toml
 cf97e32f397694a54ffbc4a5a213d34d005311ba2310452524e733bc1f5bf2cd  ./third_party/noyalib/Cargo.toml.orig
 96bd8666cb191d86e4108d674120391148d050afaaed373dbcca29d41af310e4  ./third_party/noyalib/LICENSE-APACHE
