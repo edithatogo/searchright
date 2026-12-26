@@ -655,7 +655,7 @@ features = ["serde"]
 default-features = false
 
 [dependencies.itoa]
-version = "1.0.18"
+version = "1.0.19"
 optional = true
 
 [dependencies.jsonschema]
