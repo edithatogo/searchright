@@ -12,9 +12,9 @@ ebbd78d25bd14c263e88607e9f081dd9af0978e8fd757bd901fb7db6bbea1cf5  ./.agents/skil
 3eedc04fd4f80ab545bab8d5eb1088310684436402cd4f9d302ff316fb781866  ./.github/ISSUE_TEMPLATE/feature.yml
 4d7959b2ccfbfd01e913e1d10db9dd52b243c3d257ffd2e301eb4c023ea5ce82  ./.github/copilot-instructions.md
 981a0e128be8e3b7c190935d1680264e9a854d1ee1339627287d7cd57eb9f350  ./.github/pull_request_template.md
-322d39f19ba98c64a94bc2aa56de70a0d7256d38af79cd267782588711e513d5  ./.github/workflows/ci.yml
-455bb5a1bdcb1a09914fd9fcb56da4f4e2e8496e76f9932a425eb7c72be499fc  ./.github/workflows/clean-room.yml
-03c8e9e49e69b588ec7fc762ecc0bd34827aa97f479dc5206817d2f30cadba3a  ./.github/workflows/coverage.yml
+fdfff6c995a89a1d8bebd7f1bfffe3afec992a943d62a3251af3cd9d1b39660e  ./.github/workflows/ci.yml
+3c6959e93a03d2570ece4a32ed489a36da70f8046bd5beeddbbbbaf420e557e3  ./.github/workflows/clean-room.yml
+b3cfa3d1439c113f2973a8df7e6e4f4d1d6fe239ce96a0e995725c612628381a  ./.github/workflows/coverage.yml
 fd53e4c245cce3db0bb996c9ff19a11d4a2ef2cd5094130163b9aea2df88412a  ./.github/workflows/fair-software.yml
 342dd0894aad3adc3e63a354a9493586724bfbe71ae643a237060a89c85b4605  ./.github/workflows/formal.yml
 dcc4f716f40899549c76b2b5ef80bdfaf41004b4ff641bbe3a0e713a6930c03d  ./.github/workflows/fuzz.yml
@@ -31,8 +31,8 @@ a568e0bbcfbce5a848f154e0485453981054e051a315a1b4359f952bd686f943  ./.github/work
 5f71581713713528210e56dd91dd603934ea95701b5388f4a564d8ecf1c9c2c2  ./.github/workflows/privacy-secrets.yml
 5995257bccc044979cf2147ab57eb9b1e2165c41ba0af201dcf0668a061601de  ./.github/workflows/public-api.yml
 1cc3cfd31a26490981b9b77ec7b805f296efe22f958dcca5f15767ca1815f4ea  ./.github/workflows/release-candidate.yml
-c5f9271d83a6da6c47822640e0167a30d3f21a9a70968632b2ecabf41007cd7e  ./.github/workflows/release.yml
-334c9f1dfd458fdb00b655ff6143a166e6ac45e5b534ed1b16d5c6f380887240  ./.github/workflows/resilience.yml
+75657d66c4f40b5ec40cf4f58b8ace64b3f75c5f40ebeceef735da09fe35250c  ./.github/workflows/release.yml
+05ab9a2fc128f5ad11b2215e563dffcdedf6fcd4067ee9b56c7260a261afcb40  ./.github/workflows/resilience.yml
 67b3f34eba2b46a43668696a7237605a65ce15ac27dc63cbef834fb80a9bb7ac  ./.github/workflows/rmcp-chrono-poc.yml
 7eb0b1088783a8ad379e4269b97b458577e8921b1328d876abe7d67d69cc948c  ./.github/workflows/security.yml
 0e5f23a874074afbc47b5065d157db3561b520be054214ec2b64c5cd4bfb06a7  ./.github/workflows/standardflow-analytical.yml
@@ -3519,7 +3519,7 @@ b24e136202659c3a75512e621400f7f3ba2b1968166839c3f419fe7abd21db48  ./verification
 7602b331629a6d0f7e3352005c30b449b27358b76c42efa0281ef7bbc746ff06  ./verification/reviews/track-16-rustls-native-certs-0.8.4/security_safety.md
 0acf33c9f2412b8842e1568f0b01c4ab9aa3d7df5f55e1e7244e5cd3ba27db22  ./verification/reviews/track-16-rustls-native-certs-0.8.4/source-manifest.json
 3c80d96641b9cb0c62ab8911e670058ccae332cf22a3231c180dd7bc26c45a9a  ./verification/reviews/track-16-rustls-native-certs-0.8.4/testing.md
-ceb92d29310967615efc1656b3562beff4e063dbc6da463b8800fb8df894aa45  ./verification/sbom/source-components.cdx.json
+87a3007989ce8d982a4691872d20dcd7a078911c70fc3e2604e193799b9407fb  ./verification/sbom/source-components.cdx.json
 d3fbe3c21aac0c0d1e8baa26989ba9167b54faa8d7ef96f469f24d2821518a01  ./verification/vertical-slice/README.md
 70d7370a20bb7ff9a0f3972ebd318d3f465ac74b3cdc75b8402fee236d685ec2  ./verification/vertical-slice/decisions.json
 c511ace5eda3be3c253e80549755a5e30c9b6a6af0ab2a9189a27fd6a92be697  ./verification/vertical-slice/expected.json
