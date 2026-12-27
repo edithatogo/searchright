@@ -12,11 +12,11 @@ ebbd78d25bd14c263e88607e9f081dd9af0978e8fd757bd901fb7db6bbea1cf5  ./.agents/skil
 3eedc04fd4f80ab545bab8d5eb1088310684436402cd4f9d302ff316fb781866  ./.github/ISSUE_TEMPLATE/feature.yml
 4d7959b2ccfbfd01e913e1d10db9dd52b243c3d257ffd2e301eb4c023ea5ce82  ./.github/copilot-instructions.md
 981a0e128be8e3b7c190935d1680264e9a854d1ee1339627287d7cd57eb9f350  ./.github/pull_request_template.md
-fdfff6c995a89a1d8bebd7f1bfffe3afec992a943d62a3251af3cd9d1b39660e  ./.github/workflows/ci.yml
-3c6959e93a03d2570ece4a32ed489a36da70f8046bd5beeddbbbbaf420e557e3  ./.github/workflows/clean-room.yml
+e51d013757482e735920d0a03f9ab39e854e8d7011694f6cc06a7fa0db9498f0  ./.github/workflows/ci.yml
+936b91463a7e87731c75aa9c65bf5431ac3853acb833a268897829b03e2c6a15  ./.github/workflows/clean-room.yml
 b3cfa3d1439c113f2973a8df7e6e4f4d1d6fe239ce96a0e995725c612628381a  ./.github/workflows/coverage.yml
 fd53e4c245cce3db0bb996c9ff19a11d4a2ef2cd5094130163b9aea2df88412a  ./.github/workflows/fair-software.yml
-342dd0894aad3adc3e63a354a9493586724bfbe71ae643a237060a89c85b4605  ./.github/workflows/formal.yml
+8fdd512ad229e3a20866c5c9c36a78a572c270831cea7c16224f050334339616  ./.github/workflows/formal.yml
 dcc4f716f40899549c76b2b5ef80bdfaf41004b4ff641bbe3a0e713a6930c03d  ./.github/workflows/fuzz.yml
 d621b202cac6771726ea2b77313c2e820d2e9a93a910f021a91aa470a7b7d7f4  ./.github/workflows/github-control-plane.yml
 6cfddd1a9e49a8839a3746a958e363e251fceb3691dc31b0278c25be8b87da04  ./.github/workflows/grype.yml
@@ -31,8 +31,8 @@ a568e0bbcfbce5a848f154e0485453981054e051a315a1b4359f952bd686f943  ./.github/work
 5f71581713713528210e56dd91dd603934ea95701b5388f4a564d8ecf1c9c2c2  ./.github/workflows/privacy-secrets.yml
 5995257bccc044979cf2147ab57eb9b1e2165c41ba0af201dcf0668a061601de  ./.github/workflows/public-api.yml
 da378eabfd863e6627b2fa6a30fcea8387dfdea1d1c6dc051c1f1605a9c5d339  ./.github/workflows/release-candidate.yml
-75657d66c4f40b5ec40cf4f58b8ace64b3f75c5f40ebeceef735da09fe35250c  ./.github/workflows/release.yml
-44f5f4ae4378bb605df63085e009fa023e1e746dc184e2fec32a4dde1b053f13  ./.github/workflows/resilience.yml
+c4ea2e3ab6048bb2b3158027dec2927d6c9da2905eea98348df68df00c4435ac  ./.github/workflows/release.yml
+124e0cb7ba49b9348578767343adc0c6c641abdd78e7444fa9698dd9d2217db0  ./.github/workflows/resilience.yml
 67b3f34eba2b46a43668696a7237605a65ce15ac27dc63cbef834fb80a9bb7ac  ./.github/workflows/rmcp-chrono-poc.yml
 7eb0b1088783a8ad379e4269b97b458577e8921b1328d876abe7d67d69cc948c  ./.github/workflows/security.yml
 0e5f23a874074afbc47b5065d157db3561b520be054214ec2b64c5cd4bfb06a7  ./.github/workflows/standardflow-analytical.yml
@@ -56,7 +56,7 @@ a4c85be1e44f9b9ce9e3c9d0dec7fb8b80910779adddcd63df504d576f183867  ./CONTEXT.md
 9b5b27869e89bb695a1d0d236df8f7f006ee31840a690e643ab08a6536e868f9  ./CONTRIBUTING.md
 d02351e420838e46d3f819be30fea5e863661d70ad6093b96bc27c6f1b59e618  ./Cargo.lock
 7556f743952e7b9943f72d34bc0150c036d17bb6e0981cdd32f087898ecc6de1  ./Cargo.toml
-43a7016e70425e672af7d4d1ff2fed44d80c6803ea6baca61414f10d43f5b4f4  ./Dockerfile
+2c2da4bc780379b95e012ccdb92c43d2d72bd3baece2ea7797d917815e271302  ./Dockerfile
 578a4b18c4f2cb587a64af04b36d81ca8fdb30eb63de45233728adf4cd2c7bdf  ./GEMINI.md
 e80ed3e27f0f4e6c140a76d8e77192856f0d9906a1af13e53f0fe01c63d3277b  ./GOVERNANCE.md
 658a2b36de8774d8b38dcd5069c1524011c099dd8a16e1ee407462b17fcfffba  ./LICENSE-APACHE

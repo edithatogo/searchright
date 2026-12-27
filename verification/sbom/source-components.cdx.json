@@ -1370,7 +1370,7 @@
       "version": "536ab0cf61cdc964bbc218ac93b5274e7c297b2c"
     },
     {
-      "bom-ref": "github-action:model-checking/kani-github-action@69d357bade1eb7b32bc3fc3d5c3d173c5bfa5237",
+      "bom-ref": "github-action:model-checking/kani-github-action@f838096619a707b0f6b2118cf435eaccfa33e51f",
       "name": "model-checking/kani-github-action",
       "properties": [
         {
@@ -1379,7 +1379,7 @@
         }
       ],
       "type": "application",
-      "version": "69d357bade1eb7b32bc3fc3d5c3d173c5bfa5237"
+      "version": "f838096619a707b0f6b2118cf435eaccfa33e51f"
     },
     {
       "bom-ref": "github-action:ossf/scorecard-action@2d1146689b8cda280b9bc96326124645441f03bc",
@@ -1797,7 +1797,7 @@
       }
     ]
   },
-  "serialNumber": "urn:uuid:f15594f2-1353-52f5-a4eb-71429436daf3",
+  "serialNumber": "urn:uuid:90041411-c446-5d3b-a08a-9a4348f2fa04",
   "specVersion": "1.6",
   "version": 1
 }
