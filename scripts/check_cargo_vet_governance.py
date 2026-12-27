@@ -168,7 +168,7 @@ def check_december_scope(
     counts = {criterion: sum(e["required_criterion"] == criterion for e in entries)
               for criterion in ("safe-to-deploy", "safe-to-run")}
     if len(entries) != 235 or len(tuples) != 235 or counts != {"safe-to-deploy": 217, "safe-to-run": 18}:
-        errors.append("December inventory does not contain the exact approved 232 criterion tuples")
+        errors.append("December inventory does not contain the exact approved 235 criterion tuples")
     locked = load_toml(ROOT / "Cargo.lock").get("package", [])
     for entry in entries:
         selected = [p for p in locked if (p.get("name"), p.get("version")) == (entry["crate"], entry["version"])]
@@ -190,7 +190,7 @@ def check_december_scope(
         if p.get("owner_decision_id") == DECEMBER_ID and p.get("status") == "approved"
     ]
     if len(actual_active) != 235 or set(actual_active) != expected_active:
-        errors.append("December active approval records must equal the complete exact 232-entry decision")
+        errors.append("December active approval records must equal the complete exact 235-entry decision")
     return scope
 
 

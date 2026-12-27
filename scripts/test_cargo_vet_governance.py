@@ -355,11 +355,11 @@ class DecemberCargoVetDecisionTests(unittest.TestCase):
         self.assertEqual(result, 1, receipt)
         self.assertTrue(any(text in error for error in receipt["errors"]), receipt)
 
-    def test_exact_owner_decision_passes_with_232_current_tuples(self):
+    def test_exact_owner_decision_passes_with_235_current_tuples(self):
         result, receipt = self.run_check()
         self.assertEqual(result, 0, receipt)
-        self.assertEqual(receipt["effective_exemption_count"], 232)
-        self.assertEqual(receipt["approved_proposal_count"], 232)
+        self.assertEqual(receipt["effective_exemption_count"], 235)
+        self.assertEqual(receipt["approved_proposal_count"], 235)
         self.assertEqual(receipt["active_owner_decisions"], [checker.DECEMBER_ID])
 
     def test_final_approved_runner_date_passes(self):
@@ -508,19 +508,19 @@ class DecemberCargoVetDecisionTests(unittest.TestCase):
         proposal = self.proposal()
         self.ledger["proposals"].remove(proposal)
         del self.config["exemptions"][proposal["crate"]]
-        self.assert_rejected("complete exact 232-entry decision")
+        self.assert_rejected("complete exact 235-entry decision")
 
     def test_complete_decision_cannot_silently_retire_a_new_record(self):
         proposal = self.proposal()
         proposal["status"] = "retired"
         del self.config["exemptions"][proposal["crate"]]
-        self.assert_rejected("complete exact 232-entry decision")
+        self.assert_rejected("complete exact 235-entry decision")
 
     def test_closure_history_keeps_missing_entire_decision_visible(self):
         self.ledger["proposals"] = [p for p in self.ledger["proposals"]
                                     if p.get("owner_decision_id") != checker.DECEMBER_ID]
         self.config["exemptions"] = {}
-        self.assert_rejected("complete exact 232-entry decision")
+        self.assert_rejected("complete exact 235-entry decision")
 
     def test_stripping_every_mutable_decision_marker_still_fails_closed(self):
         self.ledger["proposals"] = [p for p in self.ledger["proposals"]
@@ -528,7 +528,7 @@ class DecemberCargoVetDecisionTests(unittest.TestCase):
         for proposal in self.ledger["proposals"]:
             proposal.pop("history_transition", None)
         self.config["exemptions"] = {}
-        self.assert_rejected("complete exact 232-entry decision")
+        self.assert_rejected("complete exact 235-entry decision")
 
     def test_additional_package_and_baseline_notes_are_rejected(self):
         self.config["exemptions"]["unapproved-package"] = [{
