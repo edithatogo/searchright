@@ -64,7 +64,7 @@ class QualitySecurityHarnessGovernanceTests(unittest.TestCase):
         validator = Draft202012Validator(schema, format_checker=FormatChecker())
         errors = list(validator.iter_errors(ledger))
         self.assertEqual(errors, [], [error.message for error in errors[:5]])
-        self.assertEqual(len(ledger["proposals"]), 491)
+        self.assertEqual(len(ledger["proposals"]), 494)
 
     def test_cargo_vet_schema_remains_closed_to_unknown_authority_fields(self):
         schema = json.loads((REPO_ROOT / "supply-chain/exemption-proposal.schema.json").read_text())
