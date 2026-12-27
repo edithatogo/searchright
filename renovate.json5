@@ -14,6 +14,8 @@
     {
       "matchManagers": ["cargo"],
       "rangeStrategy": "bump",
+      "groupName": "cargo-vet-batch",
+      "dependencyDashboardApproval": true,
       "prBodyNotes": ["- Conductor track: `16`"],
       "automerge": false
     },
