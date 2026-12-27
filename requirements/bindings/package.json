@@ -3,6 +3,6 @@
   "private": true,
   "devDependencies": {
     "pyright": "1.1.408",
-    "typescript": "5.9.3"
+    "typescript": "7.1.2"
   }
 }
