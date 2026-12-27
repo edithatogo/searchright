@@ -1382,7 +1382,7 @@
       "version": "f838096619a707b0f6b2118cf435eaccfa33e51f"
     },
     {
-      "bom-ref": "github-action:ossf/scorecard-action@2d1146689b8cda280b9bc96326124645441f03bc",
+      "bom-ref": "github-action:ossf/scorecard-action@23f22cd43608bae7a1f1fa2603d7314dee9538a5",
       "name": "ossf/scorecard-action",
       "properties": [
         {
@@ -1391,7 +1391,7 @@
         }
       ],
       "type": "application",
-      "version": "2d1146689b8cda280b9bc96326124645441f03bc"
+      "version": "23f22cd43608bae7a1f1fa2603d7314dee9538a5"
     }
   ],
   "dependencies": [
@@ -1797,7 +1797,7 @@
       }
     ]
   },
-  "serialNumber": "urn:uuid:90041411-c446-5d3b-a08a-9a4348f2fa04",
+  "serialNumber": "urn:uuid:9df23af0-0944-57c5-ae6d-f2720758095c",
   "specVersion": "1.6",
   "version": 1
 }
