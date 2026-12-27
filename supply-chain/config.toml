@@ -1187,3 +1187,18 @@ notes = "accountable_owner=edithatogo; issue=https://github.com/edithatogo/searc
 version = "1.0.23"
 criteria = "safe-to-deploy"
 notes = "accountable_owner=edithatogo; issue=https://github.com/edithatogo/searchright/issues/241; decision=SR-20261226-232; approved_on=2026-12-26T14:27:03Z; review_by=2026-12-31; rationale=Owner-approved exact current dependency-risk acceptance for SR-20261226-232 through 2026-12-31; unresolved source-review backlog, not an audit or safety certification"
+
+[[exemptions.libm]]
+version = "0.2.16"
+criteria = "safe-to-deploy"
+notes = "accountable_owner=edithatogo; issue=https://github.com/edithatogo/searchright/issues/241; decision=SR-20261226-232; approved_on=2026-12-26T14:27:03Z; review_by=2026-12-31; rationale=Owner-approved exact current dependency-risk acceptance for SR-20261226-232 through 2026-12-31; unresolved source-review backlog, not an audit or safety certification"
+
+[[exemptions.rmcp-macros]]
+version = "3.16.0"
+criteria = "safe-to-deploy"
+notes = "accountable_owner=edithatogo; issue=https://github.com/edithatogo/searchright/issues/241; decision=SR-20261226-232; approved_on=2026-12-26T14:27:03Z; review_by=2026-12-31; rationale=Owner-approved exact current dependency-risk acceptance for SR-20261226-232 through 2026-12-31; unresolved source-review backlog, not an audit or safety certification"
+
+[[exemptions.unicode-width]]
+version = "0.2.3"
+criteria = "safe-to-deploy"
+notes = "accountable_owner=edithatogo; issue=https://github.com/edithatogo/searchright/issues/241; decision=SR-20261226-232; approved_on=2026-12-26T14:27:03Z; review_by=2026-12-31; rationale=Owner-approved exact current dependency-risk acceptance for SR-20261226-232 through 2026-12-31; unresolved source-review backlog, not an audit or safety certification"
