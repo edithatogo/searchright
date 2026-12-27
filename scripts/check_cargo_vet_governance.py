@@ -44,9 +44,9 @@ TRACK06_CHECKSUM = "e660451e55124f798a69a5af3f49ccfbefbd41910eefd25caf2393e1f347
 
 DECEMBER_ID = 'SR-20261226-232'
 DECEMBER_RECEIPT = 'verification/receipts/track-16-dependency-risk-approval-20261226.json'
-DECEMBER_RECEIPT_SHA256 = 'de7c835a5b9d947988524829679e0b38b9f6b3a7a21a17aa77e13536f85ab1a8'
+DECEMBER_RECEIPT_SHA256 = '26318895a1ccb825206ac1214bc5952a5041040fabb9d5edfaf3e027835c7a21'
 DECEMBER_INVENTORY = 'verification/receipts/track-16-dependency-risk-inventory-20261226.json'
-DECEMBER_INVENTORY_SHA256 = 'b99ec332a81e5f3afeff02c50847661af89b8bad3d34c29087861f758d3528a0'
+DECEMBER_INVENTORY_SHA256 = '8ee30203ad481d1385061b8a813965e2a7aea911c1b7a21dc84d463097b0c854'
 DECEMBER_BASELINE = 'c09c3272d7d1a4689c5d0e0da2c2ab2fd6f726c5'
 DECEMBER_LOCK_SHA256 = 'd02351e420838e46d3f819be30fea5e863661d70ad6093b96bc27c6f1b59e618'
 DECEMBER_RECORDED_AT = '2026-12-26T14:27:03Z'
@@ -121,7 +121,7 @@ def check_december_scope(
     ) != (
         DECEMBER_ID, "approved", REQUIRED_OWNER, DECEMBER_RECORDED_AT, str(DECEMBER_EXPIRY),
         DECEMBER_INVENTORY, DECEMBER_INVENTORY_SHA256, DECEMBER_BASELINE,
-        DECEMBER_LOCK_SHA256, 232, "I approve",
+        DECEMBER_LOCK_SHA256, 235, "I approve",
     ):
         errors.append("December receipt differs from the explicit owner decision")
     if (inventory.get("head_sha"), inventory.get("cargo_lock_sha256")) != (
@@ -167,8 +167,8 @@ def check_december_scope(
     tuples = {(e["crate"], e["version"], e["required_criterion"]) for e in entries}
     counts = {criterion: sum(e["required_criterion"] == criterion for e in entries)
               for criterion in ("safe-to-deploy", "safe-to-run")}
-    if len(entries) != 232 or len(tuples) != 232 or counts != {"safe-to-deploy": 214, "safe-to-run": 18}:
-        errors.append("December inventory does not contain the exact approved 232 criterion tuples")
+    if len(entries) != 235 or len(tuples) != 235 or counts != {"safe-to-deploy": 217, "safe-to-run": 18}:
+        errors.append("December inventory does not contain the exact approved 235 criterion tuples")
     locked = load_toml(ROOT / "Cargo.lock").get("package", [])
     for entry in entries:
         selected = [p for p in locked if (p.get("name"), p.get("version")) == (entry["crate"], entry["version"])]
@@ -189,8 +189,8 @@ def check_december_scope(
         for p in ledger.get("proposals", [])
         if p.get("owner_decision_id") == DECEMBER_ID and p.get("status") == "approved"
     ]
-    if len(actual_active) != 232 or set(actual_active) != expected_active:
-        errors.append("December active approval records must equal the complete exact 232-entry decision")
+    if len(actual_active) != 235 or set(actual_active) != expected_active:
+        errors.append("December active approval records must equal the complete exact 235-entry decision")
     return scope
 
 

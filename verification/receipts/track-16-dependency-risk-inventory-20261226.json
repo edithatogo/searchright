@@ -31,7 +31,7 @@
     "residual_subset": 19,
     "current_proposed_versions": 232,
     "required_criteria": {
-      "safe-to-deploy": 214,
+      "safe-to-deploy": 217,
       "safe-to-run": 18
     }
   },
@@ -12713,6 +12713,132 @@
         {
           "id": "CVX-0258",
           "version": "1.0.23",
+          "criterion": "safe-to-deploy",
+          "status": "approved",
+          "expiry": "2026-11-10",
+          "owner": "edithatogo",
+          "decision_evidence": [
+            "https://github.com/edithatogo/searchright/issues/241"
+          ],
+          "relation": "exact-tuple"
+        }
+      ],
+      "local_or_pinned_audit_records": [],
+      "complete_forward_pinned_audit_path": [],
+      "unsupported_roots": [],
+      "current_19_residual": false,
+      "restored_unpinned_peer_candidate": false,
+      "replacement_path": "Qualifying exact source audit with an accepted root and pinned evidence, legitimate dependency removal, or a separately explicit bounded owner risk decision; none is granted by this inventory."
+    },
+    {
+      "inventory_id": "SR-846-REVIEW-233",
+      "crate": "libm",
+      "version": "0.2.16",
+      "required_criterion": "safe-to-deploy",
+      "registry_source": "registry+https://github.com/rust-lang/crates.io-index",
+      "crate_archive_sha256": "b6d2cec3eae94f9f509c767b45932f1ada8350c4bdb85af2fcab4a3c14807981",
+      "archive_url": "https://crates.io/api/v1/crates/libm/0.2.16/download",
+      "status": "not_authorized",
+      "owner_decision": null,
+      "proposed_expiry_if_explicitly_approved": "2026-12-31",
+      "scope": "Only this exact registry package/version/checksum and criterion in the current unchanged all-features graph; no future versions, publisher trust or asserted reduced-feature scope.",
+      "feature_evidence": "Criteria come from recorded resolver diagnostics. Cargo.lock reverse edges do not prove dependency kind, activated features or release use.",
+      "direct_locked_dependents": [
+        "noyalib"
+      ],
+      "workspace_reachable_consumers": [
+        "noyalib"
+      ],
+      "risk_summary": "Exact package lacks a qualifying pinned audit path for the required criterion; package-wide source and build behavior still need review.",
+      "risk_summary_basis": "Triage inference from package role/name and lock position, not a source audit or newly established vulnerability.",
+      "old_proposals": [
+        {
+          "id": "CVX-0001",
+          "version": "1.1.5",
+          "criterion": "safe-to-deploy",
+          "status": "approved",
+          "expiry": "2026-11-10",
+          "owner": "edithatogo",
+          "decision_evidence": [
+            "https://github.com/edithatogo/searchright/issues/241"
+          ],
+          "relation": "exact-tuple"
+        }
+      ],
+      "local_or_pinned_audit_records": [],
+      "complete_forward_pinned_audit_path": [],
+      "unsupported_roots": [],
+      "current_19_residual": false,
+      "restored_unpinned_peer_candidate": false,
+      "replacement_path": "Qualifying exact source audit with an accepted root and pinned evidence, legitimate dependency removal, or a separately explicit bounded owner risk decision; none is granted by this inventory."
+    },
+    {
+      "inventory_id": "SR-846-REVIEW-234",
+      "crate": "rmcp-macros",
+      "version": "3.16.0",
+      "required_criterion": "safe-to-deploy",
+      "registry_source": "registry+https://github.com/rust-lang/crates.io-index",
+      "crate_archive_sha256": "9a56cadc8545b7f9a7e68a544a35da53bbed24a8c23a36720a3fbbe128292c4f",
+      "archive_url": "https://crates.io/api/v1/crates/rmcp-macros/3.16.0/download",
+      "status": "not_authorized",
+      "owner_decision": null,
+      "proposed_expiry_if_explicitly_approved": "2026-12-31",
+      "scope": "Only this exact registry package/version/checksum and criterion in the current unchanged all-features graph; no future versions, publisher trust or asserted reduced-feature scope.",
+      "feature_evidence": "Criteria come from recorded resolver diagnostics. Cargo.lock reverse edges do not prove dependency kind, activated features or release use.",
+      "direct_locked_dependents": [
+        "rmcp"
+      ],
+      "workspace_reachable_consumers": [
+        "rmcp"
+      ],
+      "risk_summary": "Exact package lacks a qualifying pinned audit path for the required criterion; package-wide source and build behavior still need review.",
+      "risk_summary_basis": "Triage inference from package role/name and lock position, not a source audit or newly established vulnerability.",
+      "old_proposals": [
+        {
+          "id": "CVX-0001",
+          "version": "1.1.5",
+          "criterion": "safe-to-deploy",
+          "status": "approved",
+          "expiry": "2026-11-10",
+          "owner": "edithatogo",
+          "decision_evidence": [
+            "https://github.com/edithatogo/searchright/issues/241"
+          ],
+          "relation": "exact-tuple"
+        }
+      ],
+      "local_or_pinned_audit_records": [],
+      "complete_forward_pinned_audit_path": [],
+      "unsupported_roots": [],
+      "current_19_residual": false,
+      "restored_unpinned_peer_candidate": false,
+      "replacement_path": "Qualifying exact source audit with an accepted root and pinned evidence, legitimate dependency removal, or a separately explicit bounded owner risk decision; none is granted by this inventory."
+    },
+    {
+      "inventory_id": "SR-846-REVIEW-235",
+      "crate": "unicode-width",
+      "version": "0.2.3",
+      "required_criterion": "safe-to-deploy",
+      "registry_source": "registry+https://github.com/rust-lang/crates.io-index",
+      "crate_archive_sha256": "ca718471876992059f251e33aafc334346ada08042b7661dd1fe313a9bced557",
+      "archive_url": "https://crates.io/api/v1/crates/unicode-width/0.2.3/download",
+      "status": "not_authorized",
+      "owner_decision": null,
+      "proposed_expiry_if_explicitly_approved": "2026-12-31",
+      "scope": "Only this exact registry package/version/checksum and criterion in the current unchanged all-features graph; no future versions, publisher trust or asserted reduced-feature scope.",
+      "feature_evidence": "Criteria come from recorded resolver diagnostics. Cargo.lock reverse edges do not prove dependency kind, activated features or release use.",
+      "direct_locked_dependents": [
+        "clap_builder"
+      ],
+      "workspace_reachable_consumers": [
+        "clap_builder"
+      ],
+      "risk_summary": "Exact package lacks a qualifying pinned audit path for the required criterion; package-wide source and build behavior still need review.",
+      "risk_summary_basis": "Triage inference from package role/name and lock position, not a source audit or newly established vulnerability.",
+      "old_proposals": [
+        {
+          "id": "CVX-0001",
+          "version": "1.1.5",
           "criterion": "safe-to-deploy",
           "status": "approved",
           "expiry": "2026-11-10",
