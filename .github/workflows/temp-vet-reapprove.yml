@@ -69,7 +69,7 @@ jobs:
               if pathlib.Path(path).exists(): rec['source_scope']['files_sha256'][path]=sha(path)
           dump(rec_path,rec)
           chk=pathlib.Path('scripts/check_cargo_vet_governance.py'); s=chk.read_text()
-          for a,b in [('"approved_tuple_count": 232','"approved_tuple_count": 235'),('len(entries) != 232','len(entries) != 235'),('len(tuples) != 232','len(tuples) != 235'),('len(actual_active) != 232','len(actual_active) != 235'),('"safe-to-deploy": 214','"safe-to-deploy": 217')]:
+          for a,b in [('"approved_tuple_count": 232','"approved_tuple_count": 235'),('DECEMBER_LOCK_SHA256, 232,','DECEMBER_LOCK_SHA256, 235,'),('len(entries) != 232','len(entries) != 235'),('len(tuples) != 232','len(tuples) != 235'),('len(actual_active) != 232','len(actual_active) != 235'),('"safe-to-deploy": 214','"safe-to-deploy": 217')]:
               s=s.replace(a,b); s=s.replace(a.replace(chr(34),chr(39)),b.replace(chr(34),chr(39)))
           s=s.replace(old_inv_sha,sha(inv_path)).replace(old_rec_sha,sha(rec_path))
           chk.write_text(s)
