@@ -31,10 +31,9 @@
     "residual_subset": 19,
     "current_proposed_versions": 232,
     "required_criteria": {
-      "safe-to-deploy": 214,
+      "safe-to-deploy": 217,
       "safe-to-run": 18
-    },
-    "safe-to-deploy": 217
+    }
   },
   "evidence": {
     "source_report": "https://github.com/edithatogo/searchright/blob/83431d632ec01ce51af1ea5eb49e9feb86cf6a5b/docs/security/cargo-vet-december-triage-2026-12-05.md",

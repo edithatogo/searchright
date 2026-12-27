@@ -13,12 +13,12 @@
     "context": "Direct response to the exact232-entry temporary dependency-risk decision, its SHA-256, expiry and scoped validator update presented in the immediately preceding assistant reply."
   },
   "approved_inventory_filename": "searchright-232-dependency-decision-20261217.json",
-  "approved_inventory_sha256": "945db0f0433174055f6f96f083913502464c8e47e17fd76f4bba427989b7cca3",
+  "approved_inventory_sha256": "8ee30203ad481d1385061b8a813965e2a7aea911c1b7a21dc84d463097b0c854",
   "baseline_source_revision": "c09c3272d7d1a4689c5d0e0da2c2ab2fd6f726c5",
   "cargo_lock_sha256": "d02351e420838e46d3f819be30fea5e863661d70ad6093b96bc27c6f1b59e618",
   "approved_tuple_count": 235,
   "required_criteria_counts": {
-    "safe-to-deploy": 214,
+    "safe-to-deploy": 217,
     "safe-to-run": 18
   },
   "expires_at": "2026-12-31",
