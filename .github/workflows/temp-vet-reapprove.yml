@@ -46,14 +46,7 @@ jobs:
                   notes=re.sub(r'CVX-\d+',f'CVX-{492+i:04d}',sample_notes).replace(sample_crate,crate)
                   ct+=f'\n[[exemptions.{crate}]]\nversion = "{ver}"\ncriteria = "safe-to-deploy"\nnotes = "{notes}"\n'
           cfg.write_text(ct)
-          def bump(o):
-              if isinstance(o,dict): return {k:bump(v) for k,v in o.items()}
-              if isinstance(o,list): return [bump(v) for v in o]
-              return 235 if o==232 else o
-          for p in dec:
-              if 'history_transition' in p: p['history_transition']=bump(p['history_transition'])
           for i,(crate,ver) in enumerate(ADDS):
-              if any(p.get('crate')==crate and p.get('version')==ver and p.get('owner_decision_id')==OLD for p in props): continue
               q=copy.deepcopy(dec[0]); lp=locked[(crate,ver)]
               q['id']=f'CVX-{492+i:04d}'; q['crate']=crate; q['version']=ver
               q['checksum']=lp.get('checksum'); q['registry_source']=lp.get('source')
@@ -61,7 +54,6 @@ jobs:
               props.append(q)
           dump(ledger_path,led)
           for i,(crate,ver) in enumerate(ADDS):
-              if any(e.get('crate')==crate and e.get('version')==ver for e in entries): continue
               q=copy.deepcopy(entries[0]); lp=locked[(crate,ver)]
               q['inventory_id']=f'SR-846-REVIEW-{233+i:03d}'; q['crate']=crate; q['version']=ver
               q['registry_source']=lp.get('source'); q['crate_archive_sha256']=lp.get('checksum')
@@ -69,29 +61,16 @@ jobs:
               q['direct_locked_dependents']=sorted(set(deps.get(crate,[])))
               q['workspace_reachable_consumers']=sorted(set(deps.get(crate,[])))
               entries.append(q)
-          def criteria(o):
-              if isinstance(o,dict):
-                  for k,v in list(o.items()):
-                      if k=='safe-to-deploy' and v==214: o[k]=217
-                      elif isinstance(v,int) and v==232 and 'count' in k: o[k]=235
-                      else: criteria(v)
-              elif isinstance(o,list):
-                  for v in o: criteria(v)
-          criteria(inv); dump(inv_path,inv)
-          criteria(rec)
-          def fix(o):
-              if isinstance(o,dict):
-                  for k,v in list(o.items()):
-                      if isinstance(v,str) and v==old_inv_sha: o[k]=sha(inv_path)
-                      elif k=='path' and isinstance(o.get('sha256'),str) and pathlib.Path(v).exists(): o['sha256']=sha(v)
-                      else: fix(v)
-              elif isinstance(o,list):
-                  for v in o: fix(v)
-          fix(rec); dump(rec_path,rec)
+          inv['counts']['safe-to-deploy']=217
+          dump(inv_path,inv)
+          rec['approved_tuple_count']=235
+          rec['approved_inventory_sha256']=sha(inv_path)
+          for path in list(rec['source_scope']['files_sha256']):
+              if pathlib.Path(path).exists(): rec['source_scope']['files_sha256'][path]=sha(path)
+          dump(rec_path,rec)
           chk=pathlib.Path('scripts/check_cargo_vet_governance.py'); s=chk.read_text()
-          s=s.replace('DECEMBER_TUPLE_COUNT = 232','DECEMBER_TUPLE_COUNT = 235')
-          s=re.sub(r'([A-Za-z_]*count[A-Za-z_]*": )232',r'\g<1>235',s)
-          s=s.replace('"safe-to-deploy": 214','"safe-to-deploy": 217')
+          for a,b in [('"approved_tuple_count": 232','"approved_tuple_count": 235'),('len(entries) != 232','len(entries) != 235'),('len(tuples) != 232','len(tuples) != 235'),('len(actual_active) != 232','len(actual_active) != 235'),('"safe-to-deploy": 214','"safe-to-deploy": 217')]:
+              assert a in s, a; s=s.replace(a,b)
           s=s.replace(old_inv_sha,sha(inv_path)).replace(old_rec_sha,sha(rec_path))
           chk.write_text(s)
           print('NEW SHAS',sha(inv_path),sha(rec_path))
