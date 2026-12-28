@@ -14,7 +14,7 @@ Searchright systematic-search contract: Generic versioned corpus and downstream-
 - Horizon: `mature`
 - Status: `source_implemented`
 - Implementation: `source_implemented`
-- Evidence: `source_verified`
+- Evidence: `fixture_proven`
 - Dependencies: `40, 41, 42`
 - Requirements: `SR-100`
 - External approval required: `false`

@@ -1,0 +1,120 @@
+{
+  "schema_version": "org.searchright.conductor-review-receipt.v1",
+  "track_id": "38",
+  "reviewed_revision": "124867340d3ae0492c524614a3595dcb690eda13",
+  "status": "review_completed_external_gates_open",
+  "review_panel": [
+    {
+      "role": "security_and_safety_reviewer",
+      "mode": "isolated_first_pass",
+      "finding": "All Track 38 crates enforce #![forbid(unsafe_code)]. Zero unsafe, .unwrap(), .expect(), panic!(), or DecisionValue::Exclude in Track 38 production code. Fail-closed live-execution denial is preserved across SearchrightEngine::execute_search, CLI `run execute`, and MCP `execute_search`, and TlsTranscriptCommitment / RetainedSourceEvidence / TwoSourceRetainedReplay explicitly disclaim TLS/notary authentication (transport_authenticated: false).",
+      "disposition": "verified_pass"
+    },
+    {
+      "role": "architecture_and_traceability_reviewer",
+      "mode": "isolated_first_pass",
+      "finding": "Every implementation_path and symbol in traceability.json exists on main @ 124867340d3ae0492c524614a3595dcb690eda13 and matches its claimed contract. Non-blocking notes: (1) spec.md lines 38-125 still carry an earlier playbook naming superseded symbols superseded by refinements/38-44-search-scope-20261110.json and traceability.json; (2) ProviderExecutionBudgetPolicy::validate_authorized_execution (38.1) and FilePageCache::save_pagination_checkpoint/load_pagination_checkpoint (38.3) are verified as standalone primitives rather than wired into SearchrightEngine::execute_search / ProviderRegistry::execute yet; (3) CLI/MCP `verify_source_evidence` descriptions still say Europe PMC only despite delegating to searchright::verify_retained_source for both PubMed and Europe PMC.",
+      "disposition": "minor_note"
+    },
+    {
+      "role": "verification_engineer",
+      "mode": "isolated_first_pass",
+      "finding": "All Track 38 Rust crates passed cargo test --locked (evidence-search-core, searchright-connectors --all-features, searchright-store, searchright-cli, searchright-mcp, searchright-interchange, searchright, searchright-provenance) with 0 failures (1 ignored live OmicsDI test). python3 scripts/check_traceability.py, check_roadmap_coverage.py, and run_static_harness.py passed.",
+      "disposition": "verified_pass"
+    }
+  ],
+  "fixes_applied": [],
+  "validation": [
+    {
+      "command": "cargo test --locked -p evidence-search-core",
+      "status": "passed"
+    },
+    {
+      "command": "cargo test --locked -p searchright-connectors --all-features",
+      "status": "passed",
+      "note": "0 failures; 1 ignored live OmicsDI test"
+    },
+    {
+      "command": "cargo test --locked -p searchright-store",
+      "status": "passed"
+    },
+    {
+      "command": "cargo test --locked -p searchright-cli",
+      "status": "passed"
+    },
+    {
+      "command": "cargo test --locked -p searchright-mcp",
+      "status": "passed"
+    },
+    {
+      "command": "cargo test --locked -p searchright-interchange",
+      "status": "passed"
+    },
+    {
+      "command": "cargo test --locked -p searchright",
+      "status": "passed"
+    },
+    {
+      "command": "cargo test --locked -p searchright-provenance",
+      "status": "passed"
+    },
+    {
+      "command": "python3 scripts/check_traceability.py",
+      "status": "passed"
+    },
+    {
+      "command": "python3 scripts/check_roadmap_coverage.py",
+      "status": "passed"
+    },
+    {
+      "command": "python3 scripts/run_static_harness.py",
+      "status": "passed"
+    },
+    {
+      "command": "Hosted CI workflow run 52232912644 (https://github.com/edithatogo/searchright/actions/runs/52232912644)",
+      "status": "passed",
+      "note": "Exact main revision 124867340d3ae0492c524614a3595dcb690eda13 passed Declared Rust version, Rust (ubuntu-latest), Static contracts and roadmap evidence, Rust (macos-latest), and Rust (windows-latest)."
+    }
+  ],
+  "gates": [
+    {
+      "gate_id": "38.6",
+      "status": "pending",
+      "disposition": "preserved_open",
+      "blocker": "Authorised two-source live PubMed and Europe PMC execution, independent retained-input replay, and externally checked redacted receipts remain unexecuted; live adapters were exercised only against scripted offline fixtures under --all-features."
+    },
+    {
+      "gate_id": "T38-G-LEGAL-PROVIDER-POLICY",
+      "status": "pending",
+      "disposition": "preserved_open",
+      "blocker": "No legal or terms-of-service provider policy approval exists for live PubMed/Europe PMC execution or downstream redistribution."
+    },
+    {
+      "gate_id": "T38-G-POWER-LOSS-DURABILITY",
+      "status": "pending",
+      "disposition": "preserved_open",
+      "blocker": "No OS/device power-loss crash durability test was executed; checkpoint atomicity and reopen behaviour are verified only by process-restart and task-abort unit tests."
+    },
+    {
+      "gate_id": "T38-G-EFFECT-AUTHORITY-VERIFIER",
+      "status": "pending",
+      "disposition": "preserved_open",
+      "blocker": "No trusted host EffectAuthorityVerifier deployment or real TLSNotary proof was evaluated; transport_authenticated remains false across TlsTranscriptCommitment, RetainedSourceEvidence, and TwoSourceRetainedReplay."
+    },
+    {
+      "gate_id": "T38-G-HUMAN-RIGHTS-CLASSIFICATION",
+      "status": "pending",
+      "disposition": "preserved_open",
+      "blocker": "No human rights classification of exported provider records exists; exported rights sidecars default conservatively to review_required."
+    }
+  ],
+  "archive_decision": "retain_active",
+  "archive_blockers": [
+    "38.6: Authorised two-source live run and independent retained-input replay remain unexecuted.",
+    "Legal/terms-of-service provider policy approval remains open.",
+    "OS/device power-loss crash durability verification remains unexecuted.",
+    "Trusted host EffectAuthorityVerifier deployment and real TLSNotary attestation remain unevaluated (transport_authenticated: false).",
+    "Human rights classification of exported provider records remains open (rights sidecars default to review_required)."
+  ],
+  "claim_boundary": "Source, fixture, and hosted 3-OS compiler/test admission on main revision 124867340d3ae0492c524614a3595dcb690eda13 verify Track 38 tasks 38.1-38.5 only against deterministic offline fixtures and process-level unit tests. They do not prove live PubMed or Europe PMC network execution (38.6), OS/device power-loss crash durability, real TLSNotary attestation or trusted EffectAuthorityVerifier deployment, legal/terms-of-service provider policy approval, or human rights classification of exported records."
+}

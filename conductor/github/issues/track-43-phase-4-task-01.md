@@ -3,11 +3,11 @@
 
 Parent phase key: `track-43-phase-4`
 Conductor plan: `conductor/tracks/43-adversarial-multi-agent-deliberation/plan.md`
-Canonical task state: **open evidence or implementation task**.
+Canonical task state: **source task complete**.
 
 ## Canonical task
 
-- [ ] Follow the installed Conductor review skill, recording findings and verification limits.
+- [x] Follow the installed Conductor review skill, recording findings and verification limits.
 
 ## Completion and evidence contract
 

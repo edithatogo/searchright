@@ -4,8 +4,8 @@
   "title": "Search provenance, integrity notices and independent evidence packages",
   "status": "source_implemented",
   "implementation_state": "source_implemented",
-  "evidence_level": "source_verified",
-  "source_verified_on": "2026-11-10",
+  "evidence_level": "fixture_proven",
+  "source_verified_on": "2026-12-28",
   "source_evidence": [
     "conductor/tracks/42-subdocument-entailment-retraction/spec.md",
     "crates/searchright-provenance/src/lib.rs",
@@ -22,10 +22,6 @@
     "SR-098"
   ],
   "blockers": [
-    "42.1: Reference-field provenance and rights sidecars with source observation links",
-    "42.2: Deterministic manifest of native query, source, CSL, sidecar, code and environment revisions",
-    "42.3: Correction, withdrawal and retraction notices, without changing downstream conclusions",
-    "42.4: Independent preserved-input replay and missing/tampered asset rejection",
     "42.5: Evaluate RO-Crate compatibility, optional TLSNotary and OpenLineage"
   ],
   "claim_boundary": "Planned scope is not working, live, externally reproducible or validated behaviour. Searchright owns systematic search and CSL-JSON corpora; screening, extraction, entailment, bibliometrics and VOI belong downstream. No track archive without verified acceptance.",
@@ -53,6 +49,12 @@
     ]
   },
   "remote_github_evidence": [],
-  "runtime_evidence": [],
-  "external_evidence": []
+  "runtime_evidence": [
+    "verification/receipts/track-42-conductor-review-2026-12-28.json",
+    "verification/receipts/track-42-hosted-closeout.json"
+  ],
+  "external_evidence": [],
+  "review_fixes": [
+    "Independent read-only Conductor review on 124867340d3ae0492c524614a3595dcb690eda13 found 0 blocking defects across T42-A001..T42-A005 (minor replay receipt-key cross-check note recorded); hosted 3-OS CI run 52232912644 passed. External task 42.5 (external RO-Crate/Process Run Crate, optional TLSNotary/OpenLineage, live feeds) remains open."
+  ]
 }

@@ -3,14 +3,14 @@
 
 Parent phase key: `track-38-phase-3`
 Conductor plan: `conductor/tracks/38-zktls-verifiable-live-execution/plan.md`
-Canonical task state: **open evidence or implementation task**.
+Canonical task state: **source task complete**.
 
 ## Canonical task
 
-- [ ] **38.1 — Authorised provider contracts and explicit query/source/budget policy**
+- [x] **38.1 — Authorised provider contracts and explicit query/source/budget policy**
   - Prerequisite: Provider contract fixtures; fail-closed unauthorized requests.
   - Acceptance command: `cargo test --locked -p evidence-search-core`.
-  - Verification: pending exact-head acceptance and any applicable live, consumer or external evidence.
+  - Verification: recorded by the roadmap's completion evidence; the command alone is not a receipt.
   - Preserve tested input/output revisions, outcomes and blockers; source presence does not establish live or external evidence.
 
 ## Completion and evidence contract

@@ -1,0 +1,103 @@
+{
+  "schema_version": "org.searchright.conductor-review-receipt.v1",
+  "track_id": "43",
+  "reviewed_revision": "124867340d3ae0492c524614a3595dcb690eda13",
+  "status": "review_completed_external_gates_open",
+  "review_panel": [
+    {
+      "role": "traceability_and_spec_auditor",
+      "mode": "isolated_first_pass",
+      "finding": "All 5 assertions (T43-A001..T43-A005), all implementation_paths, and all 25 implementation_symbols in conductor/tracks/43-adversarial-multi-agent-deliberation/traceability.json exist in crates/searchright-validation/src/{lib,strategy_audit,reconstruction,uncertainty_envelope,search_replay}.rs and crates/searchright-agent/src/{lib,strategy_audit}.rs, and match spec.md, plan.md, evidence.json, and conductor/refinements/38-44-search-scope-20261110.json. scripts/check_traceability.py (237/237 assertions), scripts/check_roadmap_coverage.py (45 tracks, 100 requirements), scripts/check_research_links.py, and tests/test_research_links.py (12 tests) all passed read-only.",
+      "disposition": "verified_pass"
+    },
+    {
+      "role": "rust_safety_and_style_reviewer",
+      "mode": "isolated_first_pass",
+      "finding": "Both crates/searchright-validation/src/lib.rs and crates/searchright-agent/src/lib.rs enforce #![forbid(unsafe_code)] and inherit workspace lints forbidding unwrap_used, expect_used, todo, unimplemented, dbg_macro, and print_stdout/stderr. Lexical inspection across all Track 43 src/ and test files confirmed zero occurrences of unsafe, .unwrap(), .expect(), panic!, todo!, or unimplemented!. All public DTOs derive Serialize/Deserialize/JsonSchema with #[serde(deny_unknown_fields)] on new Track 43 structs and deterministic BTreeSet/BTreeMap/sorted-Vec outputs.",
+      "disposition": "verified_pass"
+    },
+    {
+      "role": "methodological_and_epistemic_reviewer",
+      "mode": "isolated_first_pass",
+      "finding": "43.1 distinguishes present, missing, ambiguous, contradictory (>=2 distinct EvidenceLocations), and inaccessible (non-blank access_limitation_note) with poor_reporting_inferred_from_inaccessibility fixed to false. 43.2 preserves LiteralAsPublished verbatim, rejects silently_auto_repaired=true, and requires frozen_before_execution=true assumptions for diverging reconstructions. 43.3 rejects claim_as_confidence_interval=true fail-closed, fixes is_frequentist_confidence_interval=false, separates snapshot_epoch drift from query effects, and uses u128 integer basis points.",
+      "disposition": "verified_pass"
+    },
+    {
+      "role": "security_and_authority_reviewer",
+      "mode": "isolated_first_pass",
+      "finding": "43.4 (crates/searchright-agent/src/strategy_audit.rs) isolates untrusted_provider_text (capped at 64 KiB) from both evaluate_operation authority decisions and deterministic_verification_sha256, rejects claims_independent_human_expert=true, fixes counts_as_independent_human_review=false and counts_as_human_consensus=false, requires HumanAuthorityRequired for ProtocolAmendment, and verifies human SearchStrategy ProtocolAmendment binding (decided_by == human_approver_id != proposed_by and distinct from agent pass_id/model_id). No screening arbitration or simulated independent human reviewers exist.",
+      "disposition": "verified_pass"
+    },
+    {
+      "role": "search_replay_and_claim_boundary_reviewer",
+      "mode": "isolated_first_pass",
+      "finding": "43.5 (search_replay.rs, check_research_links.py, R7.protocol.json, R7.publication.json, docs/research/programme.md) enforces disjoint 24-pilot (8x3) and 150-confirmation (50x3) strata, forbids replacement due to inaccessibility, requires registration_identifier if registered, and forbids non-draft publication without executed results. R7 remains draft/not_registered with results_evidence=[]. Minor non-blocking notes: (1) PairwiseRecordSetDiff::jaccard_bps returns 10_000 when both sets are empty (union_count=0), so downstream aggregators must filter union_count==0 per SEARCH-REPLAY-methods.md; (2) strategy_audit.rs validate_non_blank_text disallows \\n/\\t in rationale/access_limitation_note (stricter than reconstruction.rs require_multiline_text); (3) verify_human_amendment_binding binds review_id/kind/decision/approver but does not inspect amendment.changes for strategy_id or deterministic_baseline_sha256; (4) evidence.json retains source_verified_on='2026-11-10' while metadata.json updated='2026-12-28'.",
+      "disposition": "minor_note"
+    }
+  ],
+  "fixes_applied": [],
+  "validation": [
+    {
+      "command": "python3 scripts/check_traceability.py",
+      "status": "passed",
+      "detail": "237/237 individually mapped assertions across 45 tracks"
+    },
+    {
+      "command": "python3 scripts/check_roadmap_coverage.py",
+      "status": "passed",
+      "detail": "410 tasks, 100 requirements across 45 tracks"
+    },
+    {
+      "command": "python3 scripts/check_research_links.py",
+      "status": "passed"
+    },
+    {
+      "command": "python3 -m unittest tests/test_research_links.py -v",
+      "status": "passed",
+      "tests_passed": 12
+    },
+    {
+      "command": "gh run view 52232912644 --json conclusion,jobs (at 124867340d3ae0492c524614a3595dcb690eda13)",
+      "status": "passed",
+      "detail": "Hosted CI on exact reviewed revision 124867340d3ae0492c524614a3595dcb690eda13 passed all 5 jobs (Declared Rust version, Rust ubuntu-latest, Static contracts and roadmap evidence, Rust macos-latest, Rust windows-latest) and companion workflows; local cargo test --locked (-p searchright-validation / -p searchright-agent) and ./scripts/verify.sh were not executed during the strictly read-only review pass."
+    }
+  ],
+  "gates": [
+    {
+      "gate_id": "T43-G-43.1-43.2-HUMAN-RECONSTRUCTION",
+      "task_id": "43.1,43.2",
+      "status": "pending",
+      "disposition": "preserved_open",
+      "blocker": "No blinded independent human PRESS/PRISMA-S audit or query reconstruction over real published search strategies has been executed."
+    },
+    {
+      "gate_id": "T43-G-43.3-EMPIRICAL-MULTIVERSE",
+      "task_id": "43.3",
+      "status": "pending",
+      "disposition": "preserved_open",
+      "blocker": "No empirical multiverse retrieval record sets or historical index snapshot archives have been evaluated."
+    },
+    {
+      "gate_id": "T43-G-43.4-LIVE-LLM-AUDIT-EVALUATION",
+      "task_id": "43.4",
+      "status": "pending",
+      "disposition": "preserved_open",
+      "blocker": "No live LLM strategy-audit evaluation under human protocol governance has been executed; crates/searchright-agent provides deterministic verification only and does not invoke an LLM."
+    },
+    {
+      "gate_id": "T43-G-43.5-SEARCH-REPLAY-R7-EXTERNAL",
+      "task_id": "43.5",
+      "status": "pending",
+      "disposition": "preserved_open",
+      "blocker": "SEARCH-REPLAY (R7) remains draft and not_registered: formal R7 registration, owner protocol approval/freeze, frozen 24-pilot (8x3) and 150-confirmation (50x3) sampling frames, rights/supplement-access qualification, independent human assessor assignment, and blinded dual reconstruction execution remain open."
+    }
+  ],
+  "archive_decision": "retain_active",
+  "archive_blockers": [
+    "43.1/43.2: Blinded independent human PRESS/PRISMA-S auditing and query reconstruction over real published search strategies remain unexecuted.",
+    "43.3: Empirical multiverse retrieval record sets and historical index snapshot archives remain unevaluated.",
+    "43.4: Live LLM strategy-audit evaluation under human protocol governance remains unexecuted.",
+    "43.5: SEARCH-REPLAY (R7) formal registration, owner protocol approval/freeze, frozen 24-pilot and 150-confirmation sampling frames, rights/supplement-access qualification, independent human assessor assignment, and non-draft results remain open."
+  ],
+  "claim_boundary": "Read-only traceability, roadmap coverage, research link checks, and exact-head 3-OS hosted CI run 52232912644 on revision 124867340d3ae0492c524614a3595dcb690eda13 confirm source, lint, compiler, and unit/integration fixture gates for Track 43 (local cargo test --locked and ./scripts/verify.sh were not re-run during the read-only review pass). This does not establish blinded human reconstruction over real published search strategies (43.1/43.2), empirical multiverse or historical snapshot drift measurements (43.3), live LLM strategy-audit evaluation (43.4), or R7 registration, owner approval, frozen 24-pilot/150-confirmation sampling frames, independent human assessment, and publication (43.5). Track 43 therefore retains active status."
+}

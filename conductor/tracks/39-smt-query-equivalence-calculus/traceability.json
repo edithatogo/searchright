@@ -3,7 +3,7 @@
   "track_id": "39",
   "title": "Conditional dialect semantics and translation fidelity",
   "implementation_state": "source_implemented",
-  "evidence_level": "source_verified",
+  "evidence_level": "fixture_proven",
   "source_of_assertions": "conductor/tracks/39-smt-query-equivalence-calculus/spec.md#scope",
   "claim_boundary": "Source-level planning or implementation is not compiler, authorised live, real-consumer or independent methodological evidence. Screening/stopping, extraction/entailment and VOI remain with their own tools; track closure requires independently verifiable admission.",
   "assertions": [
@@ -31,10 +31,12 @@
         "cargo test --locked -p evidence-search-core"
       ],
       "evidence_receipts": [
-        "conductor/tracks/39-smt-query-equivalence-calculus/evidence.json"
+        "conductor/tracks/39-smt-query-equivalence-calculus/evidence.json",
+        "verification/receipts/track-39-conductor-review-2026-12-28.json",
+        "verification/receipts/track-39-hosted-closeout.json"
       ],
       "open_gates": [
-        "Provider-specific live query semantics, unmodelled date/language/publication-type theories and hosted exact-head CI remain open."
+        "Provider-specific live query semantics and unmodelled date/language/publication-type theories remain open."
       ],
       "permitted_claim": "Bounded declared-assumption Boolean, field, controlled-vocabulary, truncation, phrase and exact-proximity model authored and tested with fail-closed Unknown outcomes; live provider semantics remain open."
     },
@@ -59,7 +61,9 @@
         "cargo test --locked -p searchright-validation"
       ],
       "evidence_receipts": [
-        "conductor/tracks/39-smt-query-equivalence-calculus/evidence.json"
+        "conductor/tracks/39-smt-query-equivalence-calculus/evidence.json",
+        "verification/receipts/track-39-conductor-review-2026-12-28.json",
+        "verification/receipts/track-39-hosted-closeout.json"
       ],
       "open_gates": [
         "Independent expert review of translation-loss diagnostics and live database retrieval equivalence remain open."
@@ -90,10 +94,12 @@
         "cargo test --locked -p searchright-validation"
       ],
       "evidence_receipts": [
-        "conductor/tracks/39-smt-query-equivalence-calculus/evidence.json"
+        "conductor/tracks/39-smt-query-equivalence-calculus/evidence.json",
+        "verification/receipts/track-39-conductor-review-2026-12-28.json",
+        "verification/receipts/track-39-hosted-closeout.json"
       ],
       "open_gates": [
-        "Independently evaluated real-database counterexamples and hosted exact-head CI remain open."
+        "Independently evaluated real-database counterexamples remain open."
       ],
       "permitted_claim": "Independent non-BDD witness verification, proptest metamorphic suites, compile-plus-reparse checks and tamper rejection tests pass locally; real-provider counterexamples remain open."
     },
@@ -120,7 +126,9 @@
         "cargo test --locked -p searchright-validation"
       ],
       "evidence_receipts": [
-        "conductor/tracks/39-smt-query-equivalence-calculus/evidence.json"
+        "conductor/tracks/39-smt-query-equivalence-calculus/evidence.json",
+        "verification/receipts/track-39-conductor-review-2026-12-28.json",
+        "verification/receipts/track-39-hosted-closeout.json"
       ],
       "open_gates": [
         "Large held-out real expert strategy scaling checks and any future OxiDD/SMT cargo-vet/MSRV/parity qualification remain open."
@@ -147,10 +155,12 @@
         "cargo test --locked -p searchright-validation"
       ],
       "evidence_receipts": [
-        "conductor/tracks/39-smt-query-equivalence-calculus/evidence.json"
+        "conductor/tracks/39-smt-query-equivalence-calculus/evidence.json",
+        "verification/receipts/track-39-conductor-review-2026-12-28.json",
+        "verification/receipts/track-39-hosted-closeout.json"
       ],
       "open_gates": [
-        "Lawful source access, held-out real expert strategies, independent human assessors, live retrieval checks and hosted exact-head CI remain open."
+        "Lawful source access, held-out real expert strategies, independent human assessors and live retrieval checks remain open."
       ],
       "permitted_claim": "Deterministic synthetic known-study retention benchmark harness authored and tested with explicit external_expert_strategies_required and live_retrieval_proven=false flags; real expert benchmark remains open."
     }

@@ -4,8 +4,8 @@
   "title": "Bounded live search, recovery and source receipts",
   "status": "source_implemented",
   "implementation_state": "source_implemented",
-  "evidence_level": "source_verified",
-  "source_verified_on": "2026-11-10",
+  "evidence_level": "fixture_proven",
+  "source_verified_on": "2026-12-28",
   "source_evidence": [
     "conductor/tracks/38-zktls-verifiable-live-execution/spec.md",
     "crates/evidence-search-core/src/lib.rs",
@@ -29,11 +29,6 @@
     "SR-094"
   ],
   "blockers": [
-    "38.1: Authorised provider contracts and explicit query/source/budget policy",
-    "38.2: PubMed and Europe PMC cursor paging through the existing shared runtime",
-    "38.3: Atomic checkpoints, resume and idempotent record emission",
-    "38.4: CLI/MCP parity with denied-by-default consequential operations",
-    "38.5: Canonical CSL export plus source-record retention and loss receipts",
     "38.6: Authorised two-source live run and independent retained-input replay"
   ],
   "claim_boundary": "Planned scope is not working, live, externally reproducible or validated behaviour. Searchright owns systematic search and CSL-JSON corpora; screening, extraction, entailment, bibliometrics and VOI belong downstream. No track archive without verified acceptance.",
@@ -62,6 +57,12 @@
     ]
   },
   "remote_github_evidence": [],
-  "runtime_evidence": [],
-  "external_evidence": []
+  "runtime_evidence": [
+    "verification/receipts/track-38-conductor-review-2026-12-28.json",
+    "verification/receipts/track-38-hosted-closeout.json"
+  ],
+  "external_evidence": [],
+  "review_fixes": [
+    "Independent read-only Conductor review on 124867340d3ae0492c524614a3595dcb690eda13 found 0 blocking defects across T38-A001..T38-A006 (3 minor alignment notes recorded); hosted 3-OS CI run 52232912644 passed. External task 38.6, legal policy approval, power-loss durability, EffectAuthorityVerifier, and rights review remain open."
+  ]
 }

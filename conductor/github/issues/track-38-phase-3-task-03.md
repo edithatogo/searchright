@@ -3,14 +3,14 @@
 
 Parent phase key: `track-38-phase-3`
 Conductor plan: `conductor/tracks/38-zktls-verifiable-live-execution/plan.md`
-Canonical task state: **open evidence or implementation task**.
+Canonical task state: **source task complete**.
 
 ## Canonical task
 
-- [ ] **38.3 — Atomic checkpoints, resume and idempotent record emission**
+- [x] **38.3 — Atomic checkpoints, resume and idempotent record emission**
   - Prerequisite: 38.2; crash/restart and cancellation fixture.
   - Acceptance command: `cargo test --locked -p evidence-search-core -p searchright-store`.
-  - Verification: pending exact-head acceptance and any applicable live, consumer or external evidence.
+  - Verification: recorded by the roadmap's completion evidence; the command alone is not a receipt.
   - Preserve tested input/output revisions, outcomes and blockers; source presence does not establish live or external evidence.
 
 ## Completion and evidence contract

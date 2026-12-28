@@ -3,11 +3,11 @@
 
 Parent phase key: `track-44-phase-2`
 Conductor plan: `conductor/tracks/44-tobac-living-evidence-transport/plan.md`
-Canonical task state: **open evidence or implementation task**.
+Canonical task state: **source task complete**.
 
 ## Canonical task
 
-- [ ] Re-run the static source/evidence validators on the exact revised head.
+- [x] Re-run the static source/evidence validators on the exact revised head.
 
 ## Completion and evidence contract
 

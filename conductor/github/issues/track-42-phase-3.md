@@ -6,10 +6,10 @@ Conductor plan: `conductor/tracks/42-subdocument-entailment-retraction/plan.md`
 
 ## Task subissues
 
-- [ ] T01: **42.1 — Reference-field provenance and rights sidecars with source observation links** (`track-42-phase-3-task-01`)
-- [ ] T02: **42.2 — Deterministic manifest of native query, source, CSL, sidecar, code and environment revisions** (`track-42-phase-3-task-02`)
-- [ ] T03: **42.3 — Correction, withdrawal and retraction notices, without changing downstream conclusions** (`track-42-phase-3-task-03`)
-- [ ] T04: **42.4 — Independent preserved-input replay and missing/tampered asset rejection** (`track-42-phase-3-task-04`)
+- [x] T01: **42.1 — Reference-field provenance and rights sidecars with source observation links** (`track-42-phase-3-task-01`)
+- [x] T02: **42.2 — Deterministic manifest of native query, source, CSL, sidecar, code and environment revisions** (`track-42-phase-3-task-02`)
+- [x] T03: **42.3 — Correction, withdrawal and retraction notices, without changing downstream conclusions** (`track-42-phase-3-task-03`)
+- [x] T04: **42.4 — Independent preserved-input replay and missing/tampered asset rejection** (`track-42-phase-3-task-04`)
 - [ ] T05: **42.5 — Evaluate RO-Crate compatibility, optional TLSNotary and OpenLineage** (`track-42-phase-3-task-05`)
 
 ## Evidence rule

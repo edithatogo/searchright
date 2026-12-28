@@ -4,8 +4,8 @@
   "title": "Canonical CSL-JSON and downstream consumer interoperability",
   "status": "source_implemented",
   "implementation_state": "source_implemented",
-  "evidence_level": "source_verified",
-  "source_verified_on": "2026-11-10",
+  "evidence_level": "fixture_proven",
+  "source_verified_on": "2026-12-28",
   "source_evidence": [
     "conductor/tracks/40-martingale-conformal-stopping/spec.md",
     "crates/searchright-interchange/src/lib.rs",
@@ -31,8 +31,6 @@
     "SR-096"
   ],
   "blockers": [
-    "40.1: Canonical CSL-JSON ID/order/field-preservation and content-revision primitive",
-    "40.2: Versioned rights, lineage, source-record, citation-edge, affiliation and identity sidecars",
     "40.3: Pinned ASReview CSV/RIS import and optional extension with corpus-to-label crosswalk",
     "40.4: Pinned pybibx adapter with truthful supported data source/neutral export",
     "40.5: bibliometrix and VOSviewer imports preserving available citation/affiliation edges",
@@ -64,6 +62,12 @@
     ]
   },
   "remote_github_evidence": [],
-  "runtime_evidence": [],
-  "external_evidence": []
+  "runtime_evidence": [
+    "verification/receipts/track-40-conductor-review-2026-12-28.json",
+    "verification/receipts/track-40-hosted-closeout.json"
+  ],
+  "external_evidence": [],
+  "review_fixes": [
+    "Independent read-only Conductor review on 124867340d3ae0492c524614a3595dcb690eda13 found 0 blocking defects across T40-A001..T40-A006 (minor Withdrawn-edge projection and legacy spec notes recorded); hosted 3-OS CI run 52232912644 passed. External consumer tasks 40.3..40.6 remain open."
+  ]
 }

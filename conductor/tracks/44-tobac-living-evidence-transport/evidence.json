@@ -4,8 +4,8 @@
   "title": "Generic versioned corpus and downstream-research handoff",
   "status": "source_implemented",
   "implementation_state": "source_implemented",
-  "evidence_level": "source_verified",
-  "source_verified_on": "2026-11-10",
+  "evidence_level": "fixture_proven",
+  "source_verified_on": "2026-12-28",
   "source_evidence": [
     "conductor/tracks/44-tobac-living-evidence-transport/spec.md",
     "crates/searchright-interchange/src/consumers/mod.rs",
@@ -32,8 +32,6 @@
     "SR-100"
   ],
   "blockers": [
-    "44.1: Consumer-neutral versioned CSL+sidecar+rights+identity manifest",
-    "44.2: Deterministic full and delta corpora with typed change notices",
     "44.3: Optional tobac/voiage adapter, with no invented effect or risk-of-bias calculation",
     "44.4: Consumer compatibility, SemVer, access and tamper negative tests",
     "44.5: Reproducible package and versioned API release once exact-head gates pass"
@@ -63,6 +61,12 @@
     ]
   },
   "remote_github_evidence": [],
-  "runtime_evidence": [],
-  "external_evidence": []
+  "runtime_evidence": [
+    "verification/receipts/track-44-conductor-review-2026-12-28.json",
+    "verification/receipts/track-44-hosted-closeout.json"
+  ],
+  "external_evidence": [],
+  "review_fixes": [
+    "Independent read-only Conductor review on 124867340d3ae0492c524614a3595dcb690eda13 found 0 blocking defects across T44-A001..T44-A005 (minor report-digest/consumer-kind notes recorded), citing PR #933 repair 12486734 for Gitleaks/Presidio false positives and corpus_delta_stream precondition coverage; hosted 3-OS CI run 52232912644 passed. External tasks 44.3..44.5 remain open."
+  ]
 }

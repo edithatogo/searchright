@@ -13,7 +13,7 @@
     "40"
   ],
   "horizon": "mature",
-  "evidence_level": "source_verified",
+  "evidence_level": "fixture_proven",
   "external_approval_required": false,
   "evidence_path": "conductor/tracks/41-salsa-incremental-living-reviews/evidence.json",
   "traceability_path": "conductor/tracks/41-salsa-incremental-living-reviews/traceability.json",

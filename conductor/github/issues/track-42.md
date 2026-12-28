@@ -14,7 +14,7 @@ Searchright systematic-search contract: Search provenance, integrity notices and
 - Horizon: `mature`
 - Status: `source_implemented`
 - Implementation: `source_implemented`
-- Evidence: `source_verified`
+- Evidence: `fixture_proven`
 - Dependencies: `25, 38, 40, 41`
 - Requirements: `SR-098`
 - External approval required: `false`

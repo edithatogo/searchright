@@ -3031,11 +3031,6 @@
     {
       "active_plan": "conductor/tracks/38-zktls-verifiable-live-execution/plan.md",
       "blockers": [
-        "38.1: Authorised provider contracts and explicit query/source/budget policy",
-        "38.2: PubMed and Europe PMC cursor paging through the existing shared runtime",
-        "38.3: Atomic checkpoints, resume and idempotent record emission",
-        "38.4: CLI/MCP parity with denied-by-default consequential operations",
-        "38.5: Canonical CSL export plus source-record retention and loss receipts",
         "38.6: Authorised two-source live run and independent retained-input replay"
       ],
       "checks": [
@@ -3064,7 +3059,7 @@
         "10",
         "25"
       ],
-      "evidence_level": "source_verified",
+      "evidence_level": "fixture_proven",
       "external_approval_required": true,
       "horizon": "mature",
       "implementation_state": "source_implemented",
@@ -3079,16 +3074,40 @@
       "track_id": "38",
       "refinement_ledger": "conductor/refinements/38-44-search-scope-20261110.json",
       "phase_3_task_count": 6,
-      "updated": "2026-12-27",
-      "source_verified_on": "2026-11-10"
+      "updated": "2026-12-28",
+      "source_verified_on": "2026-12-28",
+      "fixture_proven_on": "2026-12-28",
+      "source_verification_completed": true,
+      "higher_evidence_completed": true,
+      "review_completed": true,
+      "review_fixes_verified": false,
+      "closeout_completed": false,
+      "completed_higher_evidence_gates": [
+        "38.1: Authorised provider contracts and explicit query/source/budget policy",
+        "38.2: PubMed and Europe PMC cursor paging through the existing shared runtime",
+        "38.3: Atomic checkpoints, resume and idempotent record emission",
+        "38.4: CLI/MCP parity with denied-by-default consequential operations",
+        "38.5: Canonical CSL export plus source-record retention and loss receipts"
+      ],
+      "higher_evidence_task_order": [
+        "38.1: Authorised provider contracts and explicit query/source/budget policy",
+        "38.2: PubMed and Europe PMC cursor paging through the existing shared runtime",
+        "38.3: Atomic checkpoints, resume and idempotent record emission",
+        "38.4: CLI/MCP parity with denied-by-default consequential operations",
+        "38.5: Canonical CSL export plus source-record retention and loss receipts",
+        "38.6: Authorised two-source live run and independent retained-input replay"
+      ],
+      "runtime_evidence": [
+        "verification/receipts/track-38-conductor-review-2026-12-28.json",
+        "verification/receipts/track-38-hosted-closeout.json"
+      ],
+      "review_fixes": [
+        "Independent read-only Conductor review on 124867340d3ae0492c524614a3595dcb690eda13 found 0 blocking defects across T38-A001..T38-A006 (3 minor alignment notes recorded); hosted 3-OS CI run 52232912644 passed. External task 38.6, legal policy approval, power-loss durability, EffectAuthorityVerifier, and rights review remain open."
+      ]
     },
     {
       "active_plan": "conductor/tracks/39-smt-query-equivalence-calculus/plan.md",
       "blockers": [
-        "39.1: Supported Boolean, field, proximity, truncation and controlled-vocabulary model",
-        "39.2: Semantic comparison classification under declared assumptions",
-        "39.3: Property and metamorphic differential tests with verified witnesses",
-        "39.4: Measure OxiDD/SMT reuse against existing implementation, do not adopt without benefit",
         "39.5: Held-out real expert strategies and known-study retention benchmark"
       ],
       "checks": [
@@ -3109,7 +3128,7 @@
         "26",
         "38"
       ],
-      "evidence_level": "source_verified",
+      "evidence_level": "fixture_proven",
       "external_approval_required": false,
       "horizon": "mature",
       "implementation_state": "source_implemented",
@@ -3125,13 +3144,37 @@
       "refinement_ledger": "conductor/refinements/38-44-search-scope-20261110.json",
       "phase_3_task_count": 5,
       "updated": "2026-12-28",
-      "source_verified_on": "2026-11-10"
+      "source_verified_on": "2026-12-28",
+      "fixture_proven_on": "2026-12-28",
+      "source_verification_completed": true,
+      "higher_evidence_completed": true,
+      "review_completed": true,
+      "review_fixes_verified": false,
+      "closeout_completed": false,
+      "completed_higher_evidence_gates": [
+        "39.1: Supported Boolean, field, proximity, truncation and controlled-vocabulary model",
+        "39.2: Semantic comparison classification under declared assumptions",
+        "39.3: Property and metamorphic differential tests with verified witnesses",
+        "39.4: Measure OxiDD/SMT reuse against existing implementation, do not adopt without benefit"
+      ],
+      "higher_evidence_task_order": [
+        "39.1: Supported Boolean, field, proximity, truncation and controlled-vocabulary model",
+        "39.2: Semantic comparison classification under declared assumptions",
+        "39.3: Property and metamorphic differential tests with verified witnesses",
+        "39.4: Measure OxiDD/SMT reuse against existing implementation, do not adopt without benefit",
+        "39.5: Held-out real expert strategies and known-study retention benchmark"
+      ],
+      "runtime_evidence": [
+        "verification/receipts/track-39-conductor-review-2026-12-28.json",
+        "verification/receipts/track-39-hosted-closeout.json"
+      ],
+      "review_fixes": [
+        "Independent read-only Conductor review on 124867340d3ae0492c524614a3595dcb690eda13 found 0 blocking defects across T39-A001..T39-A005 (minor witness depth/validation notes recorded); hosted 3-OS CI run 52232912644 passed. External task 39.5 (held-out real expert strategies and live retrieval checks) remains open."
+      ]
     },
     {
       "active_plan": "conductor/tracks/40-martingale-conformal-stopping/plan.md",
       "blockers": [
-        "40.1: Canonical CSL-JSON ID/order/field-preservation and content-revision primitive",
-        "40.2: Versioned rights, lineage, source-record, citation-edge, affiliation and identity sidecars",
         "40.3: Pinned ASReview CSV/RIS import and optional extension with corpus-to-label crosswalk",
         "40.4: Pinned pybibx adapter with truthful supported data source/neutral export",
         "40.5: bibliometrix and VOSviewer imports preserving available citation/affiliation edges",
@@ -3163,7 +3206,7 @@
         "25",
         "38"
       ],
-      "evidence_level": "source_verified",
+      "evidence_level": "fixture_proven",
       "external_approval_required": false,
       "horizon": "mature",
       "implementation_state": "source_implemented",
@@ -3178,17 +3221,38 @@
       "track_id": "40",
       "refinement_ledger": "conductor/refinements/38-44-search-scope-20261110.json",
       "phase_3_task_count": 6,
-      "updated": "2026-12-27",
-      "source_verified_on": "2026-11-10"
+      "updated": "2026-12-28",
+      "source_verified_on": "2026-12-28",
+      "fixture_proven_on": "2026-12-28",
+      "source_verification_completed": true,
+      "higher_evidence_completed": true,
+      "review_completed": true,
+      "review_fixes_verified": false,
+      "closeout_completed": false,
+      "completed_higher_evidence_gates": [
+        "40.1: Canonical CSL-JSON ID/order/field-preservation and content-revision primitive",
+        "40.2: Versioned rights, lineage, source-record, citation-edge, affiliation and identity sidecars"
+      ],
+      "higher_evidence_task_order": [
+        "40.1: Canonical CSL-JSON ID/order/field-preservation and content-revision primitive",
+        "40.2: Versioned rights, lineage, source-record, citation-edge, affiliation and identity sidecars",
+        "40.3: Pinned ASReview CSV/RIS import and optional extension with corpus-to-label crosswalk",
+        "40.4: Pinned pybibx adapter with truthful supported data source/neutral export",
+        "40.5: bibliometrix and VOSviewer imports preserving available citation/affiliation edges",
+        "40.6: Negative round-trip tests across consumers and immutable revision-bound return events"
+      ],
+      "runtime_evidence": [
+        "verification/receipts/track-40-conductor-review-2026-12-28.json",
+        "verification/receipts/track-40-hosted-closeout.json"
+      ],
+      "review_fixes": [
+        "Independent read-only Conductor review on 124867340d3ae0492c524614a3595dcb690eda13 found 0 blocking defects across T40-A001..T40-A006 (minor Withdrawn-edge projection and legacy spec notes recorded); hosted 3-OS CI run 52232912644 passed. External consumer tasks 40.3..40.6 remain open."
+      ]
     },
     {
       "active_plan": "conductor/tracks/41-salsa-incremental-living-reviews/plan.md",
       "blockers": [
-        "41.1: Distinct logical corpus/content revision/observation/run/attempt/profile identities",
-        "41.2: New, changed, withdrawn, corrected and delayed-index source observations",
-        "41.3: Narrow safe invalidation for strategy, metadata, vocabulary and identity changes",
-        "41.4: Full-replay equivalence versus incremental results",
-        "41.5: Qualify Salsa/DVC against simple existing Rust/CI baseline"
+        "41.2: New, changed, withdrawn, corrected and delayed-index source observations"
       ],
       "checks": [
         "python scripts/validate_repository.py",
@@ -3207,7 +3271,7 @@
         "38",
         "40"
       ],
-      "evidence_level": "source_verified",
+      "evidence_level": "fixture_proven",
       "external_approval_required": false,
       "horizon": "mature",
       "implementation_state": "source_implemented",
@@ -3223,15 +3287,37 @@
       "refinement_ledger": "conductor/refinements/38-44-search-scope-20261110.json",
       "phase_3_task_count": 5,
       "updated": "2026-12-28",
-      "source_verified_on": "2026-11-10"
+      "source_verified_on": "2026-12-28",
+      "fixture_proven_on": "2026-12-28",
+      "source_verification_completed": true,
+      "higher_evidence_completed": true,
+      "review_completed": true,
+      "review_fixes_verified": false,
+      "closeout_completed": false,
+      "completed_higher_evidence_gates": [
+        "41.1: Distinct logical corpus/content revision/observation/run/attempt/profile identities",
+        "41.3: Narrow safe invalidation for strategy, metadata, vocabulary and identity changes",
+        "41.4: Full-replay equivalence versus incremental results",
+        "41.5: Qualify Salsa/DVC against simple existing Rust/CI baseline"
+      ],
+      "higher_evidence_task_order": [
+        "41.1: Distinct logical corpus/content revision/observation/run/attempt/profile identities",
+        "41.2: New, changed, withdrawn, corrected and delayed-index source observations",
+        "41.3: Narrow safe invalidation for strategy, metadata, vocabulary and identity changes",
+        "41.4: Full-replay equivalence versus incremental results",
+        "41.5: Qualify Salsa/DVC against simple existing Rust/CI baseline"
+      ],
+      "runtime_evidence": [
+        "verification/receipts/track-41-conductor-review-2026-12-28.json",
+        "verification/receipts/track-41-hosted-closeout.json"
+      ],
+      "review_fixes": [
+        "Independent read-only Conductor review on 124867340d3ae0492c524614a3595dcb690eda13 found 0 blocking defects across T41-A001..T41-A005 (minor current_record_ids note recorded); hosted 3-OS CI run 52232912644 passed. External task 41.2 (authorised live multi-wave observations) and RSS/latency profiling remain open."
+      ]
     },
     {
       "active_plan": "conductor/tracks/42-subdocument-entailment-retraction/plan.md",
       "blockers": [
-        "42.1: Reference-field provenance and rights sidecars with source observation links",
-        "42.2: Deterministic manifest of native query, source, CSL, sidecar, code and environment revisions",
-        "42.3: Correction, withdrawal and retraction notices, without changing downstream conclusions",
-        "42.4: Independent preserved-input replay and missing/tampered asset rejection",
         "42.5: Evaluate RO-Crate compatibility, optional TLSNotary and OpenLineage"
       ],
       "checks": [
@@ -3252,7 +3338,7 @@
         "40",
         "41"
       ],
-      "evidence_level": "source_verified",
+      "evidence_level": "fixture_proven",
       "external_approval_required": false,
       "horizon": "mature",
       "implementation_state": "source_implemented",
@@ -3268,15 +3354,37 @@
       "refinement_ledger": "conductor/refinements/38-44-search-scope-20261110.json",
       "phase_3_task_count": 5,
       "updated": "2026-12-28",
-      "source_verified_on": "2026-11-10"
+      "source_verified_on": "2026-12-28",
+      "fixture_proven_on": "2026-12-28",
+      "source_verification_completed": true,
+      "higher_evidence_completed": true,
+      "review_completed": true,
+      "review_fixes_verified": false,
+      "closeout_completed": false,
+      "completed_higher_evidence_gates": [
+        "42.1: Reference-field provenance and rights sidecars with source observation links",
+        "42.2: Deterministic manifest of native query, source, CSL, sidecar, code and environment revisions",
+        "42.3: Correction, withdrawal and retraction notices, without changing downstream conclusions",
+        "42.4: Independent preserved-input replay and missing/tampered asset rejection"
+      ],
+      "higher_evidence_task_order": [
+        "42.1: Reference-field provenance and rights sidecars with source observation links",
+        "42.2: Deterministic manifest of native query, source, CSL, sidecar, code and environment revisions",
+        "42.3: Correction, withdrawal and retraction notices, without changing downstream conclusions",
+        "42.4: Independent preserved-input replay and missing/tampered asset rejection",
+        "42.5: Evaluate RO-Crate compatibility, optional TLSNotary and OpenLineage"
+      ],
+      "runtime_evidence": [
+        "verification/receipts/track-42-conductor-review-2026-12-28.json",
+        "verification/receipts/track-42-hosted-closeout.json"
+      ],
+      "review_fixes": [
+        "Independent read-only Conductor review on 124867340d3ae0492c524614a3595dcb690eda13 found 0 blocking defects across T42-A001..T42-A005 (minor replay receipt-key cross-check note recorded); hosted 3-OS CI run 52232912644 passed. External task 42.5 (external RO-Crate/Process Run Crate, optional TLSNotary/OpenLineage, live feeds) remains open."
+      ]
     },
     {
       "active_plan": "conductor/tracks/43-adversarial-multi-agent-deliberation/plan.md",
       "blockers": [
-        "43.1: Evidence-location-aware PRESS/PRISMA-S strategy audit",
-        "43.2: Literal and plausible query reconstruction scenarios with frozen assumptions",
-        "43.3: Record-set differences, known-study retention and interpretation uncertainty envelopes",
-        "43.4: Optional agent audits with deterministic verification and human amendments",
         "43.5: SEARCH-REPLAY pilot/confirmation protocol, research datasets and publication contracts"
       ],
       "checks": [
@@ -3297,7 +3405,7 @@
         "39",
         "42"
       ],
-      "evidence_level": "source_verified",
+      "evidence_level": "fixture_proven",
       "external_approval_required": false,
       "horizon": "mature",
       "implementation_state": "source_implemented",
@@ -3313,13 +3421,37 @@
       "refinement_ledger": "conductor/refinements/38-44-search-scope-20261110.json",
       "phase_3_task_count": 5,
       "updated": "2026-12-28",
-      "source_verified_on": "2026-11-10"
+      "source_verified_on": "2026-12-28",
+      "fixture_proven_on": "2026-12-28",
+      "source_verification_completed": true,
+      "higher_evidence_completed": true,
+      "review_completed": true,
+      "review_fixes_verified": false,
+      "closeout_completed": false,
+      "completed_higher_evidence_gates": [
+        "43.1: Evidence-location-aware PRESS/PRISMA-S strategy audit",
+        "43.2: Literal and plausible query reconstruction scenarios with frozen assumptions",
+        "43.3: Record-set differences, known-study retention and interpretation uncertainty envelopes",
+        "43.4: Optional agent audits with deterministic verification and human amendments"
+      ],
+      "higher_evidence_task_order": [
+        "43.1: Evidence-location-aware PRESS/PRISMA-S strategy audit",
+        "43.2: Literal and plausible query reconstruction scenarios with frozen assumptions",
+        "43.3: Record-set differences, known-study retention and interpretation uncertainty envelopes",
+        "43.4: Optional agent audits with deterministic verification and human amendments",
+        "43.5: SEARCH-REPLAY pilot/confirmation protocol, research datasets and publication contracts"
+      ],
+      "runtime_evidence": [
+        "verification/receipts/track-43-conductor-review-2026-12-28.json",
+        "verification/receipts/track-43-hosted-closeout.json"
+      ],
+      "review_fixes": [
+        "Independent read-only Conductor review on 124867340d3ae0492c524614a3595dcb690eda13 found 0 blocking defects across T43-A001..T43-A005 (minor jaccard/newline/amendment-binding notes recorded); hosted 3-OS CI run 52232912644 passed. External task 43.5 (SEARCH-REPLAY R7 registration, owner approval, sampling frames, human assessors) remains open."
+      ]
     },
     {
       "active_plan": "conductor/tracks/44-tobac-living-evidence-transport/plan.md",
       "blockers": [
-        "44.1: Consumer-neutral versioned CSL+sidecar+rights+identity manifest",
-        "44.2: Deterministic full and delta corpora with typed change notices",
         "44.3: Optional tobac/voiage adapter, with no invented effect or risk-of-bias calculation",
         "44.4: Consumer compatibility, SemVer, access and tamper negative tests",
         "44.5: Reproducible package and versioned API release once exact-head gates pass"
@@ -3351,7 +3483,7 @@
         "41",
         "42"
       ],
-      "evidence_level": "source_verified",
+      "evidence_level": "fixture_proven",
       "external_approval_required": false,
       "horizon": "mature",
       "implementation_state": "source_implemented",
@@ -3367,7 +3499,31 @@
       "refinement_ledger": "conductor/refinements/38-44-search-scope-20261110.json",
       "phase_3_task_count": 5,
       "updated": "2026-12-28",
-      "source_verified_on": "2026-11-10"
+      "source_verified_on": "2026-12-28",
+      "fixture_proven_on": "2026-12-28",
+      "source_verification_completed": true,
+      "higher_evidence_completed": true,
+      "review_completed": true,
+      "review_fixes_verified": false,
+      "closeout_completed": false,
+      "completed_higher_evidence_gates": [
+        "44.1: Consumer-neutral versioned CSL+sidecar+rights+identity manifest",
+        "44.2: Deterministic full and delta corpora with typed change notices"
+      ],
+      "higher_evidence_task_order": [
+        "44.1: Consumer-neutral versioned CSL+sidecar+rights+identity manifest",
+        "44.2: Deterministic full and delta corpora with typed change notices",
+        "44.3: Optional tobac/voiage adapter, with no invented effect or risk-of-bias calculation",
+        "44.4: Consumer compatibility, SemVer, access and tamper negative tests",
+        "44.5: Reproducible package and versioned API release once exact-head gates pass"
+      ],
+      "runtime_evidence": [
+        "verification/receipts/track-44-conductor-review-2026-12-28.json",
+        "verification/receipts/track-44-hosted-closeout.json"
+      ],
+      "review_fixes": [
+        "Independent read-only Conductor review on 124867340d3ae0492c524614a3595dcb690eda13 found 0 blocking defects across T44-A001..T44-A005 (minor report-digest/consumer-kind notes recorded), citing PR #933 repair 12486734 for Gitleaks/Presidio false positives and corpus_delta_stream precondition coverage; hosted 3-OS CI run 52232912644 passed. External tasks 44.3..44.5 remain open."
+      ]
     }
   ],
   "updated": "2026-11-10"

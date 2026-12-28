@@ -3,7 +3,7 @@
   "track_id": "41",
   "title": "Temporal acquisition and versioned living-search corpora",
   "implementation_state": "source_implemented",
-  "evidence_level": "source_verified",
+  "evidence_level": "fixture_proven",
   "source_of_assertions": "conductor/tracks/41-salsa-incremental-living-reviews/spec.md#scope",
   "claim_boundary": "Source-level implementation is not compiler, authorised live, real-consumer or independent methodological evidence. Screening/stopping, extraction/entailment and VOI remain with their downstream owners; track closure requires verified acceptance.",
   "assertions": [
@@ -34,10 +34,12 @@
         "cargo test --locked -p searchright-living"
       ],
       "evidence_receipts": [
-        "conductor/tracks/41-salsa-incremental-living-reviews/evidence.json"
+        "conductor/tracks/41-salsa-incremental-living-reviews/evidence.json",
+        "verification/receipts/track-41-conductor-review-2026-12-28.json",
+        "verification/receipts/track-41-hosted-closeout.json"
       ],
       "open_gates": [
-        "Live multi-wave corpus identity integration and hosted exact-head CI remain open."
+        "Live multi-wave corpus identity integration remains open."
       ],
       "permitted_claim": "Distinct typed newtypes and immutable LivingIdentityRegistry authored and tested against alias/reassignment tampering; live provider integration remains open."
     },
@@ -67,10 +69,12 @@
         "cargo test --locked -p searchright-living"
       ],
       "evidence_receipts": [
-        "conductor/tracks/41-salsa-incremental-living-reviews/evidence.json"
+        "conductor/tracks/41-salsa-incremental-living-reviews/evidence.json",
+        "verification/receipts/track-41-conductor-review-2026-12-28.json",
+        "verification/receipts/track-41-hosted-closeout.json"
       ],
       "open_gates": [
-        "Authorised live multi-wave provider observations and hosted exact-head CI remain open."
+        "Authorised live multi-wave provider observations remain open."
       ],
       "permitted_claim": "Deterministic five-kind temporal wave ledger authored and tested across three-wave fixtures without inferring live observation from cache; live provider waves remain open."
     },
@@ -97,10 +101,12 @@
         "cargo test --locked -p searchright-living"
       ],
       "evidence_receipts": [
-        "conductor/tracks/41-salsa-incremental-living-reviews/evidence.json"
+        "conductor/tracks/41-salsa-incremental-living-reviews/evidence.json",
+        "verification/receipts/track-41-conductor-review-2026-12-28.json",
+        "verification/receipts/track-41-hosted-closeout.json"
       ],
       "open_gates": [
-        "Production-scale invalidation benchmarks and hosted exact-head CI remain open."
+        "Production-scale invalidation benchmarks remain open."
       ],
       "permitted_claim": "Axis-scoped narrow invalidation planner authored and tested with metamorphic fixtures across strategy, metadata, vocabulary and identity changes; production-scale evaluation remains open."
     },
@@ -128,10 +134,12 @@
         "cargo test --locked -p searchright-living"
       ],
       "evidence_receipts": [
-        "conductor/tracks/41-salsa-incremental-living-reviews/evidence.json"
+        "conductor/tracks/41-salsa-incremental-living-reviews/evidence.json",
+        "verification/receipts/track-41-conductor-review-2026-12-28.json",
+        "verification/receipts/track-41-hosted-closeout.json"
       ],
       "open_gates": [
-        "Hosted exact-head CI and real multi-wave living-review replay corpus evaluation remain open."
+        "Real multi-wave living-review replay corpus evaluation remains open."
       ],
       "permitted_claim": "Deterministic wave ordering, cold full replay and seeded property tests verify incremental-vs-cold equivalence across synthetic multi-wave fixtures; real living-review corpora remain open."
     },
@@ -160,10 +168,12 @@
         "cargo test --locked -p searchright-living"
       ],
       "evidence_receipts": [
-        "conductor/tracks/41-salsa-incremental-living-reviews/evidence.json"
+        "conductor/tracks/41-salsa-incremental-living-reviews/evidence.json",
+        "verification/receipts/track-41-conductor-review-2026-12-28.json",
+        "verification/receipts/track-41-hosted-closeout.json"
       ],
       "open_gates": [
-        "Large-scale real-world living-review latency/RSS profiling and hosted exact-head CI remain open."
+        "Large-scale real-world living-review latency/RSS profiling remains open."
       ],
       "permitted_claim": "Deterministic DAG memo-count qualification records RetainBaseline for salsa and optional external-only role for dvc without fabricating latency or RSS numbers; real-world corpus benchmarks remain open."
     }

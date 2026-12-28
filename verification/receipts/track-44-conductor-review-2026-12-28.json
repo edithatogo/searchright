@@ -1,0 +1,106 @@
+{
+  "schema_version": "org.searchright.conductor-review-receipt.v1",
+  "track_id": "44",
+  "reviewed_revision": "124867340d3ae0492c524614a3595dcb690eda13",
+  "status": "review_completed_external_gates_open",
+  "review_panel": [
+    {
+      "role": "Traceability & Symbol Auditor",
+      "mode": "isolated_first_pass",
+      "finding": "All 5 assertions (T44-A001..T44-A005), all implementation_paths, and all 33 listed implementation_symbols in conductor/tracks/44-tobac-living-evidence-transport/traceability.json exist in source at revision 124867340d3ae0492c524614a3595dcb690eda13 and match their documented contract behavior. python3 scripts/check_traceability.py (237/237 assertions mapped across 45 tracks) and python3 scripts/check_roadmap_coverage.py (410 tasks, 100 requirements) passed.",
+      "disposition": "verified_pass"
+    },
+    {
+      "role": "Safety & Invariant Reviewer",
+      "mode": "isolated_first_pass",
+      "finding": "#![forbid(unsafe_code)] is active in searchright-interchange/src/lib.rs, searchright-living/src/lib.rs, searchright-provenance/src/lib.rs, and release_package.rs. Zero occurrences of unsafe, unwrap(, unwrap_err(, expect(, or panic! exist across crates/searchright-interchange/src/consumers/, crates/searchright-living/src/corpus_delta.rs, and crates/searchright-provenance/src/release_package.rs. Fail-closed rights enforcement, redacted rights errors, canonical_write_permitted=false enforcement, and contiguous delta sequence/digest verification are all present and covered by negative tests.",
+      "disposition": "verified_pass"
+    },
+    {
+      "role": "Domain & Claim-Boundary Reviewer",
+      "mode": "isolated_first_pass",
+      "finding": "tobac_voiage::export_tobac_voiage_handoff refuses request_effect_estimation, request_risk_of_bias_scoring, and request_voi_calculation before inspecting corpus state, sets invented_effect_or_rob_calculation=false and voi_calculation_performed=false, and emits explicit null with MissingExplicit/Omitted losses. release/public-packages.json keeps all candidate packages at publication_status='blocked' and publish_ready=false; Cargo.toml sets publish=false; verify_reproducible_release_package enforces publication_blocked=true.",
+      "disposition": "verified_pass"
+    },
+    {
+      "role": "Compiler & Gate Verifier",
+      "mode": "isolated_first_pass",
+      "finding": "cargo test --locked -p searchright-interchange -p searchright-living -p searchright-provenance passed all unit and integration suites (generic_corpus_handoff: 7/7, tobac_voiage_adapter: 4/4, consumer_handoff_negative: 6/6, corpus_delta_stream: 6/6, reproducible_release_package: 9/9). cargo clippy --locked -p searchright-interchange -p searchright-living -p searchright-provenance --all-targets -- -D warnings exited 0.",
+      "disposition": "verified_pass"
+    },
+    {
+      "role": "Handoff Integrity Reviewer",
+      "mode": "isolated_first_pass",
+      "finding": "Minor non-blocking notes: (1) In verify_generic_csl_handoff (crates/searchright-interchange/src/consumers/generic.rs), report.losses/limitations/edge counts are validated structurally via report.validate() rather than covered by manifest_digest or recomputed; (2) tobac_voiage reports use DownstreamConsumerKind::GenericCsl in ConsumerProjectionReport.consumer while recording the specific target in TobacVoiageHandoffPayload.target and profile_version. Neither violates spec or safety invariants.",
+      "disposition": "minor_note"
+    }
+  ],
+  "fixes_applied": [
+    "PR #933 repair commit 12486734 (124867340d3ae0492c524614a3595dcb690eda13) removed Gitleaks/Presidio false-positive test fixtures in crates/searchright-interchange/tests/consumer_handoff_negative.rs and crates/searchright-interchange/tests/generic_corpus_handoff.rs.",
+    "PR #933 repair commit 12486734 expanded corpus_delta_stream precondition coverage (+258 lines) in crates/searchright-living/tests/corpus_delta_stream.rs and updated verification/receipts/source-manifest.sha256.",
+    "Preserved Phase 3 external/consumer/publication gates (44.3, 44.4, 44.5) and Track 44 archive blockers open."
+  ],
+  "validation": [
+    {
+      "command": "cargo test --locked -p searchright-interchange -p searchright-living -p searchright-provenance",
+      "status": "passed",
+      "integration_tests_passed": 32,
+      "suites": {
+        "generic_corpus_handoff": 7,
+        "tobac_voiage_adapter": 4,
+        "consumer_handoff_negative": 6,
+        "corpus_delta_stream": 6,
+        "reproducible_release_package": 9
+      }
+    },
+    {
+      "command": "cargo clippy --locked -p searchright-interchange -p searchright-living -p searchright-provenance --all-targets -- -D warnings",
+      "status": "passed"
+    },
+    {
+      "command": "python3 scripts/check_traceability.py",
+      "status": "passed",
+      "detail": "237/237 assertions mapped across 45 tracks"
+    },
+    {
+      "command": "python3 scripts/check_roadmap_coverage.py",
+      "status": "passed",
+      "detail": "410 tasks, 100 requirements"
+    },
+    {
+      "command": "gh run view 52232912644 --json conclusion,jobs (at 124867340d3ae0492c524614a3595dcb690eda13)",
+      "status": "passed",
+      "detail": "All 5 CI jobs (Declared Rust version, Rust ubuntu-latest, Rust macos-latest, Rust windows-latest, Static contracts and roadmap evidence) plus Privacy and secrets, Coverage, Security, CodeQL, Public API and SemVer, Clean-room reproducibility, Formal and adversarial assurance, and FAIR research software assessment succeeded."
+    }
+  ],
+  "gates": [
+    {
+      "gate_id": "T44-G-44.3-TOBAC-VOIAGE-PARSE",
+      "task_id": "44.3",
+      "status": "pending",
+      "disposition": "preserved_open",
+      "blocker": "Real external tobac and voiage downstream parse, import, and loss-accounting execution against Track 44 handoff payloads has not been performed."
+    },
+    {
+      "gate_id": "T44-G-44.4-QUALIFIED-CONSUMER-IMPORTS",
+      "task_id": "44.4",
+      "status": "pending",
+      "disposition": "preserved_open",
+      "blocker": "Two independently qualified real downstream consumer imports of the versioned corpus and delta contracts have not been executed."
+    },
+    {
+      "gate_id": "T44-G-44.5-PUBLICATION-PROMOTION",
+      "task_id": "44.5",
+      "status": "blocked",
+      "disposition": "preserved_open",
+      "blocker": "Package publication and registry promotion remain blocked/open: release/public-packages.json retains publication_status='blocked' and publish_ready=false, workspace crates retain publish=false, and signed reproducible release artefacts plus explicit promotion approval remain open."
+    }
+  ],
+  "archive_decision": "retain_active",
+  "archive_blockers": [
+    "44.3: Real external tobac and voiage downstream parse, import, and loss-accounting execution remains open.",
+    "44.4: Two independently qualified real downstream consumer imports remain open.",
+    "44.5: Publication and registry promotion remain blocked/open (release/public-packages.json keeps publication_status='blocked' and publish_ready=false; Cargo.toml keeps publish=false)."
+  ],
+  "claim_boundary": "Code, unit/integration tests, static traceability/coverage checks, and exact-head hosted CI on revision 124867340d3ae0492c524614a3595dcb690eda13 prove compiler, lint, deterministic fixture, and privacy/security gates for Track 44 only. They do not establish real external tobac/voiage downstream parsing or loss accounting (44.3), two independently qualified external consumer imports (44.4), live multi-wave corpus streaming, methodological validity, or package publication/registry promotion (44.5). Track 44 therefore retains active status."
+}

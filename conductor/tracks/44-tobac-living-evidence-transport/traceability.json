@@ -3,7 +3,7 @@
   "track_id": "44",
   "title": "Generic versioned corpus and downstream-research handoff",
   "implementation_state": "source_implemented",
-  "evidence_level": "source_verified",
+  "evidence_level": "fixture_proven",
   "source_of_assertions": "conductor/tracks/44-tobac-living-evidence-transport/spec.md#scope",
   "claim_boundary": "Source-level implementation is not compiler, authorised live, real-consumer, independent methodological or publication/registry acceptance evidence. Searchright owns systematic search and CSL-JSON corpora; screening, extraction, entailment, bibliometrics, effect estimation, risk-of-bias scoring and VOI belong downstream. Track closure requires verified acceptance.",
   "assertions": [
@@ -34,10 +34,12 @@
         "cargo test --locked -p searchright-interchange"
       ],
       "evidence_receipts": [
-        "conductor/tracks/44-tobac-living-evidence-transport/evidence.json"
+        "conductor/tracks/44-tobac-living-evidence-transport/evidence.json",
+        "verification/receipts/track-44-conductor-review-2026-12-28.json",
+        "verification/receipts/track-44-hosted-closeout.json"
       ],
       "open_gates": [
-        "Real external downstream consumer qualification, independent reference-resolution audit and hosted exact-head CI remain open."
+        "Real external downstream consumer qualification and independent reference-resolution audit remain open."
       ],
       "permitted_claim": "Consumer-neutral versioned CSL-JSON, sidecar, rights and identity handoff manifest enforces SemVer compatibility, access partitions, exact-identity checks, non-canonical export flags and tamper detection; external consumer qualification remains open."
     },
@@ -70,10 +72,12 @@
         "cargo test --locked -p searchright-living"
       ],
       "evidence_receipts": [
-        "conductor/tracks/44-tobac-living-evidence-transport/evidence.json"
+        "conductor/tracks/44-tobac-living-evidence-transport/evidence.json",
+        "verification/receipts/track-44-conductor-review-2026-12-28.json",
+        "verification/receipts/track-44-hosted-closeout.json"
       ],
       "open_gates": [
-        "Live multi-wave corpus streaming, external consumer delta ingestion and hosted exact-head CI remain open."
+        "Live multi-wave corpus streaming and external consumer delta ingestion remain open."
       ],
       "permitted_claim": "Deterministic full-snapshot and typed delta-corpus contract enforces contiguous sequences, non-destructive retractions, SemVer compatibility, tamper rejection and full-replay parity locally; live consumer streaming remains open."
     },
@@ -102,10 +106,12 @@
         "cargo test --locked -p searchright-interchange"
       ],
       "evidence_receipts": [
-        "conductor/tracks/44-tobac-living-evidence-transport/evidence.json"
+        "conductor/tracks/44-tobac-living-evidence-transport/evidence.json",
+        "verification/receipts/track-44-conductor-review-2026-12-28.json",
+        "verification/receipts/track-44-hosted-closeout.json"
       ],
       "open_gates": [
-        "Real tobac and voiage downstream parsing/import qualification and hosted exact-head CI remain open."
+        "Real tobac and voiage downstream parsing/import qualification remains open."
       ],
       "permitted_claim": "Optional neutral tobac/voiage handoff adapter exports bibliographic metadata with explicit missingness and refuses effect estimation, risk-of-bias scoring and VOI calculation requests; real downstream import qualification remains open."
     },
@@ -133,10 +139,12 @@
         "cargo test --locked -p searchright-interchange"
       ],
       "evidence_receipts": [
-        "conductor/tracks/44-tobac-living-evidence-transport/evidence.json"
+        "conductor/tracks/44-tobac-living-evidence-transport/evidence.json",
+        "verification/receipts/track-44-conductor-review-2026-12-28.json",
+        "verification/receipts/track-44-hosted-closeout.json"
       ],
       "open_gates": [
-        "Two independently qualified real downstream consumer imports and hosted exact-head CI remain open."
+        "Two independently qualified real downstream consumer imports remain open."
       ],
       "permitted_claim": "Negative integration test matrix verifies cross-consumer revision parity, SemVer rejection, rights/access/identity denials, single-byte tamper detection, analytics boundary refusals and return-event revision isolation locally; external consumer imports remain open."
     },
@@ -164,10 +172,12 @@
         "cargo test --locked -p searchright-provenance"
       ],
       "evidence_receipts": [
-        "conductor/tracks/44-tobac-living-evidence-transport/evidence.json"
+        "conductor/tracks/44-tobac-living-evidence-transport/evidence.json",
+        "verification/receipts/track-44-conductor-review-2026-12-28.json",
+        "verification/receipts/track-44-hosted-closeout.json"
       ],
       "open_gates": [
-        "Exact-head hosted CI, signed reproducible release artefacts, publication/registry promotion in release/public-packages.json and external acceptance remain open."
+        "Signed reproducible release artefacts, publication/registry promotion in release/public-packages.json and external acceptance remain open."
       ],
       "permitted_claim": "Reproducible release-package verifier enforces order-invariant BLAKE3 binding, non-publishable crate flags, SemVer breaking-change rules and explicit rejection of registry/publication acceptance claims; publication remains blocked."
     }

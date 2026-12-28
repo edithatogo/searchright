@@ -13,7 +13,7 @@
     "42"
   ],
   "horizon": "mature",
-  "evidence_level": "source_verified",
+  "evidence_level": "fixture_proven",
   "external_approval_required": false,
   "evidence_path": "conductor/tracks/44-tobac-living-evidence-transport/evidence.json",
   "traceability_path": "conductor/tracks/44-tobac-living-evidence-transport/traceability.json",

@@ -4,8 +4,8 @@
   "title": "Temporal acquisition and versioned living-search corpora",
   "status": "source_implemented",
   "implementation_state": "source_implemented",
-  "evidence_level": "source_verified",
-  "source_verified_on": "2026-11-10",
+  "evidence_level": "fixture_proven",
+  "source_verified_on": "2026-12-28",
   "source_evidence": [
     "conductor/tracks/41-salsa-incremental-living-reviews/spec.md",
     "crates/searchright-living/src/lib.rs",
@@ -22,11 +22,7 @@
     "SR-097"
   ],
   "blockers": [
-    "41.1: Distinct logical corpus/content revision/observation/run/attempt/profile identities",
-    "41.2: New, changed, withdrawn, corrected and delayed-index source observations",
-    "41.3: Narrow safe invalidation for strategy, metadata, vocabulary and identity changes",
-    "41.4: Full-replay equivalence versus incremental results",
-    "41.5: Qualify Salsa/DVC against simple existing Rust/CI baseline"
+    "41.2: New, changed, withdrawn, corrected and delayed-index source observations"
   ],
   "claim_boundary": "Planned scope is not working, live, externally reproducible or validated behaviour. Searchright owns systematic search and CSL-JSON corpora; screening, extraction, entailment, bibliometrics and VOI belong downstream. No track archive without verified acceptance.",
   "github_issue_keys": {
@@ -53,6 +49,12 @@
     ]
   },
   "remote_github_evidence": [],
-  "runtime_evidence": [],
-  "external_evidence": []
+  "runtime_evidence": [
+    "verification/receipts/track-41-conductor-review-2026-12-28.json",
+    "verification/receipts/track-41-hosted-closeout.json"
+  ],
+  "external_evidence": [],
+  "review_fixes": [
+    "Independent read-only Conductor review on 124867340d3ae0492c524614a3595dcb690eda13 found 0 blocking defects across T41-A001..T41-A005 (minor current_record_ids note recorded); hosted 3-OS CI run 52232912644 passed. External task 41.2 (authorised live multi-wave observations) and RSS/latency profiling remain open."
+  ]
 }

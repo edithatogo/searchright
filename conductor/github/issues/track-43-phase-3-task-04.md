@@ -3,14 +3,14 @@
 
 Parent phase key: `track-43-phase-3`
 Conductor plan: `conductor/tracks/43-adversarial-multi-agent-deliberation/plan.md`
-Canonical task state: **open evidence or implementation task**.
+Canonical task state: **source task complete**.
 
 ## Canonical task
 
-- [ ] **43.4 — Optional agent audits with deterministic verification and human amendments**
+- [x] **43.4 — Optional agent audits with deterministic verification and human amendments**
   - Prerequisite: 43.1–3; prompt injection and false expert-independence tests.
   - Acceptance command: `cargo test --locked -p searchright-agent`.
-  - Verification: pending exact-head acceptance and any applicable live, consumer or external evidence.
+  - Verification: recorded by the roadmap's completion evidence; the command alone is not a receipt.
   - Preserve tested input/output revisions, outcomes and blockers; source presence does not establish live or external evidence.
 
 ## Completion and evidence contract
