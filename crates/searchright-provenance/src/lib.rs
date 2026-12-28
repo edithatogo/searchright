@@ -3,6 +3,7 @@
 #![forbid(unsafe_code)]
 
 pub mod manifest;
+pub mod release_package;
 pub mod replay;
 pub mod sidecars;
 
@@ -10,6 +11,10 @@ pub use manifest::{
     CodeEnvironmentRevision, EvidencePackageAsset, EvidencePackageAssetKind,
     EvidencePackageManifest, EvidencePackageMetadata, build_compliant_prov_o,
     build_compliant_ro_crate_1_3, build_evidence_manifest, verify_evidence_manifest,
+};
+pub use release_package::{
+    CrateReleaseBoundaryEntry, ReproducibleReleasePackageInput, ReproducibleReleasePackageReport,
+    VersionedApiContractCheck, verify_reproducible_release_package,
 };
 pub use replay::{
     PreservedPackageReplayInput, PreservedReplayReport, verify_preserved_evidence_package,

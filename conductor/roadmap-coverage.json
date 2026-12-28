@@ -3329,12 +3329,22 @@
         "python scripts/check_roadmap_coverage.py",
         "python scripts/check_traceability.py"
       ],
-      "claim_boundary": "Planned scope is not working, live, externally reproducible or validated behaviour. Searchright owns systematic search and CSL-JSON corpora; screening, extraction, entailment, bibliometrics and VOI belong downstream. No track archive without verified acceptance.",
+      "claim_boundary": "Source-level implementation is not compiler, authorised live, real-consumer, independent methodological or publication/registry acceptance evidence. Searchright owns systematic search and CSL-JSON corpora; screening, extraction, entailment, bibliometrics, effect estimation, risk-of-bias scoring and VOI belong downstream. Track closure requires verified acceptance.",
       "deliverables": [
         "conductor/tracks/44-tobac-living-evidence-transport/spec.md",
-        "crates/searchright-interchange/src/lib.rs",
+        "crates/searchright-interchange/src/consumers/mod.rs",
+        "crates/searchright-interchange/src/consumers/generic.rs",
+        "crates/searchright-interchange/src/consumers/tobac_voiage.rs",
+        "crates/searchright-interchange/tests/generic_corpus_handoff.rs",
+        "crates/searchright-interchange/tests/tobac_voiage_adapter.rs",
+        "crates/searchright-interchange/tests/consumer_handoff_negative.rs",
+        "crates/searchright-living/src/lib.rs",
+        "crates/searchright-living/src/corpus_delta.rs",
+        "crates/searchright-living/tests/corpus_delta_stream.rs",
         "crates/searchright-provenance/src/lib.rs",
-        "crates/searchright-living/src/lib.rs"
+        "crates/searchright-provenance/src/release_package.rs",
+        "crates/searchright-provenance/tests/reproducible_release_package.rs",
+        "README.md"
       ],
       "dependencies": [
         "40",
@@ -3344,19 +3354,19 @@
       "evidence_level": "source_verified",
       "external_approval_required": false,
       "horizon": "mature",
-      "implementation_state": "scaffolded",
+      "implementation_state": "source_implemented",
       "lifecycle": "active",
       "outcome": "Searchright systematic-search contract: Generic versioned corpus and downstream-research handoff. tobac/voiage own effects, bias transport and VOI; source neutrality is the default.",
       "requirements": [
         "SR-100"
       ],
       "slug": "tobac-living-evidence-transport",
-      "status": "scaffolded",
+      "status": "source_implemented",
       "title": "Generic versioned corpus and downstream-research handoff",
       "track_id": "44",
       "refinement_ledger": "conductor/refinements/38-44-search-scope-20261110.json",
       "phase_3_task_count": 5,
-      "updated": "2026-12-16",
+      "updated": "2026-12-28",
       "source_verified_on": "2026-11-10"
     }
   ],

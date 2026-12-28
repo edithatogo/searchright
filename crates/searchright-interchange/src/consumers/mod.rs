@@ -16,8 +16,12 @@ use crate::csl_corpus::{
 pub mod asreview;
 /// `bibliometrix` and `VOSviewer` bibliometric network projections.
 pub mod bibliometrics;
+/// Consumer-neutral versioned CSL-JSON, sidecar, rights and identity handoff manifest.
+pub mod generic;
 /// `PyBibX` bibliometric analysis projection.
 pub mod pybibx;
+/// Optional neutral `tobac` and `voiage` downstream analytics handoff adapter.
+pub mod tobac_voiage;
 
 const KNOWN_CSL_KEYS: [&str; 10] = [
     "id",

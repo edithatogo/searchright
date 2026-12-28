@@ -2,6 +2,7 @@
 
 #![forbid(unsafe_code)]
 
+pub mod corpus_delta;
 mod dag;
 pub mod identities;
 pub mod invalidation;
@@ -10,6 +11,11 @@ pub mod observations;
 pub mod qualification;
 pub mod replay;
 
+pub use corpus_delta::{
+    CORPUS_STREAM_CONTRACT_VERSION, CorpusChangeNotice, CorpusChangeOp, CorpusItemSnapshot,
+    VersionedCorpusDelta, VersionedCorpusSnapshot, apply_corpus_delta, build_full_corpus_snapshot,
+    emit_corpus_delta, verify_corpus_delta_replay_parity,
+};
 pub use dag::{
     IncrementalReviewDag, ReviewDagError, criterion_fingerprint, record_content_fingerprint,
 };

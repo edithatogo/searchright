@@ -6,7 +6,7 @@ Conductor plan: `conductor/tracks/44-tobac-living-evidence-transport/plan.md`
 
 ## Task subissues
 
-- [ ] T01: Implement every acceptance assertion with source symbols, tests and explicit evidence boundaries. (`track-44-phase-1-task-01`)
+- [x] T01: Implement every acceptance assertion with source symbols, tests and explicit evidence boundaries. (`track-44-phase-1-task-01`)
 
 ## Evidence rule
 
