@@ -2,6 +2,23 @@
 
 #![forbid(unsafe_code)]
 
+pub mod manifest;
+pub mod replay;
+pub mod sidecars;
+
+pub use manifest::{
+    CodeEnvironmentRevision, EvidencePackageAsset, EvidencePackageAssetKind,
+    EvidencePackageManifest, EvidencePackageMetadata, build_compliant_prov_o,
+    build_compliant_ro_crate_1_3, build_evidence_manifest, verify_evidence_manifest,
+};
+pub use replay::{
+    PreservedPackageReplayInput, PreservedReplayReport, verify_preserved_evidence_package,
+};
+pub use sidecars::{
+    DisclosureProfile, SidecarDisclosurePolicy, VerifiedSidecarSummary,
+    verify_sidecars_for_provenance,
+};
+
 use schemars::JsonSchema;
 use searchright_contracts::{
     AuditEvent, BibliographicRecord, ContractError, ReviewPlan, SearchRequest, SourceReceipt,
@@ -383,6 +400,46 @@ pub enum ProvenanceError {
     UnresolvedPredecessor {
         /// Event with the invalid predecessor.
         event_id: String,
+    },
+    /// Contract validation failed.
+    #[error(transparent)]
+    Contract(#[from] ContractError),
+    /// Provenance invariant validation failed.
+    #[error("provenance invariant violated: {0}")]
+    Invariant(String),
+    /// Required package asset bytes were missing.
+    #[error("missing asset `{asset_id}` at `{relative_path}`")]
+    MissingAsset {
+        /// Asset identifier.
+        asset_id: String,
+        /// Expected POSIX relative path.
+        relative_path: String,
+    },
+    /// Package or asset digest did not match expected BLAKE3 digest.
+    #[error("digest mismatch for `{asset_id}`: expected `{expected}`, actual `{actual}`")]
+    DigestMismatch {
+        /// Asset or manifest identifier.
+        asset_id: String,
+        /// Expected digest string.
+        expected: String,
+        /// Observed digest string.
+        actual: String,
+    },
+    /// Disclosure policy rejected a restricted or unreviewed entry.
+    #[error("restricted disclosure for `{csl_id}`: {reason}")]
+    RestrictedDisclosure {
+        /// CSL item identifier.
+        csl_id: String,
+        /// Rejection reason.
+        reason: String,
+    },
+    /// Sidecar observation, receipt or external identity could not be resolved.
+    #[error("unresolved identity for `{csl_id}`: {detail}")]
+    UnresolvedIdentity {
+        /// CSL item identifier.
+        csl_id: String,
+        /// Diagnostic detail.
+        detail: String,
     },
 }
 

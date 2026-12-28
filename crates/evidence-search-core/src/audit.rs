@@ -240,6 +240,19 @@ pub(crate) fn canonical_json(value: &Value) -> Value {
     }
 }
 
+/// Compute a lowercase 64-character BLAKE3 hexadecimal digest over raw bytes.
+#[must_use]
+pub fn canonical_blake3_hex(bytes: &[u8]) -> String {
+    blake3::hash(bytes).to_hex().to_string()
+}
+
+/// Compute a lowercase 64-character BLAKE3 hexadecimal digest over recursively key-sorted JSON.
+pub fn canonical_json_blake3_hex(value: &Value) -> Result<String, AuditError> {
+    let canonical = canonical_json(value);
+    let bytes = serde_json::to_vec(&canonical)?;
+    Ok(canonical_blake3_hex(&bytes))
+}
+
 #[cfg(test)]
 mod tests {
     use evidence_search_contracts::{Actor, AuditEventDraft};

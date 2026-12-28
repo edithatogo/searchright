@@ -3255,19 +3255,19 @@
       "evidence_level": "source_verified",
       "external_approval_required": false,
       "horizon": "mature",
-      "implementation_state": "scaffolded",
+      "implementation_state": "source_implemented",
       "lifecycle": "active",
       "outcome": "Searchright systematic-search contract: Search provenance, integrity notices and independent evidence packages. Document extraction stays with CiteWeft, canonical reference verification with Sourceright.",
       "requirements": [
         "SR-098"
       ],
       "slug": "subdocument-entailment-retraction",
-      "status": "scaffolded",
+      "status": "source_implemented",
       "title": "Search provenance, integrity notices and independent evidence packages",
       "track_id": "42",
       "refinement_ledger": "conductor/refinements/38-44-search-scope-20261110.json",
       "phase_3_task_count": 5,
-      "updated": "2026-12-16",
+      "updated": "2026-12-28",
       "source_verified_on": "2026-11-10"
     },
     {

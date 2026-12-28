@@ -5,6 +5,7 @@
 mod dag;
 pub mod identities;
 pub mod invalidation;
+pub mod notices;
 pub mod observations;
 pub mod qualification;
 pub mod replay;
@@ -18,6 +19,10 @@ pub use identities::{
 };
 pub use invalidation::{
     DependencyAxis, InvalidationPlan, LivingDependencyState, plan_narrow_invalidation,
+};
+pub use notices::{
+    IntegrityNotice, IntegrityNoticeKind, NoticePropagationReport, PropagatedNoticeRecord,
+    RecordConclusionSnapshot, propagate_integrity_notices,
 };
 pub use observations::{
     RecordLifecycleState, SourceObservationEnvelope, TemporalDeltaEntry, TemporalObservationKind,

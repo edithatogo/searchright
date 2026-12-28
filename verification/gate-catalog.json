@@ -141,7 +141,12 @@
         "T41-A002",
         "T41-A003",
         "T41-A004",
-        "T41-A005"
+        "T41-A005",
+        "T42-A001",
+        "T42-A002",
+        "T42-A003",
+        "T42-A004",
+        "T42-A005"
       ],
       "evidence_ceiling": "source_verified",
       "external_writes": false,
