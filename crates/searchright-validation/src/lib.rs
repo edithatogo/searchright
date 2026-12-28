@@ -3,19 +3,39 @@
 #![forbid(unsafe_code)]
 
 pub mod engine_benchmark;
+pub mod reconstruction;
 pub mod retention_benchmark;
+pub mod search_replay;
 pub mod semantic_comparison;
+pub mod strategy_audit;
+pub mod uncertainty_envelope;
 pub mod witness_check;
 
 pub use engine_benchmark::{
     AdoptionDecision, EngineMeasurementReport, SolverReuseEvaluation, WorkloadMeasurement,
     evaluate_bdd_engine_measurements,
 };
+pub use reconstruction::{
+    FrozenAssumption, ReconstructionMode, ReconstructionScenario, ReconstructionScenarioSetReport,
+    validate_reconstruction_scenarios,
+};
 pub use retention_benchmark::{
     RetentionBenchmarkCase, RetentionBenchmarkSummary, RetentionCaseOutcome,
     RetentionCorpusDocument, evaluate_retention_benchmark,
 };
+pub use search_replay::{
+    SamplingFrameEntry, SearchReplayPhase, SearchReplayProtocolContract,
+    SearchReplayProtocolReport, SearchReplayStratum, validate_search_replay_protocol,
+};
 pub use semantic_comparison::{TranslationComparisonAssessment, assess_translation_comparison};
+pub use strategy_audit::{
+    AuditItemStatus, EvidenceLocation, PrismaSChecklistItem, StrategyAuditObservation,
+    StrategyAuditReport, evaluate_strategy_audit,
+};
+pub use uncertainty_envelope::{
+    InterpretationUncertaintyEnvelope, PairwiseRecordSetDiff, ScenarioRetrievalObservation,
+    compute_interpretation_envelope,
+};
 pub use witness_check::{
     WitnessVerificationSummary, evaluate_witness_independently, verify_comparison_report,
 };

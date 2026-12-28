@@ -2,125 +2,168 @@
   "schema_version": "org.searchright.track-traceability.v1",
   "track_id": "43",
   "title": "Search strategy auditing and SEARCH-REPLAY evaluation",
-  "implementation_state": "scaffolded",
+  "implementation_state": "source_implemented",
   "evidence_level": "source_verified",
   "source_of_assertions": "conductor/tracks/43-adversarial-multi-agent-deliberation/spec.md#scope",
-  "claim_boundary": "Source-level planning is not compiler, authorised live, real-consumer or independent methodological evidence. Screening/stopping, extraction/entailment and VOI remain with their downstream owners; track closure requires verified acceptance.",
+  "claim_boundary": "Source-level implementation is not compiler, authorised live, real-consumer or independent methodological evidence. Screening/stopping, extraction/entailment and VOI remain with their downstream owners; track closure requires verified acceptance.",
   "assertions": [
     {
       "assertion_id": "T43-A001",
       "statement": "Evidence-location-aware PRESS/PRISMA-S strategy audit",
-      "state": "scaffolded",
-      "mapping_confidence": "track_level_only",
+      "state": "source_implemented",
+      "mapping_confidence": "symbol_and_gate_mapped",
       "implementation_paths": [
         "conductor/tracks/43-adversarial-multi-agent-deliberation/spec.md",
         "crates/searchright-validation/src/lib.rs",
-        "crates/searchright-agent/src/lib.rs",
-        "docs/research/programme.md"
+        "crates/searchright-validation/src/strategy_audit.rs",
+        "crates/searchright-validation/tests/strategy_audit.rs"
       ],
-      "implementation_symbols": [],
+      "implementation_symbols": [
+        "searchright_validation::AuditItemStatus",
+        "searchright_validation::EvidenceLocation",
+        "searchright_validation::PrismaSChecklistItem",
+        "searchright_validation::StrategyAuditObservation",
+        "searchright_validation::StrategyAuditReport",
+        "searchright_validation::evaluate_strategy_audit"
+      ],
       "deterministic_tests": [
-        "python scripts/check_traceability.py"
+        "python scripts/validate_repository.py",
+        "python scripts/check_traceability.py",
+        "cargo test --locked -p searchright-validation"
       ],
       "evidence_receipts": [
         "conductor/tracks/43-adversarial-multi-agent-deliberation/evidence.json"
       ],
       "open_gates": [
-        "cargo test --locked -p searchright-validation"
+        "Independent human PRESS/PRISMA-S auditing of published reports and hosted exact-head CI remain open."
       ],
-      "permitted_claim": "Only source-scoped implementation planning; independent acceptance remains open."
+      "permitted_claim": "Evidence-location-aware PRESS/PRISMA-S audit validator distinguishes present, missing, ambiguous, contradictory and inaccessible without inferring poor reporting from inaccessibility; real report audits remain open."
     },
     {
       "assertion_id": "T43-A002",
       "statement": "Literal and plausible query reconstruction scenarios with frozen assumptions",
-      "state": "scaffolded",
-      "mapping_confidence": "track_level_only",
+      "state": "source_implemented",
+      "mapping_confidence": "symbol_and_gate_mapped",
       "implementation_paths": [
         "conductor/tracks/43-adversarial-multi-agent-deliberation/spec.md",
         "crates/searchright-validation/src/lib.rs",
-        "crates/searchright-agent/src/lib.rs",
-        "docs/research/programme.md"
+        "crates/searchright-validation/src/reconstruction.rs",
+        "crates/searchright-validation/tests/reconstruction_scenarios.rs"
       ],
-      "implementation_symbols": [],
+      "implementation_symbols": [
+        "searchright_validation::ReconstructionMode",
+        "searchright_validation::FrozenAssumption",
+        "searchright_validation::ReconstructionScenario",
+        "searchright_validation::ReconstructionScenarioSetReport",
+        "searchright_validation::validate_reconstruction_scenarios"
+      ],
       "deterministic_tests": [
-        "python scripts/check_traceability.py"
+        "python scripts/validate_repository.py",
+        "python scripts/check_traceability.py",
+        "cargo test --locked -p searchright-validation"
       ],
       "evidence_receipts": [
         "conductor/tracks/43-adversarial-multi-agent-deliberation/evidence.json"
       ],
       "open_gates": [
-        "cargo test --locked -p searchright-validation"
+        "Blinded independent reconstruction execution over real published search strategies and hosted exact-head CI remain open."
       ],
-      "permitted_claim": "Only source-scoped implementation planning; independent acceptance remains open."
+      "permitted_claim": "Reconstruction scenario validator preserves verbatim literal baselines, requires frozen assumptions for diverging scenarios and rejects silent auto-repair; blinded empirical studies remain open."
     },
     {
       "assertion_id": "T43-A003",
       "statement": "Record-set differences, known-study retention and interpretation uncertainty envelopes",
-      "state": "scaffolded",
-      "mapping_confidence": "track_level_only",
+      "state": "source_implemented",
+      "mapping_confidence": "symbol_and_gate_mapped",
       "implementation_paths": [
         "conductor/tracks/43-adversarial-multi-agent-deliberation/spec.md",
         "crates/searchright-validation/src/lib.rs",
-        "crates/searchright-agent/src/lib.rs",
-        "docs/research/programme.md"
+        "crates/searchright-validation/src/uncertainty_envelope.rs",
+        "crates/searchright-validation/tests/uncertainty_envelope.rs"
       ],
-      "implementation_symbols": [],
+      "implementation_symbols": [
+        "searchright_validation::ScenarioRetrievalObservation",
+        "searchright_validation::PairwiseRecordSetDiff",
+        "searchright_validation::InterpretationUncertaintyEnvelope",
+        "searchright_validation::compute_interpretation_envelope"
+      ],
       "deterministic_tests": [
-        "python scripts/check_traceability.py"
+        "python scripts/validate_repository.py",
+        "python scripts/check_traceability.py",
+        "cargo test --locked -p searchright-validation"
       ],
       "evidence_receipts": [
         "conductor/tracks/43-adversarial-multi-agent-deliberation/evidence.json"
       ],
       "open_gates": [
-        "cargo test --locked -p searchright-validation"
+        "Empirical multiverse record sets, historical snapshot archives and hosted exact-head CI remain open."
       ],
-      "permitted_claim": "Only source-scoped implementation planning; independent acceptance remains open."
+      "permitted_claim": "Integer basis-point interpretation envelope calculator separates snapshot epochs and rejects frequentist confidence-interval claims; empirical drift measurement remains open."
     },
     {
       "assertion_id": "T43-A004",
       "statement": "Optional agent audits with deterministic verification and human amendments",
-      "state": "scaffolded",
-      "mapping_confidence": "track_level_only",
+      "state": "source_implemented",
+      "mapping_confidence": "symbol_and_gate_mapped",
       "implementation_paths": [
         "conductor/tracks/43-adversarial-multi-agent-deliberation/spec.md",
-        "crates/searchright-validation/src/lib.rs",
         "crates/searchright-agent/src/lib.rs",
-        "docs/research/programme.md"
+        "crates/searchright-agent/src/strategy_audit.rs",
+        "crates/searchright-agent/tests/agent_strategy_audit.rs"
       ],
-      "implementation_symbols": [],
+      "implementation_symbols": [
+        "searchright_agent::AgentAuditPass",
+        "searchright_agent::StrategyAuditVerificationRequest",
+        "searchright_agent::StrategyAuditVerificationDecision",
+        "searchright_agent::verify_optional_agent_strategy_audit"
+      ],
       "deterministic_tests": [
-        "python scripts/check_traceability.py"
+        "python scripts/validate_repository.py",
+        "python scripts/check_traceability.py",
+        "cargo test --locked -p searchright-agent"
       ],
       "evidence_receipts": [
         "conductor/tracks/43-adversarial-multi-agent-deliberation/evidence.json"
       ],
       "open_gates": [
-        "cargo test --locked -p searchright-agent"
+        "Live LLM audit evaluation under human protocol governance and hosted exact-head CI remain open."
       ],
-      "permitted_claim": "Only source-scoped implementation planning; independent acceptance remains open."
+      "permitted_claim": "Deterministic verifier isolates untrusted prompt text, rejects false expert-independence claims and requires distinct human-approved SearchStrategy ProtocolAmendment bindings; live evaluations remain open."
     },
     {
       "assertion_id": "T43-A005",
       "statement": "SEARCH-REPLAY pilot/confirmation protocol, research datasets and publication contracts",
-      "state": "scaffolded",
-      "mapping_confidence": "track_level_only",
+      "state": "source_implemented",
+      "mapping_confidence": "symbol_and_gate_mapped",
       "implementation_paths": [
         "conductor/tracks/43-adversarial-multi-agent-deliberation/spec.md",
+        "docs/research/programme.md",
+        "scripts/check_research_links.py",
+        "tests/test_research_links.py",
         "crates/searchright-validation/src/lib.rs",
-        "crates/searchright-agent/src/lib.rs",
-        "docs/research/programme.md"
+        "crates/searchright-validation/src/search_replay.rs",
+        "crates/searchright-validation/tests/search_replay_protocol.rs"
       ],
-      "implementation_symbols": [],
+      "implementation_symbols": [
+        "searchright_validation::SearchReplayStratum",
+        "searchright_validation::SearchReplayPhase",
+        "searchright_validation::SamplingFrameEntry",
+        "searchright_validation::SearchReplayProtocolContract",
+        "searchright_validation::SearchReplayProtocolReport",
+        "searchright_validation::validate_search_replay_protocol"
+      ],
       "deterministic_tests": [
-        "python scripts/check_traceability.py"
+        "python scripts/validate_repository.py",
+        "python scripts/check_traceability.py",
+        "cargo test --locked -p searchright-validation"
       ],
       "evidence_receipts": [
         "conductor/tracks/43-adversarial-multi-agent-deliberation/evidence.json"
       ],
       "open_gates": [
-        "./scripts/verify.sh"
+        "R7 registration, owner approval, frozen 24/150 sampling frames, rights qualification, independent human assessors and hosted exact-head CI remain open."
       ],
-      "permitted_claim": "Only source-scoped implementation planning; independent acceptance remains open."
+      "permitted_claim": "SEARCH-REPLAY (R7) protocol contract validator enforces disjoint 24-pilot (8x3) and 150-confirmation (50x3) strata without replacing inaccessible reports while keeping R7 draft and unregistered."
     }
   ]
 }

@@ -1,6 +1,6 @@
 # Plan: 43 Search strategy auditing and SEARCH-REPLAY evaluation
 
-Current status: **scaffolded**. Implementation state: **scaffolded**. Evidence level: **source_verified**.
+Current status: **source_implemented**. Implementation state: **source_implemented**. Evidence level: **source_verified**.
 
 GitHub issue key: `track-43`. Task identities are retained from `conductor/refinements/38-44-search-scope-20261110.json`.
 
@@ -8,7 +8,7 @@ GitHub issue key: `track-43`. Task identities are retained from `conductor/refin
 
 <!-- github-subissue-key: track-43-phase-1 -->
 
-- [ ] Implement every acceptance assertion with source symbols, tests and explicit evidence boundaries.
+- [x] Implement every acceptance assertion with source symbols, tests and explicit evidence boundaries.
 
 ## Phase 2: Source-level verification
 

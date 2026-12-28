@@ -23,8 +23,8 @@
     },
     {
       "path": "conductor/github/issue-hierarchy.json",
-      "sha256": "9ffb2c92c766663c5802d2af1375f2c19c48bebc9753686fde096e839f1eeaaf",
-      "size": 736895
+      "sha256": "7d6de5a682131416d792b095b9766fb3e0f7993d9ced73de77d768644ce88896",
+      "size": 737043
     },
     {
       "path": "conductor/github/project.json",
@@ -53,8 +53,8 @@
     },
     {
       "path": "conductor/roadmap-coverage.json",
-      "sha256": "67dee340c98380e9caf278229fb7d43e4edc5080d1c6f2836e528841869daa88",
-      "size": 195085
+      "sha256": "136ba63545074f19fb51298a91866f0c490a63f219ac981be7f204053c46a4f7",
+      "size": 195101
     },
     {
       "path": "conductor/traceability-overrides.json",
@@ -68,7 +68,7 @@
     },
     {
       "path": "context/claim-boundaries.json",
-      "sha256": "0f4680f213ff746f88883de5dedd29bbd6c2e28c05235b7eb39a391f1f92544e",
+      "sha256": "9b6ed7852129aeaece3af6b2d744b5bfafaa43823bb03d6cc7d91df282a83272",
       "size": 11281
     },
     {
@@ -183,13 +183,13 @@
     },
     {
       "path": "verification/evidence-debt.json",
-      "sha256": "037537638e27d12a4a5a1824e88c954f4ede4bdca07e29595b4b01daa62298e9",
-      "size": 3311
+      "sha256": "cf55aebab4822e7db398218b01284dbf1b59501ff22a3b2a58bf87d8e2e51e55",
+      "size": 3306
     },
     {
       "path": "verification/gate-catalog.json",
-      "sha256": "52fc3acbaebd9ec6e0c131b8eba0e91470d1cf7bde9caa9489635fe738056609",
-      "size": 55817
+      "sha256": "36324044fd832d94d4afb0778f58498c06f6e81c099f06826363319e3932ffba",
+      "size": 55917
     },
     {
       "path": "verification/harness-matrix.json",

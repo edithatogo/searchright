@@ -235,3 +235,29 @@ only eligible material, retaining restricted sources as identifiers and
 reconstruction instructions. [Portfolio reuse](portfolio-reuse.md) describes
 how reusable adapters and evidence can benefit companion tools without copying
 their implementation or relabelling shared benchmarks as independent evidence.
+
+## Track 43 implementation and SEARCH-REPLAY (R7) status
+
+Track 43 ([specification](../../conductor/tracks/43-adversarial-multi-agent-deliberation/spec.md))
+implements source-level tooling for strategy auditing and the
+[SEARCH-REPLAY (R7) methods design](SEARCH-REPLAY-methods.md):
+
+- `crates/searchright-validation/src/strategy_audit.rs` (43.1): evidence-location-aware
+  PRESS/PRISMA-S strategy audit validation.
+- `crates/searchright-validation/src/reconstruction.rs` (43.2): literal and
+  plausible query reconstruction scenario validation with frozen assumptions.
+- `crates/searchright-validation/src/uncertainty_envelope.rs` (43.3): record-set
+  difference, known-study retention, and interpretation uncertainty-envelope checks.
+- `crates/searchright-agent/src/strategy_audit.rs` (43.4): optional agent
+  strategy-audit verification with human-only amendment authority.
+- `crates/searchright-validation/src/search_replay.rs` (43.5):
+  `SEARCH-REPLAY` protocol, stratified sampling-frame, and publication-gate
+  validator paired with `scripts/check_research_links.py`,
+  `research/protocols/R7.protocol.json`, `research/publications/R7.publication.json`,
+  and `research/references.csl.json`.
+
+R7 remains an unregistered `draft` protocol with no executed pilot or
+confirmation results. Owner protocol approval/freeze, formal registration,
+frozen sampling frames, rights and supplement-access qualification, independent
+human assessor assignment, and blinded dual reconstruction remain open
+execution gates.

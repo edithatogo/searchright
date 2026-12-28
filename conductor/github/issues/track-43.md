@@ -12,8 +12,8 @@ Searchright systematic-search contract: Search strategy auditing and SEARCH-REPL
 ## Contract
 
 - Horizon: `mature`
-- Status: `scaffolded`
-- Implementation: `scaffolded`
+- Status: `source_implemented`
+- Implementation: `source_implemented`
 - Evidence: `source_verified`
 - Dependencies: `17, 29, 39, 42`
 - Requirements: `SR-099`

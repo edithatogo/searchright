@@ -7,7 +7,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
-from check_research_links import validate_links  # noqa: E402
+from check_research_links import validate_links, validate_r7_sampling_design  # noqa: E402
 
 
 class ResearchLinkTests(unittest.TestCase):
@@ -40,6 +40,83 @@ class ResearchLinkTests(unittest.TestCase):
 
     def test_nonstring_csl_id_rejected(self) -> None:
         self.assertTrue(any("string CSL" in e for e in validate_links([{"id": 7, "type": "article-journal"}], self.protocol, self.publication)))
+
+
+class R7SamplingDesignTests(unittest.TestCase):
+    def setUp(self) -> None:
+        self.pilot_ids = [f"pilot-{i}" for i in range(24)]
+        self.confirmation_ids = [f"conf-{i}" for i in range(150)]
+        self.pilot_strata = {
+            "biomedical": 8,
+            "social_environmental": 8,
+            "bibliometric_scientometric": 8,
+        }
+        self.confirmation_strata = {
+            "biomedical": 50,
+            "social_environmental": 50,
+            "bibliometric_scientometric": 50,
+        }
+
+    def test_valid_r7_sampling_design(self) -> None:
+        self.assertEqual(
+            validate_r7_sampling_design(
+                self.pilot_ids,
+                self.confirmation_ids,
+                self.pilot_strata,
+                self.confirmation_strata,
+            ),
+            [],
+        )
+
+    def test_duplicate_pilot_and_confirmation_ids_rejected(self) -> None:
+        errors = validate_r7_sampling_design(
+            self.pilot_ids + ["pilot-0"],
+            self.confirmation_ids + ["conf-0"],
+            self.pilot_strata,
+            self.confirmation_strata,
+        )
+        self.assertTrue(any("duplicate" in e and "pilot_ids" in e for e in errors))
+        self.assertTrue(any("duplicate" in e and "confirmation_ids" in e for e in errors))
+
+    def test_pilot_confirmation_overlap_rejected(self) -> None:
+        errors = validate_r7_sampling_design(
+            self.pilot_ids,
+            ["pilot-3"] + self.confirmation_ids[1:],
+            self.pilot_strata,
+            self.confirmation_strata,
+        )
+        self.assertTrue(any("overlap" in e and "pilot-3" in e for e in errors))
+
+    def test_wrong_stratum_counts_and_keys_rejected(self) -> None:
+        bad_pilot = dict(self.pilot_strata, biomedical=7)
+        bad_conf = {"biomedical": 50, "social_environmental": 50}
+        errors = validate_r7_sampling_design(
+            self.pilot_ids,
+            self.confirmation_ids,
+            bad_pilot,
+            bad_conf,
+        )
+        self.assertTrue(any("pilot_strata" in e and "(8, 8, 8)" in e for e in errors))
+        self.assertTrue(any("confirmation_strata" in e and "strata keys" in e for e in errors))
+
+        bad_conf_count = dict(self.confirmation_strata, bibliometric_scientometric=49)
+        errors_count = validate_r7_sampling_design(
+            self.pilot_ids,
+            self.confirmation_ids,
+            self.pilot_strata,
+            bad_conf_count,
+        )
+        self.assertTrue(any("confirmation_strata" in e and "(50, 50, 50)" in e for e in errors_count))
+
+    def test_id_count_mismatch_with_strata_rejected(self) -> None:
+        errors = validate_r7_sampling_design(
+            self.pilot_ids[:-1],
+            self.confirmation_ids[:-2],
+            self.pilot_strata,
+            self.confirmation_strata,
+        )
+        self.assertTrue(any("pilot_ids count (23)" in e and "pilot_strata total (24)" in e for e in errors))
+        self.assertTrue(any("confirmation_ids count (148)" in e and "confirmation_strata total (150)" in e for e in errors))
 
 
 if __name__ == "__main__":

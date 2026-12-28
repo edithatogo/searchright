@@ -1,17 +1,17 @@
 {
   "assertions": {
     "by_mapping_confidence": {
-      "symbol_and_gate_mapped": 227,
-      "track_level_only": 10
+      "symbol_and_gate_mapped": 232,
+      "track_level_only": 5
     },
     "by_state": {
-      "scaffolded": 10,
-      "source_implemented": 227
+      "scaffolded": 5,
+      "source_implemented": 232
     },
     "open_gate_entries": 37,
     "total": 237,
-    "track_level_only": 10,
-    "without_symbol_mapping": 10
+    "track_level_only": 5,
+    "without_symbol_mapping": 5
   },
   "claim_boundary": "The register exposes unresolved proof and implementation work. Counts are not a quality score and cannot be used to promote claims without the named evidence.",
   "evidence_ceiling": "source_verified",
@@ -54,7 +54,7 @@
       ],
       "debt": "assertion_specific_proof",
       "priority": 1,
-      "reason": "10 assertions retain track-level-only mappings."
+      "reason": "5 assertions retain track-level-only mappings."
     },
     {
       "closure_evidence": [
@@ -115,8 +115,8 @@
   },
   "tracks": {
     "by_state": {
-      "scaffolded": 2,
-      "source_implemented": 43
+      "scaffolded": 1,
+      "source_implemented": 44
     },
     "total": 45
   }

@@ -3,10 +3,10 @@
   "track_id": "43",
   "slug": "adversarial-multi-agent-deliberation",
   "title": "Search strategy auditing and SEARCH-REPLAY evaluation",
-  "status": "scaffolded",
-  "implementation_state": "scaffolded",
+  "status": "source_implemented",
+  "implementation_state": "source_implemented",
   "created": "2026-08-08",
-  "updated": "2026-12-16",
+  "updated": "2026-12-28",
   "dependencies": [
     "17",
     "29",
