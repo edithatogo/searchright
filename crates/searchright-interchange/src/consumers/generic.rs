@@ -2,7 +2,7 @@
 //!
 //! Exports a verified canonical `CSL-JSON` bibliography and its accompanying
 //! [`CslCorpusSidecars`] into a self-contained, digest-bound
-//! [`GenericCorpusHandoffBundle`] without permitting canonical writes, and
+//! `GenericCorpusHandoffBundle` without permitting canonical writes, and
 //! verifies received handoff bundles against a `SemVer` contract expectation.
 
 use std::collections::BTreeSet;

@@ -2083,7 +2083,7 @@ edc0da914fc2d1fc362902ed6295751cd63dd50b76de75fa8d56e79ecf025f37  ./crates/searc
 dc08697cbba5a225793267093734068fe2e4a247c3b94e85c61669aa8104c026  ./crates/searchright-interchange/Cargo.toml
 a82763a8317925a65b86b34c225a7e9850d3cd9a8f26a85a34de163a3260f4c5  ./crates/searchright-interchange/src/consumers/asreview.rs
 c3cf14440b56e57c6a1c4ed0b6f629f17a4e8bed3ee2ffede04a55a74ad2ab19  ./crates/searchright-interchange/src/consumers/bibliometrics.rs
-75e2dcdaae061ab7a6c4f99908fe8f0f511e56308a4dec9e99b6ebed1bde744b  ./crates/searchright-interchange/src/consumers/generic.rs
+af99cd3ad0a3ee615f36e4d9d88200fd54a1d68cef84940a738313fd0f58066d  ./crates/searchright-interchange/src/consumers/generic.rs
 4f51bde79804f6178c4b583af956d9cccd7c08e074a7289229cf479ab173e234  ./crates/searchright-interchange/src/consumers/mod.rs
 4787281331bec39ac55889e8ba890ab55a8f111e50e366119c0cbbaae999fe2f  ./crates/searchright-interchange/src/consumers/pybibx.rs
 d2bd513414d797e7c07c4d510abb4f09f8740531a8a3ca50e0b2d7c96c48db68  ./crates/searchright-interchange/src/consumers/tobac_voiage.rs
