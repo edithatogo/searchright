@@ -1,0 +1,144 @@
+{
+  "schema_version": "org.searchright.mcp-advanced-capabilities-receipt.v1",
+  "work_package": "LP-002",
+  "owner_track": "24",
+  "evaluated_revision": "141cdb2a1137dfa189aa8c6faebdfbcf5397fa86",
+  "recorded_on": "2026-12-28",
+  "status": "partially_evidenced",
+  "environment": {
+    "os": "Linux x86_64",
+    "rustc": "1.97.1 (8bab26f4f 2026-07-14)",
+    "python": "3.12.16",
+    "mcp_sdk": "rmcp 3.1.2",
+    "network_required": false
+  },
+  "commands": [
+    {
+      "command": "cargo test -p searchright-mcp --all-targets --all-features --locked",
+      "exit_code": 0,
+      "status": "passed",
+      "test_counts": {
+        "total_passed": 47,
+        "total_failed": 0,
+        "total_ignored": 0,
+        "suites": [
+          {
+            "target": "src/lib.rs",
+            "kind": "unit",
+            "passed": 26,
+            "failed": 0,
+            "ignored": 0
+          },
+          {
+            "target": "src/main.rs",
+            "kind": "unit",
+            "passed": 0,
+            "failed": 0,
+            "ignored": 0
+          },
+          {
+            "target": "src/bin/searchright-mcp-http.rs",
+            "kind": "unit",
+            "passed": 0,
+            "failed": 0,
+            "ignored": 0
+          },
+          {
+            "target": "tests/advanced_mcp.rs",
+            "kind": "integration",
+            "passed": 12,
+            "failed": 0,
+            "ignored": 0
+          },
+          {
+            "target": "tests/live_client_conformance.rs",
+            "kind": "integration",
+            "passed": 2,
+            "failed": 0,
+            "ignored": 0,
+            "notes": "Official rmcp 3.1.2 client conformance: 38 success cases validated for 2025-11-25 (32 advertised tools) and 41 success cases validated for 2026-07-28 (36 advertised tools)."
+          },
+          {
+            "target": "tests/mcp_coverage.rs",
+            "kind": "integration",
+            "passed": 7,
+            "failed": 0,
+            "ignored": 0
+          }
+        ]
+      }
+    },
+    {
+      "command": "python scripts/check_cli_mcp_parity.py",
+      "exit_code": 0,
+      "status": "passed",
+      "parity_summary": {
+        "schema_version": "org.searchright.interface-parity-receipt.v1",
+        "status": "passed",
+        "operations_checked": 36,
+        "errors": [],
+        "limitations": [
+          "Source-level parity only; no CLI binary or MCP protocol transcript was executed."
+        ]
+      }
+    },
+    {
+      "command": "cargo build -p searchright-mcp --locked",
+      "exit_code": 0,
+      "status": "passed",
+      "artifact": "target/debug/searchright-mcp"
+    },
+    {
+      "command": "python scripts/mcp_smoke.py --receipt /home/antigravity/.gemini/jetski/brain/v1/default/jetski_remote_agents_3p_devbox/de43ec22-d70b-49c4-a7bd-4b3f4730d6a5/scratch/mcp-smoke-lp002.json target/debug/searchright-mcp",
+      "exit_code": 0,
+      "status": "passed",
+      "smoke_summary": {
+        "schema_version": "org.searchright.mcp-smoke-receipt.v1",
+        "status": "passed",
+        "protocol_version": "2026-07-28",
+        "client_era": "current",
+        "rust_sdk": "rmcp 3.1.2",
+        "expected_tools": 36,
+        "observed_tools": 36,
+        "tools_invoked": 2,
+        "invoked_tool_names": [
+          "list_providers",
+          "workflow"
+        ],
+        "schemas_validated": 2,
+        "governed_errors_checked": 2,
+        "trivial_output_schemas": [],
+        "era_assertions": [
+          "server_discover_handshake",
+          "catalogue_parity",
+          "deterministic_tool_order",
+          "tool_schema_advertisements",
+          "governed_tool_annotations",
+          "structured_content_schema_validation",
+          "governed_error_redaction",
+          "protocol_error_shape",
+          "result_type_metadata",
+          "cache_metadata"
+        ],
+        "errors": [],
+        "limitations": [
+          "Tools with required input arguments were not invoked by this smoke harness."
+        ]
+      }
+    }
+  ],
+  "observed": [
+    "Bounded local-stdio MCP resources, prompts, completion, form-elicitation MRTR acknowledgement, tasks, cursor pagination, subscriptions, and cooperative cancellation pass under cargo test --all-targets --all-features --locked (47/47 tests passed).",
+    "Source-level CLI/MCP/facade parity holds across all 36 catalogued operations.",
+    "Current-era (2026-07-28) stdio smoke transcript against target/debug/searchright-mcp observed all 36 expected tools, validated 2 no-arg tool structuredContent outputs, and confirmed 2 governed error redaction/protocol shapes."
+  ],
+  "limitations": [
+    "Remote Streamable HTTP deployment with authenticated, tenant-bound advanced MCP capabilities remains open.",
+    "Durable and distributed task storage (resumable, multi-replica, or tenant-bound task state) remains open.",
+    "Lossless subscription delivery remains open.",
+    "Production load and stress-testing evidence remains open.",
+    "Production caching evidence remains open.",
+    "Smoke harness invoked only tools without required input arguments (2 of 36 tools) over local stdio; parity script checks source-level symbols only."
+  ],
+  "claim_boundary": "This receipt evidences bounded local-stdio MCP advanced capabilities, source-level CLI/MCP parity, and a local stdio smoke transcript at revision 141cdb2a1137dfa189aa8c6faebdfbcf5397fa86. LP-002 remains partially_evidenced: remote Streamable HTTP deployment, durable/distributed task storage, lossless delivery, production load, and production caching remain explicitly open and unverified."
+}
