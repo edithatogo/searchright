@@ -6,7 +6,7 @@
 
 Searchright is a Rust-core research tool for designing, translating, validating, executing and updating multi-source literature searches. It preserves source observations, search strategies, record identity, provenance and the information needed to independently inspect a search. Its outputs are intended for evidence synthesis **and** bibliometric/scientometric analyses.
 
-> **Project status: technical alpha.** Source implementations, deterministic fixtures, contracts, Rust API, CLI, local MCP server and agent skill exist. A complete live multi-source search-to-consumer workflow, methodological superiority, independently validated reproducibility, production hosting and publication/registry acceptance are **not** established. Consult [the evidence model](docs/vertical-slice-definition-of-done.md), [Conductor](conductor/tracks.md) and [GitHub Actions](https://github.com/edithatogo/searchright/actions) for revision-bound evidence. The [historical status snapshot](PROJECT_STATUS.md) (source: `verification/receipts/project-status-snapshot.json`) records the **observed 10 September 2026 main revision** `9b4a4a4dba818d75f9dbb9ee6be458871b09a878` and **last fully admitted historical revision** `10f983d44e67c08be44131ea6e2b7cf75dc147f6`. It is dated September 2026 and is **not** a live dashboard.
+> **Project status: technical alpha (`not_ready` for 1.0).** Source implementations, deterministic fixtures, contracts, Rust API, CLI, local MCP server and agent skill exist. A complete live multi-source search-to-consumer workflow, methodological superiority, independently validated reproducibility, production hosting and publication/registry acceptance are **not** established. Consult [the evidence model](docs/vertical-slice-definition-of-done.md), [Conductor](conductor/tracks.md) and [GitHub Actions](https://github.com/edithatogo/searchright/actions) for revision-bound evidence. The [status snapshot](PROJECT_STATUS.md) (source: `verification/receipts/project-status-snapshot.json`) records the **observed 28 December 2026 main revision** `410cd31b569d7b7ec2bb9a5ce13cf47339a536da` and **last fully admitted revision** `410cd31b569d7b7ec2bb9a5ce13cf47339a536da` (25 passing check runs across 9 workflows; `94.32%` measured workspace line coverage on `49817a792daa3abf2e44ad8933cfb24af8cece93` with a `90%` governed admission floor). It is a dated exact-revision snapshot and is **not** a live dashboard.
 
 ## What Searchright does
 
@@ -83,7 +83,7 @@ For broader repository verification run `./scripts/verify.sh` after installing t
 
 ## Research and development direction
 
-Tracks `38`–`44` are **source-implemented** locally:
+Tracks `38`–`44` are **source-implemented and `fixture_proven`** (independent read-only Conductor reviews and hosted 3-OS CI recorded on `124867340d3ae0492c524614a3595dcb690eda13`), while remaining **active** for open external/live/consumer/human/publication gates:
 
 - **Track 38**: bounded two-source PubMed/Europe PMC paging, atomic checkpoints, CSL export receipts and local retained replay.
 - **Track 39**: declared-assumption conditional dialect semantics, witness verification and OxiDD/SMT baseline-retention evaluation (retaining zero-dependency pure-Rust `BddArena`).
@@ -103,7 +103,7 @@ Existing libraries and frameworks are preferred **only after** demonstrated beha
 
 Searchright separates *contracted*, *source implemented*, *compiler verified*, *fixture proven*, *authorised live proven*, *externally validated* and *publicly accepted*. A passing static check does not prove a live database search; a matching hit count does not prove identical records; a portable research package does not establish search completeness.
 
-The repository's Conductor inventory currently includes **45 track identities** (38 archived, 7 active) and **237 acceptance assertions** (`237` individually mapped to source symbols, tests and evidence) in the current evidence-debt inventory. These counts are planning/traceability facts, not measures of research validity; see [the canonical track index](conductor/tracks.md) for changes.
+The repository's Conductor inventory currently includes **45 track identities** (38 archived, 7 active), **475 top-level tasks** (449 completed, 26 open external/archival gates), **100 requirements** and **237 acceptance assertions** (`237` individually mapped to source symbols, tests and evidence; `track_level_only: 0`) under a bounded 73-gate catalog. The launch-preparation roadmap tracks **1 completed** (`LP-001`), **6 partially evidenced** (`LP-002`, `LP-005`, `LP-006`, `LP-007`, `LP-008`, `LP-010`) and **9 externally gated `not_started`** packages (`LP-003`, `LP-004`, `LP-009`, `LP-011`–`LP-016`). These counts are planning/traceability facts, not measures of research validity; see [the canonical track index](conductor/tracks.md) for changes.
 
 Searchright does not certify whole-literature recall, scientific truth, medical decisions, legal compliance or journal acceptance. It does not bypass licensed access, silently discard ambiguous records or claim autonomous human-equivalent systematic reviews.
 
