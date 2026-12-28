@@ -2,15 +2,24 @@
   "schema_version": "org.searchright.track-evidence.v2",
   "track_id": "40",
   "title": "Canonical CSL-JSON and downstream consumer interoperability",
-  "status": "partially_implemented",
-  "implementation_state": "partially_implemented",
+  "status": "source_implemented",
+  "implementation_state": "source_implemented",
   "evidence_level": "source_verified",
   "source_verified_on": "2026-11-10",
   "source_evidence": [
     "conductor/tracks/40-martingale-conformal-stopping/spec.md",
     "crates/searchright-interchange/src/lib.rs",
     "crates/searchright-interchange/src/csl_corpus.rs",
-    "crates/searchright-contracts/src/interchange.rs"
+    "crates/searchright-contracts/src/interchange.rs",
+    "contracts/json-schema/csl-corpus-sidecars.v1.schema.json",
+    "contracts/examples/csl-corpus-sidecars.json",
+    "scripts/check_csl_corpus.py",
+    "contracts/json-schema/csl-consumer-return-event.v1.schema.json",
+    "contracts/examples/csl-consumer-return-event.json",
+    "crates/searchright-interchange/src/consumers/mod.rs",
+    "crates/searchright-interchange/src/consumers/asreview.rs",
+    "crates/searchright-interchange/src/consumers/pybibx.rs",
+    "crates/searchright-interchange/src/consumers/bibliometrics.rs"
   ],
   "traceability": "conductor/tracks/40-martingale-conformal-stopping/traceability.json",
   "static_checks": [

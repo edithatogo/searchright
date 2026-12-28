@@ -3,11 +3,11 @@
 
 Parent phase key: `track-40-phase-1`
 Conductor plan: `conductor/tracks/40-martingale-conformal-stopping/plan.md`
-Canonical task state: **open evidence or implementation task**.
+Canonical task state: **source task complete**.
 
 ## Canonical task
 
-- [ ] Implement every acceptance assertion with source symbols, tests and explicit evidence boundaries.
+- [x] Implement every acceptance assertion with source symbols, tests and explicit evidence boundaries.
 
 ## Completion and evidence contract
 

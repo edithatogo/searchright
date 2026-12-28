@@ -1,0 +1,18 @@
+{
+  "schema_version": "org.searchright.csl-consumer-return-event.v1",
+  "event_id": "evt-synthetic-asreview-0001",
+  "consumer": "asreview",
+  "consumer_version": "asreview-csv-profile-v1",
+  "corpus_id": "corpus-synthetic-001",
+  "bibliography_revision": "blake3:298900b34fce5da126e622698ac294be6041c535220e1bfc676f626d69510962",
+  "corpus_revision": "blake3:c6b6b1e0a8a2340753cd3ce8201dba5bd296bbe82e923d9ba1c0a1eb2ff14cd6",
+  "csl_id": "a",
+  "consumer_record_id": "sr-asreview-0001",
+  "kind": "screening_label_proposal",
+  "actor": "consumer:asreview-export-import",
+  "recorded_at": "2026-12-27T00:00:00Z",
+  "canonical_write_permitted": false,
+  "human_confirmation_required": true,
+  "payload_digest": "sha256:d69b8930a408f99f2af4c0b1b6ea297a6e8730235c3bcffa8d6d7276230d4997",
+  "summary": "Synthetic ASReview label proposal; requires human confirmation and never overwrites canonical CSL."
+}

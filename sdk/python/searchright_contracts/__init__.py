@@ -4,7 +4,7 @@ from __future__ import annotations
 from typing import Literal, NotRequired, Required, TypeAlias, TypedDict
 
 JsonValue: TypeAlias = None | bool | int | float | str | list['JsonValue'] | dict[str, 'JsonValue']
-CONTRACT_IDS = ('access-decision', 'access-request', 'agent-handoff', 'agent-workflow', 'architecture-policy', 'audit-event', 'audit-event-registry', 'backup-manifest', 'benchmark-report', 'bibliographic-record', 'compiled-strategy', 'component-health', 'consumer-contract-suite', 'data-handling-decision', 'data-handling-request', 'data-lifecycle-decision', 'data-lifecycle-request', 'dataset-collection', 'dataset-collection-manifest', 'diagnostic', 'discovery-run', 'document-evidence', 'evidence-debt', 'execution-envelope', 'gate-catalog', 'github-control-plane-apply-summary', 'github-issue-hierarchy', 'github-issue-hierarchy-v2', 'github-project', 'github-repository-settings', 'incident-record', 'institutional-policy', 'integration-passport', 'integration-release-train', 'interchange-receipt', 'licensed-adapter', 'living-update', 'named-filter-pack', 'native-search-strategy', 'plan-review-result', 'press-review', 'press-review-result', 'prisma-flow', 'protocol-amendment', 'provider-component', 'provider-component-release-signature', 'provider-component-trust-policy', 'provider-manifest', 'provider-page', 'provider-policy-set', 'query-ast', 'ranking-calibration', 'recovery-rehearsal', 'redaction-profile', 'reference-collection', 'reference-collection-manifest', 'release-rehearsal', 'research-object-handoff-plan', 'review-bundle-manifest', 'review-plan', 'review-state-snapshot', 'schema-migration-plan', 'schema-migration-registry', 'screening-decision', 'screening-policy', 'search-run', 'search-strategy', 'search-validation', 'source-receipt', 'sourceright-parity-catalogue-v2', 'sourceright-parity-matrix-v2', 'sourceright-parity-report', 'standard-assessment', 'standard-pack', 'study-graph', 'telemetry-policy', 'tenant-policy', 'workflow-trace')
+CONTRACT_IDS = ('access-decision', 'access-request', 'agent-handoff', 'agent-workflow', 'architecture-policy', 'audit-event', 'audit-event-registry', 'backup-manifest', 'benchmark-report', 'bibliographic-record', 'compiled-strategy', 'component-health', 'consumer-contract-suite', 'csl-consumer-return-event', 'csl-corpus-sidecars', 'data-handling-decision', 'data-handling-request', 'data-lifecycle-decision', 'data-lifecycle-request', 'dataset-collection', 'dataset-collection-manifest', 'diagnostic', 'discovery-run', 'document-evidence', 'evidence-debt', 'execution-envelope', 'gate-catalog', 'github-control-plane-apply-summary', 'github-issue-hierarchy', 'github-issue-hierarchy-v2', 'github-project', 'github-repository-settings', 'incident-record', 'institutional-policy', 'integration-passport', 'integration-release-train', 'interchange-receipt', 'licensed-adapter', 'living-update', 'named-filter-pack', 'native-search-strategy', 'plan-review-result', 'press-review', 'press-review-result', 'prisma-flow', 'protocol-amendment', 'provider-component', 'provider-component-release-signature', 'provider-component-trust-policy', 'provider-manifest', 'provider-page', 'provider-policy-set', 'query-ast', 'ranking-calibration', 'recovery-rehearsal', 'redaction-profile', 'reference-collection', 'reference-collection-manifest', 'release-rehearsal', 'research-object-handoff-plan', 'review-bundle-manifest', 'review-plan', 'review-state-snapshot', 'schema-migration-plan', 'schema-migration-registry', 'screening-decision', 'screening-policy', 'search-run', 'search-strategy', 'search-validation', 'source-receipt', 'sourceright-parity-catalogue-v2', 'sourceright-parity-matrix-v2', 'sourceright-parity-report', 'standard-assessment', 'standard-pack', 'study-graph', 'telemetry-policy', 'tenant-policy', 'workflow-trace')
 
 AccessDecision = TypedDict(
     'AccessDecision',
@@ -423,6 +423,135 @@ ConsumerContractSuiteInteraction = TypedDict(
 )
 
 ConsumerContractSuiteNonemptyStrings: TypeAlias = list[str]
+
+CslConsumerReturnEvent = TypedDict(
+    'CslConsumerReturnEvent',
+    {
+    'actor': Required['str'],
+    'bibliography_revision': Required['str'],
+    'canonical_write_permitted': Required['Literal[False]'],
+    'consumer': Required["Literal['asreview', 'pybibx', 'bibliometrix', 'vosviewer', 'generic_csl']"],
+    'consumer_record_id': Required['str'],
+    'consumer_version': Required['str'],
+    'corpus_id': Required['str'],
+    'corpus_revision': Required['str'],
+    'csl_id': Required['str'],
+    'event_id': Required['str'],
+    'human_confirmation_required': Required['bool'],
+    'kind': Required["Literal['screening_label_proposal', 'bibliometric_cluster_annotation', 'metadata_correction_proposal', 'identity_dispute_notice']"],
+    'payload_digest': Required['str'],
+    'recorded_at': Required['str'],
+    'schema_version': Required["Literal['org.searchright.csl-consumer-return-event.v1']"],
+    'summary': Required['str'],
+    },
+)
+
+CslCorpusSidecars = TypedDict(
+    'CslCorpusSidecars',
+    {
+    'affiliations': Required['list[CslCorpusSidecarsAffiliationEntry]'],
+    'bibliography_revision': Required['str'],
+    'canonical_write_permitted': Required['Literal[False]'],
+    'citation_edges': Required['list[CslCorpusSidecarsCitationEdgeEntry]'],
+    'corpus_id': Required['str'],
+    'identities': Required['list[CslCorpusSidecarsIdentityEntry]'],
+    'lineage': Required['list[CslCorpusSidecarsLineageEntry]'],
+    'rights': Required['list[CslCorpusSidecarsRightsEntry]'],
+    'schema_version': Required["Literal['org.searchright.csl-corpus-sidecars.v1']"],
+    'source_records': Required['list[CslCorpusSidecarsSourceRecordEntry]'],
+    },
+)
+
+CslCorpusSidecarsAffiliationEntry = TypedDict(
+    'CslCorpusSidecarsAffiliationEntry',
+    {
+    'author_index': Required['int'],
+    'author_surface': Required['str'],
+    'country_code': Required['str | None'],
+    'csl_id': Required['str'],
+    'institution_name': Required['str'],
+    'orcid': Required['str | None'],
+    'ror_id': Required['str | None'],
+    'source_observation_id': Required['str'],
+    },
+)
+
+CslCorpusSidecarsCitationEdgeEntry = TypedDict(
+    'CslCorpusSidecarsCitationEdgeEntry',
+    {
+    'cited_csl_id': Required['str | None'],
+    'cited_external_id': Required['str | None'],
+    'citing_csl_id': Required['str'],
+    'source_observation_id': Required['str'],
+    'status': Required["Literal['observed', 'unresolved', 'withdrawn']"],
+    },
+)
+
+CslCorpusSidecarsCitationEdgeEntryVariant1 = TypedDict(
+    'CslCorpusSidecarsCitationEdgeEntryVariant1',
+    {
+    'cited_csl_id': NotRequired['str'],
+    },
+)
+
+CslCorpusSidecarsCitationEdgeEntryVariant2 = TypedDict(
+    'CslCorpusSidecarsCitationEdgeEntryVariant2',
+    {
+    'cited_external_id': NotRequired['str'],
+    },
+)
+
+CslCorpusSidecarsIdentityEntry = TypedDict(
+    'CslCorpusSidecarsIdentityEntry',
+    {
+    'csl_id': Required['str'],
+    'external_id': Required['str'],
+    'reconciliation_owner': Required['str'],
+    'source_system': Required['str'],
+    'status': Required["Literal['exact', 'ambiguous', 'conflicting', 'unverified']"],
+    },
+)
+
+CslCorpusSidecarsLineageEntry = TypedDict(
+    'CslCorpusSidecarsLineageEntry',
+    {
+    'attempt_id': Required['str'],
+    'captured_at': Required['str'],
+    'csl_id': Required['str'],
+    'field_path': Required['str'],
+    'provider_id': Required['str'],
+    'run_id': Required['str'],
+    'source_observation_id': Required['str'],
+    'transform_note': Required['str | None'],
+    },
+)
+
+CslCorpusSidecarsRightsEntry = TypedDict(
+    'CslCorpusSidecarsRightsEntry',
+    {
+    'access_partition': Required['str'],
+    'csl_id': Required['str'],
+    'full_text_retained': Required['bool'],
+    'licence_expression': Required['str | None'],
+    'policy_note': Required['str | None'],
+    'redistribution_status': Required["Literal['permitted', 'restricted', 'reference_only', 'review_required', 'unknown']"],
+    'source_observation_id': Required['str'],
+    },
+)
+
+CslCorpusSidecarsSourceRecordEntry = TypedDict(
+    'CslCorpusSidecarsSourceRecordEntry',
+    {
+    'csl_id': Required['str'],
+    'is_live_observation': Required['bool'],
+    'media_type': Required['str'],
+    'native_id': Required['str'],
+    'provider_id': Required['str'],
+    'raw_payload_digest': Required['str'],
+    'source_observation_id': Required['str'],
+    'source_receipt_id': Required['str'],
+    },
+)
 
 DataHandlingDecision = TypedDict(
     'DataHandlingDecision',
@@ -3013,6 +3142,16 @@ __all__ = [
     'ConsumerContractSuite',
     'ConsumerContractSuiteInteraction',
     'ConsumerContractSuiteNonemptyStrings',
+    'CslConsumerReturnEvent',
+    'CslCorpusSidecars',
+    'CslCorpusSidecarsAffiliationEntry',
+    'CslCorpusSidecarsCitationEdgeEntry',
+    'CslCorpusSidecarsCitationEdgeEntryVariant1',
+    'CslCorpusSidecarsCitationEdgeEntryVariant2',
+    'CslCorpusSidecarsIdentityEntry',
+    'CslCorpusSidecarsLineageEntry',
+    'CslCorpusSidecarsRightsEntry',
+    'CslCorpusSidecarsSourceRecordEntry',
     'DataHandlingDecision',
     'DataHandlingRequest',
     'DataLifecycleDecision',

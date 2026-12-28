@@ -5,7 +5,14 @@
 //! Pinned digest inputs are tiny and independently calculated from the
 //! documented domain prefix and canonical ASCII/UTF-8 payload bytes.
 
-use searchright_interchange::csl_corpus::{CslCorpusError, canonical_csl_bibliography};
+use searchright_contracts::{
+    AffiliationSidecarEntry, CitationEdgeSidecarEntry, CitationEdgeStatus, ContractError,
+    CslCorpusSidecars, IdentityReconciliationStatus, IdentitySidecarEntry, LineageSidecarEntry,
+    RightsRedistributionStatus, RightsSidecarEntry, SourceRecordSidecarEntry,
+};
+use searchright_interchange::csl_corpus::{
+    CslCorpusError, canonical_csl_bibliography, verify_csl_corpus_sidecars,
+};
 
 #[test]
 fn empty_bibliography_matches_independent_blake3_known_answer() -> Result<(), CslCorpusError> {
@@ -197,5 +204,305 @@ fn exact_large_integer_metadata_is_preserved_without_f64_conversion() -> Result<
         r#"[{"id":"a","type":"report","custom":{"low":-9223372036854775808,"high":18446744073709551615,"above_f64":9007199254740992}}]"#,
     )?;
     assert_ne!(output.revision, neighbour.revision);
+    Ok(())
+}
+
+fn load_example_sidecars() -> Result<CslCorpusSidecars, CslCorpusError> {
+    Ok(serde_json::from_str(include_str!(
+        "../../../contracts/examples/csl-corpus-sidecars.json"
+    ))?)
+}
+
+fn assert_blake3_digest(digest: &str) {
+    assert!(
+        digest.starts_with("blake3:"),
+        "expected blake3 prefix, got {digest}"
+    );
+    assert_eq!(digest.len(), 71, "expected 71-char blake3 digest: {digest}");
+}
+
+#[test]
+fn sidecar_example_fixture_verifies_with_deterministic_blake3_digests() -> Result<(), CslCorpusError>
+{
+    let bib = canonical_csl_bibliography(r#"[{"id":"a","type":"report"}]"#)?;
+    let sidecars = load_example_sidecars()?;
+
+    let bundle = verify_csl_corpus_sidecars(&bib, &sidecars)?;
+    let repeated = verify_csl_corpus_sidecars(&bib, &sidecars)?;
+
+    assert_eq!(bundle, repeated);
+    assert_eq!(bundle.corpus_id, "corpus-synthetic-001");
+    assert_eq!(bundle.bibliography_revision, bib.revision);
+    assert_blake3_digest(&bundle.corpus_revision);
+    assert_blake3_digest(&bundle.sidecar_digests.rights);
+    assert_blake3_digest(&bundle.sidecar_digests.lineage);
+    assert_blake3_digest(&bundle.sidecar_digests.source_records);
+    assert_blake3_digest(&bundle.sidecar_digests.citation_edges);
+    assert_blake3_digest(&bundle.sidecar_digests.affiliations);
+    assert_blake3_digest(&bundle.sidecar_digests.identities);
+    assert_eq!(
+        bundle.corpus_revision,
+        "blake3:c6b6b1e0a8a2340753cd3ce8201dba5bd296bbe82e923d9ba1c0a1eb2ff14cd6"
+    );
+    Ok(())
+}
+
+#[test]
+fn sidecar_entry_permutation_does_not_change_digests_or_corpus_revision()
+-> Result<(), CslCorpusError> {
+    let bib =
+        canonical_csl_bibliography(r#"[{"id":"a","type":"report"},{"id":"b","type":"report"}]"#)?;
+    let mut forward = load_example_sidecars()?;
+    forward.bibliography_revision.clone_from(&bib.revision);
+    forward.rights.push(RightsSidecarEntry {
+        csl_id: "b".to_owned(),
+        source_observation_id: "obs-synthetic-002".to_owned(),
+        redistribution_status: RightsRedistributionStatus::Restricted,
+        licence_expression: None,
+        access_partition: "restricted-synthetic".to_owned(),
+        full_text_retained: false,
+        policy_note: Some("Second fixture entry.".to_owned()),
+    });
+    forward.lineage.push(LineageSidecarEntry {
+        csl_id: "b".to_owned(),
+        field_path: "/id".to_owned(),
+        source_observation_id: "obs-synthetic-002".to_owned(),
+        run_id: "run-synthetic-001".to_owned(),
+        attempt_id: "attempt-synthetic-002".to_owned(),
+        provider_id: "synthetic-fixture".to_owned(),
+        captured_at: "2026-12-27T01:00:00Z".to_owned(),
+        transform_note: Some("copied id".to_owned()),
+    });
+    forward.source_records.push(SourceRecordSidecarEntry {
+        csl_id: "b".to_owned(),
+        source_observation_id: "obs-synthetic-002".to_owned(),
+        source_receipt_id: "rcpt-synthetic-002".to_owned(),
+        provider_id: "synthetic-fixture".to_owned(),
+        native_id: "syn-0002".to_owned(),
+        raw_payload_digest:
+            "blake3:1111111111111111111111111111111111111111111111111111111111111111".to_owned(),
+        media_type: "application/json".to_owned(),
+        is_live_observation: false,
+    });
+    forward.citation_edges.push(CitationEdgeSidecarEntry {
+        citing_csl_id: "b".to_owned(),
+        cited_csl_id: Some("a".to_owned()),
+        cited_external_id: None,
+        source_observation_id: "obs-synthetic-002".to_owned(),
+        status: CitationEdgeStatus::Observed,
+    });
+    forward.affiliations.push(AffiliationSidecarEntry {
+        csl_id: "b".to_owned(),
+        author_index: 0,
+        author_surface: "Babbage, Charles".to_owned(),
+        institution_name: "Difference Engine Lab".to_owned(),
+        ror_id: None,
+        orcid: None,
+        country_code: Some("GB".to_owned()),
+        source_observation_id: "obs-synthetic-002".to_owned(),
+    });
+    forward.identities.push(IdentitySidecarEntry {
+        csl_id: "b".to_owned(),
+        source_system: "synthetic-fixture".to_owned(),
+        external_id: "syn-0002".to_owned(),
+        reconciliation_owner: "searchright_local".to_owned(),
+        status: IdentityReconciliationStatus::Exact,
+    });
+
+    let mut reversed = forward.clone();
+    reversed.rights.reverse();
+    reversed.lineage.reverse();
+    reversed.source_records.reverse();
+    reversed.citation_edges.reverse();
+    reversed.affiliations.reverse();
+    reversed.identities.reverse();
+
+    let bundle_forward = verify_csl_corpus_sidecars(&bib, &forward)?;
+    let bundle_reversed = verify_csl_corpus_sidecars(&bib, &reversed)?;
+    assert_eq!(
+        bundle_forward.sidecar_digests,
+        bundle_reversed.sidecar_digests
+    );
+    assert_eq!(
+        bundle_forward.corpus_revision,
+        bundle_reversed.corpus_revision
+    );
+    Ok(())
+}
+
+#[test]
+fn citation_edge_internal_target_must_exist_in_bibliography() -> Result<(), CslCorpusError> {
+    let one_item_bib = canonical_csl_bibliography(r#"[{"id":"a","type":"report"}]"#)?;
+    let two_item_bib =
+        canonical_csl_bibliography(r#"[{"id":"a","type":"report"},{"id":"b","type":"report"}]"#)?;
+
+    let mut sidecars = load_example_sidecars()?;
+    sidecars
+        .bibliography_revision
+        .clone_from(&two_item_bib.revision);
+    sidecars.citation_edges.push(CitationEdgeSidecarEntry {
+        citing_csl_id: "a".to_owned(),
+        cited_csl_id: Some("b".to_owned()),
+        cited_external_id: None,
+        source_observation_id: "obs-synthetic-001".to_owned(),
+        status: CitationEdgeStatus::Observed,
+    });
+    assert!(verify_csl_corpus_sidecars(&two_item_bib, &sidecars).is_ok());
+
+    let mut missing_from_one_item = sidecars.clone();
+    missing_from_one_item
+        .bibliography_revision
+        .clone_from(&one_item_bib.revision);
+    assert!(matches!(
+        verify_csl_corpus_sidecars(&one_item_bib, &missing_from_one_item),
+        Err(CslCorpusError::OrphanedSidecar {
+            kind: "citation_edges"
+        })
+    ));
+
+    let mut missing_target = sidecars;
+    if let Some(edge) = missing_target.citation_edges.get_mut(1) {
+        edge.cited_csl_id = Some("missing".to_owned());
+    }
+    let err = verify_csl_corpus_sidecars(&two_item_bib, &missing_target);
+    assert!(matches!(
+        err,
+        Err(CslCorpusError::OrphanedSidecar {
+            kind: "citation_edges"
+        })
+    ));
+    Ok(())
+}
+
+#[test]
+fn orphaned_sidecars_across_all_sections_are_rejected_and_redacted() -> Result<(), CslCorpusError> {
+    let bib = canonical_csl_bibliography(r#"[{"id":"a","type":"report"}]"#)?;
+    let base = load_example_sidecars()?;
+    let secret_missing_id = "secret-missing-csl-id";
+
+    let mut bad_rights = base.clone();
+    if let Some(entry) = bad_rights.rights.first_mut() {
+        entry.csl_id = secret_missing_id.to_owned();
+    }
+    let err = verify_csl_corpus_sidecars(&bib, &bad_rights)
+        .err()
+        .ok_or(CslCorpusError::NotArray)?;
+    assert!(matches!(
+        err,
+        CslCorpusError::OrphanedSidecar { kind: "rights" }
+    ));
+    assert!(!err.to_string().contains(secret_missing_id));
+
+    let mut bad_lineage = base.clone();
+    if let Some(entry) = bad_lineage.lineage.first_mut() {
+        entry.csl_id = secret_missing_id.to_owned();
+    }
+    let err = verify_csl_corpus_sidecars(&bib, &bad_lineage)
+        .err()
+        .ok_or(CslCorpusError::NotArray)?;
+    assert!(matches!(
+        err,
+        CslCorpusError::OrphanedSidecar { kind: "lineage" }
+    ));
+    assert!(!err.to_string().contains(secret_missing_id));
+
+    let mut bad_source_records = base.clone();
+    if let Some(entry) = bad_source_records.source_records.first_mut() {
+        entry.csl_id = secret_missing_id.to_owned();
+    }
+    let err = verify_csl_corpus_sidecars(&bib, &bad_source_records)
+        .err()
+        .ok_or(CslCorpusError::NotArray)?;
+    assert!(matches!(
+        err,
+        CslCorpusError::OrphanedSidecar {
+            kind: "source_records"
+        }
+    ));
+    assert!(!err.to_string().contains(secret_missing_id));
+
+    let mut bad_citing = base.clone();
+    if let Some(entry) = bad_citing.citation_edges.first_mut() {
+        entry.citing_csl_id = secret_missing_id.to_owned();
+    }
+    let err = verify_csl_corpus_sidecars(&bib, &bad_citing)
+        .err()
+        .ok_or(CslCorpusError::NotArray)?;
+    assert!(matches!(
+        err,
+        CslCorpusError::OrphanedSidecar {
+            kind: "citation_edges"
+        }
+    ));
+    assert!(!err.to_string().contains(secret_missing_id));
+
+    let mut bad_cited = base.clone();
+    if let Some(entry) = bad_cited.citation_edges.first_mut() {
+        entry.cited_csl_id = Some(secret_missing_id.to_owned());
+    }
+    let err = verify_csl_corpus_sidecars(&bib, &bad_cited)
+        .err()
+        .ok_or(CslCorpusError::NotArray)?;
+    assert!(matches!(
+        err,
+        CslCorpusError::OrphanedSidecar {
+            kind: "citation_edges"
+        }
+    ));
+    assert!(!err.to_string().contains(secret_missing_id));
+
+    let mut bad_affiliations = base.clone();
+    if let Some(entry) = bad_affiliations.affiliations.first_mut() {
+        entry.csl_id = secret_missing_id.to_owned();
+    }
+    let err = verify_csl_corpus_sidecars(&bib, &bad_affiliations)
+        .err()
+        .ok_or(CslCorpusError::NotArray)?;
+    assert!(matches!(
+        err,
+        CslCorpusError::OrphanedSidecar {
+            kind: "affiliations"
+        }
+    ));
+    assert!(!err.to_string().contains(secret_missing_id));
+
+    let mut bad_identities = base;
+    if let Some(entry) = bad_identities.identities.first_mut() {
+        entry.csl_id = secret_missing_id.to_owned();
+    }
+    let err = verify_csl_corpus_sidecars(&bib, &bad_identities)
+        .err()
+        .ok_or(CslCorpusError::NotArray)?;
+    assert!(matches!(
+        err,
+        CslCorpusError::OrphanedSidecar { kind: "identities" }
+    ));
+    assert!(!err.to_string().contains(secret_missing_id));
+
+    Ok(())
+}
+
+#[test]
+fn sidecar_verification_rejects_revision_mismatch_and_canonical_writes()
+-> Result<(), CslCorpusError> {
+    let bib = canonical_csl_bibliography(r#"[{"id":"a","type":"report"}]"#)?;
+
+    let mut mismatched = load_example_sidecars()?;
+    mismatched.bibliography_revision =
+        "blake3:0000000000000000000000000000000000000000000000000000000000000000".to_owned();
+    assert!(matches!(
+        verify_csl_corpus_sidecars(&bib, &mismatched),
+        Err(CslCorpusError::BibliographyRevisionMismatch { expected, actual })
+            if expected == bib.revision
+                && actual == "blake3:0000000000000000000000000000000000000000000000000000000000000000"
+    ));
+
+    let mut canonical_write = load_example_sidecars()?;
+    canonical_write.canonical_write_permitted = true;
+    assert!(matches!(
+        verify_csl_corpus_sidecars(&bib, &canonical_write),
+        Err(CslCorpusError::Contract(ContractError::Invariant(_)))
+    ));
+
     Ok(())
 }

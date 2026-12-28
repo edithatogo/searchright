@@ -132,6 +132,26 @@
       "evidence_level": "static_verified"
     },
     {
+      "id": "csl-consumer-return-event",
+      "schema": "contracts/json-schema/csl-consumer-return-event.v1.schema.json",
+      "example": "contracts/examples/csl-consumer-return-event.json",
+      "schema_id": "https://schemas.searchright.dev/csl-consumer-return-event.v1.schema.json",
+      "rust_type": "CslConsumerReturnEvent",
+      "owner_track": "40",
+      "stability": "alpha",
+      "evidence_level": "static_verified"
+    },
+    {
+      "id": "csl-corpus-sidecars",
+      "schema": "contracts/json-schema/csl-corpus-sidecars.v1.schema.json",
+      "example": "contracts/examples/csl-corpus-sidecars.json",
+      "schema_id": "https://schemas.searchright.dev/csl-corpus-sidecars.v1.schema.json",
+      "rust_type": "CslCorpusSidecars",
+      "owner_track": "40",
+      "stability": "alpha",
+      "evidence_level": "static_verified"
+    },
+    {
       "id": "data-handling-decision",
       "schema": "contracts/json-schema/data-handling-decision.v1.schema.json",
       "example": "contracts/examples/data-handling-decision.yaml",

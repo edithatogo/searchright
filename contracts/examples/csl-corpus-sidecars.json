@@ -1,0 +1,71 @@
+{
+  "schema_version": "org.searchright.csl-corpus-sidecars.v1",
+  "corpus_id": "corpus-synthetic-001",
+  "bibliography_revision": "blake3:298900b34fce5da126e622698ac294be6041c535220e1bfc676f626d69510962",
+  "canonical_write_permitted": false,
+  "rights": [
+    {
+      "csl_id": "a",
+      "source_observation_id": "obs-synthetic-001",
+      "redistribution_status": "permitted",
+      "licence_expression": "CC0-1.0",
+      "access_partition": "public-synthetic",
+      "full_text_retained": false,
+      "policy_note": "Synthetic rights-clear fixture only."
+    }
+  ],
+  "lineage": [
+    {
+      "csl_id": "a",
+      "field_path": "/type",
+      "source_observation_id": "obs-synthetic-001",
+      "run_id": "run-synthetic-001",
+      "attempt_id": "attempt-synthetic-001",
+      "provider_id": "synthetic-fixture",
+      "captured_at": "2026-12-27T00:00:00Z",
+      "transform_note": null
+    }
+  ],
+  "source_records": [
+    {
+      "csl_id": "a",
+      "source_observation_id": "obs-synthetic-001",
+      "source_receipt_id": "rcpt-synthetic-001",
+      "provider_id": "synthetic-fixture",
+      "native_id": "syn-0001",
+      "raw_payload_digest": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+      "media_type": "application/json",
+      "is_live_observation": false
+    }
+  ],
+  "citation_edges": [
+    {
+      "citing_csl_id": "a",
+      "cited_csl_id": null,
+      "cited_external_id": "doi:10.1000/synthetic-cited",
+      "source_observation_id": "obs-synthetic-001",
+      "status": "observed"
+    }
+  ],
+  "affiliations": [
+    {
+      "csl_id": "a",
+      "author_index": 0,
+      "author_surface": "Example, Ada",
+      "institution_name": "Synthetic Test Institute",
+      "ror_id": null,
+      "orcid": null,
+      "country_code": "XX",
+      "source_observation_id": "obs-synthetic-001"
+    }
+  ],
+  "identities": [
+    {
+      "csl_id": "a",
+      "source_system": "synthetic-fixture",
+      "external_id": "syn-0001",
+      "reconciliation_owner": "searchright_local",
+      "status": "unverified"
+    }
+  ]
+}
