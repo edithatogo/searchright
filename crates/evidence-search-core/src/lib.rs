@@ -15,7 +15,7 @@ pub use equivalence::{QueryEquivalenceBudget, QueryEquivalenceError, analyze_que
 pub use native::{NATIVE_PARSER_VERSION, parse_native_semantic_strategy, parse_native_strategy};
 pub use provider::{
     CachedProviderPage, ExecutionResult, MemoryPageCache, PageCache, PageExecutionContext,
-    ProviderError, ProviderMode, ProviderRegistry, RecoveryReservation, SearchProvider,
-    canonical_record_digest, source_request_digest, validate_resolved_endpoint_addresses,
-    verify_source_receipt_inputs,
+    ProviderError, ProviderExecutionBudgetPolicy, ProviderMode, ProviderRegistry,
+    RecoveryReservation, SearchProvider, canonical_record_digest, source_request_digest,
+    validate_resolved_endpoint_addresses, verify_source_receipt_inputs,
 };

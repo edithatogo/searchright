@@ -523,6 +523,36 @@ struct ProviderSlot {
     limiter: Arc<RateLimiter>,
 }
 
+/// Host-enforced authorization and budget policy for provider execution.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct ProviderExecutionBudgetPolicy {
+    /// Providers explicitly authorized for execution when authorization is required.
+    pub allowed_providers: BTreeSet<String>,
+    /// Whether live network providers and live execution requests are permitted.
+    pub allow_live: bool,
+    /// Maximum total pages permitted per request.
+    pub max_total_pages: u32,
+    /// Maximum total records permitted per request.
+    pub max_total_records: u32,
+    /// Maximum total and per-operation timeout in seconds permitted per request.
+    pub max_total_timeout_seconds: u64,
+    /// Whether `provider_id` must appear in `allowed_providers`.
+    pub require_explicit_authorization: bool,
+}
+
+impl Default for ProviderExecutionBudgetPolicy {
+    fn default() -> Self {
+        Self {
+            allowed_providers: BTreeSet::new(),
+            allow_live: false,
+            max_total_pages: 0,
+            max_total_records: 0,
+            max_total_timeout_seconds: 0,
+            require_explicit_authorization: true,
+        }
+    }
+}
+
 /// Registry and bounded execution runtime.
 #[derive(Default)]
 pub struct ProviderRegistry {
@@ -636,6 +666,58 @@ impl ProviderRegistry {
             .values()
             .map(|slot| slot.manifest.clone())
             .collect()
+    }
+
+    /// Validate request invariants, provider registration, and host execution budget policy.
+    pub fn validate_authorized_execution(
+        &self,
+        provider_id: &str,
+        request: &SearchRequest,
+        source_label: &str,
+        budget: &ProviderExecutionBudgetPolicy,
+    ) -> Result<(), ProviderError> {
+        validate_request(request, source_label)?;
+        let slot = self
+            .providers
+            .get(provider_id)
+            .ok_or_else(|| ProviderError::NotRegistered(provider_id.to_owned()))?;
+        if budget.require_explicit_authorization && !budget.allowed_providers.contains(provider_id)
+        {
+            return Err(ProviderError::InvalidRequest(
+                "provider is not authorized by execution budget policy".to_owned(),
+            ));
+        }
+        if (slot.mode == ProviderMode::Live || request.policy.live_enabled) && !budget.allow_live {
+            return Err(ProviderError::InvalidRequest(
+                "live execution is not permitted by execution budget policy".to_owned(),
+            ));
+        }
+        if request.policy.max_pages > budget.max_total_pages {
+            return Err(ProviderError::InvalidRequest(
+                "requested max_pages exceeds execution budget policy".to_owned(),
+            ));
+        }
+        if request.policy.max_records > u64::from(budget.max_total_records) {
+            return Err(ProviderError::InvalidRequest(
+                "requested max_records exceeds execution budget policy".to_owned(),
+            ));
+        }
+        if request
+            .policy
+            .total_timeout_seconds
+            .is_none_or(|seconds| seconds == 0 || seconds > budget.max_total_timeout_seconds)
+        {
+            return Err(ProviderError::InvalidRequest(
+                "requested total_timeout_seconds is missing or exceeds execution budget policy"
+                    .to_owned(),
+            ));
+        }
+        if request.policy.timeout_seconds > budget.max_total_timeout_seconds {
+            return Err(ProviderError::InvalidRequest(
+                "requested timeout_seconds exceeds execution budget policy".to_owned(),
+            ));
+        }
+        Ok(())
     }
 
     /// Execute pages until the provider ends or the policy budget is reached.
@@ -1069,13 +1151,18 @@ impl ProviderRegistry {
                     let exponent = u32::from(retry_count.saturating_sub(1)).min(20);
                     let calculated = base.saturating_mul(1_u64 << exponent).min(maximum);
                     let delay_ms = provider_retry_after.unwrap_or(calculated).min(maximum);
+                    let delay = Duration::from_millis(delay_ms);
+                    if let Some(limit) = total_timeout {
+                        let remaining = limit.saturating_sub(started.elapsed());
+                        if remaining.is_zero() || delay >= remaining {
+                            return Err(ProviderError::BudgetExceeded {
+                                kind: "total_timeout_seconds",
+                                limit: request.policy.total_timeout_seconds.unwrap_or(0),
+                            });
+                        }
+                    }
                     warnings.push(format!("bounded retry delay: {delay_ms} ms"));
-                    sleep_within_total_budget(
-                        Duration::from_millis(delay_ms),
-                        started,
-                        total_timeout,
-                    )
-                    .await?;
+                    sleep_within_total_budget(delay, started, total_timeout).await?;
                 }
                 Err(error) => return Err(error),
             }
@@ -1444,6 +1531,7 @@ async fn sleep_within_total_budget(
     };
     let remaining = limit.saturating_sub(started.elapsed());
     if remaining.is_zero()
+        || duration >= remaining
         || tokio::time::timeout(remaining, tokio::time::sleep(duration))
             .await
             .is_err()
@@ -2539,6 +2627,207 @@ mod tests {
         assert!(matches!(
             registry.execute("empty", invalid, "fixture").await,
             Err(ProviderError::InvalidRequest(_))
+        ));
+    }
+
+    #[test]
+    fn authorized_execution_policy_fails_closed_for_unlisted_live_and_overbudget_requests() {
+        let mut registry = ProviderRegistry::new();
+        assert!(registry.register(Arc::new(EmptyFixture)).is_ok());
+        assert!(
+            registry
+                .register(Arc::new(CountingLive {
+                    calls: Arc::new(AtomicUsize::new(0)),
+                    endpoint: "https://example.test/search".to_owned(),
+                }))
+                .is_ok()
+        );
+
+        let default_policy = ProviderExecutionBudgetPolicy::default();
+        assert!(default_policy.allowed_providers.is_empty());
+        assert!(!default_policy.allow_live);
+        assert_eq!(default_policy.max_total_pages, 0);
+        assert_eq!(default_policy.max_total_records, 0);
+        assert_eq!(default_policy.max_total_timeout_seconds, 0);
+        assert!(default_policy.require_explicit_authorization);
+
+        assert!(matches!(
+            registry.validate_authorized_execution(
+                "missing",
+                &request(),
+                "fixture",
+                &default_policy,
+            ),
+            Err(ProviderError::NotRegistered(id)) if id == "missing"
+        ));
+        assert!(matches!(
+            registry.validate_authorized_execution("empty", &request(), "fixture", &default_policy),
+            Err(ProviderError::InvalidRequest(_))
+        ));
+
+        let mut allowed = BTreeSet::new();
+        allowed.insert("empty".to_owned());
+        let fixture_policy = ProviderExecutionBudgetPolicy {
+            allowed_providers: allowed.clone(),
+            allow_live: false,
+            max_total_pages: 2,
+            max_total_records: 100,
+            max_total_timeout_seconds: 5,
+            require_explicit_authorization: true,
+        };
+        assert!(
+            registry
+                .validate_authorized_execution("empty", &request(), "fixture", &fixture_policy)
+                .is_ok()
+        );
+
+        // Disabling explicit authorization allows unlisted fixture providers within budget.
+        let implicit_policy = ProviderExecutionBudgetPolicy {
+            allowed_providers: BTreeSet::new(),
+            require_explicit_authorization: false,
+            ..fixture_policy
+        };
+        assert!(
+            registry
+                .validate_authorized_execution("empty", &request(), "fixture", &implicit_policy)
+                .is_ok()
+        );
+
+        // Live provider or live_enabled request fails closed when allow_live is false.
+        let mut live_listed = allowed;
+        live_listed.insert("live".to_owned());
+        let live_denied_policy = ProviderExecutionBudgetPolicy {
+            allowed_providers: live_listed,
+            ..fixture_policy
+        };
+        assert!(matches!(
+            registry.validate_authorized_execution(
+                "live",
+                &request(),
+                "live source",
+                &live_denied_policy,
+            ),
+            Err(ProviderError::InvalidRequest(_))
+        ));
+        let mut live_request = request();
+        live_request.policy.live_enabled = true;
+        assert!(matches!(
+            registry.validate_authorized_execution(
+                "empty",
+                &live_request,
+                "fixture",
+                &live_denied_policy,
+            ),
+            Err(ProviderError::InvalidRequest(_))
+        ));
+
+        let live_allowed_policy = ProviderExecutionBudgetPolicy {
+            allow_live: true,
+            ..live_denied_policy
+        };
+        assert!(
+            registry
+                .validate_authorized_execution(
+                    "live",
+                    &live_request,
+                    "live source",
+                    &live_allowed_policy,
+                )
+                .is_ok()
+        );
+
+        // Over-budget pages, records, total_timeout_seconds, and timeout_seconds fail closed.
+        let mut over_pages = request();
+        over_pages.policy.max_pages = 3;
+        assert!(matches!(
+            registry.validate_authorized_execution(
+                "empty",
+                &over_pages,
+                "fixture",
+                &fixture_policy
+            ),
+            Err(ProviderError::InvalidRequest(_))
+        ));
+
+        let mut over_records = request();
+        over_records.policy.max_records = 101;
+        assert!(matches!(
+            registry.validate_authorized_execution(
+                "empty",
+                &over_records,
+                "fixture",
+                &fixture_policy
+            ),
+            Err(ProviderError::InvalidRequest(_))
+        ));
+
+        let mut missing_total_timeout = request();
+        missing_total_timeout.policy.total_timeout_seconds = None;
+        assert!(matches!(
+            registry.validate_authorized_execution(
+                "empty",
+                &missing_total_timeout,
+                "fixture",
+                &fixture_policy,
+            ),
+            Err(ProviderError::InvalidRequest(_))
+        ));
+
+        let mut zero_total_timeout = request();
+        zero_total_timeout.policy.total_timeout_seconds = Some(0);
+        assert!(matches!(
+            registry.validate_authorized_execution(
+                "empty",
+                &zero_total_timeout,
+                "fixture",
+                &fixture_policy,
+            ),
+            Err(ProviderError::InvalidRequest(_))
+        ));
+
+        let mut over_total_timeout = request();
+        over_total_timeout.policy.total_timeout_seconds = Some(6);
+        assert!(matches!(
+            registry.validate_authorized_execution(
+                "empty",
+                &over_total_timeout,
+                "fixture",
+                &fixture_policy,
+            ),
+            Err(ProviderError::InvalidRequest(_))
+        ));
+
+        let mut over_op_timeout = request();
+        over_op_timeout.policy.timeout_seconds = 6;
+        assert!(matches!(
+            registry.validate_authorized_execution(
+                "empty",
+                &over_op_timeout,
+                "fixture",
+                &fixture_policy,
+            ),
+            Err(ProviderError::InvalidRequest(_))
+        ));
+    }
+
+    #[tokio::test]
+    async fn retry_after_exceeding_total_timeout_fails_immediately() {
+        let mut registry = ProviderRegistry::new();
+        assert!(registry.register(Arc::new(RetryableProvider)).is_ok());
+        let mut bounded = request();
+        bounded.policy.timeout_seconds = 1;
+        bounded.policy.max_retries = 1;
+        bounded.policy.retry_max_delay_ms = Some(5_000);
+        bounded.policy.total_timeout_seconds = Some(1);
+        let started = std::time::Instant::now();
+        let result = registry.execute("empty", bounded, "fixture").await;
+        assert!(started.elapsed() < Duration::from_millis(500));
+        assert!(matches!(
+            result,
+            Err(ProviderError::BudgetExceeded {
+                kind: "total_timeout_seconds",
+                limit: 1
+            })
         ));
     }
 }

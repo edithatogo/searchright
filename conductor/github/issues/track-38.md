@@ -12,8 +12,8 @@ Searchright systematic-search contract: Bounded live search, recovery and source
 ## Contract
 
 - Horizon: `mature`
-- Status: `scaffolded`
-- Implementation: `scaffolded`
+- Status: `source_implemented`
+- Implementation: `source_implemented`
 - Evidence: `source_verified`
 - Dependencies: `03, 04, 09, 10, 25`
 - Requirements: `SR-094`

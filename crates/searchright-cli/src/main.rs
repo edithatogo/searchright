@@ -1176,9 +1176,7 @@ fn execute(command: Command) -> Result<()> {
             let runtime = tokio::runtime::Builder::new_current_thread()
                 .enable_time()
                 .build()?;
-            runtime.block_on(SearchrightEngine::verify_retained_europe_pmc_source(
-                &evidence,
-            ))?;
+            runtime.block_on(searchright::verify_retained_source(&evidence))?;
             print_json(&serde_json::json!({
                 "valid": true,
                 "verification_scope": "local_request_response_record_binding",

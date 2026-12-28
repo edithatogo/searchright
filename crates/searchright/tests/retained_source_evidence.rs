@@ -4,9 +4,10 @@ use std::{collections::BTreeMap, sync::Arc};
 
 use searchright::{
     RETAINED_SOURCE_EVIDENCE_VERSION, RetainedSourceEvidence, RetainedSourceExchange,
-    SearchrightEngine,
+    SearchrightEngine, TWO_SOURCE_RETAINED_REPLAY_VERSION, TwoSourceRetainedReplay,
     connectors::{
-        EuropePmcRequest, FixtureProvider, PROVIDER_PARSER_VERSION, parse_europe_pmc_page,
+        EuropePmcRequest, FixtureProvider, PROVIDER_PARSER_VERSION, PubMedSummaryRequest,
+        parse_europe_pmc_page, parse_pubmed_summary_page,
     },
     contracts::{
         SearchDialect, SearchRequest, SearchStrategy, SourceReceipt,
@@ -26,10 +27,14 @@ fn sha256_hex(bytes: &[u8]) -> String {
         .collect()
 }
 
-fn exchange(request: String, response: String) -> RetainedSourceExchange {
+fn exchange_for_server(
+    server_name: &str,
+    request: String,
+    response: String,
+) -> RetainedSourceExchange {
     let commitment = TlsTranscriptCommitment {
         protocol_version: TLS_TRANSCRIPT_COMMITMENT_VERSION.to_owned(),
-        server_name: "www.ebi.ac.uk".to_owned(),
+        server_name: server_name.to_owned(),
         cipher_suite: "TLS_AES_128_GCM_SHA256".to_owned(),
         cert_chain_sha256: vec!["a".repeat(64)],
         request_commitment_sha256: sha256_hex(request.as_bytes()),
@@ -43,6 +48,10 @@ fn exchange(request: String, response: String) -> RetainedSourceExchange {
         response,
         commitment,
     }
+}
+
+fn exchange(request: String, response: String) -> RetainedSourceExchange {
+    exchange_for_server("www.ebi.ac.uk", request, response)
 }
 
 async fn fixture(max_records: u64) -> TestResult<RetainedSourceEvidence> {
@@ -260,5 +269,185 @@ async fn enforces_configured_response_limit_and_accepts_its_absence() -> TestRes
             accepted
         );
     }
+    Ok(())
+}
+
+async fn pubmed_fixture(
+    max_records: u64,
+    review_id_override: Option<&str>,
+) -> TestResult<RetainedSourceEvidence> {
+    let strategy: SearchStrategy = searchright::parse_yaml(include_str!(
+        "../../../contracts/examples/search-strategy.yaml"
+    ))?;
+    let receipt: SourceReceipt = searchright::parse_yaml(include_str!(
+        "../../../contracts/examples/source-receipt.yaml"
+    ))?;
+    let mut original = SearchRequest {
+        review_id: review_id_override.unwrap_or(&receipt.review_id).to_owned(),
+        run_id: receipt.run_id,
+        strategy: SearchrightEngine::compile_strategy(&strategy, SearchDialect::PubMed)?,
+        cursor: None,
+        page_size: 2,
+        policy: receipt.policy,
+    };
+    original.policy.max_records = max_records;
+    original.policy.max_pages = 1;
+    original.policy.min_interval_ms = 0;
+
+    let payload = json!({
+        "result": {
+            "uids": ["1001", "1002"],
+            "1001": {
+                "uid": "1001",
+                "title": "Synthetic PubMed study one",
+                "pubdate": "2026 Jan",
+                "articleids": [{"idtype": "doi", "value": "10.1000/pm.1"}]
+            },
+            "1002": {
+                "uid": "1002",
+                "title": "Synthetic PubMed study two",
+                "pubdate": "2026 Feb",
+                "articleids": [{"idtype": "doi", "value": "10.1000/pm.2"}]
+            }
+        }
+    });
+    let page = parse_pubmed_summary_page(&payload)?;
+    let request = PubMedSummaryRequest {
+        pmids: vec!["1001".to_owned(), "1002".to_owned()],
+        tool: None,
+        email: None,
+    }
+    .canonical_retained_request()?;
+    let response = serde_json::to_string(&payload)?;
+    let exchanges = vec![exchange_for_server(
+        "eutils.ncbi.nlm.nih.gov",
+        request,
+        response,
+    )];
+
+    let mut registry = ProviderRegistry::new();
+    registry.register(Arc::new(
+        FixtureProvider::new("pubmed", "Synthetic PubMed", BTreeMap::from([(None, page)]))
+            .with_version(PROVIDER_PARSER_VERSION),
+    ))?;
+    let result = registry
+        .execute("pubmed", original.clone(), "Synthetic PubMed")
+        .await?;
+    Ok(RetainedSourceEvidence {
+        schema_version: RETAINED_SOURCE_EVIDENCE_VERSION.to_owned(),
+        original,
+        receipt: result.receipt,
+        records: result.records,
+        exchanges,
+    })
+}
+
+#[tokio::test]
+async fn pubmed_retained_replay_accepts_valid_and_rejects_tampered_bytes() -> TestResult {
+    for max_records in [1, 2] {
+        let evidence = pubmed_fixture(max_records, None).await?;
+        searchright::verify_retained_source(&evidence).await?;
+        assert!(
+            SearchrightEngine::verify_retained_europe_pmc_source(&evidence)
+                .await
+                .is_err()
+        );
+        assert_eq!(u64::try_from(evidence.records.len())?, max_records);
+    }
+
+    let mut tampered_bytes = pubmed_fixture(2, None).await?;
+    tampered_bytes
+        .exchanges
+        .first_mut()
+        .ok_or("missing exchange")?
+        .response
+        .push(' ');
+    assert!(
+        searchright::verify_retained_source(&tampered_bytes)
+            .await
+            .is_err()
+    );
+
+    let mut rehashed_response = pubmed_fixture(2, None).await?;
+    let retained = rehashed_response
+        .exchanges
+        .first_mut()
+        .ok_or("missing exchange")?;
+    let mut payload: Value = serde_json::from_str(&retained.response)?;
+    *payload
+        .pointer_mut("/result/1001/title")
+        .ok_or("missing title")? = json!("Tampered PubMed title");
+    retained.response = serde_json::to_string(&payload)?;
+    retained.commitment.response_merkle_root_sha256 =
+        compute_response_merkle_root(retained.response.as_bytes());
+    assert!(
+        searchright::verify_retained_source(&rehashed_response)
+            .await
+            .is_err()
+    );
+
+    let mut rehashed_request = pubmed_fixture(2, None).await?;
+    let retained_req = rehashed_request
+        .exchanges
+        .first_mut()
+        .ok_or("missing exchange")?;
+    retained_req.request = PubMedSummaryRequest {
+        pmids: vec!["1002".to_owned(), "1001".to_owned()],
+        tool: None,
+        email: None,
+    }
+    .canonical_retained_request()?;
+    retained_req.commitment.request_commitment_sha256 = sha256_hex(retained_req.request.as_bytes());
+    assert!(
+        searchright::verify_retained_source(&rehashed_request)
+            .await
+            .is_err()
+    );
+
+    Ok(())
+}
+
+#[tokio::test]
+async fn two_source_retained_replay_verifies_and_rejects_swapped_or_mismatched_review() -> TestResult
+{
+    let pubmed = pubmed_fixture(2, None).await?;
+    let europe_pmc = fixture(2).await?;
+    let replay = TwoSourceRetainedReplay {
+        schema_version: TWO_SOURCE_RETAINED_REPLAY_VERSION.to_owned(),
+        pubmed: pubmed.clone(),
+        europe_pmc: europe_pmc.clone(),
+    };
+    searchright::verify_two_source_retained_replay(&replay).await?;
+
+    let swapped = TwoSourceRetainedReplay {
+        schema_version: TWO_SOURCE_RETAINED_REPLAY_VERSION.to_owned(),
+        pubmed: europe_pmc.clone(),
+        europe_pmc: pubmed,
+    };
+    assert!(
+        searchright::verify_two_source_retained_replay(&swapped)
+            .await
+            .is_err()
+    );
+
+    let mismatched_review = TwoSourceRetainedReplay {
+        schema_version: TWO_SOURCE_RETAINED_REPLAY_VERSION.to_owned(),
+        pubmed: pubmed_fixture(2, Some("different-review")).await?,
+        europe_pmc,
+    };
+    assert!(
+        searchright::verify_two_source_retained_replay(&mismatched_review)
+            .await
+            .is_err()
+    );
+
+    let mut wrong_version = replay;
+    "org.searchright.two-source-retained-replay.invalid.v1"
+        .clone_into(&mut wrong_version.schema_version);
+    assert!(
+        searchright::verify_two_source_retained_replay(&wrong_version)
+            .await
+            .is_err()
+    );
     Ok(())
 }

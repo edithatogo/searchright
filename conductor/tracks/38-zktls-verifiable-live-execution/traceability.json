@@ -2,7 +2,7 @@
   "schema_version": "org.searchright.track-traceability.v1",
   "track_id": "38",
   "title": "Bounded live search, recovery and source receipts",
-  "implementation_state": "scaffolded",
+  "implementation_state": "source_implemented",
   "evidence_level": "source_verified",
   "source_of_assertions": "conductor/tracks/38-zktls-verifiable-live-execution/spec.md#scope",
   "claim_boundary": "Source-level planning or implementation is not compiler, authorised live, real-consumer or independent methodological evidence. Screening/stopping, extraction/entailment and VOI remain with their own tools; track closure requires independently verifiable admission.",
@@ -10,152 +10,173 @@
     {
       "assertion_id": "T38-A001",
       "statement": "Authorised provider contracts and explicit query/source/budget policy",
-      "state": "scaffolded",
-      "mapping_confidence": "track_level_only",
+      "state": "source_implemented",
+      "mapping_confidence": "symbol_and_gate_mapped",
       "implementation_paths": [
         "conductor/tracks/38-zktls-verifiable-live-execution/spec.md",
-        "crates/evidence-search-core/src/lib.rs",
-        "crates/searchright-connectors/src/lib.rs",
-        "crates/searchright/src/engine.rs",
-        "crates/searchright-cli/src/main.rs",
-        "crates/searchright-mcp/src/lib.rs"
+        "crates/evidence-search-core/src/provider.rs",
+        "crates/evidence-search-core/src/lib.rs"
       ],
-      "implementation_symbols": [],
+      "implementation_symbols": [
+        "evidence_search_core::ProviderExecutionBudgetPolicy",
+        "evidence_search_core::ProviderRegistry::validate_authorized_execution"
+      ],
       "deterministic_tests": [
-        "python scripts/check_traceability.py"
+        "python scripts/validate_repository.py",
+        "python scripts/check_traceability.py",
+        "cargo test --locked -p evidence-search-core"
       ],
       "evidence_receipts": [
         "conductor/tracks/38-zktls-verifiable-live-execution/evidence.json"
       ],
       "open_gates": [
-        "cargo test --locked -p evidence-search-core"
+        "Legal/terms review of provider policies, authorised operator credentials and hosted exact-head CI remain open."
       ],
-      "permitted_claim": "Only source-scoped implementation planning; independent acceptance remains open."
+      "permitted_claim": "Fail-closed provider authorization, budget policy and deadline-bounded retry checks authored and unit tested; legal policy approval and live execution remain open."
     },
     {
       "assertion_id": "T38-A002",
       "statement": "PubMed and Europe PMC cursor paging through the existing shared runtime",
-      "state": "scaffolded",
-      "mapping_confidence": "track_level_only",
+      "state": "source_implemented",
+      "mapping_confidence": "symbol_and_gate_mapped",
       "implementation_paths": [
         "conductor/tracks/38-zktls-verifiable-live-execution/spec.md",
-        "crates/evidence-search-core/src/lib.rs",
         "crates/searchright-connectors/src/lib.rs",
-        "crates/searchright/src/engine.rs",
-        "crates/searchright-cli/src/main.rs",
-        "crates/searchright-mcp/src/lib.rs"
+        "crates/searchright-connectors/tests/two_source_paging.rs"
       ],
-      "implementation_symbols": [],
+      "implementation_symbols": [
+        "searchright_connectors::redact_request_headers",
+        "searchright_connectors::PubMedSearchRequest::canonical_retained_request",
+        "searchright_connectors::PubMedSummaryRequest::canonical_retained_request",
+        "searchright_connectors::EuropePmcRequest::canonical_retained_request"
+      ],
       "deterministic_tests": [
-        "python scripts/check_traceability.py"
+        "python scripts/validate_repository.py",
+        "python scripts/check_traceability.py",
+        "cargo test --locked -p searchright-connectors --all-features"
       ],
       "evidence_receipts": [
         "conductor/tracks/38-zktls-verifiable-live-execution/evidence.json"
       ],
       "open_gates": [
-        "cargo test --locked -p searchright-connectors"
+        "Authorised live PubMed and Europe PMC pagination runs and hosted exact-head CI remain open."
       ],
-      "permitted_claim": "Only source-scoped implementation planning; independent acceptance remains open."
+      "permitted_claim": "Two-source PubMed and Europe PMC context-admitted paging, header/query redaction and scripted offline fault tests authored; live API pagination remains open."
     },
     {
       "assertion_id": "T38-A003",
       "statement": "Atomic checkpoints, resume and idempotent record emission",
-      "state": "scaffolded",
-      "mapping_confidence": "track_level_only",
+      "state": "source_implemented",
+      "mapping_confidence": "symbol_and_gate_mapped",
       "implementation_paths": [
         "conductor/tracks/38-zktls-verifiable-live-execution/spec.md",
-        "crates/evidence-search-core/src/lib.rs",
-        "crates/searchright-connectors/src/lib.rs",
-        "crates/searchright/src/engine.rs",
-        "crates/searchright-cli/src/main.rs",
-        "crates/searchright-mcp/src/lib.rs"
+        "crates/searchright-store/src/page_cache.rs",
+        "crates/searchright-store/src/lib.rs"
       ],
-      "implementation_symbols": [],
+      "implementation_symbols": [
+        "searchright_store::PaginationCheckpoint",
+        "searchright_store::FilePageCache::save_pagination_checkpoint",
+        "searchright_store::FilePageCache::load_pagination_checkpoint"
+      ],
       "deterministic_tests": [
-        "python scripts/check_traceability.py"
+        "python scripts/validate_repository.py",
+        "python scripts/check_traceability.py",
+        "cargo test --locked -p searchright-store"
       ],
       "evidence_receipts": [
         "conductor/tracks/38-zktls-verifiable-live-execution/evidence.json"
       ],
       "open_gates": [
-        "cargo test --locked -p evidence-search-core -p searchright-store"
+        "OS/device power-loss crash durability qualification and hosted exact-head CI remain open."
       ],
-      "permitted_claim": "Only source-scoped implementation planning; independent acceptance remains open."
+      "permitted_claim": "Atomic BLAKE3-verified pagination checkpoint save/load with duplicate-ID and policy-drift rejection authored and unit tested; real device power-loss qualification remains open."
     },
     {
       "assertion_id": "T38-A004",
       "statement": "CLI/MCP parity with denied-by-default consequential operations",
-      "state": "scaffolded",
-      "mapping_confidence": "track_level_only",
+      "state": "source_implemented",
+      "mapping_confidence": "symbol_and_gate_mapped",
       "implementation_paths": [
         "conductor/tracks/38-zktls-verifiable-live-execution/spec.md",
-        "crates/evidence-search-core/src/lib.rs",
-        "crates/searchright-connectors/src/lib.rs",
-        "crates/searchright/src/engine.rs",
+        "crates/searchright/src/source_evidence.rs",
         "crates/searchright-cli/src/main.rs",
-        "crates/searchright-mcp/src/lib.rs"
+        "crates/searchright-cli/tests/source_evidence_e2e.rs",
+        "crates/searchright-mcp/src/lib.rs",
+        "crates/searchright-mcp/tests/advanced_mcp.rs"
       ],
-      "implementation_symbols": [],
+      "implementation_symbols": [
+        "searchright::SearchrightEngine::execute_search",
+        "searchright::verify_retained_source"
+      ],
       "deterministic_tests": [
-        "python scripts/check_traceability.py"
+        "python scripts/validate_repository.py",
+        "python scripts/check_traceability.py",
+        "cargo test --locked -p searchright-cli -p searchright-mcp"
       ],
       "evidence_receipts": [
         "conductor/tracks/38-zktls-verifiable-live-execution/evidence.json"
       ],
       "open_gates": [
-        "cargo test --locked -p searchright-cli -p searchright-mcp"
+        "Trusted host EffectAuthorityVerifier deployment, interactive approval for live execution and hosted exact-head CI remain open."
       ],
-      "permitted_claim": "Only source-scoped implementation planning; independent acceptance remains open."
+      "permitted_claim": "CLI and MCP share denied-by-default execution and two-source retained-evidence verification via the searchright facade; host authority deployment and live execution remain open."
     },
     {
       "assertion_id": "T38-A005",
       "statement": "Canonical CSL export plus source-record retention and loss receipts",
-      "state": "scaffolded",
-      "mapping_confidence": "track_level_only",
+      "state": "source_implemented",
+      "mapping_confidence": "symbol_and_gate_mapped",
       "implementation_paths": [
         "conductor/tracks/38-zktls-verifiable-live-execution/spec.md",
-        "crates/evidence-search-core/src/lib.rs",
-        "crates/searchright-connectors/src/lib.rs",
-        "crates/searchright/src/engine.rs",
-        "crates/searchright-cli/src/main.rs",
-        "crates/searchright-mcp/src/lib.rs"
+        "crates/searchright-interchange/src/csl_corpus.rs",
+        "crates/searchright-interchange/tests/csl_corpus_known_answers.rs"
       ],
-      "implementation_symbols": [],
+      "implementation_symbols": [
+        "searchright_interchange::csl_corpus::SourceCslExportResult",
+        "searchright_interchange::csl_corpus::export_search_records_to_csl_corpus"
+      ],
       "deterministic_tests": [
-        "python scripts/check_traceability.py"
+        "python scripts/validate_repository.py",
+        "python scripts/check_traceability.py",
+        "cargo test --locked -p searchright-interchange"
       ],
       "evidence_receipts": [
         "conductor/tracks/38-zktls-verifiable-live-execution/evidence.json"
       ],
       "open_gates": [
-        "cargo test --locked -p searchright-interchange"
+        "Human rights classification of exported provider records and hosted exact-head CI remain open."
       ],
-      "permitted_claim": "Only source-scoped implementation planning; independent acceptance remains open."
+      "permitted_claim": "Non-dropping BibliographicRecord-to-CSL export with sidecars, conservative review_required rights and explicit field-loss receipts authored and tested; rights clearance remains open."
     },
     {
       "assertion_id": "T38-A006",
       "statement": "Authorised two-source live run and independent retained-input replay",
-      "state": "scaffolded",
-      "mapping_confidence": "track_level_only",
+      "state": "source_implemented",
+      "mapping_confidence": "symbol_and_gate_mapped",
       "implementation_paths": [
         "conductor/tracks/38-zktls-verifiable-live-execution/spec.md",
-        "crates/evidence-search-core/src/lib.rs",
-        "crates/searchright-connectors/src/lib.rs",
-        "crates/searchright/src/engine.rs",
-        "crates/searchright-cli/src/main.rs",
-        "crates/searchright-mcp/src/lib.rs"
+        "crates/searchright/src/source_evidence.rs",
+        "crates/searchright/src/lib.rs",
+        "crates/searchright/tests/retained_source_evidence.rs",
+        "crates/searchright-provenance/src/lib.rs"
       ],
-      "implementation_symbols": [],
+      "implementation_symbols": [
+        "searchright::TwoSourceRetainedReplay",
+        "searchright::verify_two_source_retained_replay",
+        "searchright_provenance::verify_retained_source_evidence"
+      ],
       "deterministic_tests": [
-        "python scripts/check_traceability.py"
+        "python scripts/validate_repository.py",
+        "python scripts/check_traceability.py",
+        "cargo test --locked -p searchright -p searchright-provenance"
       ],
       "evidence_receipts": [
         "conductor/tracks/38-zktls-verifiable-live-execution/evidence.json"
       ],
       "open_gates": [
-        "./scripts/verify.sh"
+        "Authorised live two-source PubMed and Europe PMC run, external audit of redacted receipts, optional real TLSNotary proof and hosted exact-head CI remain open."
       ],
-      "permitted_claim": "Only source-scoped implementation planning; independent acceptance remains open."
+      "permitted_claim": "Offline two-source retained-input replay verifier for PubMed and Europe PMC authored and tested; live execution, external audit and optional TLSNotary remain open."
     }
   ]
 }

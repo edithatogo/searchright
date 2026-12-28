@@ -243,6 +243,59 @@ impl EuropePmcRequest {
     }
 }
 
+/// Return a copy of `headers` with sensitive credential or session values
+/// replaced by `"[REDACTED]"`.
+///
+/// Header names are matched ASCII case-insensitively against
+/// `authorization`, `proxy-authorization`, `x-api-key`, `api-key`, `cookie`,
+/// and `set-cookie`. All other header names and values are preserved verbatim.
+#[must_use]
+pub fn redact_request_headers(headers: &BTreeMap<String, String>) -> BTreeMap<String, String> {
+    headers
+        .iter()
+        .map(|(name, value)| {
+            let trimmed = name.trim();
+            let sensitive = [
+                "authorization",
+                "proxy-authorization",
+                "x-api-key",
+                "api-key",
+                "cookie",
+                "set-cookie",
+            ]
+            .iter()
+            .any(|header| trimmed.eq_ignore_ascii_case(header));
+            let next_value = if sensitive {
+                "[REDACTED]".to_owned()
+            } else {
+                value.clone()
+            };
+            (name.clone(), next_value)
+        })
+        .collect()
+}
+
+fn canonical_retained_http_get(mut endpoint: url::Url) -> String {
+    let retained_pairs: Vec<(String, String)> = endpoint
+        .query_pairs()
+        .filter(|(key, _)| {
+            !key.eq_ignore_ascii_case("email") && !key.eq_ignore_ascii_case("api_key")
+        })
+        .map(|(key, value)| (key.into_owned(), value.into_owned()))
+        .collect();
+    if retained_pairs.is_empty() {
+        endpoint.set_query(None);
+    } else {
+        endpoint
+            .query_pairs_mut()
+            .clear()
+            .extend_pairs(retained_pairs);
+    }
+    let target = &endpoint[url::Position::BeforePath..url::Position::AfterQuery];
+    let host = &endpoint[url::Position::BeforeHost..url::Position::AfterHost];
+    format!("GET {target} HTTP/1.1\r\nHost: {host}\r\n\r\n")
+}
+
 /// Redacted endpoint construction for PubMed `ESearch`.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub struct PubMedSearchRequest {
@@ -259,6 +312,14 @@ pub struct PubMedSearchRequest {
 }
 
 impl PubMedSearchRequest {
+    /// Build the canonical application request used by local evidence verification.
+    ///
+    /// Any `email` or `api_key` query parameters are omitted so retained
+    /// requests never expose credentials or contact email addresses.
+    pub fn canonical_retained_request(&self) -> Result<String, url::ParseError> {
+        Ok(canonical_retained_http_get(self.endpoint()?))
+    }
+
     /// Build the NCBI `ESearch` endpoint without performing a request.
     pub fn endpoint(&self) -> Result<url::Url, url::ParseError> {
         let mut url =
@@ -293,6 +354,14 @@ pub struct PubMedSummaryRequest {
 }
 
 impl PubMedSummaryRequest {
+    /// Build the canonical application request used by local evidence verification.
+    ///
+    /// Any `email` or `api_key` query parameters are omitted so retained
+    /// requests never expose credentials or contact email addresses.
+    pub fn canonical_retained_request(&self) -> Result<String, url::ParseError> {
+        Ok(canonical_retained_http_get(self.endpoint()?))
+    }
+
     /// Build the NCBI `ESummary` endpoint without performing a request.
     pub fn endpoint(&self) -> Result<url::Url, url::ParseError> {
         let mut url =
@@ -1569,6 +1638,38 @@ mod live {
         pub const fn new() -> Result<Self, ProviderError> {
             Ok(Self)
         }
+
+        async fn execute_with(
+            &self,
+            request: &SearchRequest,
+            context: &mut PageExecutionContext<'_>,
+            transport: &dyn ByteTransport,
+        ) -> Result<ProviderPage, ProviderError> {
+            let endpoint = EuropePmcRequest {
+                query: request.strategy.query.clone(),
+                page_size: request.page_size,
+                cursor_mark: request.cursor.clone(),
+            }
+            .endpoint()
+            .map_err(|error| ProviderError::Upstream {
+                provider: "europe-pmc".to_owned(),
+                message: error.to_string(),
+            })?;
+            let maximum = request
+                .policy
+                .max_response_bytes
+                .unwrap_or(DEFAULT_MAX_RESPONSE_BYTES);
+            let bytes = context
+                .run_subrequest(|| transport.fetch("europe-pmc", endpoint, request, maximum))
+                .await?;
+            enforce_byte_limit(&bytes, maximum)?;
+            let digest = blake3::hash(&bytes).to_hex().to_string();
+            let payload = decode_json("europe-pmc", &bytes)?;
+            let mut page = parse_europe_pmc_page(&payload)?;
+            page.diagnostics
+                .insert("raw_response_digest".to_owned(), Value::String(digest));
+            Ok(page)
+        }
     }
 
     #[async_trait]
@@ -1585,25 +1686,16 @@ mod live {
             Some("https://www.ebi.ac.uk/europepmc/webservices/rest/search".to_owned())
         }
 
-        async fn execute_page(
+        async fn execute_page(&self, _: &SearchRequest) -> Result<ProviderPage, ProviderError> {
+            Err(context_required())
+        }
+
+        async fn execute_page_with_context(
             &self,
             request: &SearchRequest,
+            context: &mut PageExecutionContext<'_>,
         ) -> Result<ProviderPage, ProviderError> {
-            let endpoint = EuropePmcRequest {
-                query: request.strategy.query.clone(),
-                page_size: request.page_size,
-                cursor_mark: request.cursor.clone(),
-            }
-            .endpoint()
-            .map_err(|error| ProviderError::Upstream {
-                provider: "europe-pmc".to_owned(),
-                message: error.to_string(),
-            })?;
-            let (payload, digest) = fetch_json("europe-pmc", endpoint, request).await?;
-            let mut page = parse_europe_pmc_page(&payload)?;
-            page.diagnostics
-                .insert("raw_response_digest".to_owned(), Value::String(digest));
-            Ok(page)
+            self.execute_with(request, context, &HttpBytes).await
         }
     }
 
@@ -1902,6 +1994,216 @@ mod live {
             assert!(append_bounded_chunk(&mut bytes, &[4], 4).is_ok());
             assert!(append_bounded_chunk(&mut bytes, &[5], 4).is_err());
             assert_eq!(bytes, vec![1, 2, 3, 4]);
+        }
+    }
+
+    #[cfg(all(feature = "live", test))]
+    mod europe_pmc_tests {
+        use super::*;
+        use std::collections::VecDeque;
+        use tokio::sync::Mutex;
+
+        type TestResult = Result<(), Box<dyn std::error::Error>>;
+
+        struct ScriptedEuropePmcTransport {
+            replies: Mutex<VecDeque<Result<Vec<u8>, ProviderError>>>,
+            calls: Mutex<Vec<String>>,
+        }
+
+        impl ByteTransport for ScriptedEuropePmcTransport {
+            fn fetch<'a>(
+                &'a self,
+                _: &'a str,
+                endpoint: url::Url,
+                _: &'a SearchRequest,
+                _: u64,
+            ) -> std::pin::Pin<Box<dyn Future<Output = Result<Vec<u8>, ProviderError>> + Send + 'a>>
+            {
+                Box::pin(async move {
+                    self.calls.lock().await.push(endpoint.to_string());
+                    self.replies.lock().await.pop_front().ok_or_else(|| {
+                        ProviderError::InvalidRequest("unexpected scripted Europe PMC call".into())
+                    })?
+                })
+            }
+        }
+
+        struct ScriptedEuropePmc {
+            adapter: EuropePmcProvider,
+            transport: Arc<ScriptedEuropePmcTransport>,
+            observed: Mutex<Vec<ProviderPage>>,
+        }
+
+        #[async_trait]
+        impl SearchProvider for ScriptedEuropePmc {
+            fn manifest(&self) -> ProviderManifest {
+                self.adapter.manifest()
+            }
+
+            fn mode(&self) -> ProviderMode {
+                ProviderMode::Live
+            }
+
+            fn endpoint_label(&self) -> Option<String> {
+                self.adapter.endpoint_label()
+            }
+
+            async fn execute_page(
+                &self,
+                request: &SearchRequest,
+            ) -> Result<ProviderPage, ProviderError> {
+                self.adapter.execute_page(request).await
+            }
+
+            async fn execute_page_with_context(
+                &self,
+                request: &SearchRequest,
+                context: &mut PageExecutionContext<'_>,
+            ) -> Result<ProviderPage, ProviderError> {
+                let page = self
+                    .adapter
+                    .execute_with(request, context, self.transport.as_ref())
+                    .await?;
+                self.observed.lock().await.push(page.clone());
+                Ok(page)
+            }
+        }
+
+        fn europe_pmc_request() -> SearchRequest {
+            SearchRequest {
+                review_id: "synthetic-review".into(),
+                run_id: "synthetic-run".into(),
+                strategy: evidence_search_contracts::CompiledStrategy {
+                    schema_version: evidence_search_contracts::COMPILED_STRATEGY_SCHEMA_VERSION
+                        .into(),
+                    strategy_id: "synthetic-strategy".into(),
+                    dialect: evidence_search_contracts::SearchDialect::EuropePmc,
+                    query: "asthma AND biologic".into(),
+                    warnings: Vec::new(),
+                    fidelity: evidence_search_contracts::TranslationFidelity::Exact,
+                    review_required: false,
+                    loss_codes: Vec::new(),
+                    compilation_hash: "synthetic-hash".into(),
+                    compiler_version: "test".into(),
+                },
+                cursor: None,
+                page_size: 1,
+                policy: evidence_search_contracts::ExecutionPolicy {
+                    live_enabled: true,
+                    max_records: 10,
+                    max_pages: 5,
+                    timeout_seconds: 10,
+                    total_timeout_seconds: Some(30),
+                    max_retries: 1,
+                    min_interval_ms: 0,
+                    retry_base_delay_ms: Some(10),
+                    retry_max_delay_ms: Some(1_000),
+                    max_response_bytes: Some(1_048_576),
+                    replay_enabled: false,
+                    cache_write_enabled: false,
+                },
+            }
+        }
+
+        #[tokio::test(start_paused = true)]
+        async fn europe_pmc_execute_page_with_context_pages_retries_429_and_records_digest()
+        -> TestResult {
+            let page1_bytes = serde_json::json!({
+                "hitCount": 2,
+                "nextCursorMark": "AoIIPage2",
+                "resultList": {
+                    "result": [{
+                        "source": "MED",
+                        "id": "101",
+                        "pmid": "101",
+                        "title": "First Europe PMC record"
+                    }]
+                }
+            })
+            .to_string()
+            .into_bytes();
+            let page2_bytes = serde_json::json!({
+                "hitCount": 2,
+                "resultList": {
+                    "result": [{
+                        "source": "MED",
+                        "id": "102",
+                        "pmid": "102",
+                        "title": "Second Europe PMC record"
+                    }]
+                }
+            })
+            .to_string()
+            .into_bytes();
+            let expected_digest_1 = blake3::hash(&page1_bytes).to_hex().to_string();
+            let expected_digest_2 = blake3::hash(&page2_bytes).to_hex().to_string();
+
+            let direct_err = EuropePmcProvider::new()?
+                .execute_page(&europe_pmc_request())
+                .await
+                .err()
+                .ok_or("direct execute_page should require registry context")?;
+            assert!(matches!(direct_err, ProviderError::InvalidRequest(_)));
+
+            let transport = Arc::new(ScriptedEuropePmcTransport {
+                replies: Mutex::new(VecDeque::from([
+                    Err(ProviderError::HttpStatus {
+                        provider: "europe-pmc".to_owned(),
+                        status: 429,
+                        retry_after_ms: Some(50),
+                        message: "429 Too Many Requests".to_owned(),
+                    }),
+                    Ok(page1_bytes),
+                    Ok(page2_bytes),
+                ])),
+                calls: Mutex::new(Vec::new()),
+            });
+            let provider = Arc::new(ScriptedEuropePmc {
+                adapter: EuropePmcProvider::new()?,
+                transport: transport.clone(),
+                observed: Mutex::new(Vec::new()),
+            });
+            let mut registry = ProviderRegistry::new();
+            registry.register(provider.clone())?;
+
+            let result = registry
+                .execute("europe-pmc", europe_pmc_request(), "Europe PMC")
+                .await?;
+            assert!(result.complete);
+            assert_eq!(result.receipt.pages_retrieved, 2);
+            assert_eq!(result.receipt.records_retrieved, 2);
+            assert_eq!(
+                result
+                    .records
+                    .iter()
+                    .map(|record| record.native_id.as_str())
+                    .collect::<Vec<_>>(),
+                ["101", "102"]
+            );
+
+            let calls = transport.calls.lock().await.clone();
+            let [first_url, retry_url, second_url] = calls.as_slice() else {
+                return Err("expected 3 transport calls (initial 429, retry, page 2)".into());
+            };
+            assert!(!first_url.contains("cursorMark="));
+            assert!(!retry_url.contains("cursorMark="));
+            assert!(second_url.contains("cursorMark=AoIIPage2"));
+
+            let observed = provider.observed.lock().await.clone();
+            let [page1, page2] = observed.as_slice() else {
+                return Err("expected 2 observed pages".into());
+            };
+            assert_eq!(page1.next_cursor.as_deref(), Some("AoIIPage2"));
+            assert_eq!(
+                page1.diagnostics.get("raw_response_digest"),
+                Some(&Value::String(expected_digest_1))
+            );
+            assert_eq!(page2.next_cursor, None);
+            assert_eq!(
+                page2.diagnostics.get("raw_response_digest"),
+                Some(&Value::String(expected_digest_2))
+            );
+            Ok(())
         }
     }
 }

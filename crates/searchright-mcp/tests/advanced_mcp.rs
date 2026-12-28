@@ -753,3 +753,196 @@ async fn local_task_concurrency_is_bounded_and_recovers() -> anyhow::Result<()> 
     server.abort();
     Ok(())
 }
+
+fn sha256_hex(bytes: &[u8]) -> String {
+    use sha2::Digest;
+
+    sha2::Sha256::digest(bytes)
+        .iter()
+        .map(|byte| format!("{byte:02x}"))
+        .collect()
+}
+
+async fn pubmed_retained_evidence() -> anyhow::Result<searchright::RetainedSourceEvidence> {
+    use std::collections::BTreeMap;
+
+    use searchright::{
+        RETAINED_SOURCE_EVIDENCE_VERSION, RetainedSourceEvidence, RetainedSourceExchange,
+        connectors::{
+            FixtureProvider, PROVIDER_PARSER_VERSION, PubMedSummaryRequest,
+            parse_pubmed_summary_page,
+        },
+        contracts::{
+            CompiledStrategy, SearchDialect, SearchRequest, SourceReceipt,
+            TLS_TRANSCRIPT_COMMITMENT_VERSION, TlsTranscriptCommitment,
+            compute_response_merkle_root,
+        },
+        core::ProviderRegistry,
+    };
+
+    let receipt: SourceReceipt = searchright::parse_yaml(include_str!(
+        "../../../contracts/examples/source-receipt.yaml"
+    ))?;
+    let mut strategy: CompiledStrategy = searchright::parse_yaml(include_str!(
+        "../../../contracts/examples/compiled-strategy.yaml"
+    ))?;
+    strategy.dialect = SearchDialect::PubMed;
+    "synthetic".clone_into(&mut strategy.query);
+    let mut original = SearchRequest {
+        review_id: receipt.review_id,
+        run_id: receipt.run_id,
+        strategy,
+        cursor: None,
+        page_size: 1,
+        policy: receipt.policy,
+    };
+    original.policy.min_interval_ms = 0;
+
+    let payload = serde_json::json!({
+        "result": {
+            "uids": ["1001"],
+            "1001": {
+                "uid": "1001",
+                "title": "Synthetic PubMed MCP study",
+                "pubdate": "2026 Jan"
+            }
+        }
+    });
+    let response = serde_json::to_string(&payload)?;
+    let request = PubMedSummaryRequest {
+        pmids: vec!["1001".to_owned()],
+        tool: None,
+        email: None,
+    }
+    .canonical_retained_request()?;
+    let commitment = TlsTranscriptCommitment {
+        protocol_version: TLS_TRANSCRIPT_COMMITMENT_VERSION.to_owned(),
+        server_name: "eutils.ncbi.nlm.nih.gov".to_owned(),
+        cipher_suite: "TLS_AES_128_GCM_SHA256".to_owned(),
+        cert_chain_sha256: vec!["a".repeat(64)],
+        request_commitment_sha256: sha256_hex(request.as_bytes()),
+        response_merkle_root_sha256: compute_response_merkle_root(response.as_bytes()),
+        timestamp_utc: "2026-12-16T00:00:00Z".to_owned(),
+        notary_signature_hex: None,
+        redacted_byte_ranges: Vec::new(),
+    };
+
+    let mut registry = ProviderRegistry::new();
+    registry.register(Arc::new(
+        FixtureProvider::new(
+            "pubmed",
+            "Synthetic PubMed",
+            BTreeMap::from([(None, parse_pubmed_summary_page(&payload)?)]),
+        )
+        .with_version(PROVIDER_PARSER_VERSION),
+    ))?;
+    let result = registry
+        .execute("pubmed", original.clone(), "Synthetic PubMed")
+        .await?;
+    Ok(RetainedSourceEvidence {
+        schema_version: RETAINED_SOURCE_EVIDENCE_VERSION.to_owned(),
+        original,
+        receipt: result.receipt,
+        records: result.records,
+        exchanges: vec![RetainedSourceExchange {
+            request,
+            response,
+            commitment,
+        }],
+    })
+}
+
+#[tokio::test]
+async fn verify_source_evidence_accepts_pubmed_and_rejects_tampered() -> anyhow::Result<()> {
+    let (client, server) = current_client(false).await?;
+    let mut evidence = pubmed_retained_evidence().await?;
+
+    let mut arguments = JsonObject::new();
+    arguments.insert(
+        "document".to_owned(),
+        serde_json::Value::String(serde_json::to_string(&evidence)?),
+    );
+    let CallToolResponse::Complete(accepted) = client
+        .peer()
+        .call_tool_once(
+            CallToolRequestParams::new("verify_source_evidence").with_arguments(arguments),
+        )
+        .await?
+    else {
+        anyhow::bail!("verify_source_evidence unexpectedly returned a task response")
+    };
+    assert_ne!(accepted.is_error, Some(true));
+    let structured = accepted
+        .structured_content
+        .ok_or_else(|| anyhow::anyhow!("missing structured output"))?;
+    assert_eq!(structured.get("valid"), Some(&serde_json::json!(true)));
+    assert_eq!(
+        structured.get("records_verified"),
+        Some(&serde_json::json!(1))
+    );
+
+    evidence
+        .exchanges
+        .first_mut()
+        .ok_or_else(|| anyhow::anyhow!("missing PubMed exchange"))?
+        .response
+        .push(' ');
+    let mut tampered_args = JsonObject::new();
+    tampered_args.insert(
+        "document".to_owned(),
+        serde_json::Value::String(serde_json::to_string(&evidence)?),
+    );
+    let CallToolResponse::Complete(rejected) = client
+        .peer()
+        .call_tool_once(
+            CallToolRequestParams::new("verify_source_evidence").with_arguments(tampered_args),
+        )
+        .await?
+    else {
+        anyhow::bail!("verify_source_evidence unexpectedly returned a task response")
+    };
+    assert_eq!(rejected.is_error, Some(true));
+    assert!(rejected.structured_content.is_none());
+
+    client.cancel().await?;
+    server.abort();
+    Ok(())
+}
+
+#[tokio::test]
+async fn execute_search_denies_live_enabled() -> anyhow::Result<()> {
+    let (client, server) = current_client(false).await?;
+    let mut case = live_client_success_cases()
+        .map_err(anyhow::Error::msg)?
+        .into_iter()
+        .find(|case| case.tool_name == "execute_search")
+        .ok_or_else(|| anyhow::anyhow!("execute_search fixture is absent"))?;
+    let request_json = case
+        .arguments
+        .get("request_json")
+        .and_then(serde_json::Value::as_str)
+        .ok_or_else(|| anyhow::anyhow!("execute_search request_json is absent"))?;
+    let mut request: serde_json::Value = serde_json::from_str(request_json)?;
+    *request
+        .pointer_mut("/policy/live_enabled")
+        .ok_or_else(|| anyhow::anyhow!("policy.live_enabled is absent"))? =
+        serde_json::Value::Bool(true);
+    case.arguments.insert(
+        "request_json".to_owned(),
+        serde_json::Value::String(serde_json::to_string(&request)?),
+    );
+
+    let CallToolResponse::Complete(denied) = client
+        .peer()
+        .call_tool_once(CallToolRequestParams::new(case.tool_name).with_arguments(case.arguments))
+        .await?
+    else {
+        anyhow::bail!("execute_search unexpectedly returned a task response")
+    };
+    assert_eq!(denied.is_error, Some(true));
+    assert!(denied.structured_content.is_none());
+
+    client.cancel().await?;
+    server.abort();
+    Ok(())
+}

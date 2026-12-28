@@ -1373,7 +1373,7 @@ impl SearchrightServer {
         }
         let evidence: RetainedSourceEvidence =
             serde_json::from_str(&input.document).map_err(json_invalid_params)?;
-        let result = SearchrightEngine::verify_retained_europe_pmc_source(&evidence)
+        let result = searchright::verify_retained_source(&evidence)
             .await
             .map(|()| {
                 serde_json::json!({
