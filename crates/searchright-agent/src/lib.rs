@@ -3,6 +3,12 @@
 #![forbid(unsafe_code)]
 
 pub mod sibling;
+pub mod strategy_audit;
+
+pub use strategy_audit::{
+    AgentAuditPass, StrategyAuditVerificationDecision, StrategyAuditVerificationRequest,
+    verify_optional_agent_strategy_audit,
+};
 
 use schemars::JsonSchema;
 use searchright_contracts::{

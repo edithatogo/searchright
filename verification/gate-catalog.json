@@ -146,7 +146,12 @@
         "T42-A002",
         "T42-A003",
         "T42-A004",
-        "T42-A005"
+        "T42-A005",
+        "T43-A001",
+        "T43-A002",
+        "T43-A003",
+        "T43-A004",
+        "T43-A005"
       ],
       "evidence_ceiling": "source_verified",
       "external_writes": false,
@@ -1320,6 +1325,21 @@
       "harness_gate": false,
       "network": false,
       "script": "scripts/check_hf_dataset_eval_contracts.py"
+    },
+    {
+      "category": "search_method",
+      "claim_boundary": "Passing this gate establishes only the declared source-level property; it does not establish compilation, live-provider behaviour, remote state, methodological adequacy or external acceptance.",
+      "command": "python scripts/check_research_links.py",
+      "compiler_required": false,
+      "covered_assertions": [
+        "T43-A005"
+      ],
+      "evidence_ceiling": "source_verified",
+      "external_writes": false,
+      "gate_id": "SR-GATE-CHECK-RESEARCH-LINKS",
+      "harness_gate": false,
+      "network": false,
+      "script": "scripts/check_research_links.py"
     },
     {
       "category": "search_method",
