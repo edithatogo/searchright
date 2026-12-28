@@ -127,7 +127,7 @@ class MaturityDossierTests(unittest.TestCase):
     def test_status_snapshot_rejects_promoted_exact_head_observation(self) -> None:
         value = status_snapshot()
         observation = value["exact_head_observations"][0]
-        observation["head_sha"] = value["last_fully_admitted_revision"]
+        observation["head_sha"] = "0" * 40
         observation["full_admission_matrix"] = True
         errors = validate_current_snapshot(value)
         self.assertTrue(any("head_sha differs" in error for error in errors))
