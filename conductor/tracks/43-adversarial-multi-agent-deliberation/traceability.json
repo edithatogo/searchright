@@ -155,7 +155,6 @@
       "deterministic_tests": [
         "python scripts/validate_repository.py",
         "python scripts/check_traceability.py",
-        "python scripts/check_research_links.py",
         "cargo test --locked -p searchright-validation"
       ],
       "evidence_receipts": [

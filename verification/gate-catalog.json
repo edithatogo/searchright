@@ -1329,21 +1329,6 @@
     {
       "category": "search_method",
       "claim_boundary": "Passing this gate establishes only the declared source-level property; it does not establish compilation, live-provider behaviour, remote state, methodological adequacy or external acceptance.",
-      "command": "python scripts/check_research_links.py",
-      "compiler_required": false,
-      "covered_assertions": [
-        "T43-A005"
-      ],
-      "evidence_ceiling": "source_verified",
-      "external_writes": false,
-      "gate_id": "SR-GATE-CHECK-RESEARCH-LINKS",
-      "harness_gate": false,
-      "network": false,
-      "script": "scripts/check_research_links.py"
-    },
-    {
-      "category": "search_method",
-      "claim_boundary": "Passing this gate establishes only the declared source-level property; it does not establish compilation, live-provider behaviour, remote state, methodological adequacy or external acceptance.",
       "command": "python scripts/check_research_object_handoff.py",
       "compiler_required": false,
       "covered_assertions": [

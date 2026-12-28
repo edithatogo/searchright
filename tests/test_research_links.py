@@ -108,6 +108,16 @@ class R7SamplingDesignTests(unittest.TestCase):
         )
         self.assertTrue(any("confirmation_strata" in e and "(50, 50, 50)" in e for e in errors_count))
 
+    def test_id_count_mismatch_with_strata_rejected(self) -> None:
+        errors = validate_r7_sampling_design(
+            self.pilot_ids[:-1],
+            self.confirmation_ids[:-2],
+            self.pilot_strata,
+            self.confirmation_strata,
+        )
+        self.assertTrue(any("pilot_ids count (23)" in e and "pilot_strata total (24)" in e for e in errors))
+        self.assertTrue(any("confirmation_ids count (148)" in e and "confirmation_strata total (150)" in e for e in errors))
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -183,13 +183,13 @@
     },
     {
       "path": "verification/evidence-debt.json",
-      "sha256": "4cb4614d9de6c8fae8031d68010db6416f716e92ba80772d56547cb0939d1359",
+      "sha256": "cf55aebab4822e7db398218b01284dbf1b59501ff22a3b2a58bf87d8e2e51e55",
       "size": 3306
     },
     {
       "path": "verification/gate-catalog.json",
-      "sha256": "13fa4fe8d9f9f2fe1927538cf8ce0f7d62c34be6716c72e29d9bb8b9837cc9c0",
-      "size": 56565
+      "sha256": "36324044fd832d94d4afb0778f58498c06f6e81c099f06826363319e3932ffba",
+      "size": 55917
     },
     {
       "path": "verification/harness-matrix.json",

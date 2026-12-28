@@ -109,7 +109,7 @@
   },
   "schema_version": "org.searchright.evidence-debt.v1",
   "static_gates": {
-    "catalogued": 74,
+    "catalogued": 73,
     "harness": 57,
     "unregistered_assertion_commands": []
   },

@@ -90,6 +90,10 @@ def validate_r7_sampling_design(
         errors.append(
             f"pilot_strata must have exact (8, 8, 8) counts across {sorted(expected_strata)}"
         )
+    elif len(pilot_ids) != sum(pilot_strata.values()):
+        errors.append(
+            f"pilot_ids count ({len(pilot_ids)}) does not match pilot_strata total ({sum(pilot_strata.values())})"
+        )
 
     if not isinstance(confirmation_strata, dict) or set(confirmation_strata.keys()) != expected_strata:
         errors.append(
@@ -101,6 +105,10 @@ def validate_r7_sampling_design(
     ):
         errors.append(
             f"confirmation_strata must have exact (50, 50, 50) counts across {sorted(expected_strata)}"
+        )
+    elif len(confirmation_ids) != sum(confirmation_strata.values()):
+        errors.append(
+            f"confirmation_ids count ({len(confirmation_ids)}) does not match confirmation_strata total ({sum(confirmation_strata.values())})"
         )
 
     return errors
