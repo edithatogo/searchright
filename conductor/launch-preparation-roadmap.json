@@ -81,10 +81,13 @@
       "exit_criterion": "Issuer, principal, tenant, region, scope, rate, replay, concurrency and approval controls pass adversarial deployment tests and rollback rehearsal.",
       "external_gate": true,
       "progress": {
-        "status": "not_started",
-        "evidence_receipts": [],
+        "status": "partially_evidenced",
+        "evidence_receipts": [
+          "verification/receipts/remote-mcp-auth-conformance.json",
+          "verification/receipts/remote-mcp-tenancy-adversarial.json"
+        ],
         "remaining_gates": [
-          "Complete adversarial authenticated remote-transport deployment and rollback evidence."
+          "Complete production multi-replica Streamable HTTP deployment, external IdP OAuth integration, adversarial multi-tenant testing, and rollback rehearsal in the target hosted environment."
         ]
       }
     },
@@ -107,10 +110,12 @@
       "exit_criterion": "Every claimed provider has deterministic fixtures, DNS resolution/connection pinning, approved policy and an authorised redacted live receipt.",
       "external_gate": true,
       "progress": {
-        "status": "not_started",
-        "evidence_receipts": [],
+        "status": "partially_evidenced",
+        "evidence_receipts": [
+          "verification/receipts/provider-dns-pinning-adversarial.json"
+        ],
         "remaining_gates": [
-          "Complete endpoint pinning, policy review and authorised redacted live-provider canaries."
+          "Complete third-party legal provider policy approval and authorised redacted live-provider canaries (Tier 2 deferred)."
         ]
       }
     },
@@ -160,10 +165,12 @@
         "status": "partially_evidenced",
         "evidence_receipts": [
           "verification/receipts/track-05-hosted-closeout.json",
-          "verification/receipts/track-05-sealed-panel-closeout.json"
+          "verification/receipts/track-05-sealed-panel-closeout.json",
+          "verification/receipts/store-fault-recovery.json"
         ],
         "remaining_gates": [
-          "Produce launch-package receipts for durable retention and export effects, or record an accountable launch-profile decision that keeps those effects unavailable and fail closed."
+          "Produce launch-package receipts for durable retention and export effects, or record an accountable launch-profile decision that keeps those effects unavailable and fail closed.",
+          "Physical OS/device power-loss durability testing remains open."
         ]
       }
     },
@@ -239,10 +246,13 @@
       "exit_criterion": "Exact producer/consumer revisions pass compiled canaries, dual-run parity and rollback without deleting downstream recovery paths.",
       "external_gate": true,
       "progress": {
-        "status": "not_started",
-        "evidence_receipts": [],
+        "status": "partially_evidenced",
+        "evidence_receipts": [
+          "verification/receipts/citeweft-consumer-canary.json",
+          "verification/receipts/sourceright-dual-run-rollback.json"
+        ],
         "remaining_gates": [
-          "Execute exact-revision downstream canaries, dual-run parity and rollback rehearsals."
+          "Reconcile revision drift against updated CiteWeft (88773e57) and Sourceright (0749d7be) HEADs and execute compiled cross-repo canaries, dual-run parity, and rollback rehearsals."
         ]
       }
     },
@@ -272,10 +282,11 @@
       "progress": {
         "status": "partially_evidenced",
         "evidence_receipts": [
-          "verification/receipts/launch-candidate-quality-matrix.json"
+          "verification/receipts/launch-candidate-quality-matrix.json",
+          "verification/receipts/mutation-and-fuzz.json"
         ],
         "remaining_gates": [
-          "Complete upstream dependencies LP-004, LP-007 and LP-008, resolve or re-approve cargo-vet exemptions before 2026-12-31 expiry, and preserve 32-shard mutation triage evidence in verification/receipts/mutation-and-fuzz.json."
+          "Complete upstream dependencies LP-004, LP-007 and LP-008, resolve or re-approve cargo-vet exemptions before 2026-12-31 expiry, and complete exact-head 32-shard nightly mutation run triage."
         ]
       }
     },
@@ -352,10 +363,12 @@
       "exit_criterion": "Encrypted backup restoration, audit-chain verification, incident response, cancellation and approved SLO scenarios succeed in the target deployment profile.",
       "external_gate": true,
       "progress": {
-        "status": "not_started",
-        "evidence_receipts": [],
+        "status": "partially_evidenced",
+        "evidence_receipts": [
+          "verification/receipts/incident-and-slo-exercise.json"
+        ],
         "remaining_gates": [
-          "Complete encrypted restore, incident, cancellation and target-profile SLO rehearsals."
+          "Complete target deployment-profile encrypted production backup restoration drill, incident response exercise, and approved SLO load testing."
         ]
       }
     },
@@ -380,10 +393,14 @@
       "exit_criterion": "Generated Python and TypeScript clients compile/install from locked contracts and evidence-scaled tutorials pass fixture-backed user walkthroughs.",
       "external_gate": true,
       "progress": {
-        "status": "not_started",
-        "evidence_receipts": [],
+        "status": "partially_evidenced",
+        "evidence_receipts": [
+          "verification/receipts/python-sdk-install-smoke.json",
+          "verification/receipts/typescript-sdk-install-smoke.json",
+          "verification/receipts/tutorial-walkthrough.json"
+        ],
         "remaining_gates": [
-          "Generate locked SDKs and complete install-smoke and fixture-backed tutorial evidence."
+          "Generate locked Python and TypeScript HTTP client SDKs, add tsconfig.json to sdk/typescript, and complete independent human tutorial walkthroughs."
         ]
       }
     },
@@ -409,10 +426,12 @@
       "exit_criterion": "The exact candidate is reproducible, signed, attested and install-smoked; bounded pilots meet exit criteria and complete rollback rehearsal without automatic publication.",
       "external_gate": true,
       "progress": {
-        "status": "not_started",
-        "evidence_receipts": [],
+        "status": "partially_evidenced",
+        "evidence_receipts": [
+          "verification/receipts/release-candidate-clean-room.json"
+        ],
         "remaining_gates": [
-          "Complete reproducible release-candidate, bounded pilot and rollback evidence."
+          "Produce signed/attested release-candidate artifacts, align release-candidate.yml/resilience.yml Rust toolchain pins (1.100.1 vs 1.97.1), and complete institutional pilots and rollback rehearsals."
         ]
       }
     },

@@ -1,0 +1,46 @@
+{
+  "schema_version": "org.searchright.python-sdk-install-smoke-receipt.v1",
+  "work_package": "LP-014",
+  "owner_track": "35",
+  "evaluated_base_revision": "9545e2613f7972ed3c0eac8e6643a4afc66cab5a",
+  "recorded_on": "2026-12-28",
+  "status": "partially_evidenced",
+  "smoke": {
+    "status": "passed",
+    "package": "searchright-contracts",
+    "exported_symbol_count": 275,
+    "sample_symbols": [
+      "AccessDecision",
+      "AccessRequest",
+      "AgentHandoff",
+      "AgentHandoffApprovalReferencesItem",
+      "AgentHandoffArtifactsItem",
+      "AgentHandoffRole",
+      "AgentHandoffSha256",
+      "AgentHandoffVariant1",
+      "AgentHandoffVariant2",
+      "AgentHandoffVariant3",
+      "AgentHandoffVariant4",
+      "AgentHandoffVariant5",
+      "AgentHandoffVariant6",
+      "AgentHandoffVariant7",
+      "AgentWorkflow",
+      "AgentWorkflowStepsItem",
+      "ArchitecturePolicy",
+      "ArchitecturePolicyExternalWriteScriptsItem",
+      "ArchitecturePolicyForbiddenInternalEdgesItem",
+      "AuditEvent"
+    ]
+  },
+  "contract_bindings_check": {
+    "exit_code": 0,
+    "status": "passed"
+  },
+  "sdk_examples_check": {
+    "exit_code": 0,
+    "status": "passed"
+  },
+  "limitations": [
+    "Contract-only bindings (searchright-contracts 0.1.0a1) install and import cleanly; generated HTTP client SDKs and PyPI publication remain open."
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "schema_version": "org.searchright.tutorial-walkthrough-receipt.v1",
+  "work_package": "LP-014",
+  "owner_track": "35",
+  "evaluated_base_revision": "9545e2613f7972ed3c0eac8e6643a4afc66cab5a",
+  "recorded_on": "2026-12-28",
+  "status": "partially_evidenced",
+  "commands_executed": [
+    {
+      "command": "cargo run -p searchright-cli --locked -- --help",
+      "status": "passed"
+    },
+    {
+      "command": "cargo test --locked -p searchright-ops -p searchright-store -p searchright-governance -p searchright-mcp -p searchright-connectors -p evidence-search-core --all-targets --all-features",
+      "status": "passed"
+    },
+    {
+      "command": "python scripts/mcp_smoke.py target/debug/searchright-mcp",
+      "status": "passed",
+      "observed_tools": 36
+    }
+  ],
+  "limitations": [
+    "Automated command walkthrough only; independent human user walkthrough testing and full evidence-scaled tutorials remain open."
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "schema_version": "org.searchright.mutation-and-fuzz-receipt.v1",
+  "work_package": "LP-010",
+  "owner_track": "16",
+  "evaluated_base_revision": "9545e2613f7972ed3c0eac8e6643a4afc66cab5a",
+  "recorded_on": "2026-12-28",
+  "status": "partially_evidenced",
+  "nightly_mutation_baseline": {
+    "run_id": 51053077957,
+    "run_url": "https://github.com/edithatogo/searchright/actions/runs/51053077957",
+    "completed_shards": 23,
+    "total_shards": 32,
+    "planned_mutants": 3578,
+    "caught": 2168,
+    "missed": 1148,
+    "timeout": 8,
+    "unviable": 254,
+    "triaged_top_shards": [
+      1,
+      7,
+      13,
+      23,
+      28,
+      31
+    ],
+    "triaged_missed_by_crate": {
+      "searchright-contracts": 51,
+      "searchright-connectors": 45,
+      "evidence-search-core": 42,
+      "searchright-mcp": 39,
+      "evidence-search-contracts": 34,
+      "searchright": 30,
+      "searchright-agent": 15,
+      "searchright-dedup": 12,
+      "searchright-store": 10,
+      "searchright-interchange": 9,
+      "searchright-prisma": 7,
+      "searchright-sourceright-compat": 7
+    }
+  },
+  "hosted_fuzzing": {
+    "run_id": 52241459357,
+    "commit": "49817a792daa3abf2e44ad8933cfb24af8cece93",
+    "run_url": "https://github.com/edithatogo/searchright/actions/runs/52241459357",
+    "status": "passed",
+    "targets": 3
+  },
+  "limitations": [
+    "Baseline mutation run 51053077957 preceded the 94.32% coverage sprint (PR #934) and had 9 incomplete shards and 1,148 missed mutants; a fresh 32-shard nightly.yml dispatch is required for exact-head triage.",
+    "check_cargo_vet_governance.py passes today but SR-20261226-232 expires 2026-12-31."
+  ]
+}

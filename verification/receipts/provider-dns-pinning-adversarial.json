@@ -1,0 +1,33 @@
+{
+  "schema_version": "org.searchright.provider-dns-pinning-adversarial-receipt.v1",
+  "work_package": "LP-004",
+  "owner_track": "04",
+  "evaluated_base_revision": "9545e2613f7972ed3c0eac8e6643a4afc66cab5a",
+  "recorded_on": "2026-12-28",
+  "status": "partially_evidenced",
+  "local_evidence": {
+    "test_file": "crates/searchright-connectors/tests/dns_pinning_adversarial.rs",
+    "tests_passed": 3,
+    "provider_contract_baselines": {
+      "exit_code": 0,
+      "status": "passed"
+    },
+    "provider_policies": {
+      "exit_code": 0,
+      "status": "passed"
+    },
+    "prohibited_ranges_tested": [
+      "loopback",
+      "RFC1918",
+      "link-local/metadata",
+      "CGNAT",
+      "IPv4-mapped IPv6",
+      "unspecified",
+      "ULA",
+      "mixed public+private DNS"
+    ]
+  },
+  "limitations": [
+    "No live provider canary executed under Tier 1; third-party legal policy approval in integration/provider-policies/index.json remains source_identified_not_legally_approved."
+  ]
+}

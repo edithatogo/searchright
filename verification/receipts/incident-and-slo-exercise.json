@@ -1,0 +1,25 @@
+{
+  "schema_version": "org.searchright.incident-and-slo-exercise-receipt.v1",
+  "work_package": "LP-013",
+  "owner_track": "33",
+  "evaluated_base_revision": "9545e2613f7972ed3c0eac8e6643a4afc66cab5a",
+  "recorded_on": "2026-12-28",
+  "status": "partially_evidenced",
+  "local_evidence": {
+    "cargo_test_searchright_ops": "17 passed; 0 failed",
+    "recovery_rehearsal_self_test": {
+      "exit_code": 0,
+      "status": "passed"
+    },
+    "verified_cases": [
+      "readiness_degraded_ready_component_stays_ready_but_is_listed",
+      "readiness_one_unhealthy_component_blocks_and_is_listed",
+      "restore_encrypted_backup_with_authorised_operator_ok",
+      "restore_unencrypted_backup_is_rejected",
+      "telemetry_prohibited_attribute_is_rejected"
+    ]
+  },
+  "limitations": [
+    "Local contract and policy-failure-injection exercise only; target deployment-profile incident response, encrypted production backup restore drill, and approved SLO load testing remain open."
+  ]
+}

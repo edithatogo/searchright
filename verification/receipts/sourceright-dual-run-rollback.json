@@ -1,0 +1,33 @@
+{
+  "schema_version": "org.searchright.sourceright-dual-run-rollback-receipt.v1",
+  "work_package": "LP-009",
+  "owner_track": "32",
+  "evaluated_base_revision": "9545e2613f7972ed3c0eac8e6643a4afc66cab5a",
+  "recorded_on": "2026-12-28",
+  "status": "partially_evidenced",
+  "pinned_revision": "89f3d1a08037057160700df5bba319a64500b791",
+  "observed_head": "0749d7be8d2b9a014d32066f87a55b699098dd0f",
+  "revision_drift": true,
+  "remote_downstream_pr_performed": false,
+  "contract_checks": {
+    "check_consumer_contracts.py": {
+      "exit_code": 0,
+      "status": "passed"
+    },
+    "check_release_train.py": {
+      "exit_code": 0,
+      "status": "passed"
+    },
+    "check_sourceright_migration.py": {
+      "exit_code": 0,
+      "status": "passed"
+    },
+    "check_citeweft_integration.py": {
+      "exit_code": 0,
+      "status": "passed"
+    }
+  },
+  "limitations": [
+    "Contract and migration-map parity passed locally; live dual-run parity and rollback rehearsal in Sourceright remain open (remote_change_status: not_performed)."
+  ]
+}

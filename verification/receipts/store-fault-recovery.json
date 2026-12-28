@@ -1,0 +1,25 @@
+{
+  "schema_version": "org.searchright.store-fault-recovery-receipt.v1",
+  "work_package": "LP-006",
+  "owner_track": "05",
+  "evaluated_base_revision": "9545e2613f7972ed3c0eac8e6643a4afc66cab5a",
+  "recorded_on": "2026-12-28",
+  "status": "partially_evidenced",
+  "local_evidence": {
+    "cargo_test_searchright_store": "33 passed; 0 failed",
+    "recovery_rehearsal_self_test": {
+      "exit_code": 0,
+      "status": "passed"
+    },
+    "verified_cases": [
+      "lifecycle_delete_is_durable_idempotent_and_restartable",
+      "incomplete_trailing_write_fails_closed_after_restart",
+      "orphaned_pending_segment_is_ignored_after_restart",
+      "restart_keeps_an_abandoned_lock_fail_closed",
+      "cooperating_processes_enforce_single_writer"
+    ]
+  },
+  "limitations": [
+    "Physical OS/device power-loss durability testing and accountable launch-profile decision for durable retention/export effects remain open."
+  ]
+}
