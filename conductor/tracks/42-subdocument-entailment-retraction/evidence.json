@@ -2,8 +2,8 @@
   "schema_version": "org.searchright.track-evidence.v2",
   "track_id": "42",
   "title": "Search provenance, integrity notices and independent evidence packages",
-  "status": "scaffolded",
-  "implementation_state": "scaffolded",
+  "status": "source_implemented",
+  "implementation_state": "source_implemented",
   "evidence_level": "source_verified",
   "source_verified_on": "2026-11-10",
   "source_evidence": [

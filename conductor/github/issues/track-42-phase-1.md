@@ -6,7 +6,7 @@ Conductor plan: `conductor/tracks/42-subdocument-entailment-retraction/plan.md`
 
 ## Task subissues
 
-- [ ] T01: Implement every acceptance assertion with source symbols, tests and explicit evidence boundaries. (`track-42-phase-1-task-01`)
+- [x] T01: Implement every acceptance assertion with source symbols, tests and explicit evidence boundaries. (`track-42-phase-1-task-01`)
 
 ## Evidence rule
 

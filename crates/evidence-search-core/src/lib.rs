@@ -10,7 +10,10 @@ mod equivalence;
 mod native;
 mod provider;
 
-pub use audit::{AuditError, AuditLedger, AuditVerification, verify_event_integrity};
+pub use audit::{
+    AuditError, AuditLedger, AuditVerification, canonical_blake3_hex, canonical_json_blake3_hex,
+    verify_event_integrity,
+};
 pub use compiler::{COMPILER_VERSION, CompileError, QueryCompiler};
 pub use dialect_model::{analyze_declared_query_model, evaluate_expr_on_witness};
 pub use equivalence::{QueryEquivalenceBudget, QueryEquivalenceError, analyze_query_equivalence};
