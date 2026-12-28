@@ -3,8 +3,8 @@
   "track_id": "40",
   "slug": "martingale-conformal-stopping",
   "title": "Canonical CSL-JSON and downstream consumer interoperability",
-  "status": "partially_implemented",
-  "implementation_state": "partially_implemented",
+  "status": "source_implemented",
+  "implementation_state": "source_implemented",
   "created": "2026-08-08",
   "updated": "2026-12-27",
   "dependencies": [

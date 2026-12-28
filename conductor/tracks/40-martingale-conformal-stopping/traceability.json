@@ -2,7 +2,7 @@
   "schema_version": "org.searchright.track-traceability.v1",
   "track_id": "40",
   "title": "Canonical CSL-JSON and downstream consumer interoperability",
-  "implementation_state": "partially_implemented",
+  "implementation_state": "source_implemented",
   "evidence_level": "source_verified",
   "source_of_assertions": "conductor/tracks/40-martingale-conformal-stopping/spec.md#scope",
   "claim_boundary": "Source-level planning or implementation is not compiler, authorised live, real-consumer or independent methodological evidence. Screening/stopping, extraction/entailment and VOI remain with their own tools; track closure requires independently verifiable admission.",
@@ -73,94 +73,118 @@
     {
       "assertion_id": "T40-A003",
       "statement": "Pinned ASReview CSV/RIS import and optional extension with corpus-to-label crosswalk",
-      "state": "scaffolded",
-      "mapping_confidence": "track_level_only",
+      "state": "source_implemented",
+      "mapping_confidence": "symbol_and_gate_mapped",
       "implementation_paths": [
         "conductor/tracks/40-martingale-conformal-stopping/spec.md",
-        "crates/searchright-interchange/src/lib.rs",
-        "crates/searchright-interchange/src/csl_corpus.rs",
-        "crates/searchright-contracts/src/interchange.rs"
+        "crates/searchright-interchange/src/consumers/mod.rs",
+        "crates/searchright-interchange/src/consumers/asreview.rs",
+        "crates/searchright-interchange/tests/csl_consumer_interop.rs"
       ],
-      "implementation_symbols": [],
+      "implementation_symbols": [
+        "searchright_interchange::consumers::asreview::export_asreview_csv",
+        "searchright_interchange::consumers::asreview::export_asreview_ris",
+        "searchright_interchange::consumers::asreview::import_asreview_labels_csv"
+      ],
       "deterministic_tests": [
-        "python scripts/check_traceability.py"
+        "python scripts/validate_repository.py",
+        "python scripts/check_traceability.py",
+        "cargo test --locked -p searchright-interchange"
       ],
       "evidence_receipts": [
         "conductor/tracks/40-martingale-conformal-stopping/evidence.json"
       ],
       "open_gates": [
-        "./scripts/verify.sh"
+        "Real pinned ASReview consumer execution and hosted exact-head CI remain open."
       ],
-      "permitted_claim": "Only source-scoped implementation planning; independent acceptance remains open."
+      "permitted_claim": "ASReview CSV/RIS projection, crosswalk and non-canonical label-import source and offline tests authored; real pinned ASReview execution and hosted CI remain open."
     },
     {
       "assertion_id": "T40-A004",
       "statement": "Pinned pybibx adapter with truthful supported data source/neutral export",
-      "state": "scaffolded",
-      "mapping_confidence": "track_level_only",
+      "state": "source_implemented",
+      "mapping_confidence": "symbol_and_gate_mapped",
       "implementation_paths": [
         "conductor/tracks/40-martingale-conformal-stopping/spec.md",
-        "crates/searchright-interchange/src/lib.rs",
-        "crates/searchright-interchange/src/csl_corpus.rs",
-        "crates/searchright-contracts/src/interchange.rs"
+        "crates/searchright-interchange/src/consumers/mod.rs",
+        "crates/searchright-interchange/src/consumers/pybibx.rs",
+        "crates/searchright-interchange/tests/csl_consumer_interop.rs"
       ],
-      "implementation_symbols": [],
+      "implementation_symbols": [
+        "searchright_interchange::consumers::pybibx::PybibxProfile",
+        "searchright_interchange::consumers::pybibx::export_pybibx"
+      ],
       "deterministic_tests": [
-        "python scripts/check_traceability.py"
+        "python scripts/validate_repository.py",
+        "python scripts/check_traceability.py",
+        "cargo test --locked -p searchright-interchange"
       ],
       "evidence_receipts": [
         "conductor/tracks/40-martingale-conformal-stopping/evidence.json"
       ],
       "open_gates": [
-        "./scripts/verify.sh"
+        "Real pinned pybibx consumer execution and hosted exact-head CI remain open."
       ],
-      "permitted_claim": "Only source-scoped implementation planning; independent acceptance remains open."
+      "permitted_claim": "Neutral pybibx adapter refusing vendor impersonation with explicit missingness authored and locally tested; real pinned pybibx execution and hosted CI remain open."
     },
     {
       "assertion_id": "T40-A005",
       "statement": "bibliometrix and VOSviewer imports preserving available citation/affiliation edges",
-      "state": "scaffolded",
-      "mapping_confidence": "track_level_only",
+      "state": "source_implemented",
+      "mapping_confidence": "symbol_and_gate_mapped",
       "implementation_paths": [
         "conductor/tracks/40-martingale-conformal-stopping/spec.md",
-        "crates/searchright-interchange/src/lib.rs",
-        "crates/searchright-interchange/src/csl_corpus.rs",
-        "crates/searchright-contracts/src/interchange.rs"
+        "crates/searchright-interchange/src/consumers/mod.rs",
+        "crates/searchright-interchange/src/consumers/bibliometrics.rs",
+        "crates/searchright-interchange/tests/csl_consumer_interop.rs"
       ],
-      "implementation_symbols": [],
+      "implementation_symbols": [
+        "searchright_interchange::consumers::bibliometrics::export_bibliometrix_csv",
+        "searchright_interchange::consumers::bibliometrics::export_vosviewer_json"
+      ],
       "deterministic_tests": [
-        "python scripts/check_traceability.py"
+        "python scripts/validate_repository.py",
+        "python scripts/check_traceability.py",
+        "cargo test --locked -p searchright-interchange"
       ],
       "evidence_receipts": [
         "conductor/tracks/40-martingale-conformal-stopping/evidence.json"
       ],
       "open_gates": [
-        "./scripts/verify.sh"
+        "Real external bibliometrix (R) and VOSviewer execution and hosted exact-head CI remain open."
       ],
-      "permitted_claim": "Only source-scoped implementation planning; independent acceptance remains open."
+      "permitted_claim": "bibliometrix CSV and VOSviewer network JSON exporters preserving citation/affiliation edges and explicit missingness authored and locally tested; real downstream tool execution and hosted CI remain open."
     },
     {
       "assertion_id": "T40-A006",
       "statement": "Negative round-trip tests across consumers and immutable revision-bound return events",
-      "state": "scaffolded",
-      "mapping_confidence": "track_level_only",
+      "state": "source_implemented",
+      "mapping_confidence": "symbol_and_gate_mapped",
       "implementation_paths": [
         "conductor/tracks/40-martingale-conformal-stopping/spec.md",
-        "crates/searchright-interchange/src/lib.rs",
-        "crates/searchright-interchange/src/csl_corpus.rs",
-        "crates/searchright-contracts/src/interchange.rs"
+        "contracts/json-schema/csl-consumer-return-event.v1.schema.json",
+        "contracts/examples/csl-consumer-return-event.json",
+        "crates/searchright-contracts/src/interchange.rs",
+        "crates/searchright-interchange/src/consumers/mod.rs",
+        "crates/searchright-interchange/tests/csl_consumer_interop.rs"
       ],
-      "implementation_symbols": [],
+      "implementation_symbols": [
+        "searchright_contracts::CslConsumerReturnEvent",
+        "searchright_interchange::consumers::verify_consumer_return_event"
+      ],
       "deterministic_tests": [
-        "python scripts/check_traceability.py"
+        "python scripts/validate_repository.py",
+        "python scripts/check_traceability.py",
+        "cargo test --locked -p searchright-contracts",
+        "cargo test --locked -p searchright-interchange"
       ],
       "evidence_receipts": [
         "conductor/tracks/40-martingale-conformal-stopping/evidence.json"
       ],
       "open_gates": [
-        "./scripts/verify.sh"
+        "Real downstream consumer round-trip validation and hosted exact-head CI remain open."
       ],
-      "permitted_claim": "Only source-scoped implementation planning; independent acceptance remains open."
+      "permitted_claim": "Immutable revision-bound return-event contract, verifier and cross-consumer negative round-trip tests authored and locally tested; real downstream consumer validation and hosted CI remain open."
     }
   ]
 }

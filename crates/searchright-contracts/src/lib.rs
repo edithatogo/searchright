@@ -93,7 +93,9 @@ pub use integration::{
     IntegrationVerificationGate,
 };
 pub use interchange::{
-    AffiliationSidecarEntry, CitationEdgeSidecarEntry, CitationEdgeStatus, CslCorpusSidecars,
+    AffiliationSidecarEntry, CitationEdgeSidecarEntry, CitationEdgeStatus, ConsumerCrosswalkRow,
+    ConsumerProjectionLossEntry, ConsumerProjectionReport, ConsumerReturnEventKind,
+    CslConsumerReturnEvent, CslCorpusSidecars, DownstreamConsumerKind, FieldLossDisposition,
     IdentityReconciliationStatus, IdentitySidecarEntry, InterchangeFormat, InterchangeReceipt,
     LineageSidecarEntry, RightsRedistributionStatus, RightsSidecarEntry, SourceRecordSidecarEntry,
 };
@@ -238,3 +240,6 @@ pub const INTEGRATION_RELEASE_TRAIN_SCHEMA_VERSION: &str =
 pub const RELEASE_REHEARSAL_SCHEMA_VERSION: &str = "org.searchright.release-rehearsal.v1";
 /// Canonical CSL corpus sidecars contract version.
 pub const CSL_CORPUS_SIDECARS_SCHEMA_VERSION: &str = "org.searchright.csl-corpus-sidecars.v1";
+/// Canonical CSL consumer return-event contract version.
+pub const CSL_CONSUMER_RETURN_EVENT_SCHEMA_VERSION: &str =
+    "org.searchright.csl-consumer-return-event.v1";

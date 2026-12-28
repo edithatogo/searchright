@@ -109,6 +109,14 @@
       "owner_track": "13"
     },
     {
+      "id": "csl-consumer-return-event",
+      "schema_id": "https://schemas.searchright.dev/csl-consumer-return-event.v1.schema.json",
+      "path": "contracts/json-schema/csl-consumer-return-event.v1.schema.json",
+      "sha256": "d39977f91aa5efdb43eeab6d644a70fb9560187a02483c61786c7163b80ce758",
+      "stability": "alpha",
+      "owner_track": "40"
+    },
+    {
       "id": "csl-corpus-sidecars",
       "schema_id": "https://schemas.searchright.dev/csl-corpus-sidecars.v1.schema.json",
       "path": "contracts/json-schema/csl-corpus-sidecars.v1.schema.json",

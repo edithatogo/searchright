@@ -5,8 +5,8 @@ use serde::{Deserialize, Serialize};
 use time::{OffsetDateTime, format_description::well_known::Rfc3339};
 
 use crate::{
-    CSL_CORPUS_SIDECARS_SCHEMA_VERSION, ContractError, INTERCHANGE_RECEIPT_SCHEMA_VERSION,
-    Validate, require_schema_version, require_text,
+    CSL_CONSUMER_RETURN_EVENT_SCHEMA_VERSION, CSL_CORPUS_SIDECARS_SCHEMA_VERSION, ContractError,
+    INTERCHANGE_RECEIPT_SCHEMA_VERSION, Validate, require_schema_version, require_text,
 };
 
 /// Supported import or export format.
@@ -311,6 +311,13 @@ fn require_payload_digest(value: &str, field: &'static str) -> Result<(), Contra
     }
 }
 
+fn require_rfc3339(value: &str, field: &'static str) -> Result<(), ContractError> {
+    require_text(value, field)?;
+    OffsetDateTime::parse(value, &Rfc3339)
+        .map_err(|_| ContractError::Invariant(format!("{field} must be an RFC 3339 timestamp")))?;
+    Ok(())
+}
+
 impl Validate for RightsSidecarEntry {
     fn validate(&self) -> Result<(), ContractError> {
         require_text(&self.csl_id, "csl_corpus_sidecars.rights.csl_id")?;
@@ -344,12 +351,7 @@ impl Validate for LineageSidecarEntry {
         require_text(&self.run_id, "csl_corpus_sidecars.lineage.run_id")?;
         require_text(&self.attempt_id, "csl_corpus_sidecars.lineage.attempt_id")?;
         require_text(&self.provider_id, "csl_corpus_sidecars.lineage.provider_id")?;
-        require_text(&self.captured_at, "csl_corpus_sidecars.lineage.captured_at")?;
-        OffsetDateTime::parse(&self.captured_at, &Rfc3339).map_err(|_| {
-            ContractError::Invariant(
-                "csl_corpus_sidecars.lineage.captured_at must be an RFC 3339 timestamp".to_owned(),
-            )
-        })?;
+        require_rfc3339(&self.captured_at, "csl_corpus_sidecars.lineage.captured_at")?;
         require_optional_text(
             self.transform_note.as_deref(),
             "csl_corpus_sidecars.lineage.transform_note",
@@ -519,6 +521,278 @@ impl Validate for CslCorpusSidecars {
         }
 
         Ok(())
+    }
+}
+
+/// Supported downstream bibliometric or screening consumer target.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize, JsonSchema)]
+#[serde(rename_all = "snake_case")]
+pub enum DownstreamConsumerKind {
+    /// `ASReview` active-learning screening consumer.
+    Asreview,
+    /// `PyBibX` bibliometric analysis consumer.
+    Pybibx,
+    /// `bibliometrix` R bibliometric consumer.
+    Bibliometrix,
+    /// `VOSviewer` bibliometric network consumer.
+    Vosviewer,
+    /// Generic CSL-JSON downstream consumer.
+    GenericCsl,
+}
+
+/// Classification of how a source field changed or was lost during projection.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize, JsonSchema)]
+#[serde(rename_all = "snake_case")]
+pub enum FieldLossDisposition {
+    /// Field was omitted because the target format cannot represent it.
+    Omitted,
+    /// Structured field was flattened into a simpler representation.
+    Flattened,
+    /// Field value was truncated to satisfy consumer constraints.
+    Truncated,
+    /// Required or expected field was explicitly missing in source evidence.
+    MissingExplicit,
+    /// Field semantics are unsupported by the selected consumer profile.
+    Unsupported,
+}
+
+/// Kind of non-canonical return event emitted by a downstream consumer.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize, JsonSchema)]
+#[serde(rename_all = "snake_case")]
+pub enum ConsumerReturnEventKind {
+    /// Proposed screening inclusion/exclusion label requiring human confirmation.
+    ScreeningLabelProposal,
+    /// Exploratory bibliometric cluster or topic annotation.
+    BibliometricClusterAnnotation,
+    /// Proposed metadata correction requiring human confirmation.
+    MetadataCorrectionProposal,
+    /// Notice flagging a potential record-identity dispute.
+    IdentityDisputeNotice,
+}
+
+/// Per-field loss or degradation record for a downstream consumer projection.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize, JsonSchema)]
+#[serde(deny_unknown_fields)]
+pub struct ConsumerProjectionLossEntry {
+    /// Identifier of the CSL record in the corpus.
+    pub csl_id: String,
+    /// JSON pointer or dotted path to the affected CSL field.
+    pub field_path: String,
+    /// Classification of the field loss or transformation.
+    pub disposition: FieldLossDisposition,
+    /// Human-readable explanation of the loss or transformation.
+    pub detail: String,
+}
+
+/// One-to-one mapping between a canonical CSL record and a consumer record.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize, JsonSchema)]
+#[serde(deny_unknown_fields)]
+pub struct ConsumerCrosswalkRow {
+    /// Identifier of the CSL record in the corpus.
+    pub csl_id: String,
+    /// Identifier assigned in the downstream consumer export.
+    pub consumer_record_id: String,
+    /// BLAKE3 revision digest of the projected bibliography formatted as `blake3:<hex64>`.
+    pub bibliography_revision: String,
+}
+
+/// Non-canonical report describing one downstream consumer projection export.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize, JsonSchema)]
+#[serde(deny_unknown_fields)]
+pub struct ConsumerProjectionReport {
+    /// Downstream consumer target for this projection.
+    pub consumer: DownstreamConsumerKind,
+    /// Version identifier of the projection profile used.
+    pub profile_version: String,
+    /// Stable identifier of the exported CSL corpus.
+    pub corpus_id: String,
+    /// BLAKE3 revision digest of the bibliography formatted as `blake3:<hex64>`.
+    pub bibliography_revision: String,
+    /// BLAKE3 revision digest of the corpus formatted as `blake3:<hex64>`.
+    pub corpus_revision: String,
+    /// Must remain `false`; consumer projections never authorise canonical writes.
+    pub canonical_write_permitted: bool,
+    /// Total number of records exported; must match `crosswalk.len()`.
+    pub exported_records: u64,
+    /// Count of citation edges preserved in the consumer export.
+    pub preserved_citation_edges: u64,
+    /// Count of citation edges that remained unresolved during export.
+    pub unresolved_citation_edges: u64,
+    /// Count of author affiliations preserved in the consumer export.
+    pub preserved_affiliations: u64,
+    /// Count of records missing affiliation metadata in the export.
+    pub missing_affiliations_records: u64,
+    /// Crosswalk rows mapping `csl_id` to `consumer_record_id`.
+    pub crosswalk: Vec<ConsumerCrosswalkRow>,
+    /// Field-level loss entries recorded during projection.
+    pub losses: Vec<ConsumerProjectionLossEntry>,
+    /// Explicit projection limitations recorded for downstream operators.
+    pub limitations: Vec<String>,
+}
+
+/// Non-canonical return event proposed or emitted by a downstream consumer.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize, JsonSchema)]
+#[serde(deny_unknown_fields)]
+pub struct CslConsumerReturnEvent {
+    /// Contract identifier; must equal `CSL_CONSUMER_RETURN_EVENT_SCHEMA_VERSION`.
+    pub schema_version: String,
+    /// Stable identifier for this return event.
+    pub event_id: String,
+    /// Downstream consumer that emitted the return event.
+    pub consumer: DownstreamConsumerKind,
+    /// Version string of the downstream consumer tool.
+    pub consumer_version: String,
+    /// Stable identifier of the CSL corpus.
+    pub corpus_id: String,
+    /// BLAKE3 revision digest of the bibliography formatted as `blake3:<hex64>`.
+    pub bibliography_revision: String,
+    /// BLAKE3 revision digest of the corpus formatted as `blake3:<hex64>`.
+    pub corpus_revision: String,
+    /// Identifier of the referenced CSL record in the corpus.
+    pub csl_id: String,
+    /// Identifier of the record in the downstream consumer.
+    pub consumer_record_id: String,
+    /// Kind of return event or proposal emitted by the consumer.
+    pub kind: ConsumerReturnEventKind,
+    /// Actor or tool identity that recorded the return event.
+    pub actor: String,
+    /// RFC 3339 timestamp when the return event was recorded.
+    pub recorded_at: String,
+    /// Must remain `false`; return events never authorise canonical writes.
+    pub canonical_write_permitted: bool,
+    /// Must be `true` for `ScreeningLabelProposal` and `MetadataCorrectionProposal`.
+    pub human_confirmation_required: bool,
+    /// Digest of the consumer payload formatted as `blake3:<hex64>` or `sha256:<hex64>`.
+    pub payload_digest: String,
+    /// Concise non-empty summary of the return event.
+    pub summary: String,
+}
+
+impl Validate for ConsumerProjectionLossEntry {
+    fn validate(&self) -> Result<(), ContractError> {
+        require_text(&self.csl_id, "consumer_projection.losses.csl_id")?;
+        require_text(&self.field_path, "consumer_projection.losses.field_path")?;
+        require_text(&self.detail, "consumer_projection.losses.detail")
+    }
+}
+
+impl Validate for ConsumerCrosswalkRow {
+    fn validate(&self) -> Result<(), ContractError> {
+        require_text(&self.csl_id, "consumer_projection.crosswalk.csl_id")?;
+        require_text(
+            &self.consumer_record_id,
+            "consumer_projection.crosswalk.consumer_record_id",
+        )?;
+        require_blake3_digest(
+            &self.bibliography_revision,
+            "consumer_projection.crosswalk.bibliography_revision",
+        )
+    }
+}
+
+impl Validate for ConsumerProjectionReport {
+    fn validate(&self) -> Result<(), ContractError> {
+        if self.canonical_write_permitted {
+            return Err(ContractError::Invariant(
+                "consumer projection report cannot permit canonical writes".to_owned(),
+            ));
+        }
+        require_text(&self.profile_version, "consumer_projection.profile_version")?;
+        require_text(&self.corpus_id, "consumer_projection.corpus_id")?;
+        require_blake3_digest(
+            &self.bibliography_revision,
+            "consumer_projection.bibliography_revision",
+        )?;
+        require_blake3_digest(&self.corpus_revision, "consumer_projection.corpus_revision")?;
+
+        let mut seen_csl_ids = BTreeSet::new();
+        let mut seen_consumer_ids = BTreeSet::new();
+        for row in &self.crosswalk {
+            row.validate()?;
+            if !seen_csl_ids.insert(row.csl_id.as_str()) {
+                return Err(ContractError::Invariant(
+                    "duplicate csl_id entry in consumer_projection.crosswalk".to_owned(),
+                ));
+            }
+            if !seen_consumer_ids.insert(row.consumer_record_id.as_str()) {
+                return Err(ContractError::Invariant(
+                    "duplicate consumer_record_id entry in consumer_projection.crosswalk"
+                        .to_owned(),
+                ));
+            }
+            if row.bibliography_revision != self.bibliography_revision {
+                return Err(ContractError::Invariant(
+                    "crosswalk row bibliography_revision does not match report bibliography_revision"
+                        .to_owned(),
+                ));
+            }
+        }
+
+        if u64::try_from(self.crosswalk.len()).ok() != Some(self.exported_records) {
+            return Err(ContractError::Invariant(
+                "consumer_projection.exported_records must equal crosswalk length".to_owned(),
+            ));
+        }
+
+        for loss in &self.losses {
+            loss.validate()?;
+        }
+        for limitation in &self.limitations {
+            require_text(limitation, "consumer_projection.limitations")?;
+        }
+
+        Ok(())
+    }
+}
+
+impl Validate for CslConsumerReturnEvent {
+    fn validate(&self) -> Result<(), ContractError> {
+        require_schema_version(
+            &self.schema_version,
+            CSL_CONSUMER_RETURN_EVENT_SCHEMA_VERSION,
+            "csl_consumer_return_event.schema_version",
+        )?;
+        require_text(&self.event_id, "csl_consumer_return_event.event_id")?;
+        require_text(
+            &self.consumer_version,
+            "csl_consumer_return_event.consumer_version",
+        )?;
+        require_text(&self.corpus_id, "csl_consumer_return_event.corpus_id")?;
+        require_blake3_digest(
+            &self.bibliography_revision,
+            "csl_consumer_return_event.bibliography_revision",
+        )?;
+        require_blake3_digest(
+            &self.corpus_revision,
+            "csl_consumer_return_event.corpus_revision",
+        )?;
+        require_text(&self.csl_id, "csl_consumer_return_event.csl_id")?;
+        require_text(
+            &self.consumer_record_id,
+            "csl_consumer_return_event.consumer_record_id",
+        )?;
+        require_text(&self.actor, "csl_consumer_return_event.actor")?;
+        require_rfc3339(&self.recorded_at, "csl_consumer_return_event.recorded_at")?;
+        if self.canonical_write_permitted {
+            return Err(ContractError::Invariant(
+                "CSL consumer return event cannot permit canonical writes".to_owned(),
+            ));
+        }
+        if matches!(
+            self.kind,
+            ConsumerReturnEventKind::ScreeningLabelProposal
+                | ConsumerReturnEventKind::MetadataCorrectionProposal
+        ) && !self.human_confirmation_required
+        {
+            return Err(ContractError::Invariant(
+                "proposal return events require human confirmation".to_owned(),
+            ));
+        }
+        require_payload_digest(
+            &self.payload_digest,
+            "csl_consumer_return_event.payload_digest",
+        )?;
+        require_text(&self.summary, "csl_consumer_return_event.summary")
     }
 }
 
@@ -754,5 +1028,240 @@ mod tests {
             sidecars.validate(),
             Err(ContractError::Invariant(message)) if message.contains("RFC 3339")
         ));
+    }
+
+    fn valid_projection_report() -> ConsumerProjectionReport {
+        let revision = format!("blake3:{VALID_HEX_64}");
+        ConsumerProjectionReport {
+            consumer: DownstreamConsumerKind::Asreview,
+            profile_version: "1.0.0".to_owned(),
+            corpus_id: "corpus-1".to_owned(),
+            bibliography_revision: revision.clone(),
+            corpus_revision: revision.clone(),
+            canonical_write_permitted: false,
+            exported_records: 2,
+            preserved_citation_edges: 1,
+            unresolved_citation_edges: 0,
+            preserved_affiliations: 2,
+            missing_affiliations_records: 0,
+            crosswalk: vec![
+                ConsumerCrosswalkRow {
+                    csl_id: "csl-1".to_owned(),
+                    consumer_record_id: "asreview-1".to_owned(),
+                    bibliography_revision: revision.clone(),
+                },
+                ConsumerCrosswalkRow {
+                    csl_id: "csl-2".to_owned(),
+                    consumer_record_id: "asreview-2".to_owned(),
+                    bibliography_revision: revision,
+                },
+            ],
+            losses: vec![ConsumerProjectionLossEntry {
+                csl_id: "csl-1".to_owned(),
+                field_path: "author[0].affiliation".to_owned(),
+                disposition: FieldLossDisposition::Flattened,
+                detail: "collapsed affiliation array into CSV text column".to_owned(),
+            }],
+            limitations: vec!["RIS target flattens multi-value keywords".to_owned()],
+        }
+    }
+
+    fn valid_return_event() -> CslConsumerReturnEvent {
+        let revision = format!("blake3:{VALID_HEX_64}");
+        CslConsumerReturnEvent {
+            schema_version: CSL_CONSUMER_RETURN_EVENT_SCHEMA_VERSION.to_owned(),
+            event_id: "evt-1".to_owned(),
+            consumer: DownstreamConsumerKind::Asreview,
+            consumer_version: "1.6.2".to_owned(),
+            corpus_id: "corpus-1".to_owned(),
+            bibliography_revision: revision.clone(),
+            corpus_revision: revision,
+            csl_id: "csl-1".to_owned(),
+            consumer_record_id: "asreview-1".to_owned(),
+            kind: ConsumerReturnEventKind::ScreeningLabelProposal,
+            actor: "asreview-model".to_owned(),
+            recorded_at: "2026-12-28T00:00:00Z".to_owned(),
+            canonical_write_permitted: false,
+            human_confirmation_required: true,
+            payload_digest: format!("sha256:{VALID_HEX_64}"),
+            summary: "Proposed include label from active learning round 3".to_owned(),
+        }
+    }
+
+    #[test]
+    fn valid_projection_report_and_return_event_pass_and_roundtrip() -> Result<(), serde_json::Error>
+    {
+        let report = valid_projection_report();
+        assert!(report.validate().is_ok());
+        let report_json = serde_json::to_string(&report)?;
+        let decoded_report: ConsumerProjectionReport = serde_json::from_str(&report_json)?;
+        assert_eq!(decoded_report, report);
+        assert!(decoded_report.validate().is_ok());
+
+        let event = valid_return_event();
+        assert!(event.validate().is_ok());
+        let event_json = serde_json::to_string(&event)?;
+        let decoded_event: CslConsumerReturnEvent = serde_json::from_str(&event_json)?;
+        assert_eq!(decoded_event, event);
+        assert!(decoded_event.validate().is_ok());
+        Ok(())
+    }
+
+    #[test]
+    fn rejects_canonical_write_permitted_true_on_projection_and_return_event() {
+        let mut report = valid_projection_report();
+        report.canonical_write_permitted = true;
+        assert!(matches!(
+            report.validate(),
+            Err(ContractError::Invariant(_))
+        ));
+
+        let mut event = valid_return_event();
+        event.canonical_write_permitted = true;
+        assert!(matches!(event.validate(), Err(ContractError::Invariant(_))));
+    }
+
+    #[test]
+    fn enforces_human_confirmation_by_return_event_kind() {
+        let mut screening = valid_return_event();
+        screening.kind = ConsumerReturnEventKind::ScreeningLabelProposal;
+        screening.human_confirmation_required = false;
+        assert!(matches!(
+            screening.validate(),
+            Err(ContractError::Invariant(_))
+        ));
+
+        let mut metadata = valid_return_event();
+        metadata.kind = ConsumerReturnEventKind::MetadataCorrectionProposal;
+        metadata.human_confirmation_required = false;
+        assert!(matches!(
+            metadata.validate(),
+            Err(ContractError::Invariant(_))
+        ));
+
+        let mut cluster = valid_return_event();
+        cluster.consumer = DownstreamConsumerKind::Vosviewer;
+        cluster.kind = ConsumerReturnEventKind::BibliometricClusterAnnotation;
+        cluster.human_confirmation_required = false;
+        assert!(cluster.validate().is_ok());
+    }
+
+    #[test]
+    fn rejects_duplicate_crosswalk_ids_with_redacted_messages() {
+        let mut dup_csl = valid_projection_report();
+        if let Some(second) = dup_csl.crosswalk.get_mut(1) {
+            second.csl_id = "csl-1".to_owned();
+        }
+        assert!(matches!(
+            dup_csl.validate(),
+            Err(ContractError::Invariant(message))
+                if !message.contains("csl-1") && !message.contains("asreview-")
+        ));
+
+        let mut dup_consumer = valid_projection_report();
+        if let Some(second) = dup_consumer.crosswalk.get_mut(1) {
+            second.consumer_record_id = "asreview-1".to_owned();
+        }
+        assert!(matches!(
+            dup_consumer.validate(),
+            Err(ContractError::Invariant(message))
+                if !message.contains("csl-2") && !message.contains("asreview-1")
+        ));
+    }
+
+    #[test]
+    fn rejects_exported_records_and_row_revision_mismatch() {
+        let mut count_mismatch = valid_projection_report();
+        count_mismatch.exported_records = 1;
+        assert!(matches!(
+            count_mismatch.validate(),
+            Err(ContractError::Invariant(_))
+        ));
+
+        let mut row_rev_mismatch = valid_projection_report();
+        if let Some(first) = row_rev_mismatch.crosswalk.first_mut() {
+            first.bibliography_revision =
+                "blake3:fedcba9876543210fedcba9876543210fedcba9876543210fedcba9876543210"
+                    .to_owned();
+        }
+        assert!(matches!(
+            row_rev_mismatch.validate(),
+            Err(ContractError::Invariant(_))
+        ));
+    }
+
+    #[test]
+    fn rejects_invalid_recorded_at_and_bad_digests() {
+        let mut bad_time = valid_return_event();
+        bad_time.recorded_at = "not-a-timestamp".to_owned();
+        assert!(matches!(
+            bad_time.validate(),
+            Err(ContractError::Invariant(message)) if message.contains("RFC 3339")
+        ));
+
+        let mut bad_payload = valid_return_event();
+        bad_payload.payload_digest = format!("md5:{VALID_HEX_64}");
+        assert!(matches!(
+            bad_payload.validate(),
+            Err(ContractError::Invariant(_))
+        ));
+
+        let mut blake3_payload = valid_return_event();
+        blake3_payload.payload_digest = format!("blake3:{VALID_HEX_64}");
+        assert!(blake3_payload.validate().is_ok());
+
+        let mut bad_event_rev = valid_return_event();
+        bad_event_rev.bibliography_revision = format!("sha256:{VALID_HEX_64}");
+        assert!(matches!(
+            bad_event_rev.validate(),
+            Err(ContractError::Invariant(_))
+        ));
+
+        let mut bad_report_rev = valid_projection_report();
+        bad_report_rev.corpus_revision = "blake3:0123".to_owned();
+        assert!(matches!(
+            bad_report_rev.validate(),
+            Err(ContractError::Invariant(_))
+        ));
+    }
+
+    #[test]
+    fn rejects_unknown_fields_on_projection_report_and_return_event()
+    -> Result<(), serde_json::Error> {
+        let mut report_value = serde_json::to_value(valid_projection_report())?;
+        if let Some(object) = report_value.as_object_mut() {
+            object.insert(
+                "unexpected".to_owned(),
+                serde_json::Value::String("bad".to_owned()),
+            );
+        }
+        let report_result: Result<ConsumerProjectionReport, _> =
+            serde_json::from_value(report_value);
+        assert!(report_result.is_err());
+
+        let mut nested_report_value = serde_json::to_value(valid_projection_report())?;
+        if let Some(crosswalk) = nested_report_value
+            .get_mut("crosswalk")
+            .and_then(serde_json::Value::as_array_mut)
+            && let Some(first) = crosswalk
+                .first_mut()
+                .and_then(serde_json::Value::as_object_mut)
+        {
+            first.insert("extra".to_owned(), serde_json::Value::Bool(true));
+        }
+        let nested_report_result: Result<ConsumerProjectionReport, _> =
+            serde_json::from_value(nested_report_value);
+        assert!(nested_report_result.is_err());
+
+        let mut event_value = serde_json::to_value(valid_return_event())?;
+        if let Some(object) = event_value.as_object_mut() {
+            object.insert(
+                "unexpected".to_owned(),
+                serde_json::Value::String("bad".to_owned()),
+            );
+        }
+        let event_result: Result<CslConsumerReturnEvent, _> = serde_json::from_value(event_value);
+        assert!(event_result.is_err());
+        Ok(())
     }
 }

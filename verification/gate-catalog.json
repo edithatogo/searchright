@@ -121,7 +121,11 @@
         "T35-A001",
         "T35-A002",
         "T35-A003",
-        "T40-A002"
+        "T40-A002",
+        "T40-A003",
+        "T40-A004",
+        "T40-A005",
+        "T40-A006"
       ],
       "evidence_ceiling": "source_verified",
       "external_writes": false,

@@ -3145,7 +3145,13 @@
         "crates/searchright-contracts/src/interchange.rs",
         "contracts/json-schema/csl-corpus-sidecars.v1.schema.json",
         "contracts/examples/csl-corpus-sidecars.json",
-        "scripts/check_csl_corpus.py"
+        "scripts/check_csl_corpus.py",
+        "contracts/json-schema/csl-consumer-return-event.v1.schema.json",
+        "contracts/examples/csl-consumer-return-event.json",
+        "crates/searchright-interchange/src/consumers/mod.rs",
+        "crates/searchright-interchange/src/consumers/asreview.rs",
+        "crates/searchright-interchange/src/consumers/pybibx.rs",
+        "crates/searchright-interchange/src/consumers/bibliometrics.rs"
       ],
       "dependencies": [
         "06",
@@ -3155,14 +3161,14 @@
       "evidence_level": "source_verified",
       "external_approval_required": false,
       "horizon": "mature",
-      "implementation_state": "partially_implemented",
+      "implementation_state": "source_implemented",
       "lifecycle": "active",
       "outcome": "Searchright systematic-search contract: Canonical CSL-JSON and downstream consumer interoperability. ASReview screening/stopping and bibliometric network analysis remain downstream.",
       "requirements": [
         "SR-096"
       ],
       "slug": "martingale-conformal-stopping",
-      "status": "partially_implemented",
+      "status": "source_implemented",
       "title": "Canonical CSL-JSON and downstream consumer interoperability",
       "track_id": "40",
       "refinement_ledger": "conductor/refinements/38-44-search-scope-20261110.json",

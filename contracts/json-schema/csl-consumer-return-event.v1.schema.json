@@ -1,0 +1,131 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.searchright.dev/csl-consumer-return-event.v1.schema.json",
+  "title": "Searchright CSL Consumer Return Event v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "event_id",
+    "consumer",
+    "consumer_version",
+    "corpus_id",
+    "bibliography_revision",
+    "corpus_revision",
+    "csl_id",
+    "consumer_record_id",
+    "kind",
+    "actor",
+    "recorded_at",
+    "canonical_write_permitted",
+    "human_confirmation_required",
+    "payload_digest",
+    "summary"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "org.searchright.csl-consumer-return-event.v1"
+    },
+    "event_id": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "\\S"
+    },
+    "consumer": {
+      "type": "string",
+      "enum": [
+        "asreview",
+        "pybibx",
+        "bibliometrix",
+        "vosviewer",
+        "generic_csl"
+      ]
+    },
+    "consumer_version": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "\\S"
+    },
+    "corpus_id": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "\\S"
+    },
+    "bibliography_revision": {
+      "type": "string",
+      "pattern": "^blake3:[a-f0-9]{64}$"
+    },
+    "corpus_revision": {
+      "type": "string",
+      "pattern": "^blake3:[a-f0-9]{64}$"
+    },
+    "csl_id": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "\\S"
+    },
+    "consumer_record_id": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "\\S"
+    },
+    "kind": {
+      "type": "string",
+      "enum": [
+        "screening_label_proposal",
+        "bibliometric_cluster_annotation",
+        "metadata_correction_proposal",
+        "identity_dispute_notice"
+      ]
+    },
+    "actor": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "\\S"
+    },
+    "recorded_at": {
+      "type": "string",
+      "minLength": 1,
+      "format": "date-time"
+    },
+    "canonical_write_permitted": {
+      "const": false
+    },
+    "human_confirmation_required": {
+      "type": "boolean"
+    },
+    "payload_digest": {
+      "type": "string",
+      "pattern": "^(?:blake3|sha256):[a-f0-9]{64}$"
+    },
+    "summary": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "\\S"
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "kind": {
+            "enum": [
+              "screening_label_proposal",
+              "metadata_correction_proposal"
+            ]
+          }
+        },
+        "required": [
+          "kind"
+        ]
+      },
+      "then": {
+        "properties": {
+          "human_confirmation_required": {
+            "const": true
+          }
+        }
+      }
+    }
+  ]
+}
