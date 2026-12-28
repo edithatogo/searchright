@@ -31,9 +31,9 @@ Original source records remain available according to their rights and retention
 
 | Consumer | Intended handoff | State |
 | --- | --- | --- |
-| **ASReview** | Deduplicated, identifier-stable title/abstract dataset; optional dataset/subcommand extension and return-event reconciliation | **Planned and under qualification**; Searchright does not implement competing screening models |
-| **pybibx** | Separately qualified source/neutral import with stable identifiers and explicit information-loss reporting | **Planned**; no fabricated Scopus/WoS exports |
-| **bibliometrix / VOSviewer** | Corpus plus citation-edge, author/affiliation, source and missingness sidecars, translated to supported consumer formats | **Planned**, real-consumer parity not established |
+| **ASReview** | Deduplicated, identifier-stable title/abstract CSV/RIS export from canonical CSL-JSON + sidecars and return-event reconciliation | **Source-implemented** (Track 40); **real-consumer external qualification remains open**. Searchright does not implement competing screening models |
+| **pybibx** | Neutral JSON profile export with stable identifiers, explicit field-loss reporting, and refusal of Scopus/WoS/OpenAlex impersonation | **Source-implemented** (Track 40); **real-consumer qualification remains open** |
+| **bibliometrix / VOSviewer** | CSV/JSON exporters preserving available citation/affiliation edges and explicit missingness reporting | **Source-implemented** (Track 40); **real-consumer parity remains open** |
 | **Other tools** | Standard, versioned CSL-JSON and neutral provenance-aware projections | Contract-first interface; each adapter must demonstrate compatibility |
 
 The current implementation includes historical screening, ranking and reporting crates. These remain as compatibility and evaluation surfaces until migration is evidenced; **their presence does not change the intended ownership boundary**.
@@ -82,17 +82,17 @@ For broader repository verification run `./scripts/verify.sh` after installing t
 
 ## Research and development direction
 
-Current priority is a **working two-source search → canonical corpus → independently consumable export**, including resumption, provenance and correct error reporting, before adding further architectural frameworks. The actively evolving [frontier roadmap](conductor/frontier-plan.md) and [research programme](docs/research/programme.md) cover search-translation fidelity, error/loss in reconciliation, the effects of corpus construction on bibliometrics, temporal search updates and external reconstruction.
+Canonical CSL-JSON with versioned sidecars and downstream projections (Track 40), bounded two-source PubMed/Europe PMC paging, atomic checkpoints, CSL export receipts and local retained replay (Track 38), and declared-assumption conditional dialect semantics, witness verification and OxiDD/SMT baseline-retention evaluation (Track 39) are **source-implemented** locally, while authorised live provider runs, real-consumer qualification, independent assessment, held-out real expert strategies and Tracks 41–44 remain open. The actively evolving [frontier roadmap](conductor/frontier-plan.md) and [research programme](docs/research/programme.md) cover search-translation fidelity, error/loss in reconciliation, the effects of corpus construction on bibliometrics, temporal search updates and external reconstruction.
 
 The [CSL-first refinement and SEARCH-REPLAY protocol (PR #799)](https://github.com/edithatogo/searchright/pull/799) describe the proposed boundary and a metaresearch study of missing details in published search strategies, plausible reconstructions and retrieval uncertainty. **Draft planning is not implemented functionality, a registered study or an accepted publication.**
 
-Existing libraries and frameworks are preferred **only after** demonstrated behavioural parity and a practical advantage in maintenance, security, performance or interoperability. OxiDD, Salsa and DVC are candidates, not mandatory dependencies; optional TLS attestation, advanced semantic reasoning and workflow integrations have separate value and evidence gates.
+Existing libraries and frameworks are preferred **only after** demonstrated behavioural parity and a practical advantage in maintenance, security, performance or interoperability. Track 39 retains the zero-dependency pure-Rust `BddArena` baseline over OxiDD/SMT under explicit revisit triggers (no external solver added); Salsa and DVC remain candidates pending Track 41 qualification. Optional TLS attestation, advanced semantic reasoning and workflow integrations have separate value and evidence gates.
 
 ## Evidence, maturity and limitations
 
 Searchright separates *contracted*, *source implemented*, *compiler verified*, *fixture proven*, *authorised live proven*, *externally validated* and *publicly accepted*. A passing static check does not prove a live database search; a matching hit count does not prove identical records; a portable research package does not establish search completeness.
 
-The repository's Conductor inventory currently includes **44 track identities**, with historical archived tracks and newer scaffolded tracks, and **230 acceptance assertions** in the current evidence-debt inventory. These counts are planning/traceability facts, not measures of research validity; see [the canonical track index](conductor/tracks.md) for changes.
+The repository's Conductor inventory currently includes **45 track identities** (38 archived, 7 active) and **237 acceptance assertions** (`217` individually mapped to source symbols, tests and evidence) in the current evidence-debt inventory. These counts are planning/traceability facts, not measures of research validity; see [the canonical track index](conductor/tracks.md) for changes.
 
 Searchright does not certify whole-literature recall, scientific truth, medical decisions, legal compliance or journal acceptance. It does not bypass licensed access, silently discard ambiguous records or claim autonomous human-equivalent systematic reviews.
 

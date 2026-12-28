@@ -6,7 +6,7 @@ Conductor plan: `conductor/tracks/39-smt-query-equivalence-calculus/plan.md`
 
 ## Task subissues
 
-- [ ] T01: Implement every acceptance assertion with source symbols, tests and explicit evidence boundaries. (`track-39-phase-1-task-01`)
+- [x] T01: Implement every acceptance assertion with source symbols, tests and explicit evidence boundaries. (`track-39-phase-1-task-01`)
 
 ## Evidence rule
 

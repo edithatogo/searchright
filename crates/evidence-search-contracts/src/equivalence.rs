@@ -4,10 +4,12 @@
 //! expert-reviewed translation equivalence. They do not change a compiled
 //! strategy's fidelity, loss report, or review requirements.
 
+use std::collections::{BTreeMap, BTreeSet};
+
 use schemars::JsonSchema;
 use serde::{Deserialize, Serialize};
 
-use crate::{ContractError, Validate, require_text};
+use crate::{ContractError, SearchField, Validate, require_text};
 
 /// Direction of target-model matches relative to source-model matches.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize, JsonSchema)]
@@ -23,7 +25,7 @@ pub enum SemanticRelation {
     Incomparable,
 }
 
-/// The sole model currently supported by the bounded equivalence analyser.
+/// Model supported by the bounded equivalence analysers.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize, JsonSchema)]
 #[serde(rename_all = "snake_case")]
 pub enum QueryEquivalenceModel {
@@ -33,6 +35,12 @@ pub enum QueryEquivalenceModel {
     /// vocabulary, proximity, provider field mapping, or document theory is
     /// inferred. This is a candidate model, not a provider-conformance claim.
     LiteralFieldMembershipV1,
+    /// Declared conditional dialect model with explicit field, vocabulary,
+    /// truncation, phrase, and optional exact-proximity assumptions.
+    ///
+    /// Results hold only under the attached assumptions and never prove live
+    /// provider retrieval equivalence.
+    DeclaredDialectPredicateV1,
 }
 
 /// Primitive membership fields; declaration order is the stable field order.
@@ -202,4 +210,305 @@ fn validate_root_hash(hash: &str) -> Result<(), ContractError> {
         ));
     }
     Ok(())
+}
+
+const MAX_DECLARED_ASSUMPTION_ENTRIES: usize = 64;
+const MAX_EXPANSIONS_PER_KEY: usize = 32;
+const MAX_WITNESS_ITEMS_PER_FIELD: usize = 128;
+
+/// Declared field-subsumption edge (`narrower => broader`) within an explicit model.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize, JsonSchema)]
+pub struct FieldSubsumption {
+    /// Narrower field whose membership implies membership in `broader`.
+    pub narrower: SearchField,
+    /// Broader field containing matches from `narrower`.
+    pub broader: SearchField,
+}
+
+/// Explicit assumptions governing conditional dialect semantic comparison.
+///
+/// No vocabulary hierarchy, truncation expansion, custom field mapping, or
+/// proximity axiom is inferred unless declared here.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize, JsonSchema)]
+pub struct DeclaredSemanticsAssumptions {
+    /// Declared `narrower => broader` field-subsumption edges.
+    pub field_subsumptions: Vec<FieldSubsumption>,
+    /// Bounded controlled-vocabulary explosion expansions keyed by `"{vocab}:{term}"` or `"{term}"`.
+    pub vocabulary_expansions: BTreeMap<String, Vec<String>>,
+    /// Bounded truncation expansions keyed by the truncated query term text.
+    pub truncation_expansions: BTreeMap<String, Vec<String>>,
+    /// Whether exact token-stream proximity predicates may be modelled under domain axioms.
+    pub allow_exact_proximity_predicates: bool,
+}
+
+impl Default for DeclaredSemanticsAssumptions {
+    fn default() -> Self {
+        Self {
+            field_subsumptions: vec![
+                FieldSubsumption {
+                    narrower: SearchField::Title,
+                    broader: SearchField::TitleAbstract,
+                },
+                FieldSubsumption {
+                    narrower: SearchField::Abstract,
+                    broader: SearchField::TitleAbstract,
+                },
+            ],
+            vocabulary_expansions: BTreeMap::new(),
+            truncation_expansions: BTreeMap::new(),
+            allow_exact_proximity_predicates: false,
+        }
+    }
+}
+
+fn validate_safe_text(value: &str, field: &'static str) -> Result<(), ContractError> {
+    require_text(value, field)?;
+    if value.chars().any(char::is_control) {
+        return Err(ContractError::Invariant(format!(
+            "{field} must not contain control characters"
+        )));
+    }
+    Ok(())
+}
+
+fn validate_field_name(field: &SearchField) -> Result<(), ContractError> {
+    if let SearchField::Custom(name) = field {
+        require_text(name, "declared_assumptions.field_subsumptions.custom")?;
+        if !name.chars().all(|character| {
+            character.is_ascii_alphanumeric() || matches!(character, '_' | '-' | '.' | '/')
+        }) {
+            return Err(ContractError::Invariant(
+                "custom field names may contain only ASCII letters, digits, `_`, `-`, `.`, or `/`"
+                    .to_owned(),
+            ));
+        }
+    }
+    Ok(())
+}
+
+fn validate_expansion_map(
+    map: &BTreeMap<String, Vec<String>>,
+    field: &'static str,
+) -> Result<(), ContractError> {
+    if map.len() > MAX_DECLARED_ASSUMPTION_ENTRIES {
+        return Err(ContractError::Invariant(format!(
+            "{field} exceeds maximum of {MAX_DECLARED_ASSUMPTION_ENTRIES} entries"
+        )));
+    }
+    for (key, values) in map {
+        validate_safe_text(key, field)?;
+        if values.len() > MAX_EXPANSIONS_PER_KEY {
+            return Err(ContractError::Invariant(format!(
+                "{field} entry exceeds maximum of {MAX_EXPANSIONS_PER_KEY} expansions"
+            )));
+        }
+        for value in values {
+            validate_safe_text(value, field)?;
+        }
+    }
+    Ok(())
+}
+
+impl Validate for DeclaredSemanticsAssumptions {
+    fn validate(&self) -> Result<(), ContractError> {
+        if self.field_subsumptions.len() > MAX_DECLARED_ASSUMPTION_ENTRIES {
+            return Err(ContractError::Invariant(format!(
+                "field_subsumptions exceeds maximum of {MAX_DECLARED_ASSUMPTION_ENTRIES} entries"
+            )));
+        }
+        let mut seen = BTreeSet::new();
+        for edge in &self.field_subsumptions {
+            validate_field_name(&edge.narrower)?;
+            validate_field_name(&edge.broader)?;
+            let key = serde_json::to_string(&(&edge.narrower, &edge.broader)).map_err(|error| {
+                ContractError::Invariant(format!(
+                    "could not canonicalise field subsumption edge: {error}"
+                ))
+            })?;
+            if !seen.insert(key) {
+                return Err(ContractError::Invariant(
+                    "field_subsumptions must not contain duplicate edges".to_owned(),
+                ));
+            }
+        }
+        validate_expansion_map(
+            &self.vocabulary_expansions,
+            "declared_assumptions.vocabulary_expansions",
+        )?;
+        validate_expansion_map(
+            &self.truncation_expansions,
+            "declared_assumptions.truncation_expansions",
+        )?;
+        Ok(())
+    }
+}
+
+/// Reason a semantic comparison could not produce a proven relation.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize, JsonSchema)]
+#[serde(rename_all = "snake_case")]
+pub enum UnknownClassificationReason {
+    /// Expression uses a construct outside the declared model.
+    UnsupportedConstruct,
+    /// Exploded controlled-vocabulary term lacks a declared expansion.
+    UnmappedVocabularyExpansion,
+    /// Truncated term lacks a declared finite expansion.
+    UnmappedTruncationExpansion,
+    /// Strategy carries limits/restrictions not modelled by the analyser.
+    UnmodelledRestriction,
+    /// Resource budget was exhausted before proof completion.
+    BudgetExceeded,
+    /// Input expressions, assumptions, or budget failed validation.
+    InvalidInput,
+    /// Term references a field scope not covered by declared assumptions.
+    UnmappedFieldScope,
+}
+
+/// Five-way semantic comparison outcome under declared assumptions.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize, JsonSchema)]
+#[serde(tag = "kind", rename_all = "snake_case")]
+pub enum SemanticClassification {
+    /// Source and target match identical documents in the declared model.
+    Equivalent,
+    /// Target admits every source match plus additional matches.
+    BroadenedSuperset,
+    /// Source admits every target match plus additional matches.
+    NarrowedSubset,
+    /// Each query admits matches rejected by the other.
+    Incomparable,
+    /// Comparison could not be decided within the declared model and budgets.
+    Unknown {
+        /// Structured reason preventing proof.
+        reason: UnknownClassificationReason,
+        /// Safe diagnostic detail without sensitive data.
+        detail: String,
+    },
+}
+
+/// Deterministic synthetic document witness verified against both query ASTs.
+///
+/// This witness is constructed purely to demonstrate divergence inside the
+/// declared model. It is not a retrieved provider record or live recall proof.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize, JsonSchema)]
+pub struct RealizableDocumentWitness {
+    /// Ordered title token sequence.
+    pub title_tokens: Vec<String>,
+    /// Ordered abstract token sequence.
+    pub abstract_tokens: Vec<String>,
+    /// Keyword terms attached to the synthetic document.
+    pub keyword_tokens: Vec<String>,
+    /// Controlled-vocabulary subject headings attached to the synthetic document.
+    pub subject_headings: Vec<String>,
+    /// Independently evaluated source match outcome.
+    pub matched_source: bool,
+    /// Independently evaluated target match outcome.
+    pub matched_target: bool,
+    /// Whether the witness passed independent realizability verification.
+    pub realizability_verified: bool,
+    /// Explicit claim boundary carried with the witness.
+    pub claim_boundary: String,
+}
+
+impl Validate for RealizableDocumentWitness {
+    fn validate(&self) -> Result<(), ContractError> {
+        if !self.realizability_verified {
+            return Err(ContractError::Invariant(
+                "realizable document witness must be marked realizability_verified".to_owned(),
+            ));
+        }
+        if self.matched_source == self.matched_target {
+            return Err(ContractError::Invariant(
+                "realizable document witness must separate source and target match outcomes"
+                    .to_owned(),
+            ));
+        }
+        validate_safe_text(&self.claim_boundary, "witness.claim_boundary")?;
+        for (items, field) in [
+            (&self.title_tokens, "witness.title_tokens"),
+            (&self.abstract_tokens, "witness.abstract_tokens"),
+            (&self.keyword_tokens, "witness.keyword_tokens"),
+            (&self.subject_headings, "witness.subject_headings"),
+        ] {
+            if items.len() > MAX_WITNESS_ITEMS_PER_FIELD {
+                return Err(ContractError::Invariant(format!(
+                    "{field} exceeds maximum of {MAX_WITNESS_ITEMS_PER_FIELD} entries"
+                )));
+            }
+            for item in items {
+                validate_safe_text(item, field)?;
+            }
+        }
+        Ok(())
+    }
+}
+
+/// Complete comparison report under declared conditional dialect assumptions.
+///
+/// Even `Equivalent` never proves live database retrieval equivalence or
+/// waives compiler loss warnings or expert-review requirements.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize, JsonSchema)]
+pub struct DeclaredModelComparisonReport {
+    /// Model identifier governing this report.
+    pub model: QueryEquivalenceModel,
+    /// Explicit assumptions under which classification was evaluated.
+    pub assumptions: DeclaredSemanticsAssumptions,
+    /// Five-way comparison classification (including explicit `Unknown`).
+    pub classification: SemanticClassification,
+    /// Optional literal-field ROBDD proof when the query pair stays inside `LiteralFieldMembershipV1`.
+    pub proof: Option<LiteralFieldModelProof>,
+    /// Verified synthetic witness matched by source only.
+    pub lost_witness: Option<RealizableDocumentWitness>,
+    /// Verified synthetic witness matched by target only.
+    pub added_witness: Option<RealizableDocumentWitness>,
+    /// Resource usage when the bounded analyser executed.
+    pub usage: Option<QueryEquivalenceUsage>,
+    /// Explicit claim boundary carried with the report.
+    pub claim_boundary: String,
+}
+
+impl Validate for DeclaredModelComparisonReport {
+    fn validate(&self) -> Result<(), ContractError> {
+        self.assumptions.validate()?;
+        validate_safe_text(&self.claim_boundary, "comparison_report.claim_boundary")?;
+        if let Some(proof) = &self.proof {
+            proof.validate()?;
+        }
+        if let Some(witness) = &self.lost_witness {
+            witness.validate()?;
+            if !witness.matched_source || witness.matched_target {
+                return Err(ContractError::Invariant(
+                    "lost_witness must match source and reject target".to_owned(),
+                ));
+            }
+        }
+        if let Some(witness) = &self.added_witness {
+            witness.validate()?;
+            if witness.matched_source || !witness.matched_target {
+                return Err(ContractError::Invariant(
+                    "added_witness must reject source and match target".to_owned(),
+                ));
+            }
+        }
+        let expected_witnesses = match &self.classification {
+            SemanticClassification::Equivalent => (false, false),
+            SemanticClassification::BroadenedSuperset => (false, true),
+            SemanticClassification::NarrowedSubset => (true, false),
+            SemanticClassification::Incomparable => (true, true),
+            SemanticClassification::Unknown { detail, .. } => {
+                validate_safe_text(detail, "comparison_report.classification.detail")?;
+                if self.proof.is_some() {
+                    return Err(ContractError::Invariant(
+                        "unknown classification must not attach a literal model proof".to_owned(),
+                    ));
+                }
+                (false, false)
+            }
+        };
+        if (self.lost_witness.is_some(), self.added_witness.is_some()) != expected_witnesses {
+            return Err(ContractError::Invariant(
+                "comparison classification must agree with attached lost/added witnesses"
+                    .to_owned(),
+            ));
+        }
+        Ok(())
+    }
 }

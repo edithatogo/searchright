@@ -12,8 +12,8 @@ Searchright systematic-search contract: Conditional dialect semantics and transl
 ## Contract
 
 - Horizon: `mature`
-- Status: `scaffolded`
-- Implementation: `scaffolded`
+- Status: `source_implemented`
+- Implementation: `source_implemented`
 - Evidence: `source_verified`
 - Dependencies: `02, 21, 26, 38`
 - Requirements: `SR-095`

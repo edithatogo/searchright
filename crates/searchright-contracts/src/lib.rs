@@ -46,8 +46,12 @@ pub use evidence_search_contracts::{
 pub use evidence_search_contracts::{
     DATASET_COLLECTION_MANIFEST_SCHEMA_VERSION, DATASET_COLLECTION_SCHEMA_VERSION,
     DatasetCollection, DatasetCollectionManifest, DatasetCollectionRequest,
-    DatasetCollectionSource, DatasetCollectionStatus, TLS_TRANSCRIPT_COMMITMENT_VERSION,
-    TlsTranscriptCommitment, compute_response_merkle_root,
+    DatasetCollectionSource, DatasetCollectionStatus, DeclaredModelComparisonReport,
+    DeclaredSemanticsAssumptions, FieldSubsumption, LiteralFieldModelProof, LiteralFieldPredicate,
+    LiteralMembershipField, QueryEquivalenceModel, QueryEquivalenceUsage,
+    QueryModelCounterassignment, RealizableDocumentWitness, SemanticClassification,
+    SemanticRelation, TLS_TRANSCRIPT_COMMITMENT_VERSION, TlsTranscriptCommitment,
+    UnknownClassificationReason, compute_response_merkle_root,
 };
 pub(crate) use evidence_search_contracts::{require_schema_version, require_text};
 

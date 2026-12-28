@@ -44,7 +44,7 @@ impl Default for QueryEquivalenceBudget {
 }
 
 impl QueryEquivalenceBudget {
-    fn validate(self) -> Result<(), QueryEquivalenceError> {
+    pub(crate) fn validate(self) -> Result<(), QueryEquivalenceError> {
         for (resource, value, minimum, ceiling) in [
             ("input_nodes", self.max_input_nodes, 1, 4096),
             ("depth", self.max_depth, 1, 128),
@@ -106,6 +106,14 @@ pub(crate) struct WorkBudget {
 }
 
 impl WorkBudget {
+    pub(crate) const fn new(limit: usize) -> Self {
+        Self { used: 0, limit }
+    }
+
+    pub(crate) const fn used(&self) -> usize {
+        self.used
+    }
+
     pub(crate) const fn charge(&mut self) -> Result<(), QueryEquivalenceError> {
         self.charge_units(1)
     }

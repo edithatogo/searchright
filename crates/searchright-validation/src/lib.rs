@@ -2,6 +2,24 @@
 
 #![forbid(unsafe_code)]
 
+pub mod engine_benchmark;
+pub mod retention_benchmark;
+pub mod semantic_comparison;
+pub mod witness_check;
+
+pub use engine_benchmark::{
+    AdoptionDecision, EngineMeasurementReport, SolverReuseEvaluation, WorkloadMeasurement,
+    evaluate_bdd_engine_measurements,
+};
+pub use retention_benchmark::{
+    RetentionBenchmarkCase, RetentionBenchmarkSummary, RetentionCaseOutcome,
+    RetentionCorpusDocument, evaluate_retention_benchmark,
+};
+pub use semantic_comparison::{TranslationComparisonAssessment, assess_translation_comparison};
+pub use witness_check::{
+    WitnessVerificationSummary, evaluate_witness_independently, verify_comparison_report,
+};
+
 use std::collections::BTreeSet;
 
 use schemars::JsonSchema;
@@ -145,6 +163,9 @@ pub enum ValidationError {
     /// Contract validation failed.
     #[error(transparent)]
     Contract(#[from] searchright_contracts::ContractError),
+    /// Validation invariant failed.
+    #[error("validation invariant failed: {0}")]
+    Invariant(String),
 }
 
 #[cfg(test)]

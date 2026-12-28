@@ -2,7 +2,7 @@
   "schema_version": "org.searchright.track-traceability.v1",
   "track_id": "39",
   "title": "Conditional dialect semantics and translation fidelity",
-  "implementation_state": "scaffolded",
+  "implementation_state": "source_implemented",
   "evidence_level": "source_verified",
   "source_of_assertions": "conductor/tracks/39-smt-query-equivalence-calculus/spec.md#scope",
   "claim_boundary": "Source-level planning or implementation is not compiler, authorised live, real-consumer or independent methodological evidence. Screening/stopping, extraction/entailment and VOI remain with their own tools; track closure requires independently verifiable admission.",
@@ -10,117 +10,149 @@
     {
       "assertion_id": "T39-A001",
       "statement": "Supported Boolean, field, proximity, truncation and controlled-vocabulary model",
-      "state": "scaffolded",
-      "mapping_confidence": "track_level_only",
+      "state": "source_implemented",
+      "mapping_confidence": "symbol_and_gate_mapped",
       "implementation_paths": [
         "conductor/tracks/39-smt-query-equivalence-calculus/spec.md",
+        "crates/evidence-search-contracts/src/equivalence.rs",
+        "crates/evidence-search-core/src/dialect_model.rs",
         "crates/evidence-search-core/src/compiler.rs",
-        "crates/evidence-search-contracts/src/query.rs",
-        "crates/searchright-validation/src/lib.rs"
+        "crates/evidence-search-core/tests/dialect_model.rs"
       ],
-      "implementation_symbols": [],
+      "implementation_symbols": [
+        "evidence_search_core::analyze_declared_query_model",
+        "evidence_search_core::evaluate_expr_on_witness",
+        "evidence_search_core::QueryCompiler::analyze_declared_model",
+        "evidence_search_contracts::DeclaredSemanticsAssumptions"
+      ],
       "deterministic_tests": [
-        "python scripts/check_traceability.py"
+        "python scripts/validate_repository.py",
+        "python scripts/check_traceability.py",
+        "cargo test --locked -p evidence-search-core"
       ],
       "evidence_receipts": [
         "conductor/tracks/39-smt-query-equivalence-calculus/evidence.json"
       ],
       "open_gates": [
-        "cargo test --locked -p evidence-search-core"
+        "Provider-specific live query semantics, unmodelled date/language/publication-type theories and hosted exact-head CI remain open."
       ],
-      "permitted_claim": "Only source-scoped implementation planning; independent acceptance remains open."
+      "permitted_claim": "Bounded declared-assumption Boolean, field, controlled-vocabulary, truncation, phrase and exact-proximity model authored and tested with fail-closed Unknown outcomes; live provider semantics remain open."
     },
     {
       "assertion_id": "T39-A002",
       "statement": "Semantic comparison classification under declared assumptions",
-      "state": "scaffolded",
-      "mapping_confidence": "track_level_only",
+      "state": "source_implemented",
+      "mapping_confidence": "symbol_and_gate_mapped",
       "implementation_paths": [
         "conductor/tracks/39-smt-query-equivalence-calculus/spec.md",
-        "crates/evidence-search-core/src/compiler.rs",
-        "crates/evidence-search-contracts/src/query.rs",
-        "crates/searchright-validation/src/lib.rs"
+        "crates/evidence-search-contracts/src/equivalence.rs",
+        "crates/searchright-validation/src/semantic_comparison.rs",
+        "crates/searchright-validation/tests/semantic_comparison.rs"
       ],
-      "implementation_symbols": [],
+      "implementation_symbols": [
+        "searchright_validation::semantic_comparison::assess_translation_comparison",
+        "evidence_search_contracts::SemanticClassification"
+      ],
       "deterministic_tests": [
-        "python scripts/check_traceability.py"
+        "python scripts/validate_repository.py",
+        "python scripts/check_traceability.py",
+        "cargo test --locked -p searchright-validation"
       ],
       "evidence_receipts": [
         "conductor/tracks/39-smt-query-equivalence-calculus/evidence.json"
       ],
       "open_gates": [
-        "cargo test --locked -p searchright-validation"
+        "Independent expert review of translation-loss diagnostics and live database retrieval equivalence remain open."
       ],
-      "permitted_claim": "Only source-scoped implementation planning; independent acceptance remains open."
+      "permitted_claim": "Five-way comparison classification (including explicit Unknown reasons) preserves compiler loss warnings and review requirements without claiming live equivalence."
     },
     {
       "assertion_id": "T39-A003",
       "statement": "Property and metamorphic differential tests with verified witnesses",
-      "state": "scaffolded",
-      "mapping_confidence": "track_level_only",
+      "state": "source_implemented",
+      "mapping_confidence": "symbol_and_gate_mapped",
       "implementation_paths": [
         "conductor/tracks/39-smt-query-equivalence-calculus/spec.md",
-        "crates/evidence-search-core/src/compiler.rs",
-        "crates/evidence-search-contracts/src/query.rs",
-        "crates/searchright-validation/src/lib.rs"
+        "crates/evidence-search-contracts/src/equivalence.rs",
+        "crates/evidence-search-core/tests/dialect_differential.rs",
+        "crates/searchright-validation/src/witness_check.rs",
+        "crates/searchright-validation/tests/metamorphic_differential.rs",
+        "crates/searchright/tests/track39_validation_integration.rs"
       ],
-      "implementation_symbols": [],
+      "implementation_symbols": [
+        "searchright_validation::witness_check::evaluate_witness_independently",
+        "searchright_validation::witness_check::verify_comparison_report",
+        "evidence_search_contracts::RealizableDocumentWitness"
+      ],
       "deterministic_tests": [
-        "python scripts/check_traceability.py"
+        "python scripts/validate_repository.py",
+        "python scripts/check_traceability.py",
+        "cargo test --locked -p searchright-validation"
       ],
       "evidence_receipts": [
         "conductor/tracks/39-smt-query-equivalence-calculus/evidence.json"
       ],
       "open_gates": [
-        "cargo test --locked -p searchright-validation"
+        "Independently evaluated real-database counterexamples and hosted exact-head CI remain open."
       ],
-      "permitted_claim": "Only source-scoped implementation planning; independent acceptance remains open."
+      "permitted_claim": "Independent non-BDD witness verification, proptest metamorphic suites, compile-plus-reparse checks and tamper rejection tests pass locally; real-provider counterexamples remain open."
     },
     {
       "assertion_id": "T39-A004",
       "statement": "Measure OxiDD/SMT reuse against existing implementation, do not adopt without benefit",
-      "state": "scaffolded",
-      "mapping_confidence": "track_level_only",
+      "state": "source_implemented",
+      "mapping_confidence": "symbol_and_gate_mapped",
       "implementation_paths": [
         "conductor/tracks/39-smt-query-equivalence-calculus/spec.md",
-        "crates/evidence-search-core/src/compiler.rs",
-        "crates/evidence-search-contracts/src/query.rs",
-        "crates/searchright-validation/src/lib.rs"
+        "crates/searchright-validation/src/engine_benchmark.rs",
+        "crates/searchright-validation/tests/engine_measurement.rs",
+        "crates/searchright/tests/track39_validation_integration.rs",
+        "docs/research/track-39-oxidd-smt-evaluation.md"
       ],
-      "implementation_symbols": [],
+      "implementation_symbols": [
+        "searchright_validation::engine_benchmark::evaluate_bdd_engine_measurements",
+        "searchright_validation::engine_benchmark::AdoptionDecision",
+        "searchright_validation::engine_benchmark::EngineMeasurementReport"
+      ],
       "deterministic_tests": [
-        "python scripts/check_traceability.py"
+        "python scripts/validate_repository.py",
+        "python scripts/check_traceability.py",
+        "cargo test --locked -p searchright-validation"
       ],
       "evidence_receipts": [
         "conductor/tracks/39-smt-query-equivalence-calculus/evidence.json"
       ],
       "open_gates": [
-        "cargo test --locked -p searchright-validation"
+        "Large held-out real expert strategy scaling checks and any future OxiDD/SMT cargo-vet/MSRV/parity qualification remain open."
       ],
-      "permitted_claim": "Only source-scoped implementation planning; independent acceptance remains open."
+      "permitted_claim": "Baseline BddArena measurement harness and OxiDD/SMT non-adoption evaluation record retain the zero-dependency baseline under explicit revisit triggers."
     },
     {
       "assertion_id": "T39-A005",
       "statement": "Held-out real expert strategies and known-study retention benchmark",
-      "state": "scaffolded",
-      "mapping_confidence": "track_level_only",
+      "state": "source_implemented",
+      "mapping_confidence": "symbol_and_gate_mapped",
       "implementation_paths": [
         "conductor/tracks/39-smt-query-equivalence-calculus/spec.md",
-        "crates/evidence-search-core/src/compiler.rs",
-        "crates/evidence-search-contracts/src/query.rs",
-        "crates/searchright-validation/src/lib.rs"
+        "crates/searchright-validation/src/retention_benchmark.rs",
+        "crates/searchright-validation/tests/retention_benchmark.rs"
       ],
-      "implementation_symbols": [],
+      "implementation_symbols": [
+        "searchright_validation::retention_benchmark::evaluate_retention_benchmark",
+        "searchright_validation::retention_benchmark::RetentionBenchmarkSummary"
+      ],
       "deterministic_tests": [
-        "python scripts/check_traceability.py"
+        "python scripts/validate_repository.py",
+        "python scripts/check_traceability.py",
+        "cargo test --locked -p searchright-validation"
       ],
       "evidence_receipts": [
         "conductor/tracks/39-smt-query-equivalence-calculus/evidence.json"
       ],
       "open_gates": [
-        "./scripts/verify.sh"
+        "Lawful source access, held-out real expert strategies, independent human assessors, live retrieval checks and hosted exact-head CI remain open."
       ],
-      "permitted_claim": "Only source-scoped implementation planning; independent acceptance remains open."
+      "permitted_claim": "Deterministic synthetic known-study retention benchmark harness authored and tested with explicit external_expert_strategies_required and live_retrieval_proven=false flags; real expert benchmark remains open."
     }
   ]
 }
