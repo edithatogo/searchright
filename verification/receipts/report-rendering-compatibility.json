@@ -1,0 +1,137 @@
+{
+  "schema_version": "org.searchright.report-rendering-compatibility-receipt.v1",
+  "work_package": "LP-008",
+  "owner_track": "08",
+  "branch": "track/16-launch-prep-receipts-and-ratchet",
+  "evaluated_revision": "141cdb2a1137dfa189aa8c6faebdfbcf5397fa86",
+  "recorded_on": "2026-12-28",
+  "status": "partially_evidenced",
+  "toolchain": {
+    "rustc": "rustc 1.97.1 (8bab26f4f 2026-07-14)",
+    "cargo": "cargo 1.97.1 (c980f4866 2026-06-30)"
+  },
+  "commands": [
+    {
+      "command": "cargo test -p searchright-prisma -p searchright-diagnostics --all-targets --locked",
+      "status": "passed",
+      "exit_code": 0,
+      "totals": {
+        "passed": 45,
+        "failed": 0,
+        "ignored": 0,
+        "measured": 0,
+        "filtered_out": 0
+      },
+      "crates": {
+        "searchright-diagnostics": {
+          "totals": {
+            "passed": 22,
+            "failed": 0,
+            "ignored": 0,
+            "measured": 0,
+            "filtered_out": 0
+          },
+          "targets": [
+            {
+              "target": "unittests src/lib.rs",
+              "passed": 5,
+              "failed": 0,
+              "ignored": 0,
+              "measured": 0,
+              "filtered_out": 0
+            },
+            {
+              "target": "tests/diagnostic_scenarios.rs",
+              "passed": 4,
+              "failed": 0,
+              "ignored": 0,
+              "measured": 0,
+              "filtered_out": 0
+            },
+            {
+              "target": "tests/render_and_localize_edges.rs",
+              "passed": 13,
+              "failed": 0,
+              "ignored": 0,
+              "measured": 0,
+              "filtered_out": 0
+            }
+          ]
+        },
+        "searchright-prisma": {
+          "totals": {
+            "passed": 23,
+            "failed": 0,
+            "ignored": 0,
+            "measured": 0,
+            "filtered_out": 0
+          },
+          "targets": [
+            {
+              "target": "unittests src/lib.rs",
+              "passed": 8,
+              "failed": 0,
+              "ignored": 0,
+              "measured": 0,
+              "filtered_out": 0
+            },
+            {
+              "target": "tests/ledger_evidence.rs",
+              "passed": 1,
+              "failed": 0,
+              "ignored": 0,
+              "measured": 0,
+              "filtered_out": 0
+            },
+            {
+              "target": "tests/prisma_coverage.rs",
+              "passed": 4,
+              "failed": 0,
+              "ignored": 0,
+              "measured": 0,
+              "filtered_out": 0
+            },
+            {
+              "target": "tests/render_formats.rs",
+              "passed": 4,
+              "failed": 0,
+              "ignored": 0,
+              "measured": 0,
+              "filtered_out": 0
+            },
+            {
+              "target": "tests/reporting_fixtures.rs",
+              "passed": 6,
+              "failed": 0,
+              "ignored": 0,
+              "measured": 0,
+              "filtered_out": 0
+            },
+            {
+              "target": "unittests examples/render_reporting_fixture.rs",
+              "passed": 0,
+              "failed": 0,
+              "ignored": 0,
+              "measured": 0,
+              "filtered_out": 0
+            },
+            {
+              "target": "unittests examples/render_typst_fixture.rs",
+              "passed": 0,
+              "failed": 0,
+              "ignored": 0,
+              "measured": 0,
+              "filtered_out": 0
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "limitations": [
+    "Upstream dependencies LP-005 and LP-007 remain open, so end-to-end upstream search execution and import/dedup/linkage/screening workflow inputs are not closed by this crate-focused test run.",
+    "Independent human accessibility/screen-reader evaluation and independent information-specialist rendering review remain open.",
+    "Cargo --all-targets executes unit, integration, and example targets (examples report 0 unit tests) and does not execute doctests or downstream Typst/LibreOffice/browser visual rendering in this verification step."
+  ],
+  "claim_boundary": "This receipt evidences exact-revision deterministic unit, integration, fixture, and snapshot test execution for searchright-prisma and searchright-diagnostics at 141cdb2a1137dfa189aa8c6faebdfbcf5397fa86 only. LP-008 remains partially_evidenced because upstream dependencies LP-005 and LP-007 plus independent human accessibility/screen-reader and information-specialist rendering review remain open. Passing deterministic reporting tests does not constitute methodological certification or external reporting acceptance."
+}

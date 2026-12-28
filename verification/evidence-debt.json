@@ -16,10 +16,10 @@
   "launch_preparation": {
     "by_progress": {
       "completed": 1,
-      "not_started": 12,
-      "partially_evidenced": 3
+      "not_started": 9,
+      "partially_evidenced": 6
     },
-    "evidence_receipts": 9,
+    "evidence_receipts": 13,
     "external_gates": 11,
     "status": "not_ready",
     "work_packages": 16

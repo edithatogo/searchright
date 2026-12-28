@@ -1,0 +1,158 @@
+{
+  "schema_version": "org.searchright.review-workflow-fixture-suite-receipt.v1",
+  "work_package": "LP-007",
+  "owner_track": "06",
+  "branch": "track/16-launch-prep-receipts-and-ratchet",
+  "evaluated_revision": "141cdb2a1137dfa189aa8c6faebdfbcf5397fa86",
+  "evaluated_tree": "7dbebc5a3c4dab832d28ceafcd1a3001d07bfaa5",
+  "recorded_on": "2026-12-28",
+  "status": "partially_evidenced",
+  "toolchain": "rustc 1.97.1 (8bab26f4f 2026-07-14), cargo 1.97.1 (c980f4866 2026-06-30)",
+  "commands": [
+    {
+      "command": "cargo test -p searchright-contracts -p searchright-dedup -p searchright-study -p searchright-screening --all-targets --locked",
+      "exit_code": 0,
+      "totals": {
+        "passed": 191,
+        "failed": 0,
+        "ignored": 0,
+        "measured": 0,
+        "filtered_out": 0
+      },
+      "crates": {
+        "searchright-contracts": {
+          "totals": {
+            "passed": 105,
+            "failed": 0,
+            "ignored": 0
+          },
+          "targets": [
+            {
+              "target": "src/lib.rs",
+              "kind": "lib_unittests",
+              "passed": 86,
+              "failed": 0,
+              "ignored": 0,
+              "measured": 0,
+              "filtered_out": 0
+            },
+            {
+              "target": "tests/contracts_coverage.rs",
+              "kind": "integration_test",
+              "passed": 10,
+              "failed": 0,
+              "ignored": 0,
+              "measured": 0,
+              "filtered_out": 0
+            },
+            {
+              "target": "tests/delivery_validation.rs",
+              "kind": "integration_test",
+              "passed": 5,
+              "failed": 0,
+              "ignored": 0,
+              "measured": 0,
+              "filtered_out": 0
+            },
+            {
+              "target": "tests/document_confidence.rs",
+              "kind": "integration_test",
+              "passed": 4,
+              "failed": 0,
+              "ignored": 0,
+              "measured": 0,
+              "filtered_out": 0
+            }
+          ]
+        },
+        "searchright-dedup": {
+          "totals": {
+            "passed": 23,
+            "failed": 0,
+            "ignored": 0
+          },
+          "targets": [
+            {
+              "target": "src/lib.rs",
+              "kind": "lib_unittests",
+              "passed": 10,
+              "failed": 0,
+              "ignored": 0,
+              "measured": 0,
+              "filtered_out": 0
+            },
+            {
+              "target": "tests/normalisation_and_config.rs",
+              "kind": "integration_test",
+              "passed": 13,
+              "failed": 0,
+              "ignored": 0,
+              "measured": 0,
+              "filtered_out": 0
+            }
+          ]
+        },
+        "searchright-study": {
+          "totals": {
+            "passed": 29,
+            "failed": 0,
+            "ignored": 0
+          },
+          "targets": [
+            {
+              "target": "src/lib.rs",
+              "kind": "lib_unittests",
+              "passed": 6,
+              "failed": 0,
+              "ignored": 0,
+              "measured": 0,
+              "filtered_out": 0
+            },
+            {
+              "target": "tests/graph_operations.rs",
+              "kind": "integration_test",
+              "passed": 23,
+              "failed": 0,
+              "ignored": 0,
+              "measured": 0,
+              "filtered_out": 0
+            }
+          ]
+        },
+        "searchright-screening": {
+          "totals": {
+            "passed": 34,
+            "failed": 0,
+            "ignored": 0
+          },
+          "targets": [
+            {
+              "target": "src/lib.rs",
+              "kind": "lib_unittests",
+              "passed": 21,
+              "failed": 0,
+              "ignored": 0,
+              "measured": 0,
+              "filtered_out": 0
+            },
+            {
+              "target": "tests/board_edges.rs",
+              "kind": "integration_test",
+              "passed": 13,
+              "failed": 0,
+              "ignored": 0,
+              "measured": 0,
+              "filtered_out": 0
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "limitations": [
+    "Upstream dependency LP-006 (durable retention and export effects policy) remains open (partially_evidenced); LP-007 remains partially_evidenced and cannot be promoted to completed while LP-006 is open.",
+    "Fixture tests exercise deterministic contract validation, deduplication, study-report graph linkage, and governed screening invariants on synthetic/fixture inputs; they do not prove autonomous screening, clinical validity, live provider behavior, or durable storage and export compliance.",
+    "This command covers unit and integration test targets across the four listed crates under --all-targets --locked and does not execute doctests or crates outside that scope."
+  ],
+  "claim_boundary": "This receipt proves only that the cargo test suite across searchright-contracts, searchright-dedup, searchright-study, and searchright-screening (--all-targets --locked) exited 0 with 191 passed, 0 failed, and 0 ignored at revision 141cdb2a1137dfa189aa8c6faebdfbcf5397fa86. Upstream dependency LP-006 (durable retention and export effects policy) remains open, and these fixture tests do not prove autonomous screening or clinical validity."
+}

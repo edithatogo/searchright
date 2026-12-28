@@ -38,7 +38,9 @@
       "id": "LP-002",
       "title": "Implement MCP resources, prompts, tasks, MRTR and cancellation",
       "owner_track": "24",
-      "depends_on": ["LP-001"],
+      "depends_on": [
+        "LP-001"
+      ],
       "commands": [
         "cargo test -p searchright-mcp --all-targets --all-features --locked",
         "python scripts/check_cli_mcp_parity.py"
@@ -51,15 +53,23 @@
       "external_gate": false,
       "progress": {
         "status": "partially_evidenced",
-        "evidence_receipts": ["verification/receipts/track-24-advanced-mcp.json"],
-        "remaining_gates": ["Complete dependency LP-001 and preserve remote, durable, distributed, lossless-delivery, production-load and production-cache evidence before completing this package."]
+        "evidence_receipts": [
+          "verification/receipts/track-24-advanced-mcp.json",
+          "verification/receipts/mcp-advanced-capabilities.json"
+        ],
+        "remaining_gates": [
+          "Preserve remote Streamable HTTP deployment, durable and distributed task storage, lossless delivery, production-load and production-cache evidence before completing this package."
+        ]
       }
     },
     {
       "id": "LP-003",
       "title": "Implement authenticated Streamable HTTP and tenancy controls",
       "owner_track": "34",
-      "depends_on": ["LP-002", "LP-011"],
+      "depends_on": [
+        "LP-002",
+        "LP-011"
+      ],
       "commands": [
         "cargo test --workspace --all-features --locked",
         "python scripts/check_default_deny.py"
@@ -73,14 +83,18 @@
       "progress": {
         "status": "not_started",
         "evidence_receipts": [],
-        "remaining_gates": ["Complete adversarial authenticated remote-transport deployment and rollback evidence."]
+        "remaining_gates": [
+          "Complete adversarial authenticated remote-transport deployment and rollback evidence."
+        ]
       }
     },
     {
       "id": "LP-004",
       "title": "Close provider transport security and authorised live canaries",
       "owner_track": "04",
-      "depends_on": ["LP-007"],
+      "depends_on": [
+        "LP-007"
+      ],
       "commands": [
         "cargo test -p evidence-search-core -p searchright-connectors --all-targets --all-features --locked",
         "python scripts/check_provider_contract_baselines.py",
@@ -95,7 +109,9 @@
       "progress": {
         "status": "not_started",
         "evidence_receipts": [],
-        "remaining_gates": ["Complete endpoint pinning, policy review and authorised redacted live-provider canaries."]
+        "remaining_gates": [
+          "Complete endpoint pinning, policy review and authorised redacted live-provider canaries."
+        ]
       }
     },
     {
@@ -146,48 +162,71 @@
           "verification/receipts/track-05-hosted-closeout.json",
           "verification/receipts/track-05-sealed-panel-closeout.json"
         ],
-        "remaining_gates": ["Produce launch-package receipts for durable retention and export effects, or record an accountable launch-profile decision that keeps those effects unavailable and fail closed."]
+        "remaining_gates": [
+          "Produce launch-package receipts for durable retention and export effects, or record an accountable launch-profile decision that keeps those effects unavailable and fail closed."
+        ]
       }
     },
     {
       "id": "LP-007",
       "title": "Complete import, deduplication, linkage and screening fixtures",
       "owner_track": "06",
-      "depends_on": ["LP-006"],
+      "depends_on": [
+        "LP-006"
+      ],
       "commands": [
         "cargo test -p searchright-contracts -p searchright-dedup -p searchright-study -p searchright-screening --all-targets --locked"
       ],
-      "required_receipts": ["verification/receipts/review-workflow-fixture-suite.json"],
+      "required_receipts": [
+        "verification/receipts/review-workflow-fixture-suite.json"
+      ],
       "exit_criterion": "Representative imports round-trip with provenance, deduplication is permutation-safe, linkage remains explicit and governed screening scenarios complete without autonomous exclusions.",
       "external_gate": false,
       "progress": {
-        "status": "not_started",
-        "evidence_receipts": [],
-        "remaining_gates": ["Complete the representative end-to-end import, deduplication, linkage and screening fixture suite."]
+        "status": "partially_evidenced",
+        "evidence_receipts": [
+          "verification/receipts/review-workflow-fixture-suite.json"
+        ],
+        "remaining_gates": [
+          "Complete upstream dependency LP-006 (durable retention and export effects policy) before completing this package."
+        ]
       }
     },
     {
       "id": "LP-008",
       "title": "Polish PRISMA, PRESS and accessible reporting outputs",
       "owner_track": "08",
-      "depends_on": ["LP-005", "LP-007"],
+      "depends_on": [
+        "LP-005",
+        "LP-007"
+      ],
       "commands": [
         "cargo test -p searchright-prisma -p searchright-diagnostics --all-targets --locked"
       ],
-      "required_receipts": ["verification/receipts/report-rendering-compatibility.json"],
+      "required_receipts": [
+        "verification/receipts/report-rendering-compatibility.json"
+      ],
       "exit_criterion": "PRISMA arithmetic, PRISMA-S evidence mapping, PRESS responses and accessible deterministic renderings pass complete fixture and snapshot suites.",
       "external_gate": false,
       "progress": {
-        "status": "not_started",
-        "evidence_receipts": [],
-        "remaining_gates": ["Complete deterministic reporting fixtures and accessible rendering compatibility evidence."]
+        "status": "partially_evidenced",
+        "evidence_receipts": [
+          "verification/receipts/report-rendering-compatibility.json"
+        ],
+        "remaining_gates": [
+          "Complete upstream dependencies LP-005 and LP-007 plus independent human accessibility, screen-reader and information-specialist rendering review before completing this package."
+        ]
       }
     },
     {
       "id": "LP-009",
       "title": "Execute CiteWeft and Sourceright downstream canaries",
       "owner_track": "32",
-      "depends_on": ["LP-001", "LP-004", "LP-007"],
+      "depends_on": [
+        "LP-001",
+        "LP-004",
+        "LP-007"
+      ],
       "commands": [
         "python scripts/check_consumer_contracts.py",
         "python scripts/check_release_train.py",
@@ -202,14 +241,21 @@
       "progress": {
         "status": "not_started",
         "evidence_receipts": [],
-        "remaining_gates": ["Execute exact-revision downstream canaries, dual-run parity and rollback rehearsals."]
+        "remaining_gates": [
+          "Execute exact-revision downstream canaries, dual-run parity and rollback rehearsals."
+        ]
       }
     },
     {
       "id": "LP-010",
       "title": "Raise quality evidence to launch-candidate thresholds",
       "owner_track": "16",
-      "depends_on": ["LP-001", "LP-004", "LP-007", "LP-008"],
+      "depends_on": [
+        "LP-001",
+        "LP-004",
+        "LP-007",
+        "LP-008"
+      ],
       "commands": [
         "cargo test --workspace --all-features --locked",
         "cargo clippy --workspace --all-targets --all-features --locked -- -D warnings",
@@ -224,16 +270,22 @@
       "exit_criterion": "Coverage exceeds the governed maturity threshold, mutation/fuzz/formal suites are triaged, temporary dependency exemptions are resolved or re-approved and the exact candidate is green.",
       "external_gate": false,
       "progress": {
-        "status": "not_started",
-        "evidence_receipts": [],
-        "remaining_gates": ["Meet the maturity quality threshold and preserve an exact-candidate green evidence matrix."]
+        "status": "partially_evidenced",
+        "evidence_receipts": [
+          "verification/receipts/launch-candidate-quality-matrix.json"
+        ],
+        "remaining_gates": [
+          "Complete upstream dependencies LP-004, LP-007 and LP-008, resolve or re-approve cargo-vet exemptions before 2026-12-31 expiry, and preserve 32-shard mutation triage evidence in verification/receipts/mutation-and-fuzz.json."
+        ]
       }
     },
     {
       "id": "LP-011",
       "title": "Complete privacy, accessibility and usability review",
       "owner_track": "28",
-      "depends_on": ["LP-008"],
+      "depends_on": [
+        "LP-008"
+      ],
       "commands": [
         "cargo test -p searchright-governance -p searchright-diagnostics --all-targets --locked"
       ],
@@ -246,14 +298,22 @@
       "progress": {
         "status": "not_started",
         "evidence_receipts": [],
-        "remaining_gates": ["Complete privacy, accessibility, usability and information-specialist review with dispositions."]
+        "remaining_gates": [
+          "Complete privacy, accessibility, usability and information-specialist review with dispositions."
+        ]
       }
     },
     {
       "id": "LP-012",
       "title": "Complete sealed methodological evaluation",
       "owner_track": "29",
-      "depends_on": ["LP-005", "LP-007", "LP-008", "LP-010", "LP-011"],
+      "depends_on": [
+        "LP-005",
+        "LP-007",
+        "LP-008",
+        "LP-010",
+        "LP-011"
+      ],
       "commands": [
         "python scripts/check_methodology_benchmarks.py",
         "python scripts/check_external_evaluation.py"
@@ -267,14 +327,20 @@
       "progress": {
         "status": "not_started",
         "evidence_receipts": [],
-        "remaining_gates": ["Execute the preregistered sealed evaluation and publish accountable findings and limitations."]
+        "remaining_gates": [
+          "Execute the preregistered sealed evaluation and publish accountable findings and limitations."
+        ]
       }
     },
     {
       "id": "LP-013",
       "title": "Execute operational restore and incident rehearsals",
       "owner_track": "33",
-      "depends_on": ["LP-003", "LP-006", "LP-011"],
+      "depends_on": [
+        "LP-003",
+        "LP-006",
+        "LP-011"
+      ],
       "commands": [
         "cargo test -p searchright-ops --all-targets --locked",
         "python scripts/recovery_rehearsal.py --self-test"
@@ -288,14 +354,21 @@
       "progress": {
         "status": "not_started",
         "evidence_receipts": [],
-        "remaining_gates": ["Complete encrypted restore, incident, cancellation and target-profile SLO rehearsals."]
+        "remaining_gates": [
+          "Complete encrypted restore, incident, cancellation and target-profile SLO rehearsals."
+        ]
       }
     },
     {
       "id": "LP-014",
       "title": "Generate SDKs and fixture-backed launch documentation",
       "owner_track": "35",
-      "depends_on": ["LP-001", "LP-003", "LP-008", "LP-010"],
+      "depends_on": [
+        "LP-001",
+        "LP-003",
+        "LP-008",
+        "LP-010"
+      ],
       "commands": [
         "python scripts/check_sdk_examples.py"
       ],
@@ -309,14 +382,22 @@
       "progress": {
         "status": "not_started",
         "evidence_receipts": [],
-        "remaining_gates": ["Generate locked SDKs and complete install-smoke and fixture-backed tutorial evidence."]
+        "remaining_gates": [
+          "Generate locked SDKs and complete install-smoke and fixture-backed tutorial evidence."
+        ]
       }
     },
     {
       "id": "LP-015",
       "title": "Run release-candidate, pilot and rollback rehearsal",
       "owner_track": "36",
-      "depends_on": ["LP-009", "LP-010", "LP-012", "LP-013", "LP-014"],
+      "depends_on": [
+        "LP-009",
+        "LP-010",
+        "LP-012",
+        "LP-013",
+        "LP-014"
+      ],
       "commands": [
         "python scripts/check_release_rehearsal.py",
         "python scripts/check_packaging_reproducibility.py"
@@ -330,14 +411,18 @@
       "progress": {
         "status": "not_started",
         "evidence_receipts": [],
-        "remaining_gates": ["Complete reproducible release-candidate, bounded pilot and rollback evidence."]
+        "remaining_gates": [
+          "Complete reproducible release-candidate, bounded pilot and rollback evidence."
+        ]
       }
     },
     {
       "id": "LP-016",
       "title": "Prepare accountable launch decision and approved submissions",
       "owner_track": "37",
-      "depends_on": ["LP-015"],
+      "depends_on": [
+        "LP-015"
+      ],
       "commands": [
         "python scripts/check_maturity_dossier.py",
         "python scripts/check_release_rehearsal.py"
@@ -351,7 +436,9 @@
       "progress": {
         "status": "not_started",
         "evidence_receipts": [],
-        "remaining_gates": ["Obtain the accountable final maturity decision and separately approved publication results."]
+        "remaining_gates": [
+          "Obtain the accountable final maturity decision and separately approved publication results."
+        ]
       }
     }
   ]

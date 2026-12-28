@@ -1,0 +1,151 @@
+{
+  "schema_version": "org.searchright.launch-candidate-quality-matrix-receipt.v1",
+  "work_package": "LP-010",
+  "owner_track": "16",
+  "evaluated_revision": "141cdb2a1137dfa189aa8c6faebdfbcf5397fa86",
+  "coverage_baseline_revision": "49817a792daa3abf2e44ad8933cfb24af8cece93",
+  "recorded_on": "2026-12-28",
+  "status": "partially_evidenced",
+  "toolchain": {
+    "rustc": "1.97.1 (8bab26f4f 2026-07-14)",
+    "cargo": "1.97.1 (c980f4866 2026-06-30)",
+    "clippy": "0.1.97 (8bab26f4f6 2026-07-14)",
+    "python": "3.12.16"
+  },
+  "commands": [
+    {
+      "command": "cargo test --workspace --all-features --locked",
+      "exit_code": 0,
+      "status": "passed",
+      "summary": {
+        "test_binaries_and_doc_suites": 163,
+        "all_suites_ok": true,
+        "passed": 1359,
+        "failed": 0,
+        "ignored": 1,
+        "ignored_tests": [
+          "bounded_registry_fabry_search (requires explicit public-source live qualification)"
+        ],
+        "measured": 0,
+        "filtered_out": 32,
+        "filtered_out_note": "Child subprocess invocation for multiprocess_child_lock_holder intentionally filters to 1 of 33 tests in that binary."
+      }
+    },
+    {
+      "command": "cargo clippy --workspace --all-targets --all-features --locked -- -D warnings",
+      "exit_code": 0,
+      "status": "passed_with_pre_existing_warnings",
+      "summary": {
+        "finished": "dev profile [unoptimized + debuginfo] target(s) in 30.16s",
+        "workspace_lint_errors": 0,
+        "pre_existing_warnings": [
+          "warning: the MSRV in `clippy.toml` and `Cargo.toml` differ; using `1.97.1` from `clippy.toml` (crate `evidence-search-contracts` declares `rust-version = \"1.88\"` while `clippy.toml` declares `msrv = \"1.97.1\"`).",
+          "warning[E0602]: unknown lint: `clippy::assert_is_empty` (requested via workspace lint configuration `-A clippy::assert_is_empty`; `unknown_lints` ignores `-D warnings`)."
+        ]
+      }
+    },
+    {
+      "command": "python scripts/check_coverage_policy.py --lcov <scratch>/cov-after/coverage-lcov/lcov.info",
+      "executed_after_policy_and_codecov_ratchet": true,
+      "exit_code": 0,
+      "status": "passed",
+      "summary": {
+        "schema_version": "org.searchright.coverage-policy-receipt.v1",
+        "admission_floor_percent": 90,
+        "maturity_target_percent": 91,
+        "observed_line_percent": 94.32,
+        "covered_lines": 44762,
+        "instrumented_lines": 47457,
+        "lcov_artifact_sha256": "3c5911bd6b50d3529aceeb5b5deafdca8ae358d5bb3bfa06f50d83f6c57a9f6a",
+        "errors": []
+      },
+      "bare_policy_check": {
+        "command": "python scripts/check_coverage_policy.py",
+        "exit_code": 0,
+        "status": "passed",
+        "errors": []
+      }
+    },
+    {
+      "command": "python scripts/check_cargo_vet_governance.py",
+      "exit_code": 0,
+      "status": "passed",
+      "summary": {
+        "schema_version": "org.searchright.cargo-vet-governance-check.v1",
+        "approved_imports": [
+          "bytecode-alliance",
+          "embark-studios",
+          "mozilla",
+          "zcash"
+        ],
+        "proposal_count": 494,
+        "approved_proposal_count": 235,
+        "effective_exemption_count": 235,
+        "active_owner_decisions": [
+          "SR-20261226-232"
+        ],
+        "active_decision_expires_at": "2026-12-31",
+        "errors": []
+      }
+    },
+    {
+      "command": "python scripts/run_static_harness.py",
+      "executed_on_clean_evaluated_revision": true,
+      "exit_code": 0,
+      "status": "passed",
+      "summary": {
+        "schema_version": "org.searchright.static-harness-receipt.v1",
+        "gates_total": 57,
+        "gates_passed": 57,
+        "gates_failed": 0,
+        "total_duration_ms": 56636
+      }
+    }
+  ],
+  "hosted_evidence": {
+    "coverage": {
+      "workflow": "Coverage",
+      "commit": "49817a792daa3abf2e44ad8933cfb24af8cece93",
+      "github_actions_run": 52239946574,
+      "github_actions_job": 161546885140,
+      "run_url": "https://github.com/edithatogo/searchright/actions/runs/52239946574",
+      "lcov_artifact_sha256": "3c5911bd6b50d3529aceeb5b5deafdca8ae358d5bb3bfa06f50d83f6c57a9f6a",
+      "codecov_patch_check_run": 161543682556,
+      "codecov_patch_note": "PR #934 was test-only (\"Coverage not affected\"); historical patch baseline 83.70% retained.",
+      "covered_lines": 44762,
+      "instrumented_lines": 47457,
+      "observed_line_percent": 94.32,
+      "observed_patch_percent": 83.70
+    },
+    "fuzzing": {
+      "workflow": "Fuzzing (.github/workflows/fuzz.yml)",
+      "commit": "49817a792daa3abf2e44ad8933cfb24af8cece93",
+      "github_actions_run": 52241459357,
+      "run_url": "https://github.com/edithatogo/searchright/actions/runs/52241459357",
+      "conclusion": "success",
+      "targets_passed": [
+        "query_contract",
+        "document_evidence",
+        "audit_event"
+      ]
+    }
+  },
+  "ratchet_applied": {
+    "decision_id": "coverage-ratchet-2026-12-28",
+    "policy_file": "verification/coverage-policy.json",
+    "codecov_file": "codecov.yml",
+    "minimum_line_percent_before": 61,
+    "minimum_line_percent_after": 90,
+    "minimum_patch_percent": 83,
+    "maturity_target_line_percent": 91,
+    "maturity_status": "open"
+  },
+  "open_limitations": [
+    "Upstream LP-010 dependencies LP-004, LP-007, and LP-008 remain open/incomplete in the launch-preparation roadmap DAG; LP-010 cannot be marked completed before upstream dependencies and all required receipts are complete.",
+    "32-shard nightly.yml mutation testing triage and formal/adversarial triage are incomplete; verification/receipts/mutation-and-fuzz.json is intentionally not created or claimed.",
+    "Active temporary cargo-vet exemptions under owner decision SR-20261226-232 (235 active tuples across 232 dependency exemptions) expire after 2026-12-31 and are backlog risk acceptances rather than source audits; they must be resolved via qualifying audits or explicitly re-approved before 2027-01-01.",
+    "Track 16 coverage maturity remains open (maturity.status = \"open\", target_line_percent = 91) even though observed workspace line coverage reached 94.32% on 49817a792daa3abf2e44ad8933cfb24af8cece93 and PR admission was ratcheted from 61% to 90%.",
+    "Because verification/coverage-policy.json and codecov.yml were modified after running run_static_harness.py on 141cdb2a1137dfa189aa8c6faebdfbcf5397fa86, verification/receipts/source-manifest.sha256 and clean-tree packaging reproducibility must be updated/verified on the committed candidate before merge."
+  ],
+  "claim_boundary": "This receipt records partial LP-010 verification at evaluated_revision 141cdb2a1137dfa189aa8c6faebdfbcf5397fa86 combined with hosted Coverage (52239946574) and Fuzzing (52241459357) evidence on 49817a792daa3abf2e44ad8933cfb24af8cece93. It does not establish LP-010 completion, mutation/formal triage, upstream LP-004/LP-007/LP-008 completion, dependency source-audit certification, or launch readiness."
+}
