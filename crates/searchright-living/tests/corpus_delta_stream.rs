@@ -519,3 +519,261 @@ fn rejects_semver_major_mismatch_and_one_byte_tampers() -> Result<(), Box<dyn Er
 
     Ok(())
 }
+
+#[test]
+fn precondition_failures_and_delta_mismatch_matrix() -> Result<(), Box<dyn Error>> {
+    let item_a = CorpusItemSnapshot::new("csl-a", json!({"id": "csl-a", "title": "Alpha"}))?;
+    let item_a_v2 = CorpusItemSnapshot::new("csl-a", json!({"id": "csl-a", "title": "Alpha v2"}))?;
+    let item_b = CorpusItemSnapshot::new("csl-b", json!({"id": "csl-b", "title": "Beta"}))?;
+
+    let base = build_full_corpus_snapshot("corpus-precond", 0, std::slice::from_ref(&item_a))?;
+    let target_a_v2 =
+        build_full_corpus_snapshot("corpus-precond", 1, std::slice::from_ref(&item_a_v2))?;
+    let target_other_corpus =
+        build_full_corpus_snapshot("corpus-other", 1, std::slice::from_ref(&item_a_v2))?;
+    let target_epoch_two =
+        build_full_corpus_snapshot("corpus-precond", 2, std::slice::from_ref(&item_a_v2))?;
+    let target_empty = build_full_corpus_snapshot("corpus-precond", 1, &[])?;
+
+    // emit_corpus_delta structural mismatches.
+    assert!(emit_corpus_delta(&base, &target_other_corpus, vec![]).is_err());
+    assert!(emit_corpus_delta(&base, &target_epoch_two, vec![]).is_err());
+
+    // Snapshot item map-key mismatch and invalid metadata.
+    let mut bad_key_snapshot = base.clone();
+    bad_key_snapshot
+        .items
+        .insert("wrong-key".to_owned(), item_a.clone());
+    assert!(verify_corpus_delta_replay_parity(&bad_key_snapshot, &[], &base).is_err());
+
+    let mut blank_retraction = item_a.clone();
+    blank_retraction.retraction_reason = Some("   ".to_owned());
+    assert!(build_full_corpus_snapshot("corpus-precond", 0, &[blank_retraction]).is_err());
+
+    let mut blank_correction = item_a.clone();
+    blank_correction.correction_note = Some("   ".to_owned());
+    assert!(build_full_corpus_snapshot("corpus-precond", 0, &[blank_correction]).is_err());
+
+    // Notice precondition matrix (all rejected via emit_corpus_delta).
+    let bad_notices = vec![
+        // Upsert missing payload / missing after_digest / wrong after_digest / wrong prior_digest
+        CorpusChangeNotice {
+            sequence: 1,
+            op: CorpusChangeOp::Upsert,
+            csl_id: "csl-b".to_owned(),
+            prior_digest: None,
+            after_digest: Some(item_b.content_digest.clone()),
+            payload: None,
+            reason: "missing payload".to_owned(),
+            source_observation_id: "obs-1".to_owned(),
+        },
+        CorpusChangeNotice {
+            sequence: 1,
+            op: CorpusChangeOp::Upsert,
+            csl_id: "csl-b".to_owned(),
+            prior_digest: None,
+            after_digest: None,
+            payload: Some(item_b.payload.clone()),
+            reason: "missing after_digest".to_owned(),
+            source_observation_id: "obs-1".to_owned(),
+        },
+        CorpusChangeNotice {
+            sequence: 1,
+            op: CorpusChangeOp::Upsert,
+            csl_id: "csl-b".to_owned(),
+            prior_digest: None,
+            after_digest: Some(tamper_hex_char(&item_b.content_digest)?),
+            payload: Some(item_b.payload.clone()),
+            reason: "wrong after_digest".to_owned(),
+            source_observation_id: "obs-1".to_owned(),
+        },
+        CorpusChangeNotice {
+            sequence: 1,
+            op: CorpusChangeOp::Upsert,
+            csl_id: "csl-b".to_owned(),
+            prior_digest: Some(item_a.content_digest.clone()),
+            after_digest: Some(item_b.content_digest.clone()),
+            payload: Some(item_b.payload.clone()),
+            reason: "new item with prior_digest".to_owned(),
+            source_observation_id: "obs-1".to_owned(),
+        },
+        CorpusChangeNotice {
+            sequence: 1,
+            op: CorpusChangeOp::Upsert,
+            csl_id: "csl-a".to_owned(),
+            prior_digest: None,
+            after_digest: Some(item_a_v2.content_digest.clone()),
+            payload: Some(item_a_v2.payload.clone()),
+            reason: "existing item missing prior_digest".to_owned(),
+            source_observation_id: "obs-1".to_owned(),
+        },
+        // Correct missing payload / missing after_digest / wrong after_digest / missing target / wrong prior_digest
+        CorpusChangeNotice {
+            sequence: 1,
+            op: CorpusChangeOp::Correct,
+            csl_id: "csl-a".to_owned(),
+            prior_digest: Some(item_a.content_digest.clone()),
+            after_digest: Some(item_a_v2.content_digest.clone()),
+            payload: None,
+            reason: "missing payload".to_owned(),
+            source_observation_id: "obs-1".to_owned(),
+        },
+        CorpusChangeNotice {
+            sequence: 1,
+            op: CorpusChangeOp::Correct,
+            csl_id: "csl-a".to_owned(),
+            prior_digest: Some(item_a.content_digest.clone()),
+            after_digest: None,
+            payload: Some(item_a_v2.payload.clone()),
+            reason: "missing after_digest".to_owned(),
+            source_observation_id: "obs-1".to_owned(),
+        },
+        CorpusChangeNotice {
+            sequence: 1,
+            op: CorpusChangeOp::Correct,
+            csl_id: "csl-a".to_owned(),
+            prior_digest: Some(item_a.content_digest.clone()),
+            after_digest: Some(tamper_hex_char(&item_a_v2.content_digest)?),
+            payload: Some(item_a_v2.payload.clone()),
+            reason: "wrong after_digest".to_owned(),
+            source_observation_id: "obs-1".to_owned(),
+        },
+        CorpusChangeNotice {
+            sequence: 1,
+            op: CorpusChangeOp::Correct,
+            csl_id: "csl-missing".to_owned(),
+            prior_digest: Some(item_a.content_digest.clone()),
+            after_digest: Some(item_a_v2.content_digest.clone()),
+            payload: Some(item_a_v2.payload.clone()),
+            reason: "missing target".to_owned(),
+            source_observation_id: "obs-1".to_owned(),
+        },
+        CorpusChangeNotice {
+            sequence: 1,
+            op: CorpusChangeOp::Correct,
+            csl_id: "csl-a".to_owned(),
+            prior_digest: Some(tamper_hex_char(&item_a.content_digest)?),
+            after_digest: Some(item_a_v2.content_digest.clone()),
+            payload: Some(item_a_v2.payload.clone()),
+            reason: "wrong prior_digest".to_owned(),
+            source_observation_id: "obs-1".to_owned(),
+        },
+        // Retract payload=Some / missing target / wrong prior_digest / wrong after_digest
+        CorpusChangeNotice {
+            sequence: 1,
+            op: CorpusChangeOp::Retract,
+            csl_id: "csl-a".to_owned(),
+            prior_digest: Some(item_a.content_digest.clone()),
+            after_digest: None,
+            payload: Some(item_a.payload.clone()),
+            reason: "unexpected payload".to_owned(),
+            source_observation_id: "obs-1".to_owned(),
+        },
+        CorpusChangeNotice {
+            sequence: 1,
+            op: CorpusChangeOp::Retract,
+            csl_id: "csl-missing".to_owned(),
+            prior_digest: Some(item_a.content_digest.clone()),
+            after_digest: None,
+            payload: None,
+            reason: "missing target".to_owned(),
+            source_observation_id: "obs-1".to_owned(),
+        },
+        CorpusChangeNotice {
+            sequence: 1,
+            op: CorpusChangeOp::Retract,
+            csl_id: "csl-a".to_owned(),
+            prior_digest: Some(tamper_hex_char(&item_a.content_digest)?),
+            after_digest: None,
+            payload: None,
+            reason: "wrong prior_digest".to_owned(),
+            source_observation_id: "obs-1".to_owned(),
+        },
+        CorpusChangeNotice {
+            sequence: 1,
+            op: CorpusChangeOp::Retract,
+            csl_id: "csl-a".to_owned(),
+            prior_digest: Some(item_a.content_digest.clone()),
+            after_digest: Some(tamper_hex_char(&item_a.content_digest)?),
+            payload: None,
+            reason: "wrong after_digest".to_owned(),
+            source_observation_id: "obs-1".to_owned(),
+        },
+        // Delete payload=Some / after_digest=Some / missing target / wrong prior_digest
+        CorpusChangeNotice {
+            sequence: 1,
+            op: CorpusChangeOp::Delete,
+            csl_id: "csl-a".to_owned(),
+            prior_digest: Some(item_a.content_digest.clone()),
+            after_digest: None,
+            payload: Some(item_a.payload.clone()),
+            reason: "unexpected payload".to_owned(),
+            source_observation_id: "obs-1".to_owned(),
+        },
+        CorpusChangeNotice {
+            sequence: 1,
+            op: CorpusChangeOp::Delete,
+            csl_id: "csl-a".to_owned(),
+            prior_digest: Some(item_a.content_digest.clone()),
+            after_digest: Some(item_a.content_digest.clone()),
+            payload: None,
+            reason: "unexpected after_digest".to_owned(),
+            source_observation_id: "obs-1".to_owned(),
+        },
+        CorpusChangeNotice {
+            sequence: 1,
+            op: CorpusChangeOp::Delete,
+            csl_id: "csl-missing".to_owned(),
+            prior_digest: Some(item_a.content_digest.clone()),
+            after_digest: None,
+            payload: None,
+            reason: "missing target".to_owned(),
+            source_observation_id: "obs-1".to_owned(),
+        },
+        CorpusChangeNotice {
+            sequence: 1,
+            op: CorpusChangeOp::Delete,
+            csl_id: "csl-a".to_owned(),
+            prior_digest: Some(tamper_hex_char(&item_a.content_digest)?),
+            after_digest: None,
+            payload: None,
+            reason: "wrong prior_digest".to_owned(),
+            source_observation_id: "obs-1".to_owned(),
+        },
+    ];
+    for bad in bad_notices {
+        assert!(matches!(
+            emit_corpus_delta(&base, &target_a_v2, vec![bad]),
+            Err(LivingError::Contract(ContractError::Invariant(_)))
+        ));
+    }
+
+    // apply_corpus_delta mismatches against another valid snapshot.
+    let valid_delete = emit_corpus_delta(
+        &base,
+        &target_empty,
+        vec![CorpusChangeNotice {
+            sequence: 1,
+            op: CorpusChangeOp::Delete,
+            csl_id: "csl-a".to_owned(),
+            prior_digest: Some(item_a.content_digest),
+            after_digest: None,
+            payload: None,
+            reason: "remove alpha".to_owned(),
+            source_observation_id: "obs-del".to_owned(),
+        }],
+    )?;
+    let wrong_corpus_base =
+        build_full_corpus_snapshot("corpus-different", 0, std::slice::from_ref(&item_b))?;
+    let wrong_epoch_base =
+        build_full_corpus_snapshot("corpus-precond", 5, std::slice::from_ref(&item_b))?;
+    assert!(apply_corpus_delta(&wrong_corpus_base, &valid_delete).is_err());
+    assert!(apply_corpus_delta(&wrong_epoch_base, &valid_delete).is_err());
+
+    // verify_corpus_delta_replay_parity mismatches on corpus_id, epoch, and digest.
+    assert!(verify_corpus_delta_replay_parity(&base, &[], &target_other_corpus).is_err());
+    assert!(verify_corpus_delta_replay_parity(&base, &[], &target_epoch_two).is_err());
+    assert!(verify_corpus_delta_replay_parity(&base, &[], &target_a_v2).is_err());
+
+    Ok(())
+}
