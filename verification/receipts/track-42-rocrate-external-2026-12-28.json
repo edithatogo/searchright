@@ -1,0 +1,228 @@
+{
+  "schema_version": "org.searchright.track-42-rocrate-external-receipt.v1",
+  "track_id": "42",
+  "evaluated_base_revision": "9545e2613f7972ed3c0eac8e6643a4afc66cab5a",
+  "recorded_on": "2026-12-28",
+  "status": "findings_recorded",
+  "external_validation": {
+    "tools": {
+      "rocrate": "0.17.0",
+      "roc-validator": "0.14.0"
+    },
+    "crate_dir": "ro-crate",
+    "metadata_sha256": "0fa1249c2acd3561f6c32912a8fc4b9b719196cd46acfd82afa9d7708e2cc210",
+    "rocrate_py_loaded": false,
+    "rocrate_py_entity_count": 0,
+    "rocrate_py_error": "ValueError: no @id in {'schema_version': 'org.searchright.review-plan.v1', 'review_id': 'demo-paediatric-metabolic-search', 'title': 'Genomic testing in children with suspected inherited metabolic disease', 'review_kind': 'systematic', 'question': {'text': 'In children with suspected inherited metabolic disease, what is the diagnostic yield and clinical utility of genomic sequencing compared with conventional testing?', 'framework': {'kind': 'pico', 'elements': {'comparison': 'Conventional biochemical and sequential genetic testing', 'intervention': 'Exome or genome sequencing', 'outcome': 'Diagnostic yield, time to diagnosis, management change and family outcomes', 'population': 'Children with suspected inherited metabolic disease'}}, 'notes': ['Search concepts should not require the outcome domain unless validated against a gold set.']}, 'objectives': ['Identify studies reporting diagnostic yield or clinical utility.'], 'eligibility': {'include': [{'id': 'population-child', 'domain': 'population', 'rule': 'Participants are predominantly younger than 18 years or paediatric results are separable.', 'rationale': 'Review concerns paediatric diagnostic pathways.', 'stage': 'any', 'priority': 10}, {'id': 'intervention-sequencing', 'domain': 'intervention', 'rule': 'Study evaluates exome sequencing or genome sequencing.', 'rationale': 'Defines the index technology.', 'stage': 'title_abstract', 'priority': 20}], 'exclude': [{'id': 'no-original-cohort', 'domain': 'study_design', 'rule': 'Publication contains no original patient cohort or primary diagnostic-yield data.', 'rationale': 'Narrative reviews do not estimate diagnostic yield.', 'stage': 'full_text', 'priority': 30}], 'version': '1.0'}, 'information_sources': [{'id': 'medline-pubmed', 'name': 'MEDLINE', 'platform': 'PubMed', 'kind': 'database', 'provider': 'pubmed', 'required': True, 'access_notes': []}, {'id': 'europe-pmc', 'name': 'Europe PMC', 'platform': 'Europe PMC', 'kind': 'database', 'provider': 'europe_pmc', 'required': False, 'access_notes': []}, {'id': 'clinicaltrials-gov', 'name': 'ClinicalTrials.gov', 'platform': 'ClinicalTrials.gov', 'kind': 'register', 'provider': 'clinical_trials_gov', 'required': True, 'access_notes': []}], 'strategy_ids': ['strategy-medline-v1', 'strategy-europe-pmc-v1'], 'protocol': {'registry': None, 'identifier': None, 'version': '1.0', 'amendments': []}, 'governance': {'title_abstract_reviewers': 2, 'full_text_reviewers': 2, 'press_review_required': True, 'protocol_amendment_roles': ['review_lead', 'information_specialist'], 'conflict_resolution': 'Resolve disagreement by discussion, then independent adjudication.'}}",
+    "roc_validator_exit_code": 1,
+    "roc_validator_output_excerpt": "\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500  ROCrate Validator (ver. 0.14.0) \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500  \n                                                                                \n                                                                                \n \u256d\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500 - Validation Report - \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u256e \n \u2502                                                                            \u2502 \n \u2502                                                                            \u2502 \n \u2502  RO-Crate:                                                                 \u2502 \n \u2502  /home/antigravity/.gemini/jetski/brain/v1/default/jetski_remote_agents_3  \u2502 \n \u2502  p_devbox/de43ec22-d70b-49c4-a7bd-4b3f4730d6a5/scratch/qual-exports/ro-cr  \u2502 \n \u2502  ate                                                                       \u2502 \n \u2502  RO-Crate Package Type: Attached                                           \u2502 \n \u2502  Target Profile: ro-crate-1.1                                              \u2502 \n \u2502  \u256d\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500 Requirements Checks Validation \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u256e  \u2502 \n \u2502  \u2502                                                                      \u2502  \u2502 \n \u2502  \u2502 \u256d\u2500 Severity: REQUIRE\u2500\u256e\u256d\u2500 Severity: RECOMMEN\u2500\u256e\u256d\u2500 Severity: OPTIONAL\u2500\u256e \u2502  \u2502 \n \u2502  \u2502 \u2502                    \u2502\u2502                     \u2502\u2502                     \u2502 \u2502  \u2502 \n \u2502  \u2502 \u2502         38         \u2502\u2502          0          \u2502\u2502          0          \u2502 \u2502  \u2502 \n \u2502  \u2502 \u2502                    \u2502\u2502                     \u2502\u2502                     \u2502 \u2502  \u2502 \n \u2502  \u2502 \u2570\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u256f\u2570\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u256f\u2570\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u256f \u2502  \u2502 \n \u2502  \u2502 \u256d\u2500\u2500 PASSED Checks \u2500\u2500\u2500\u256e\u256d\u2500\u2500\u2500 FAILED Checks \u2500\u2500\u2500\u256e\u256d\u2500\u2500 SKIPPED Checks \u2500\u2500\u2500\u256e \u2502  \u2502 \n \u2502  \u2502 \u2502                    \u2502\u2502                     \u2502\u2502                     \u2502 \u2502  \u2502 \n \u2502  \u2502 \u2502         35         \u2502\u2502          3          \u2502\u2502          0          \u2502 \u2502  \u2502 \n \u2502  \u2502 \u2502                    \u2502\u2502                     \u2502\u2502                     \u2502 \u2502  \u2502 \n \u2502  \u2502 \u2570\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u256f\u2570\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u256f\u2570\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u256f \u2502  \u2502 \n \u2502  \u2502                                                     ",
+    "limitations": [
+      "Optional TLSNotary cryptographic proof verification and OpenLineage emission remain open."
+    ],
+    "roc_validator_profile": "ro-crate-1.1",
+    "roc_validator_passed_checks": 35,
+    "roc_validator_failed_checks": 3,
+    "roc_validator_issues": [
+      {
+        "check_id": "ro-crate-1.1_3.1",
+        "severity": "Severity.REQUIRED",
+        "message": "The 1 occurrence of the JSON-LD key \"amendments\" is not allowed in the compacted format because it is not defined as a term or compact IRI by the @context of the document"
+      },
+      {
+        "check_id": "ro-crate-1.1_3.1",
+        "severity": "Severity.REQUIRED",
+        "message": "The 1 occurrence of the JSON-LD key \"comparison\" is not allowed in the compacted format because it is not defined as a term or compact IRI by the @context of the document"
+      },
+      {
+        "check_id": "ro-crate-1.1_3.1",
+        "severity": "Severity.REQUIRED",
+        "message": "The 1 occurrence of the JSON-LD key \"conflict_resolution\" is not allowed in the compacted format because it is not defined as a term or compact IRI by the @context of the document"
+      },
+      {
+        "check_id": "ro-crate-1.1_3.1",
+        "severity": "Severity.REQUIRED",
+        "message": "The 1 occurrence of the JSON-LD key \"elements\" is not allowed in the compacted format because it is not defined as a term or compact IRI by the @context of the document"
+      },
+      {
+        "check_id": "ro-crate-1.1_3.1",
+        "severity": "Severity.REQUIRED",
+        "message": "The 1 occurrence of the JSON-LD key \"eligibility\" is not allowed in the compacted format because it is not defined as a term or compact IRI by the @context of the document"
+      },
+      {
+        "check_id": "ro-crate-1.1_3.1",
+        "severity": "Severity.REQUIRED",
+        "message": "The 1 occurrence of the JSON-LD key \"exclude\" is not allowed in the compacted format because it is not defined as a term or compact IRI by the @context of the document"
+      },
+      {
+        "check_id": "ro-crate-1.1_3.1",
+        "severity": "Severity.REQUIRED",
+        "message": "The 1 occurrence of the JSON-LD key \"framework\" is not allowed in the compacted format because it is not defined as a term or compact IRI by the @context of the document"
+      },
+      {
+        "check_id": "ro-crate-1.1_3.1",
+        "severity": "Severity.REQUIRED",
+        "message": "The 1 occurrence of the JSON-LD key \"full_text_reviewers\" is not allowed in the compacted format because it is not defined as a term or compact IRI by the @context of the document"
+      },
+      {
+        "check_id": "ro-crate-1.1_3.1",
+        "severity": "Severity.REQUIRED",
+        "message": "The 1 occurrence of the JSON-LD key \"governance\" is not allowed in the compacted format because it is not defined as a term or compact IRI by the @context of the document"
+      },
+      {
+        "check_id": "ro-crate-1.1_3.1",
+        "severity": "Severity.REQUIRED",
+        "message": "The 1 occurrence of the JSON-LD key \"include\" is not allowed in the compacted format because it is not defined as a term or compact IRI by the @context of the document"
+      },
+      {
+        "check_id": "ro-crate-1.1_3.1",
+        "severity": "Severity.REQUIRED",
+        "message": "The 1 occurrence of the JSON-LD key \"information_sources\" is not allowed in the compacted format because it is not defined as a term or compact IRI by the @context of the document"
+      },
+      {
+        "check_id": "ro-crate-1.1_3.1",
+        "severity": "Severity.REQUIRED",
+        "message": "The 1 occurrence of the JSON-LD key \"intervention\" is not allowed in the compacted format because it is not defined as a term or compact IRI by the @context of the document"
+      },
+      {
+        "check_id": "ro-crate-1.1_3.1",
+        "severity": "Severity.REQUIRED",
+        "message": "The 1 occurrence of the JSON-LD key \"notes\" is not allowed in the compacted format because it is not defined as a term or compact IRI by the @context of the document"
+      },
+      {
+        "check_id": "ro-crate-1.1_3.1",
+        "severity": "Severity.REQUIRED",
+        "message": "The 1 occurrence of the JSON-LD key \"objectives\" is not allowed in the compacted format because it is not defined as a term or compact IRI by the @context of the document"
+      },
+      {
+        "check_id": "ro-crate-1.1_3.1",
+        "severity": "Severity.REQUIRED",
+        "message": "The 1 occurrence of the JSON-LD key \"outcome\" is not allowed in the compacted format because it is not defined as a term or compact IRI by the @context of the document"
+      },
+      {
+        "check_id": "ro-crate-1.1_3.1",
+        "severity": "Severity.REQUIRED",
+        "message": "The 1 occurrence of the JSON-LD key \"population\" is not allowed in the compacted format because it is not defined as a term or compact IRI by the @context of the document"
+      },
+      {
+        "check_id": "ro-crate-1.1_3.1",
+        "severity": "Severity.REQUIRED",
+        "message": "The 1 occurrence of the JSON-LD key \"press_review_required\" is not allowed in the compacted format because it is not defined as a term or compact IRI by the @context of the document"
+      },
+      {
+        "check_id": "ro-crate-1.1_3.1",
+        "severity": "Severity.REQUIRED",
+        "message": "The 1 occurrence of the JSON-LD key \"protocol\" is not allowed in the compacted format because it is not defined as a term or compact IRI by the @context of the document"
+      },
+      {
+        "check_id": "ro-crate-1.1_3.1",
+        "severity": "Severity.REQUIRED",
+        "message": "The 1 occurrence of the JSON-LD key \"protocol_amendment_roles\" is not allowed in the compacted format because it is not defined as a term or compact IRI by the @context of the document"
+      },
+      {
+        "check_id": "ro-crate-1.1_3.1",
+        "severity": "Severity.REQUIRED",
+        "message": "The 1 occurrence of the JSON-LD key \"registry\" is not allowed in the compacted format because it is not defined as a term or compact IRI by the @context of the document"
+      },
+      {
+        "check_id": "ro-crate-1.1_3.1",
+        "severity": "Severity.REQUIRED",
+        "message": "The 1 occurrence of the JSON-LD key \"review_id\" is not allowed in the compacted format because it is not defined as a term or compact IRI by the @context of the document"
+      },
+      {
+        "check_id": "ro-crate-1.1_3.1",
+        "severity": "Severity.REQUIRED",
+        "message": "The 1 occurrence of the JSON-LD key \"review_kind\" is not allowed in the compacted format because it is not defined as a term or compact IRI by the @context of the document"
+      },
+      {
+        "check_id": "ro-crate-1.1_3.1",
+        "severity": "Severity.REQUIRED",
+        "message": "The 1 occurrence of the JSON-LD key \"schema_version\" is not allowed in the compacted format because it is not defined as a term or compact IRI by the @context of the document"
+      },
+      {
+        "check_id": "ro-crate-1.1_3.1",
+        "severity": "Severity.REQUIRED",
+        "message": "The 1 occurrence of the JSON-LD key \"strategy_ids\" is not allowed in the compacted format because it is not defined as a term or compact IRI by the @context of the document"
+      },
+      {
+        "check_id": "ro-crate-1.1_3.1",
+        "severity": "Severity.REQUIRED",
+        "message": "The 1 occurrence of the JSON-LD key \"title_abstract_reviewers\" is not allowed in the compacted format because it is not defined as a term or compact IRI by the @context of the document"
+      },
+      {
+        "check_id": "ro-crate-1.1_3.1",
+        "severity": "Severity.REQUIRED",
+        "message": "The 3 occurrences of the JSON-LD key \"access_notes\" are not allowed in the compacted format because it is not defined as a term or compact IRI by the @context of the document"
+      },
+      {
+        "check_id": "ro-crate-1.1_3.1",
+        "severity": "Severity.REQUIRED",
+        "message": "The 3 occurrences of the JSON-LD key \"domain\" are not allowed in the compacted format because it is not defined as a term or compact IRI by the @context of the document"
+      },
+      {
+        "check_id": "ro-crate-1.1_3.1",
+        "severity": "Severity.REQUIRED",
+        "message": "The 3 occurrences of the JSON-LD key \"platform\" are not allowed in the compacted format because it is not defined as a term or compact IRI by the @context of the document"
+      },
+      {
+        "check_id": "ro-crate-1.1_3.1",
+        "severity": "Severity.REQUIRED",
+        "message": "The 3 occurrences of the JSON-LD key \"priority\" are not allowed in the compacted format because it is not defined as a term or compact IRI by the @context of the document"
+      },
+      {
+        "check_id": "ro-crate-1.1_3.1",
+        "severity": "Severity.REQUIRED",
+        "message": "The 3 occurrences of the JSON-LD key \"rationale\" are not allowed in the compacted format because it is not defined as a term or compact IRI by the @context of the document"
+      },
+      {
+        "check_id": "ro-crate-1.1_3.1",
+        "severity": "Severity.REQUIRED",
+        "message": "The 3 occurrences of the JSON-LD key \"required\" are not allowed in the compacted format because it is not defined as a term or compact IRI by the @context of the document"
+      },
+      {
+        "check_id": "ro-crate-1.1_3.1",
+        "severity": "Severity.REQUIRED",
+        "message": "The 3 occurrences of the JSON-LD key \"rule\" are not allowed in the compacted format because it is not defined as a term or compact IRI by the @context of the document"
+      },
+      {
+        "check_id": "ro-crate-1.1_3.1",
+        "severity": "Severity.REQUIRED",
+        "message": "The 4 occurrences of the JSON-LD key \"kind\" are not allowed in the compacted format because it is not defined as a term or compact IRI by the @context of the document"
+      },
+      {
+        "check_id": "ro-crate-1.1_3.1",
+        "severity": "Severity.REQUIRED",
+        "message": "The 5 occurrences of the JSON-LD key \"sr:blake3Digest\" are not allowed in the compacted format because it is not defined as a term or compact IRI by the @context of the document"
+      },
+      {
+        "check_id": "ro-crate-1.1_3.1",
+        "severity": "Severity.REQUIRED",
+        "message": "The 6 occurrences of the JSON-LD key \"id\" are not allowed in the compacted format because it is not defined as a term or compact IRI by the @context of the document"
+      },
+      {
+        "check_id": "ro-crate-1.1_3.3",
+        "severity": "Severity.REQUIRED",
+        "message": "RO-Crate file descriptor \"ro-crate-metadata.json\" is not fully flattened at entity \"urn:searchright:review:demo-paediatric-metabolic-search\""
+      },
+      {
+        "check_id": "ro-crate-1.1_3.3",
+        "severity": "Severity.REQUIRED",
+        "message": "entity \"{'schema_version': 'org.searchright.review-plan.v1', 'review_id': 'demo-paediatric-metabolic-search', 'title': 'Genomic testing in children with suspected inherited metabolic disease', 'review_kind': 'systematic', 'question': {'text': 'In children with suspected inherited"
+      },
+      {
+        "check_id": "ro-crate-1.1_5.3",
+        "severity": "Severity.REQUIRED",
+        "message": "The RO-Crate metadata file descriptor MUST have a `conformsTo` property with the RO-Crate specification version"
+      }
+    ]
+  },
+  "summary_findings": [
+    "roc-validator 0.14.0 (ro-crate-1.1) ran 38 REQUIRED checks: 35 passed, 3 failed.",
+    "ro-crate-1.1_3.1: sr:blake3Digest and embedded ReviewPlan JSON-LD keys are not defined in @context.",
+    "ro-crate-1.1_3.3: ro-crate-metadata.json embeds ReviewPlan directly inside urn:searchright:review:... instead of flattening it into its own @id entity.",
+    "ro-crate-1.1_5.3: metadata file descriptor ./ro-crate-metadata.json lacks a conformsTo property pointing to the RO-Crate specification version."
+  ],
+  "limitations": [
+    "42.5 remains open until the 3 RO-Crate descriptor/flattening findings are repaired in searchright-provenance and optional TLSNotary/OpenLineage evaluations complete.",
+    "Track 42 remains active."
+  ]
+}
