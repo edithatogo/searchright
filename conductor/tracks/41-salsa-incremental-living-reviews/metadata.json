@@ -3,10 +3,10 @@
   "track_id": "41",
   "slug": "salsa-incremental-living-reviews",
   "title": "Temporal acquisition and versioned living-search corpora",
-  "status": "scaffolded",
-  "implementation_state": "scaffolded",
+  "status": "source_implemented",
+  "implementation_state": "source_implemented",
   "created": "2026-08-08",
-  "updated": "2026-12-16",
+  "updated": "2026-12-28",
   "dependencies": [
     "22",
     "38",

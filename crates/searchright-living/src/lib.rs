@@ -3,9 +3,33 @@
 #![forbid(unsafe_code)]
 
 mod dag;
+pub mod identities;
+pub mod invalidation;
+pub mod observations;
+pub mod qualification;
+pub mod replay;
 
 pub use dag::{
     IncrementalReviewDag, ReviewDagError, criterion_fingerprint, record_content_fingerprint,
+};
+pub use identities::{
+    ConfigurationProfileId, ContentRevisionId, ExecutionAttemptId, ExecutionRunId,
+    LivingIdentityRegistry, LivingIdentityTuple, LogicalCorpusId, SourceObservationId,
+};
+pub use invalidation::{
+    DependencyAxis, InvalidationPlan, LivingDependencyState, plan_narrow_invalidation,
+};
+pub use observations::{
+    RecordLifecycleState, SourceObservationEnvelope, TemporalDeltaEntry, TemporalObservationKind,
+    TemporalWaveLedger, TemporalWaveReceipt, TrackedRecordState,
+};
+pub use qualification::{
+    LivingQualificationReport, LivingRuntimeDecision, LivingWorkloadSample, ToolQualificationEntry,
+    measure_living_baseline,
+};
+pub use replay::{
+    ReplayEquivalenceReport, ReplayWaveInput, canonical_wave_sort, replay_waves_from_scratch,
+    verify_incremental_matches_full_replay,
 };
 
 use std::collections::{BTreeMap, BTreeSet};

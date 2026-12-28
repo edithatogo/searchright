@@ -12,8 +12,8 @@ Searchright systematic-search contract: Temporal acquisition and versioned livin
 ## Contract
 
 - Horizon: `mature`
-- Status: `scaffolded`
-- Implementation: `scaffolded`
+- Status: `source_implemented`
+- Implementation: `source_implemented`
 - Evidence: `source_verified`
 - Dependencies: `22, 38, 40`
 - Requirements: `SR-097`
