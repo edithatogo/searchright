@@ -57,6 +57,12 @@ Load `CONTEXT.md` and `context/manifest.json` first.
   Closing without merge is reserved for an explicitly documented superseded,
   unsafe, or unauthorized change.
 
+## Local maintenance
+
+Use the [Track 16 procedure](conductor/tracks/16-quality-security-harness/local-maintenance-20261228.md)
+for local agent edits. Run `make maintenance-check` on the uncommitted
+proposal. Keep publication, review and merge authority with the integrator.
+
 ## Verification
 
 Use the risk-based local verification profiles in `docs/quality/proportionate-governance.md`.
