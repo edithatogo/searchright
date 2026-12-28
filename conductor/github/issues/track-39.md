@@ -14,7 +14,7 @@ Searchright systematic-search contract: Conditional dialect semantics and transl
 - Horizon: `mature`
 - Status: `source_implemented`
 - Implementation: `source_implemented`
-- Evidence: `source_verified`
+- Evidence: `fixture_proven`
 - Dependencies: `02, 21, 26, 38`
 - Requirements: `SR-095`
 - External approval required: `false`

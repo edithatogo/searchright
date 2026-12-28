@@ -1,0 +1,133 @@
+{
+  "schema_version": "org.searchright.track-hosted-closeout.v1",
+  "track_id": "39",
+  "implementation_revision": "58ebee239e62ea9b0cf6ab7a0c78b5347ac5f96a",
+  "reviewed_tree": "3c01dd3aa67eda8a21951c8cc5ee7253920a876d",
+  "merged_main_revision": "124867340d3ae0492c524614a3595dcb690eda13",
+  "merged_main_tree": "3c01dd3aa67eda8a21951c8cc5ee7253920a876d",
+  "tree_equivalence": "The reviewed main revision 124867340d3ae0492c524614a3595dcb690eda13 and CI run 52232912644 share Git tree 3c01dd3aa67eda8a21951c8cc5ee7253920a876d; Track 39 implementation merged on main in PR #928 at 58ebee239e62ea9b0cf6ab7a0c78b5347ac5f96a.",
+  "pull_request": "https://github.com/edithatogo/searchright/pull/928",
+  "workflow_run": "https://github.com/edithatogo/searchright/actions/runs/52232912644",
+  "observed_at": "2026-12-28T05:54:38Z",
+  "jobs": [
+    {
+      "name": "Declared Rust version",
+      "conclusion": "success",
+      "url": "https://github.com/edithatogo/searchright/actions/runs/52232912644/job/161524599881"
+    },
+    {
+      "name": "Rust (ubuntu-latest)",
+      "conclusion": "success",
+      "url": "https://github.com/edithatogo/searchright/actions/runs/52232912644/job/161524600285"
+    },
+    {
+      "name": "Static contracts and roadmap evidence",
+      "conclusion": "success",
+      "url": "https://github.com/edithatogo/searchright/actions/runs/52232912644/job/161524600323"
+    },
+    {
+      "name": "Rust (macos-latest)",
+      "conclusion": "success",
+      "url": "https://github.com/edithatogo/searchright/actions/runs/52232912644/job/161524600374"
+    },
+    {
+      "name": "Rust (windows-latest)",
+      "conclusion": "success",
+      "url": "https://github.com/edithatogo/searchright/actions/runs/52232912644/job/161524600508"
+    }
+  ],
+  "additional_workflows": [
+    {
+      "workflowName": "Merge conflict reconciliation",
+      "event": "workflow_run",
+      "conclusion": "success",
+      "updatedAt": "2026-12-28T05:54:56Z",
+      "url": "https://github.com/edithatogo/searchright/actions/runs/52235197200"
+    },
+    {
+      "workflowName": "Merge conflict reconciliation",
+      "event": "workflow_run",
+      "conclusion": "success",
+      "updatedAt": "2026-12-28T05:45:22Z",
+      "url": "https://github.com/edithatogo/searchright/actions/runs/52233979757"
+    },
+    {
+      "workflowName": "Merge conflict reconciliation",
+      "event": "workflow_run",
+      "conclusion": "success",
+      "updatedAt": "2026-12-28T05:44:07Z",
+      "url": "https://github.com/edithatogo/searchright/actions/runs/52233825717"
+    },
+    {
+      "workflowName": "Merge conflict reconciliation",
+      "event": "workflow_run",
+      "conclusion": "success",
+      "updatedAt": "2026-12-28T05:38:10Z",
+      "url": "https://github.com/edithatogo/searchright/actions/runs/52233066793"
+    },
+    {
+      "workflowName": "FAIR research software assessment",
+      "event": "push",
+      "conclusion": "success",
+      "updatedAt": "2026-12-28T05:37:36Z",
+      "url": "https://github.com/edithatogo/searchright/actions/runs/52232912649"
+    },
+    {
+      "workflowName": "Coverage",
+      "event": "push",
+      "conclusion": "success",
+      "updatedAt": "2026-12-28T05:40:14Z",
+      "url": "https://github.com/edithatogo/searchright/actions/runs/52232912690"
+    },
+    {
+      "workflowName": "Public API and SemVer",
+      "event": "push",
+      "conclusion": "success",
+      "updatedAt": "2026-12-28T05:43:52Z",
+      "url": "https://github.com/edithatogo/searchright/actions/runs/52232912757"
+    },
+    {
+      "workflowName": "CodeQL",
+      "event": "dynamic",
+      "conclusion": "success",
+      "updatedAt": "2026-12-28T05:51:11Z",
+      "url": "https://github.com/edithatogo/searchright/actions/runs/52232912325"
+    },
+    {
+      "workflowName": "Merge conflict reconciliation",
+      "event": "push",
+      "conclusion": "success",
+      "updatedAt": "2026-12-28T05:37:03Z",
+      "url": "https://github.com/edithatogo/searchright/actions/runs/52232913232"
+    },
+    {
+      "workflowName": "Privacy and secrets",
+      "event": "push",
+      "conclusion": "success",
+      "updatedAt": "2026-12-28T05:37:23Z",
+      "url": "https://github.com/edithatogo/searchright/actions/runs/52232912701"
+    },
+    {
+      "workflowName": "Security",
+      "event": "push",
+      "conclusion": "success",
+      "updatedAt": "2026-12-28T05:37:35Z",
+      "url": "https://github.com/edithatogo/searchright/actions/runs/52232912735"
+    },
+    {
+      "workflowName": "Formal and adversarial assurance",
+      "event": "push",
+      "conclusion": "success",
+      "updatedAt": "2026-12-28T05:38:04Z",
+      "url": "https://github.com/edithatogo/searchright/actions/runs/52232912645"
+    },
+    {
+      "workflowName": "Clean-room reproducibility",
+      "event": "push",
+      "conclusion": "success",
+      "updatedAt": "2026-12-28T05:44:59Z",
+      "url": "https://github.com/edithatogo/searchright/actions/runs/52232912665"
+    }
+  ],
+  "claim_boundary": "This proves the exact main revision 124867340d3ae0492c524614a3595dcb690eda13 (tree 3c01dd3aa67eda8a21951c8cc5ee7253920a876d, incorporating Track 39 PR #928 from 58ebee239e62ea9b0cf6ab7a0c78b5347ac5f96a) passed the listed hosted CI jobs and workflows. It does not prove live database retrieval equivalence, live provider recall, held-out real expert strategy retention (Task 39.5), or independent human expert assessment; Track 39 remains active."
+}

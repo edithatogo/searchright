@@ -6,10 +6,10 @@ Conductor plan: `conductor/tracks/43-adversarial-multi-agent-deliberation/plan.m
 
 ## Task subissues
 
-- [ ] T01: **43.1 — Evidence-location-aware PRESS/PRISMA-S strategy audit** (`track-43-phase-3-task-01`)
-- [ ] T02: **43.2 — Literal and plausible query reconstruction scenarios with frozen assumptions** (`track-43-phase-3-task-02`)
-- [ ] T03: **43.3 — Record-set differences, known-study retention and interpretation uncertainty envelopes** (`track-43-phase-3-task-03`)
-- [ ] T04: **43.4 — Optional agent audits with deterministic verification and human amendments** (`track-43-phase-3-task-04`)
+- [x] T01: **43.1 — Evidence-location-aware PRESS/PRISMA-S strategy audit** (`track-43-phase-3-task-01`)
+- [x] T02: **43.2 — Literal and plausible query reconstruction scenarios with frozen assumptions** (`track-43-phase-3-task-02`)
+- [x] T03: **43.3 — Record-set differences, known-study retention and interpretation uncertainty envelopes** (`track-43-phase-3-task-03`)
+- [x] T04: **43.4 — Optional agent audits with deterministic verification and human amendments** (`track-43-phase-3-task-04`)
 - [ ] T05: **43.5 — SEARCH-REPLAY pilot/confirmation protocol, research datasets and publication contracts** (`track-43-phase-3-task-05`)
 
 ## Evidence rule

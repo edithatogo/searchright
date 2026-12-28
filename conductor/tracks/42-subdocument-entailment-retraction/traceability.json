@@ -3,7 +3,7 @@
   "track_id": "42",
   "title": "Search provenance, integrity notices and independent evidence packages",
   "implementation_state": "source_implemented",
-  "evidence_level": "source_verified",
+  "evidence_level": "fixture_proven",
   "source_of_assertions": "conductor/tracks/42-subdocument-entailment-retraction/spec.md#scope",
   "claim_boundary": "Source-level implementation is not compiler, authorised live, real-consumer or independent methodological evidence. Screening/stopping, extraction/entailment and VOI remain with their downstream owners; track closure requires verified acceptance.",
   "assertions": [
@@ -30,10 +30,12 @@
         "cargo test --locked -p searchright-provenance"
       ],
       "evidence_receipts": [
-        "conductor/tracks/42-subdocument-entailment-retraction/evidence.json"
+        "conductor/tracks/42-subdocument-entailment-retraction/evidence.json",
+        "verification/receipts/track-42-conductor-review-2026-12-28.json",
+        "verification/receipts/track-42-hosted-closeout.json"
       ],
       "open_gates": [
-        "Authorised live provider sidecar exports, legal rights review and hosted exact-head CI remain open."
+        "Authorised live provider sidecar exports and legal rights review remain open."
       ],
       "permitted_claim": "Fail-closed sidecar disclosure, lineage coverage, receipt/observation linkage and identity resolution verifier authored and tested locally; live provider rights clearance remains open."
     },
@@ -68,10 +70,12 @@
         "cargo test --locked -p searchright-provenance"
       ],
       "evidence_receipts": [
-        "conductor/tracks/42-subdocument-entailment-retraction/evidence.json"
+        "conductor/tracks/42-subdocument-entailment-retraction/evidence.json",
+        "verification/receipts/track-42-conductor-review-2026-12-28.json",
+        "verification/receipts/track-42-hosted-closeout.json"
       ],
       "open_gates": [
-        "Cross-platform real-package archival verification and hosted exact-head CI remain open."
+        "Cross-platform real-package archival verification remains open."
       ],
       "permitted_claim": "Order-invariant POSIX-normalized evidence manifest builder/verifier and repaired RO-Crate 1.3 and PROV-O builders authored and tested locally; external archival conformance remains open."
     },
@@ -100,10 +104,12 @@
         "cargo test --locked -p searchright-living"
       ],
       "evidence_receipts": [
-        "conductor/tracks/42-subdocument-entailment-retraction/evidence.json"
+        "conductor/tracks/42-subdocument-entailment-retraction/evidence.json",
+        "verification/receipts/track-42-conductor-review-2026-12-28.json",
+        "verification/receipts/track-42-hosted-closeout.json"
       ],
       "open_gates": [
-        "Live retraction/correction feed integration and hosted exact-head CI remain open."
+        "Live retraction/correction feed integration remains open."
       ],
       "permitted_claim": "Non-mutating correction, withdrawal, retraction and expression-of-concern propagation authored and tested across multi-report study fixtures; live integrity feeds remain open."
     },
@@ -129,10 +135,12 @@
         "cargo test --locked -p searchright-provenance"
       ],
       "evidence_receipts": [
-        "conductor/tracks/42-subdocument-entailment-retraction/evidence.json"
+        "conductor/tracks/42-subdocument-entailment-retraction/evidence.json",
+        "verification/receipts/track-42-conductor-review-2026-12-28.json",
+        "verification/receipts/track-42-hosted-closeout.json"
       ],
       "open_gates": [
-        "Independent third-party preserved-input replay execution and hosted exact-head CI remain open."
+        "Independent third-party preserved-input replay execution remains open."
       ],
       "permitted_claim": "Self-contained preserved-input replay verifier checks sidecars, manifests, asset bytes, RO-Crate 1.3 and PROV-O structural invariants with is_independent_external_conformance=false; third-party replay remains open."
     },
@@ -157,7 +165,9 @@
         "cargo test --locked -p searchright-provenance"
       ],
       "evidence_receipts": [
-        "conductor/tracks/42-subdocument-entailment-retraction/evidence.json"
+        "conductor/tracks/42-subdocument-entailment-retraction/evidence.json",
+        "verification/receipts/track-42-conductor-review-2026-12-28.json",
+        "verification/receipts/track-42-hosted-closeout.json"
       ],
       "open_gates": [
         "External ro-crate-validator / Process Run Crate consumer checks, optional TLSNotary attestation and optional OpenLineage CI projection remain open."

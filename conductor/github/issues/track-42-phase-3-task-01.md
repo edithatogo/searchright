@@ -3,14 +3,14 @@
 
 Parent phase key: `track-42-phase-3`
 Conductor plan: `conductor/tracks/42-subdocument-entailment-retraction/plan.md`
-Canonical task state: **open evidence or implementation task**.
+Canonical task state: **source task complete**.
 
 ## Canonical task
 
-- [ ] **42.1 — Reference-field provenance and rights sidecars with source observation links**
+- [x] **42.1 — Reference-field provenance and rights sidecars with source observation links**
   - Prerequisite: 40.2/38.5; fail unresolved identities and restricted disclosures.
   - Acceptance command: `cargo test --locked -p searchright-provenance`.
-  - Verification: pending exact-head acceptance and any applicable live, consumer or external evidence.
+  - Verification: recorded by the roadmap's completion evidence; the command alone is not a receipt.
   - Preserve tested input/output revisions, outcomes and blockers; source presence does not establish live or external evidence.
 
 ## Completion and evidence contract

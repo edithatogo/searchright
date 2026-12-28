@@ -4,8 +4,8 @@
   "title": "Conditional dialect semantics and translation fidelity",
   "status": "source_implemented",
   "implementation_state": "source_implemented",
-  "evidence_level": "source_verified",
-  "source_verified_on": "2026-11-10",
+  "evidence_level": "fixture_proven",
+  "source_verified_on": "2026-12-28",
   "source_evidence": [
     "conductor/tracks/39-smt-query-equivalence-calculus/spec.md",
     "crates/evidence-search-core/src/compiler.rs",
@@ -22,10 +22,6 @@
     "SR-095"
   ],
   "blockers": [
-    "39.1: Supported Boolean, field, proximity, truncation and controlled-vocabulary model",
-    "39.2: Semantic comparison classification under declared assumptions",
-    "39.3: Property and metamorphic differential tests with verified witnesses",
-    "39.4: Measure OxiDD/SMT reuse against existing implementation, do not adopt without benefit",
     "39.5: Held-out real expert strategies and known-study retention benchmark"
   ],
   "claim_boundary": "Planned scope is not working, live, externally reproducible or validated behaviour. Searchright owns systematic search and CSL-JSON corpora; screening, extraction, entailment, bibliometrics and VOI belong downstream. No track archive without verified acceptance.",
@@ -53,6 +49,12 @@
     ]
   },
   "remote_github_evidence": [],
-  "runtime_evidence": [],
-  "external_evidence": []
+  "runtime_evidence": [
+    "verification/receipts/track-39-conductor-review-2026-12-28.json",
+    "verification/receipts/track-39-hosted-closeout.json"
+  ],
+  "external_evidence": [],
+  "review_fixes": [
+    "Independent read-only Conductor review on 124867340d3ae0492c524614a3595dcb690eda13 found 0 blocking defects across T39-A001..T39-A005 (minor witness depth/validation notes recorded); hosted 3-OS CI run 52232912644 passed. External task 39.5 (held-out real expert strategies and live retrieval checks) remains open."
+  ]
 }

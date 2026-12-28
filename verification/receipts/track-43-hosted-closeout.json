@@ -1,0 +1,187 @@
+{
+  "schema_version": "org.searchright.track-hosted-closeout.v1",
+  "track_id": "43",
+  "implementation_revision": "5e41129738ef7a9823ee67f5495ae92736cab9a9",
+  "reviewed_tree": "3c01dd3aa67eda8a21951c8cc5ee7253920a876d",
+  "merged_main_revision": "124867340d3ae0492c524614a3595dcb690eda13",
+  "merged_main_tree": "3c01dd3aa67eda8a21951c8cc5ee7253920a876d",
+  "tree_equivalence": "The reviewed main revision (124867340d3ae0492c524614a3595dcb690eda13) has the exact Git tree 3c01dd3aa67eda8a21951c8cc5ee7253920a876d, incorporating PR #931 (implementation revision 5e41129738ef7a9823ee67f5495ae92736cab9a9, commit tree 5f62bff099f87153cf239b4ba6becf60a55fdfe6) with zero subsequent changes to Track 43 source, research, or evidence paths.",
+  "pull_request": "https://github.com/edithatogo/searchright/pull/931",
+  "workflow_run": "https://github.com/edithatogo/searchright/actions/runs/52232912644",
+  "observed_at": "2026-12-28T05:54:38Z",
+  "jobs": [
+    {
+      "name": "Declared Rust version",
+      "conclusion": "success",
+      "databaseId": 161524599881,
+      "startedAt": "2026-12-28T05:37:03Z",
+      "completedAt": "2026-12-28T05:38:12Z",
+      "url": "https://github.com/edithatogo/searchright/actions/runs/52232912644/job/161524599881"
+    },
+    {
+      "name": "Rust (ubuntu-latest)",
+      "conclusion": "success",
+      "databaseId": 161524600285,
+      "startedAt": "2026-12-28T05:36:53Z",
+      "completedAt": "2026-12-28T05:47:39Z",
+      "url": "https://github.com/edithatogo/searchright/actions/runs/52232912644/job/161524600285"
+    },
+    {
+      "name": "Static contracts and roadmap evidence",
+      "conclusion": "success",
+      "databaseId": 161524600323,
+      "startedAt": "2026-12-28T05:37:02Z",
+      "completedAt": "2026-12-28T05:38:01Z",
+      "url": "https://github.com/edithatogo/searchright/actions/runs/52232912644/job/161524600323"
+    },
+    {
+      "name": "Rust (macos-latest)",
+      "conclusion": "success",
+      "databaseId": 161524600374,
+      "startedAt": "2026-12-28T05:36:47Z",
+      "completedAt": "2026-12-28T05:48:44Z",
+      "url": "https://github.com/edithatogo/searchright/actions/runs/52232912644/job/161524600374"
+    },
+    {
+      "name": "Rust (windows-latest)",
+      "conclusion": "success",
+      "databaseId": 161524600508,
+      "startedAt": "2026-12-28T05:36:47Z",
+      "completedAt": "2026-12-28T05:54:38Z",
+      "url": "https://github.com/edithatogo/searchright/actions/runs/52232912644/job/161524600508"
+    }
+  ],
+  "additional_workflows": [
+    {
+      "workflowName": "Merge conflict reconciliation",
+      "databaseId": 52235197200,
+      "event": "workflow_run",
+      "status": "completed",
+      "conclusion": "success",
+      "createdAt": "2026-12-28T05:54:40Z",
+      "updatedAt": "2026-12-28T05:54:56Z",
+      "url": "https://github.com/edithatogo/searchright/actions/runs/52235197200"
+    },
+    {
+      "workflowName": "Merge conflict reconciliation",
+      "databaseId": 52233979757,
+      "event": "workflow_run",
+      "status": "completed",
+      "conclusion": "success",
+      "createdAt": "2026-12-28T05:45:01Z",
+      "updatedAt": "2026-12-28T05:45:22Z",
+      "url": "https://github.com/edithatogo/searchright/actions/runs/52233979757"
+    },
+    {
+      "workflowName": "Merge conflict reconciliation",
+      "databaseId": 52233825717,
+      "event": "workflow_run",
+      "status": "completed",
+      "conclusion": "success",
+      "createdAt": "2026-12-28T05:43:48Z",
+      "updatedAt": "2026-12-28T05:44:07Z",
+      "url": "https://github.com/edithatogo/searchright/actions/runs/52233825717"
+    },
+    {
+      "workflowName": "Merge conflict reconciliation",
+      "databaseId": 52233066793,
+      "event": "workflow_run",
+      "status": "completed",
+      "conclusion": "success",
+      "createdAt": "2026-12-28T05:37:54Z",
+      "updatedAt": "2026-12-28T05:38:10Z",
+      "url": "https://github.com/edithatogo/searchright/actions/runs/52233066793"
+    },
+    {
+      "workflowName": "FAIR research software assessment",
+      "databaseId": 52232912649,
+      "event": "push",
+      "status": "completed",
+      "conclusion": "success",
+      "createdAt": "2026-12-28T05:36:45Z",
+      "updatedAt": "2026-12-28T05:37:36Z",
+      "url": "https://github.com/edithatogo/searchright/actions/runs/52232912649"
+    },
+    {
+      "workflowName": "Coverage",
+      "databaseId": 52232912690,
+      "event": "push",
+      "status": "completed",
+      "conclusion": "success",
+      "createdAt": "2026-12-28T05:36:45Z",
+      "updatedAt": "2026-12-28T05:40:14Z",
+      "url": "https://github.com/edithatogo/searchright/actions/runs/52232912690"
+    },
+    {
+      "workflowName": "Public API and SemVer",
+      "databaseId": 52232912757,
+      "event": "push",
+      "status": "completed",
+      "conclusion": "success",
+      "createdAt": "2026-12-28T05:36:45Z",
+      "updatedAt": "2026-12-28T05:43:52Z",
+      "url": "https://github.com/edithatogo/searchright/actions/runs/52232912757"
+    },
+    {
+      "workflowName": "CodeQL",
+      "databaseId": 52232912325,
+      "event": "dynamic",
+      "status": "completed",
+      "conclusion": "success",
+      "createdAt": "2026-12-28T05:36:45Z",
+      "updatedAt": "2026-12-28T05:51:11Z",
+      "url": "https://github.com/edithatogo/searchright/actions/runs/52232912325"
+    },
+    {
+      "workflowName": "Merge conflict reconciliation",
+      "databaseId": 52232913232,
+      "event": "push",
+      "status": "completed",
+      "conclusion": "success",
+      "createdAt": "2026-12-28T05:36:45Z",
+      "updatedAt": "2026-12-28T05:37:03Z",
+      "url": "https://github.com/edithatogo/searchright/actions/runs/52232913232"
+    },
+    {
+      "workflowName": "Privacy and secrets",
+      "databaseId": 52232912701,
+      "event": "push",
+      "status": "completed",
+      "conclusion": "success",
+      "createdAt": "2026-12-28T05:36:45Z",
+      "updatedAt": "2026-12-28T05:37:23Z",
+      "url": "https://github.com/edithatogo/searchright/actions/runs/52232912701"
+    },
+    {
+      "workflowName": "Security",
+      "databaseId": 52232912735,
+      "event": "push",
+      "status": "completed",
+      "conclusion": "success",
+      "createdAt": "2026-12-28T05:36:45Z",
+      "updatedAt": "2026-12-28T05:37:35Z",
+      "url": "https://github.com/edithatogo/searchright/actions/runs/52232912735"
+    },
+    {
+      "workflowName": "Formal and adversarial assurance",
+      "databaseId": 52232912645,
+      "event": "push",
+      "status": "completed",
+      "conclusion": "success",
+      "createdAt": "2026-12-28T05:36:45Z",
+      "updatedAt": "2026-12-28T05:38:04Z",
+      "url": "https://github.com/edithatogo/searchright/actions/runs/52232912645"
+    },
+    {
+      "workflowName": "Clean-room reproducibility",
+      "databaseId": 52232912665,
+      "event": "push",
+      "status": "completed",
+      "conclusion": "success",
+      "createdAt": "2026-12-28T05:36:45Z",
+      "updatedAt": "2026-12-28T05:44:59Z",
+      "url": "https://github.com/edithatogo/searchright/actions/runs/52232912665"
+    }
+  ],
+  "claim_boundary": "This proves the reviewed main tree (3c01dd3aa67eda8a21951c8cc5ee7253920a876d at 124867340d3ae0492c524614a3595dcb690eda13, incorporating Track 43 PR #931 at 5e41129738ef7a9823ee67f5495ae92736cab9a9) passed the listed 3-OS Rust CI jobs and companion workflows on main. It does not prove blinded independent human reconstruction over real published search strategies (43.1/43.2), empirical multiverse retrieval record sets or historical index snapshot evaluation (43.3), live LLM strategy-audit evaluation (43.4), or SEARCH-REPLAY (R7) registration, owner protocol approval, frozen 24-pilot/150-confirmation sampling frames, independent human assessment, and publication (43.5). Track 43 remains active pending those external gates."
+}

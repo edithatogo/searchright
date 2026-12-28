@@ -1,0 +1,104 @@
+{
+  "schema_version": "org.searchright.conductor-review-receipt.v1",
+  "track_id": "42",
+  "reviewed_revision": "124867340d3ae0492c524614a3595dcb690eda13",
+  "status": "review_completed_external_gates_open",
+  "review_panel": [
+    {
+      "role": "Conductor Specification & Traceability Reviewer",
+      "mode": "isolated_first_pass",
+      "finding": "spec.md, plan.md, metadata.json, evidence.json, and traceability.json align with conductor/refinements/38-44-search-scope-20261110.json (Track 42). All 5 assertions (T42-A001..T42-A005) and all 26 implementation symbols across crates/searchright-provenance, crates/searchright-living, and crates/evidence-search-core exist with matching public signatures and re-exports. scripts/check_traceability.py (237 assertions, 45 tracks), scripts/check_roadmap_coverage.py (410 tasks, 45 tracks), scripts/conductor_status.py, and tests/test_conductor_status.py (12/12) passed.",
+      "disposition": "verified_pass"
+    },
+    {
+      "role": "Rust Safety, Clippy & Determinism Reviewer",
+      "mode": "isolated_first_pass",
+      "finding": "Workspace [workspace.lints.rust] unsafe_code = 'forbid' and crate-level #![forbid(unsafe_code)] are enforced. Static inspection of crates/searchright-provenance/src/, crates/searchright-living/src/notices.rs, crates/evidence-search-core/src/audit.rs, and crates/searchright-interchange/src/csl_corpus.rs found zero unsafe, unwrap, expect, or panic! in production code (only unwrap_or fallbacks and #[cfg(test)] panics). cargo clippy -p searchright-provenance -p searchright-living --all-targets --locked -- -D warnings exited 0. cargo test --locked -p searchright-provenance (64/64 tests across unit + 7 integration suites) and cargo test --locked -p searchright-living (76/76 tests across unit + 10 integration suites, including 8/8 in integrity_notices.rs) passed.",
+      "disposition": "verified_pass"
+    },
+    {
+      "role": "Provenance Semantics, Replay & Non-Mutation Reviewer",
+      "mode": "isolated_first_pass",
+      "finding": "42.1 (sidecars.rs): verify_sidecars_for_provenance fails closed on canonical_write_permitted=true, empty/control-char IDs, unknown receipt/observation links, missing rights/source/lineage/identity coverage, and disallowed disclosure statuses or unallowed access partitions. 42.2 (manifest.rs): build_evidence_manifest/verify_evidence_manifest enforce POSIX relative paths, canonical (relative_path, asset_id) sorting, BLAKE3 digests, byte_size checks, and reference_only acquisition notes; build_compliant_ro_crate_1_3 emits root ./ datePublished/license, uses numberOfItems on receipt URNs, and verifies internal @id resolution; build_compliant_prov_o uses wasInformedBy for activity-to-activity links and entity-only wasDerivedFrom. 42.3 (notices.rs): propagate_integrity_notices takes immutable slices, enforces requires_human_adjudication=true for Retraction/Withdrawal/ExpressionOfConcern, normalizes DOIs/PMIDs, propagates via study_link, and sets downstream_conclusions_mutated=false. 42.4 (replay.rs): verify_preserved_evidence_package recomputes and compares sidecar summary digest, manifest digest, asset bytes, and RO-Crate 1.3 / PROV-O canonical BLAKE3 digests while unconditionally setting is_independent_external_conformance=false.",
+      "disposition": "verified_pass"
+    },
+    {
+      "role": "Minor Implementation Observation (Replay Cross-Checks & Digest Serialization)",
+      "mode": "isolated_first_pass",
+      "finding": "Non-blocking observations: (1) verify_preserved_evidence_package validates input.manifest.assets against asset_bytes and verifies sidecar_summary_digest/csl_revision, but does not independently cross-check input.manifest.receipt_digests keys against input.receipts; (2) NoticePropagationReport::report_digest hashes serde_json::to_vec(&CanonicalReportDigestInput) (deterministic via fixed Rust struct field order and BTreeSet/sorted Vec) rather than canonical_json_blake3_hex, and notices.rs DTOs do not derive schemars::JsonSchema (searchright-living does not depend on schemars). Neither affects deterministic replay or safety invariants.",
+      "disposition": "minor_note"
+    },
+    {
+      "role": "Claim Boundaries & External Standards Reviewer",
+      "mode": "isolated_first_pass",
+      "finding": "Claim boundaries are respected across code, docs/research/evidence-packages-evaluation.md, traceability.json, and evidence.json: document extraction/entailment remains with CiteWeft and canonical reference verification with Sourceright; Cargo.toml and Cargo.lock contain zero tlsnotary or openlineage dependencies; verify_retained_transcript_chain and verify_retained_source_evidence explicitly state they check local byte integrity only and are not TLSNotary/zkTLS proofs; build_compliant_prov_o distinguishes W3C PROV-O from the W3C PROV-JSON (2013) Member Submission; no benchmarks, latencies, or notary proofs are fabricated.",
+      "disposition": "verified_pass"
+    }
+  ],
+  "fixes_applied": [],
+  "validation": [
+    {
+      "command": "cargo clippy -p searchright-provenance -p searchright-living --all-targets --locked -- -D warnings",
+      "status": "passed"
+    },
+    {
+      "command": "cargo test --locked -p searchright-provenance",
+      "status": "passed",
+      "tests_passed": 64
+    },
+    {
+      "command": "cargo test --locked -p searchright-living",
+      "status": "passed",
+      "tests_passed": 76
+    },
+    {
+      "command": "python3 scripts/check_traceability.py",
+      "status": "passed"
+    },
+    {
+      "command": "python3 scripts/check_roadmap_coverage.py",
+      "status": "passed"
+    },
+    {
+      "command": "python3 scripts/conductor_status.py",
+      "status": "passed"
+    },
+    {
+      "command": "python3 -m unittest discover -s tests -p test_conductor_status.py",
+      "status": "passed",
+      "tests_passed": 12
+    },
+    {
+      "command": "python3 scripts/validate_repository.py",
+      "status": "passed"
+    }
+  ],
+  "gates": [
+    {
+      "gate_id": "T42-G-EXTERNAL-RO-CRATE",
+      "status": "pending",
+      "disposition": "preserved_open",
+      "blocker": "42.5: Execute independent third-party consumer validation with external ro-crate-validator, rocrate, and Process Run Crate validators against exported RO-Crate 1.3 and PROV-O evidence packages."
+    },
+    {
+      "gate_id": "T42-G-OPTIONAL-TLSNOTARY-OPENLINEAGE",
+      "status": "pending",
+      "disposition": "preserved_open",
+      "blocker": "42.5: Evaluate and verify optional TLSNotary cryptographic notary attestation and OpenLineage telemetry emission (Cargo.toml and Cargo.lock contain zero tlsnotary or openlineage dependencies; local transcript commitments verify byte integrity only)."
+    },
+    {
+      "gate_id": "T42-G-LIVE-SIDECAR-RETRACTION-FEEDS",
+      "status": "pending",
+      "disposition": "preserved_open",
+      "blocker": "42.1/42.3: Integrate and verify opt-in live provider sidecar exports and live retraction, correction, and withdrawal feeds without mutating downstream conclusions."
+    }
+  ],
+  "archive_decision": "retain_active",
+  "archive_blockers": [
+    "42.5: No external ro-crate-validator, rocrate, or Process Run Crate third-party consumer validation was executed.",
+    "42.5: Optional TLSNotary cryptographic notary attestation and OpenLineage pipeline telemetry emission remain unimplemented and unverified (local transcript commitments check byte integrity only).",
+    "42.1/42.3: No live provider sidecar exports or live retraction, correction, and withdrawal feeds were queried or integrated.",
+    "Track 42 Phase 3/4 external and live-feed acceptance gates remain open; retain active status until independently evidenced."
+  ],
+  "claim_boundary": "Source, clippy, unit/integration fixture tests (searchright-provenance 64/64, searchright-living 76/76), static repository checks, and hosted 3-OS CI run 52232912644 passed on exact reviewed revision 124867340d3ae0492c524614a3595dcb690eda13. Preserved-input replay enforces is_independent_external_conformance=false and integrity notices enforce downstream_conclusions_mutated=false; retained transcript checks verify local byte integrity only. External ro-crate-validator/Process Run Crate conformance (42.5), optional TLSNotary/OpenLineage support, and live provider sidecar or retraction/correction/withdrawal feeds remain open and unproven."
+}

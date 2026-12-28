@@ -14,7 +14,7 @@
     "41"
   ],
   "horizon": "mature",
-  "evidence_level": "source_verified",
+  "evidence_level": "fixture_proven",
   "external_approval_required": false,
   "evidence_path": "conductor/tracks/42-subdocument-entailment-retraction/evidence.json",
   "traceability_path": "conductor/tracks/42-subdocument-entailment-retraction/traceability.json",

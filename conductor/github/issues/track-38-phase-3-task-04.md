@@ -3,14 +3,14 @@
 
 Parent phase key: `track-38-phase-3`
 Conductor plan: `conductor/tracks/38-zktls-verifiable-live-execution/plan.md`
-Canonical task state: **open evidence or implementation task**.
+Canonical task state: **source task complete**.
 
 ## Canonical task
 
-- [ ] **38.4 — CLI/MCP parity with denied-by-default consequential operations**
+- [x] **38.4 — CLI/MCP parity with denied-by-default consequential operations**
   - Prerequisite: 38.3; same query, source, identity and approval semantics.
   - Acceptance command: `cargo test --locked -p searchright-cli -p searchright-mcp`.
-  - Verification: pending exact-head acceptance and any applicable live, consumer or external evidence.
+  - Verification: recorded by the roadmap's completion evidence; the command alone is not a receipt.
   - Preserve tested input/output revisions, outcomes and blockers; source presence does not establish live or external evidence.
 
 ## Completion and evidence contract

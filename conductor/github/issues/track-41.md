@@ -14,7 +14,7 @@ Searchright systematic-search contract: Temporal acquisition and versioned livin
 - Horizon: `mature`
 - Status: `source_implemented`
 - Implementation: `source_implemented`
-- Evidence: `source_verified`
+- Evidence: `fixture_proven`
 - Dependencies: `22, 38, 40`
 - Requirements: `SR-097`
 - External approval required: `false`

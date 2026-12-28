@@ -7,7 +7,7 @@ Conductor plan: `conductor/tracks/43-adversarial-multi-agent-deliberation/plan.m
 ## Task subissues
 
 - [x] T01: Historical network-free source validation exists; it does not prove the revised behaviour. (`track-43-phase-2-task-01`)
-- [ ] T02: Re-run the static source/evidence validators on the exact revised head. (`track-43-phase-2-task-02`)
+- [x] T02: Re-run the static source/evidence validators on the exact revised head. (`track-43-phase-2-task-02`)
 
 ## Evidence rule
 

@@ -1,0 +1,115 @@
+{
+  "schema_version": "org.searchright.conductor-review-receipt.v1",
+  "track_id": "40",
+  "reviewed_revision": "124867340d3ae0492c524614a3595dcb690eda13",
+  "status": "review_completed_external_gates_open",
+  "review_panel": [
+    {
+      "role": "contract_and_traceability_reviewer",
+      "mode": "isolated_first_pass",
+      "finding": "All 6 assertions (T40-A001..T40-A006), implementation_paths, and all 11 implementation_symbols in conductor/tracks/40-martingale-conformal-stopping/traceability.json exist in crates/searchright-contracts and crates/searchright-interchange and match their claimed behavior. scripts/check_traceability.py (237 assertions across 45 tracks), scripts/check_roadmap_coverage.py (410 tasks, 100 requirements), scripts/conductor_status.py, and scripts/validate_repository.py (0 errors across 80 schemas/examples) passed on exact head.",
+      "disposition": "verified_pass"
+    },
+    {
+      "role": "safety_and_rust_style_reviewer",
+      "mode": "isolated_first_pass",
+      "finding": "Both searchright-contracts and searchright-interchange enforce #![forbid(unsafe_code)]. Zero occurrences of unsafe, unwrap(, expect(, panic!(, todo!(, or unimplemented!( appear in Track 40 src/ files. StrictJson rejects duplicate JSON object members and non-exact-64-bit-integer numeric tokens; preflight_corpus_export fails closed on missing or non-Permitted rights without leaking csl_id; export_asreview_ris strips CR/LF; CslCorpusSidecars, ConsumerProjectionReport, and CslConsumerReturnEvent enforce canonical_write_permitted == false and human_confirmation_required == true on proposals.",
+      "disposition": "verified_pass"
+    },
+    {
+      "role": "compiler_and_fixture_test_reviewer",
+      "mode": "isolated_first_pass",
+      "finding": "All Track 40 Rust and Python deterministic suites passed against 124867340d3ae0492c524614a3595dcb690eda13 (searchright-contracts, searchright-interchange csl_corpus_known_answers and csl_consumer_interop, and unittest tests/test_csl_corpus_schema.py).",
+      "disposition": "verified_pass"
+    },
+    {
+      "role": "scope_and_claim_boundary_auditor",
+      "mode": "isolated_first_pass",
+      "finding": "Honest claim boundaries are upheld across src/, traceability.json, evidence.json, and plan.md: ASReview screening/stopping and bibliometric network analysis remain downstream, PybibxProfile::Impersonate* fails closed, and missing affiliations/citation edges emit explicit null/NA with FieldLossDisposition entries. Minor doc hygiene note: spec.md lines 34-125 still retain a legacy playbook superseded by reconciled CSL-JSON scope.",
+      "disposition": "minor_note"
+    },
+    {
+      "role": "consumer_projection_semantics_reviewer",
+      "mode": "isolated_first_pass",
+      "finding": "Minor non-blocking note: In bibliometrics.rs (export_bibliometrix_csv, export_vosviewer_json) and pybibx.rs, sidecars.citation_edges entries are projected without filtering CitationEdgeStatus::Withdrawn (unlike consumers/generic.rs line 353), and iterate bib.references in existing order (safe when constructed via canonical_csl_bibliography).",
+      "disposition": "minor_note"
+    }
+  ],
+  "fixes_applied": [],
+  "validation": [
+    {
+      "command": "python3 scripts/validate_repository.py",
+      "status": "passed",
+      "details": "0 errors across 80 schemas and 80 schema examples"
+    },
+    {
+      "command": "python3 scripts/check_traceability.py",
+      "status": "passed",
+      "details": "237 assertions across 45 tracks"
+    },
+    {
+      "command": "python3 scripts/check_roadmap_coverage.py",
+      "status": "passed",
+      "details": "410 tasks, 100 requirements"
+    },
+    {
+      "command": "python3 scripts/conductor_status.py",
+      "status": "passed"
+    },
+    {
+      "command": "python3 -m unittest tests/test_csl_corpus_schema.py",
+      "status": "passed"
+    },
+    {
+      "command": "cargo test --locked -p searchright-contracts",
+      "status": "passed"
+    },
+    {
+      "command": "cargo test --locked -p searchright-interchange --test csl_corpus_known_answers",
+      "status": "passed"
+    },
+    {
+      "command": "cargo test --locked -p searchright-interchange --test csl_consumer_interop",
+      "status": "passed"
+    },
+    {
+      "command": "Hosted CI run 52232912644 (https://github.com/edithatogo/searchright/actions/runs/52232912644)",
+      "status": "passed",
+      "details": "Declared Rust version, Rust (ubuntu-latest), Rust (macos-latest), Rust (windows-latest), and Static contracts and roadmap evidence all succeeded at 124867340d3ae0492c524614a3595dcb690eda13"
+    }
+  ],
+  "gates": [
+    {
+      "gate_id": "40.3",
+      "status": "pending",
+      "disposition": "preserved_open",
+      "blocker": "Execute real pinned ASReview consumer import against exported CSV/RIS payloads and validate corpus-to-label crosswalk without Searchright screening or stopping authority."
+    },
+    {
+      "gate_id": "40.4",
+      "status": "pending",
+      "disposition": "preserved_open",
+      "blocker": "Execute real pinned pybibx consumer import and verify truthful supported data source/neutral export with explicit field-loss reporting."
+    },
+    {
+      "gate_id": "40.5",
+      "status": "pending",
+      "disposition": "preserved_open",
+      "blocker": "Execute real external bibliometrix (R) and VOSviewer imports against exported CSV and network JSON payloads preserving available citation and affiliation edges."
+    },
+    {
+      "gate_id": "40.6",
+      "status": "pending",
+      "disposition": "preserved_open",
+      "blocker": "Execute real downstream consumer round-trip validation and negative round-trip checks for immutable revision-bound CslConsumerReturnEvent payloads without canonical overwrite or silent loss."
+    }
+  ],
+  "archive_decision": "retain_active",
+  "archive_blockers": [
+    "40.3: Real pinned ASReview execution against exported CSV/RIS payloads and crosswalk validation remain open.",
+    "40.4: Real pinned pybibx execution and field-loss verification remain open.",
+    "40.5: Real external bibliometrix (R) and VOSviewer execution against exported CSV and network JSON payloads remain open.",
+    "40.6: Real downstream consumer round-trip validation and negative round-trip checks remain open."
+  ],
+  "claim_boundary": "Static contract, schema, and traceability validation, deterministic Rust and Python fixture suites, a 5-role isolated review panel (0 blocking defects, 2 minor non-blocking notes), and hosted 3-OS CI run 52232912644 passed on exact head 124867340d3ae0492c524614a3595dcb690eda13. Real downstream consumer execution and round-trip checks (40.3-40.6: ASReview, pybibx, bibliometrix, VOSviewer) were not executed and rest on synthetic Rust fixtures only; screening, stopping, extraction, entailment, and bibliometric analysis remain downstream, and Track 40 is retained active rather than archived."
+}

@@ -8,6 +8,7 @@ Canonical task state: **open evidence or implementation task**.
 ## Canonical task
 
 - [ ] Apply findings and pass exact-head compiler, security and applicable live/consumer acceptance checks.
+  - [x] Review fix: Independent read-only Conductor review on 124867340d3ae0492c524614a3595dcb690eda13 found 0 blocking defects across T39-A001..T39-A005 (minor witness depth/validation notes recorded); hosted 3-OS CI run 52232912644 passed. External task 39.5 (held-out real expert strategies and live retrieval checks) remains open.
 
 ## Completion and evidence contract
 

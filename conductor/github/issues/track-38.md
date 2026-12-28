@@ -14,7 +14,7 @@ Searchright systematic-search contract: Bounded live search, recovery and source
 - Horizon: `mature`
 - Status: `source_implemented`
 - Implementation: `source_implemented`
-- Evidence: `source_verified`
+- Evidence: `fixture_proven`
 - Dependencies: `03, 04, 09, 10, 25`
 - Requirements: `SR-094`
 - External approval required: `true`

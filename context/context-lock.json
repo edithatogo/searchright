@@ -23,8 +23,8 @@
     },
     {
       "path": "conductor/github/issue-hierarchy.json",
-      "sha256": "5a2c3926c4997445d12318318cb9361f4161212c42cfceffbef6db97107a7084",
-      "size": 737191
+      "sha256": "8c047a2c2e2fad338b99b45ddabde9ac0e25cd903f7014abc9e20804693d84dd",
+      "size": 737355
     },
     {
       "path": "conductor/github/project.json",
@@ -53,8 +53,8 @@
     },
     {
       "path": "conductor/roadmap-coverage.json",
-      "sha256": "0cefdca5187dfae4b6dbdf3c1e82c9e13da3b0efd53fe08a8fcb55d9fee3a54b",
-      "size": 195880
+      "sha256": "c7e292ba7682df78f16b5b55ac93a913c2c6d78634a70a73e682574ae69364bd",
+      "size": 205374
     },
     {
       "path": "conductor/traceability-overrides.json",

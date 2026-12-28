@@ -14,7 +14,7 @@ Searchright systematic-search contract: Canonical CSL-JSON and downstream consum
 - Horizon: `mature`
 - Status: `source_implemented`
 - Implementation: `source_implemented`
-- Evidence: `source_verified`
+- Evidence: `fixture_proven`
 - Dependencies: `06, 25, 38`
 - Requirements: `SR-096`
 - External approval required: `false`

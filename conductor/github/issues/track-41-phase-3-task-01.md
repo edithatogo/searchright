@@ -3,14 +3,14 @@
 
 Parent phase key: `track-41-phase-3`
 Conductor plan: `conductor/tracks/41-salsa-incremental-living-reviews/plan.md`
-Canonical task state: **open evidence or implementation task**.
+Canonical task state: **source task complete**.
 
 ## Canonical task
 
-- [ ] **41.1 — Distinct logical corpus/content revision/observation/run/attempt/profile identities**
+- [x] **41.1 — Distinct logical corpus/content revision/observation/run/attempt/profile identities**
   - Prerequisite: 40.1–2; immutable identity tests.
   - Acceptance command: `cargo test --locked -p searchright-living`.
-  - Verification: pending exact-head acceptance and any applicable live, consumer or external evidence.
+  - Verification: recorded by the roadmap's completion evidence; the command alone is not a receipt.
   - Preserve tested input/output revisions, outcomes and blockers; source presence does not establish live or external evidence.
 
 ## Completion and evidence contract

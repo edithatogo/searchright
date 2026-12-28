@@ -3,14 +3,14 @@
 
 Parent phase key: `track-42-phase-3`
 Conductor plan: `conductor/tracks/42-subdocument-entailment-retraction/plan.md`
-Canonical task state: **open evidence or implementation task**.
+Canonical task state: **source task complete**.
 
 ## Canonical task
 
-- [ ] **42.4 — Independent preserved-input replay and missing/tampered asset rejection**
+- [x] **42.4 — Independent preserved-input replay and missing/tampered asset rejection**
   - Prerequisite: 42.2–3; non-author verifier fixture.
   - Acceptance command: `./scripts/verify.sh`.
-  - Verification: pending exact-head acceptance and any applicable live, consumer or external evidence.
+  - Verification: recorded by the roadmap's completion evidence; the command alone is not a receipt.
   - Preserve tested input/output revisions, outcomes and blockers; source presence does not establish live or external evidence.
 
 ## Completion and evidence contract
