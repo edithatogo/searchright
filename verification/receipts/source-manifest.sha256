@@ -2013,7 +2013,7 @@ e848f987e2e97a1669c537f1433c64d2d04c8e3b9809dbb9a69cee59cc8d6ad9  ./crates/searc
 6cbac7dc7b31fa7e069567c5be0fd4fb5e966536785fd18f8c3b11348983204b  ./crates/searchright-cli/tests/snapshots/help.txt
 ce23fcb1de921c16a75e7c7dae232d41435e847a81a416cf317b3358f1ab86cb  ./crates/searchright-cli/tests/snapshots/init.json
 d4fce610b9b698c766ab0060c778b208f03759a2d466cf321360e03a05e18825  ./crates/searchright-cli/tests/snapshots/usage-error.json
-654a6cd51143c5fecd574e88709d2d979a6c6481d0506a64a6d8faab1b56c43e  ./crates/searchright-cli/tests/source_evidence_e2e.rs
+aee7d6d89182fbfa2d10d79a6e90ba26cb40a81385babab2b4040fe9c238dccf  ./crates/searchright-cli/tests/source_evidence_e2e.rs
 7aa3bb62274ac7a124db022e8b2dd4e1a572680c2f0359a8f2e4e2b2f4ea4736  ./crates/searchright-connectors/Cargo.toml
 b503f92bf185ad03e8a0d3144ccb3e64e31eb82e29f8e1ce31970a1a7237143a  ./crates/searchright-connectors/src/dataset_live.rs
 8a06bf3183d87333c7c37fec8d6d57e9e822f5e5b37c91f1b54bdc8e882f43dc  ./crates/searchright-connectors/src/dataset_orchestration_tests.rs
