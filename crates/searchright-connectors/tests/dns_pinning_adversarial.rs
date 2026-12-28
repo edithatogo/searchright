@@ -34,7 +34,8 @@ fn rejects_loopback_private_link_local_metadata_cgnat_mapped_and_unspecified_ips
 
     for raw in prohibited {
         let ip: IpAddr = raw.parse()?;
-        let result = validate_resolved_endpoint_addresses("pubmed", "eutils.ncbi.nlm.nih.gov", &[ip]);
+        let result =
+            validate_resolved_endpoint_addresses("pubmed", "eutils.ncbi.nlm.nih.gov", &[ip]);
         assert!(
             matches!(result, Err(ProviderError::PolicyViolation { .. })),
             "expected prohibited IP {raw} to be rejected, got {result:?}"
