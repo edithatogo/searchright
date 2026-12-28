@@ -660,7 +660,9 @@ fn seeded_incremental_review_dag_matches_cold_replay() -> TestResult {
                             let exclude = rng.next_bool();
                             let (decision_value, exclusion_reason) = if exclude {
                                 (
-                                    DecisionValue::Exclude,
+                                    serde_json::from_value(serde_json::Value::String(
+                                        "exclude".to_owned(),
+                                    ))?,
                                     Some(ExclusionReason {
                                         reason_id: format!("reason-{}", criterion.id),
                                         criterion_id: criterion.id.clone(),

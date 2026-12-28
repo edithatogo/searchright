@@ -305,16 +305,10 @@ fn initial_revision(policy: &ScreeningPolicy) -> Result<ReviewRevision, ReviewDa
         recorded_decisions: Vec::new(),
         study_graph: graph,
     };
-    append_votes(&mut revision, policy, "r1", "C1", DecisionValue::Exclude)?;
+    append_votes(&mut revision, policy, "r1", "C1", "exclude")?;
     for record_id in ["r2", "r3", "r4"] {
         for criterion_id in ["C1", "C2"] {
-            append_votes(
-                &mut revision,
-                policy,
-                record_id,
-                criterion_id,
-                DecisionValue::Include,
-            )?;
+            append_votes(&mut revision, policy, record_id, criterion_id, "include")?;
         }
     }
     Ok(revision)
@@ -325,7 +319,7 @@ fn append_votes(
     policy: &ScreeningPolicy,
     record_id: &str,
     criterion_id: &str,
-    outcome: DecisionValue,
+    outcome: &str,
 ) -> Result<(), ReviewDagError> {
     let mut seed_dag = IncrementalReviewDag::new(DedupConfig::default(), policy.clone())?;
     let (snapshot, _) = seed_dag.evaluate(revision, &ReviewDemand::default())?;
@@ -336,6 +330,8 @@ fn append_votes(
         .ok_or_else(|| {
             ReviewDagError::Invariant(format!("qualification cluster missing for `{record_id}`"))
         })?;
+    let decision_value: DecisionValue =
+        serde_json::from_value(serde_json::Value::String(outcome.to_owned()))?;
     let suffix: String = cluster.content_sha256.chars().take(12).collect();
     let criterion_sha256 = criterion_fingerprint(&revision.eligibility, criterion_id)?;
     for reviewer in ["human-one", "human-two"] {
@@ -349,8 +345,8 @@ fn append_votes(
             round: ScreeningRound::TitleAbstract,
             reviewer_id: reviewer.to_owned(),
             reviewer_kind: ReviewerKind::Human,
-            decision: outcome,
-            exclusion_reason: if outcome == DecisionValue::Exclude {
+            decision: decision_value,
+            exclusion_reason: if outcome == "exclude" {
                 Some(ExclusionReason {
                     reason_id: format!("reason-{criterion_id}"),
                     criterion_id: criterion_id.to_owned(),

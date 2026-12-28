@@ -2099,7 +2099,7 @@ ee3868b147e6dd9e53450bd85888c83c8890fc1b2a4ee0b05fd6a302d0aca95a  ./crates/searc
 ab1315f27be2fa3a13a5f8364387ac0ea57650bc2d46569a4a20f9002361b798  ./crates/searchright-living/src/invalidation.rs
 ae0ca58398b3011569015eb3678163eb226c82493345cea4a696a5f985e1bfe3  ./crates/searchright-living/src/lib.rs
 534d945ec052f9025be05eb124b0bd15704f6302d190357549bc0d50478b8a25  ./crates/searchright-living/src/observations.rs
-7bb7a9f72643051c599b108b1596e47d087ae9cc7be6dde1a880b825eed3ee37  ./crates/searchright-living/src/qualification.rs
+a1a8e797046e9db68e55e8b36d008af33d5cee940a030e960674c980e50a99ac  ./crates/searchright-living/src/qualification.rs
 1a2f71a8e8f56c240104eb9a8c9092ddbd7cd3759c6afc2fc34213c05cc9265f  ./crates/searchright-living/src/replay.rs
 b07b49cfd3c2d431f281d84708d5bca50eba0ec07a1605fb9d35ff6c4cfd8a50  ./crates/searchright-living/tests/bisimulation_replay.rs
 9c0d7da4b523344b853f3e8264a5135c7ea307fc4c4fd63991fbf43b2bd089e2  ./crates/searchright-living/tests/diff_and_digest_edges.rs
@@ -2107,7 +2107,7 @@ b21db2c9a1f2d3b6f4d36e4ffa51fbdad15ef78e52d9f02c788f58d76fbdef34  ./crates/searc
 06111742c8078037861333ff8341a38e6d51d21231af5303b87addee62d360c4  ./crates/searchright-living/tests/living_identities.rs
 82649b832acf975a6508db64442348d7a9e1d761549c549eb20e78782499beaf  ./crates/searchright-living/tests/multi_cycle_scenarios.rs
 078a3a1a7fff684d9230b910c9533166dd700115e6cd94c8bfc90dc56bab432d  ./crates/searchright-living/tests/qualification_baseline.rs
-5ca50727a9352df9742bc94a434c4ad3a591b8ba728cc6b15aba9d0b0e13fd4d  ./crates/searchright-living/tests/replay_proptest.rs
+173d2a2cdf12890b457b33c755d999652855cc605f529a8d5c1ad4cb91179342  ./crates/searchright-living/tests/replay_proptest.rs
 ce15d26c0d329faeb63e01d7786962fd56f33760a744504f8f7f372cb47c81e5  ./crates/searchright-living/tests/temporal_deltas.rs
 f492b560eb4132d643d8eefa32c694bf4ca0500932cd6cf25a5ed8507353b5e6  ./crates/searchright-mcp/Cargo.toml
 fbc8228717db086f4d7b07fb97fb2d2597ec331e956c5d284cdfc9752f620686  ./crates/searchright-mcp/src/bin/searchright-mcp-http.rs
