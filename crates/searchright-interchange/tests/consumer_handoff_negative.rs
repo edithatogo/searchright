@@ -154,7 +154,7 @@ fn sample_sidecars(bib: &CslBibliography) -> CslCorpusSidecars {
             author_index: 0,
             author_surface: "Ada, Example".to_owned(),
             institution_name: "Open Science Institute".to_owned(),
-            ror_id: Some("https://ror.org/000000000".to_owned()),
+            ror_id: Some("https://ror.org/0abcde123".to_owned()),
             orcid: None,
             country_code: Some("AU".to_owned()),
             source_observation_id: "obs-a".to_owned(),
@@ -404,9 +404,9 @@ fn track_44_4_semver_compatibility_and_rejection_matrix() -> TestResult {
 
 #[test]
 fn track_44_4_access_rights_and_exact_identity_denials() -> TestResult {
-    let secret_id = "secret-negative-handoff-id-444";
+    let restricted_id = "restricted-handoff-record-444";
     let protected_bib = canonical_csl_bibliography(&format!(
-        r#"[{{"id":"{secret_id}","type":"article-journal","title":"Protected study"}}]"#
+        r#"[{{"id":"{restricted_id}","type":"article-journal","title":"Protected study"}}]"#
     ))?;
     let unclassified_sidecars = CslCorpusSidecars {
         schema_version: CSL_CORPUS_SIDECARS_SCHEMA_VERSION.to_owned(),
@@ -433,7 +433,7 @@ fn track_44_4_access_rights_and_exact_identity_denials() -> TestResult {
         generic_missing,
         ConsumerInteropError::MissingRightsClassification
     ));
-    assert!(!generic_missing.to_string().contains(secret_id));
+    assert!(!generic_missing.to_string().contains(restricted_id));
 
     for target in [
         DownstreamAnalyticsTarget::Tobac,
@@ -451,7 +451,7 @@ fn track_44_4_access_rights_and_exact_identity_denials() -> TestResult {
             analytics_missing,
             ConsumerInteropError::MissingRightsClassification
         ));
-        assert!(!analytics_missing.to_string().contains(secret_id));
+        assert!(!analytics_missing.to_string().contains(restricted_id));
     }
 
     // Restricted and non-Permitted rights denied by default across GenericCsl, Tobac, and Voiage.
@@ -463,7 +463,7 @@ fn track_44_4_access_rights_and_exact_identity_denials() -> TestResult {
     ] {
         let mut restricted_sidecars = unclassified_sidecars.clone();
         restricted_sidecars.rights.push(RightsSidecarEntry {
-            csl_id: secret_id.to_owned(),
+            csl_id: restricted_id.to_owned(),
             source_observation_id: "obs-restricted".to_owned(),
             redistribution_status: status,
             licence_expression: None,
@@ -483,7 +483,7 @@ fn track_44_4_access_rights_and_exact_identity_denials() -> TestResult {
             generic_restricted,
             ConsumerInteropError::RestrictedRecord
         ));
-        assert!(!generic_restricted.to_string().contains(secret_id));
+        assert!(!generic_restricted.to_string().contains(restricted_id));
 
         for target in [
             DownstreamAnalyticsTarget::Tobac,
@@ -501,7 +501,7 @@ fn track_44_4_access_rights_and_exact_identity_denials() -> TestResult {
                 analytics_restricted,
                 ConsumerInteropError::RestrictedRecord
             ));
-            assert!(!analytics_restricted.to_string().contains(secret_id));
+            assert!(!analytics_restricted.to_string().contains(restricted_id));
         }
     }
 

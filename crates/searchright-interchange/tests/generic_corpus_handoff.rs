@@ -148,7 +148,7 @@ fn sample_sidecars(bib: &CslBibliography) -> CslCorpusSidecars {
             author_index: 0,
             author_surface: "Ada, Example".to_owned(),
             institution_name: "Open Science Institute".to_owned(),
-            ror_id: Some("https://ror.org/000000000".to_owned()),
+            ror_id: Some("https://ror.org/0abcde123".to_owned()),
             orcid: None,
             country_code: Some("AU".to_owned()),
             source_observation_id: "obs-a".to_owned(),
