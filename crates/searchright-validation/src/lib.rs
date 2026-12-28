@@ -9,16 +9,13 @@ pub mod witness_check;
 
 pub use engine_benchmark::{
     AdoptionDecision, EngineMeasurementReport, SolverReuseEvaluation, WorkloadMeasurement,
-    measure_bdd_engine_baseline,
+    evaluate_bdd_engine_measurements,
 };
 pub use retention_benchmark::{
     RetentionBenchmarkCase, RetentionBenchmarkSummary, RetentionCaseOutcome,
     RetentionCorpusDocument, evaluate_retention_benchmark,
 };
-pub use semantic_comparison::{
-    TranslationComparisonAssessment, TranslationComparisonRequest, classify_query_pair,
-    classify_translation,
-};
+pub use semantic_comparison::{TranslationComparisonAssessment, assess_translation_comparison};
 pub use witness_check::{
     WitnessVerificationSummary, evaluate_witness_independently, verify_comparison_report,
 };
@@ -166,12 +163,6 @@ pub enum ValidationError {
     /// Contract validation failed.
     #[error(transparent)]
     Contract(#[from] searchright_contracts::ContractError),
-    /// Strategy compilation failed.
-    #[error(transparent)]
-    Compile(#[from] evidence_search_core::CompileError),
-    /// Declared-model or equivalence evaluation failed.
-    #[error(transparent)]
-    Equivalence(#[from] evidence_search_core::QueryEquivalenceError),
     /// Validation invariant failed.
     #[error("validation invariant failed: {0}")]
     Invariant(String),

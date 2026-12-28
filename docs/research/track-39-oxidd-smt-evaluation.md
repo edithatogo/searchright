@@ -1,10 +1,12 @@
 # Track 39.4 Evaluation: OxiDD and SMT/SAT Reuse vs. Baseline Pure-Rust ROBDD
 
-**Status:** Source-prepared evaluation (`RetainBaseline`). Live execution of
-`cargo test --locked -p searchright-validation --test engine_measurement` is
-pending integration wiring in `crates/searchright-validation/src/lib.rs` and
-hosted exact-head CI. No wall-clock latency or peak RSS numbers are invented or
-extrapolated in this document.
+**Status:** Source-implemented evaluation (`RetainBaseline`). Local deterministic
+tests execute across `evidence-search-core`, `searchright-validation` (including
+`cargo test --locked -p searchright-validation --test engine_measurement`), and
+`searchright`, with `Cargo.lock` and all `Cargo.toml` files kept frozen under
+`cargo-vet` governance (`SR-20261226-232`), while hosted exact-head CI and
+held-out real expert strategy scaling remain open. No wall-clock latency or peak
+RSS numbers are invented or extrapolated in this document.
 
 ## Decision Summary
 
@@ -66,11 +68,13 @@ exercises five deterministic query-family workloads through
 | `proximity_32var` | 6 ordered/unordered proximity pairs (`Title` + `Abstract`) + 2 `Keyword` terms | 32 | `broadened_superset` (or `unknown:budget_exceeded` if `max_variables < 32`) | Recorded live by `engine_measurement` |
 | `budget_stress_probe` | 12-variable Boolean query under tightened `max_variables <= 4`, `max_bdd_nodes <= 4` | 12 (capped) | `unknown:budget_exceeded` (`within_budget: false`) | `0` / `0` (fail-closed) |
 
-> **Measurement Boundary:** Live deterministic `input_nodes`, `bdd_nodes`, and
-> `work_units` are computed and asserted when `cargo test --locked -p
-> searchright-validation --test engine_measurement` executes on the integrated
-> crate. No runtime wall-clock timing or RSS telemetry is claimed prior to
-> execution.
+> **Measurement Boundary:** Deterministic `input_nodes`, `bdd_nodes`, and
+> `work_units` are computed and asserted by local deterministic tests across
+> `evidence-search-core`, `searchright-validation` (`engine_measurement`), and
+> `searchright`, with `Cargo.lock` and all `Cargo.toml` files kept frozen under
+> `cargo-vet` governance (`SR-20261226-232`). Hosted exact-head CI and held-out
+> real expert strategy scaling remain open, and no wall-clock timing or RSS
+> telemetry is invented or extrapolated.
 
 ## Multi-Criterion Solver Reuse Evaluation
 

@@ -9,8 +9,6 @@ repository.workspace = true
 publish = false
 
 [dependencies]
-evidence-search-contracts = { path = "../evidence-search-contracts", version = "=0.1.0-alpha.1" }
-evidence-search-core = { path = "../evidence-search-core", version = "=0.1.0-alpha.1" }
 searchright-contracts = { path = "../searchright-contracts", version = "=0.1.0-alpha.1" }
 schemars.workspace = true
 serde.workspace = true
@@ -18,8 +16,6 @@ thiserror.workspace = true
 
 [dev-dependencies]
 noyalib.workspace = true
-proptest.workspace = true
-serde_json.workspace = true
 
 [lints]
 workspace = true

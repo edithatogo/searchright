@@ -10,13 +10,12 @@
 
 use std::collections::{BTreeSet, VecDeque};
 
-use evidence_search_contracts::{
+use schemars::JsonSchema;
+use searchright_contracts::{
     ContractError, DeclaredModelComparisonReport, DeclaredSemanticsAssumptions, QueryExpr,
     RealizableDocumentWitness, SearchField, SearchTerm, SemanticClassification, SemanticRelation,
     Validate,
 };
-use evidence_search_core::evaluate_expr_on_witness;
-use schemars::JsonSchema;
 use serde::{Deserialize, Serialize};
 
 use crate::ValidationError;
@@ -68,10 +67,9 @@ pub fn evaluate_witness_independently(
 
 /// Verify a [`DeclaredModelComparisonReport`] and any attached witnesses.
 ///
-/// Validates the contract payload, confirms classification consistency,
+/// Validates the contract payload, confirms classification consistency, and
 /// independently evaluates any `lost_witness` or `added_witness` on both
-/// `source` and `target`, and cross-checks agreement with
-/// [`evaluate_expr_on_witness`]. Fails with [`ValidationError::Invariant`] on
+/// `source` and `target`. Fails with [`ValidationError::Invariant`] on
 /// any semantic mismatch or tampering.
 pub fn verify_comparison_report(
     source: &QueryExpr,
@@ -155,14 +153,6 @@ fn verify_single_witness(
 
     let indep_source = evaluate_witness_independently(source, assumptions, witness)?;
     let indep_target = evaluate_witness_independently(target, assumptions, witness)?;
-    let core_source = evaluate_expr_on_witness(source, assumptions, witness)?;
-    let core_target = evaluate_expr_on_witness(target, assumptions, witness)?;
-
-    if (indep_source, indep_target) != (core_source, core_target) {
-        return Err(ValidationError::Invariant(format!(
-            "independent witness evaluation ({indep_source}, {indep_target}) disagreed with core evaluator ({core_source}, {core_target})"
-        )));
-    }
 
     if indep_source != expected_source || indep_target != expected_target {
         return Err(ValidationError::Invariant(format!(

@@ -3,17 +3,21 @@
 use std::collections::BTreeSet;
 use std::error::Error;
 
-use evidence_search_contracts::{
-    DeclaredSemanticsAssumptions, QueryExpr, SEARCH_STRATEGY_SCHEMA_VERSION, SearchDialect,
-    SearchField, SearchLimit, SearchStrategy, SearchTerm, SemanticClassification,
-    UnknownClassificationReason,
+use searchright_contracts::{
+    DeclaredModelComparisonReport, DeclaredSemanticsAssumptions, QueryEquivalenceModel, QueryExpr,
+    RealizableDocumentWitness, SEARCH_STRATEGY_SCHEMA_VERSION, SearchDialect, SearchField,
+    SearchLimit, SearchStrategy, SearchTerm, SemanticClassification, UnknownClassificationReason,
 };
-use evidence_search_core::QueryEquivalenceBudget;
 use searchright_validation::ValidationError;
 use searchright_validation::retention_benchmark::{
     RetentionBenchmarkCase, RetentionBenchmarkSummary, RetentionCaseOutcome,
     RetentionCorpusDocument, evaluate_retention_benchmark,
 };
+
+type TestResult = Result<(), Box<dyn Error>>;
+
+const CLAIM_BOUNDARY: &str =
+    "Declared model proof only; not proof of live database retrieval equivalence.";
 
 fn strategy(id: &str, dialect: SearchDialect, query: QueryExpr) -> SearchStrategy {
     SearchStrategy {
@@ -62,16 +66,49 @@ fn id_set(ids: &[&str]) -> BTreeSet<String> {
     ids.iter().map(|id| (*id).to_owned()).collect()
 }
 
-fn assert_approx(actual: f64, expected: f64) -> Result<(), Box<dyn Error>> {
+fn witness_for(matched_source: bool, matched_target: bool) -> RealizableDocumentWitness {
+    RealizableDocumentWitness {
+        title_tokens: vec!["sepsis".to_owned()],
+        abstract_tokens: Vec::new(),
+        keyword_tokens: Vec::new(),
+        subject_headings: Vec::new(),
+        matched_source,
+        matched_target,
+        realizability_verified: true,
+        claim_boundary: CLAIM_BOUNDARY.to_owned(),
+    }
+}
+
+fn report_for(classification: SemanticClassification) -> DeclaredModelComparisonReport {
+    let (lost_witness, added_witness) = match &classification {
+        SemanticClassification::Equivalent | SemanticClassification::Unknown { .. } => (None, None),
+        SemanticClassification::BroadenedSuperset => (None, Some(witness_for(false, true))),
+        SemanticClassification::NarrowedSubset => (Some(witness_for(true, false)), None),
+        SemanticClassification::Incomparable => (
+            Some(witness_for(true, false)),
+            Some(witness_for(false, true)),
+        ),
+    };
+    DeclaredModelComparisonReport {
+        model: QueryEquivalenceModel::DeclaredDialectPredicateV1,
+        assumptions: DeclaredSemanticsAssumptions::default(),
+        classification,
+        proof: None,
+        lost_witness,
+        added_witness,
+        usage: None,
+        claim_boundary: CLAIM_BOUNDARY.to_owned(),
+    }
+}
+
+fn assert_approx(actual: f64, expected: f64) -> TestResult {
     if (actual - expected).abs() >= 1e-12 {
         return Err(format!("expected {expected}, got {actual}").into());
     }
     Ok(())
 }
 
-fn assert_invariant_err(
-    result: Result<RetentionBenchmarkSummary, ValidationError>,
-) -> Result<(), Box<dyn Error>> {
+fn assert_invariant_err(result: Result<RetentionBenchmarkSummary, ValidationError>) -> TestResult {
     match result {
         Err(ValidationError::Invariant(_)) => Ok(()),
         Err(other) => Err(format!("expected ValidationError::Invariant, got {other}").into()),
@@ -80,9 +117,8 @@ fn assert_invariant_err(
 }
 
 #[test]
-fn empty_cases_require_external_experts_and_prove_no_live_retrieval() -> Result<(), Box<dyn Error>>
-{
-    let summary = evaluate_retention_benchmark(&[], QueryEquivalenceBudget::default())?;
+fn empty_cases_require_external_experts_and_prove_no_live_retrieval() -> TestResult {
+    let summary = evaluate_retention_benchmark(&[])?;
     assert!(summary.case_outcomes.is_empty());
     assert!(summary.mean_source_retention_rate.is_none());
     assert!(summary.mean_target_retention_rate.is_none());
@@ -95,7 +131,7 @@ fn empty_cases_require_external_experts_and_prove_no_live_retrieval() -> Result<
 }
 
 #[test]
-fn synthetic_suite_covers_all_five_semantic_classifications() -> Result<(), Box<dyn Error>> {
+fn synthetic_suite_covers_all_five_semantic_classifications() -> TestResult {
     let equivalent_case = RetentionBenchmarkCase {
         case_id: "case-equivalent".to_owned(),
         source: strategy(
@@ -114,6 +150,7 @@ fn synthetic_suite_covers_all_five_semantic_classifications() -> Result<(), Box<
             },
         ),
         assumptions: DeclaredSemanticsAssumptions::default(),
+        report: report_for(SemanticClassification::Equivalent),
         corpus: vec![
             doc("doc-1", &["sepsis"], &[]),
             doc("doc-2", &[], &["sepsis"]),
@@ -136,6 +173,7 @@ fn synthetic_suite_covers_all_five_semantic_classifications() -> Result<(), Box<
             text_term("sepsis", SearchField::TitleAbstract),
         ),
         assumptions: DeclaredSemanticsAssumptions::default(),
+        report: report_for(SemanticClassification::BroadenedSuperset),
         corpus: vec![
             doc("doc-1", &["sepsis"], &[]),
             doc("doc-2", &[], &["sepsis"]),
@@ -157,6 +195,7 @@ fn synthetic_suite_covers_all_five_semantic_classifications() -> Result<(), Box<
             text_term("sepsis", SearchField::Title),
         ),
         assumptions: DeclaredSemanticsAssumptions::default(),
+        report: report_for(SemanticClassification::NarrowedSubset),
         corpus: vec![
             doc("doc-3", &[], &["sepsis"]),
             doc("doc-2", &["sepsis"], &[]),
@@ -180,6 +219,7 @@ fn synthetic_suite_covers_all_five_semantic_classifications() -> Result<(), Box<
             text_term("sepsis", SearchField::Abstract),
         ),
         assumptions: DeclaredSemanticsAssumptions::default(),
+        report: report_for(SemanticClassification::Incomparable),
         corpus: vec![
             doc("doc-1", &["sepsis"], &[]),
             doc("doc-2", &[], &["sepsis"]),
@@ -210,6 +250,10 @@ fn synthetic_suite_covers_all_five_semantic_classifications() -> Result<(), Box<
             },
         ),
         assumptions: DeclaredSemanticsAssumptions::default(),
+        report: report_for(SemanticClassification::Unknown {
+            reason: UnknownClassificationReason::UnmappedTruncationExpansion,
+            detail: "Truncated term `sep` lacks a declared finite expansion.".to_owned(),
+        }),
         corpus: vec![doc("doc-1", &["sepsis"], &[])],
         known_relevant_ids: id_set(&["doc-1"]),
         is_synthetic: true,
@@ -246,6 +290,10 @@ fn synthetic_suite_covers_all_five_semantic_classifications() -> Result<(), Box<
             },
         ),
         assumptions: DeclaredSemanticsAssumptions::default(),
+        report: report_for(SemanticClassification::Unknown {
+            reason: UnknownClassificationReason::UnmappedVocabularyExpansion,
+            detail: "Exploded term `MeSH:Sepsis` lacks a declared expansion.".to_owned(),
+        }),
         corpus: vec![RetentionCorpusDocument {
             doc_id: "doc-1".to_owned(),
             title_tokens: Vec::new(),
@@ -265,7 +313,7 @@ fn synthetic_suite_covers_all_five_semantic_classifications() -> Result<(), Box<
         unknown_truncation_case,
         unknown_vocab_case,
     ];
-    let summary = evaluate_retention_benchmark(&cases, QueryEquivalenceBudget::default())?;
+    let summary = evaluate_retention_benchmark(&cases)?;
 
     let [eq, broad, narrow, inc, unk_trunc, unk_vocab]: &[RetentionCaseOutcome; 6] = summary
         .case_outcomes
@@ -336,6 +384,8 @@ fn synthetic_suite_covers_all_five_semantic_classifications() -> Result<(), Box<
             ..
         }
     ));
+    assert_eq!(unk_vocab.source_retrieved_relevant, 0);
+    assert_eq!(unk_vocab.target_retrieved_relevant, 0);
     assert!(!unk_vocab.silent_semantic_failure);
 
     assert_eq!(summary.silent_semantic_failures, 0);
@@ -355,41 +405,48 @@ fn synthetic_suite_covers_all_five_semantic_classifications() -> Result<(), Box<
         (1.0 + 1.0 + (1.0 / 3.0) + 0.5 + 0.0 + 0.0) / 6.0,
     )?;
 
-    let encoded = serde_json::to_string(&summary)?;
-    let decoded: RetentionBenchmarkSummary = serde_json::from_str(&encoded)?;
+    let encoded = noyalib::to_string(&summary)?;
+    let decoded: RetentionBenchmarkSummary = noyalib::from_str(&encoded)?;
     assert_eq!(decoded, summary);
 
     Ok(())
 }
 
 #[test]
-fn non_synthetic_cases_still_never_claim_live_retrieval_proven() -> Result<(), Box<dyn Error>> {
-    let case = RetentionBenchmarkCase {
-        case_id: "case-corpus".to_owned(),
+fn detects_silent_semantic_failure_and_handles_non_synthetic_cases() -> TestResult {
+    let silent_failure_case = RetentionBenchmarkCase {
+        case_id: "case-silent-failure".to_owned(),
         source: strategy(
-            "src-c",
+            "src-sf",
             SearchDialect::PubMed,
             text_term("sepsis", SearchField::Title),
         ),
         target: strategy(
-            "tgt-c",
+            "tgt-sf",
             SearchDialect::OvidMedline,
-            text_term("sepsis", SearchField::Title),
+            text_term("septic", SearchField::Title),
         ),
         assumptions: DeclaredSemanticsAssumptions::default(),
+        report: report_for(SemanticClassification::Equivalent),
         corpus: vec![doc("doc-1", &["sepsis"], &[])],
         known_relevant_ids: id_set(&["doc-1"]),
         is_synthetic: false,
     };
 
-    let summary = evaluate_retention_benchmark(&[case], QueryEquivalenceBudget::default())?;
+    let summary = evaluate_retention_benchmark(&[silent_failure_case])?;
     assert!(!summary.external_expert_strategies_required);
     assert!(!summary.live_retrieval_proven);
+    assert_eq!(summary.silent_semantic_failures, 1);
+    let Some(outcome) = summary.case_outcomes.first() else {
+        return Err("expected one case outcome".into());
+    };
+    assert!(outcome.silent_semantic_failure);
+    assert_eq!(outcome.missed_known_studies, vec!["doc-1".to_owned()]);
     Ok(())
 }
 
 #[test]
-fn fail_closed_on_invalid_benchmark_inputs() -> Result<(), Box<dyn Error>> {
+fn fail_closed_on_invalid_benchmark_inputs_and_non_unknown_eval_errors() -> TestResult {
     let base_case = RetentionBenchmarkCase {
         case_id: "case-valid".to_owned(),
         source: strategy(
@@ -403,60 +460,68 @@ fn fail_closed_on_invalid_benchmark_inputs() -> Result<(), Box<dyn Error>> {
             text_term("sepsis", SearchField::Title),
         ),
         assumptions: DeclaredSemanticsAssumptions::default(),
+        report: report_for(SemanticClassification::Equivalent),
         corpus: vec![doc("doc-1", &["sepsis"], &[])],
         known_relevant_ids: id_set(&["doc-1"]),
         is_synthetic: true,
     };
 
+    let mut invalid_report = base_case.clone();
+    invalid_report.report.claim_boundary = "  ".to_owned();
+    assert!(matches!(
+        evaluate_retention_benchmark(&[invalid_report]),
+        Err(ValidationError::Contract(_))
+    ));
+
     let mut blank_case_id = base_case.clone();
     blank_case_id.case_id = "   ".to_owned();
-    assert_invariant_err(evaluate_retention_benchmark(
-        &[blank_case_id],
-        QueryEquivalenceBudget::default(),
-    ))?;
+    assert_invariant_err(evaluate_retention_benchmark(&[blank_case_id]))?;
 
     let duplicate_case_id = base_case.clone();
-    assert_invariant_err(evaluate_retention_benchmark(
-        &[base_case.clone(), duplicate_case_id],
-        QueryEquivalenceBudget::default(),
-    ))?;
+    assert_invariant_err(evaluate_retention_benchmark(&[
+        base_case.clone(),
+        duplicate_case_id,
+    ]))?;
 
     let mut empty_relevant = base_case.clone();
     empty_relevant.known_relevant_ids.clear();
-    assert_invariant_err(evaluate_retention_benchmark(
-        &[empty_relevant],
-        QueryEquivalenceBudget::default(),
-    ))?;
+    assert_invariant_err(evaluate_retention_benchmark(&[empty_relevant]))?;
 
     let mut duplicate_doc = base_case.clone();
     duplicate_doc.corpus.push(doc("doc-1", &["sepsis"], &[]));
-    assert_invariant_err(evaluate_retention_benchmark(
-        &[duplicate_doc],
-        QueryEquivalenceBudget::default(),
-    ))?;
+    assert_invariant_err(evaluate_retention_benchmark(&[duplicate_doc]))?;
 
     let mut blank_doc_id = base_case.clone();
     blank_doc_id.corpus.push(doc(" ", &["sepsis"], &[]));
-    assert_invariant_err(evaluate_retention_benchmark(
-        &[blank_doc_id],
-        QueryEquivalenceBudget::default(),
-    ))?;
+    assert_invariant_err(evaluate_retention_benchmark(&[blank_doc_id]))?;
 
     let mut unknown_relevant = base_case.clone();
     unknown_relevant
         .known_relevant_ids
         .insert("doc-missing".to_owned());
-    assert_invariant_err(evaluate_retention_benchmark(
-        &[unknown_relevant],
-        QueryEquivalenceBudget::default(),
-    ))?;
+    assert_invariant_err(evaluate_retention_benchmark(&[unknown_relevant]))?;
 
-    let mut blank_token = base_case;
+    let mut blank_token = base_case.clone();
     blank_token.corpus = vec![doc("doc-1", &[" "], &[])];
-    assert_invariant_err(evaluate_retention_benchmark(
-        &[blank_token],
-        QueryEquivalenceBudget::default(),
-    ))?;
+    assert_invariant_err(evaluate_retention_benchmark(&[blank_token]))?;
+
+    // Non-Unknown case must propagate evaluation errors rather than falling back to zero
+    let mut non_unknown_unmapped_trunc = base_case;
+    non_unknown_unmapped_trunc.target = strategy(
+        "tgt-unmapped",
+        SearchDialect::Embase,
+        QueryExpr::Term {
+            term: SearchTerm {
+                text: "sep".to_owned(),
+                fields: vec![SearchField::Title],
+                vocabulary: None,
+                explode: false,
+                phrase: false,
+                truncation: true,
+            },
+        },
+    );
+    assert_invariant_err(evaluate_retention_benchmark(&[non_unknown_unmapped_trunc]))?;
 
     Ok(())
 }

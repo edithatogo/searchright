@@ -1,22 +1,22 @@
 //! Synthetic and corpus-backed retention benchmarking for strategy translations.
 //!
-//! Benchmarks pair [`QueryCompiler::analyze_declared_model`] semantic
-//! classifications with AST-level evaluation via
-//! [`evaluate_expr_on_witness`] across a declared document corpus. Results
-//! evaluate only the portable query expression under declared model
-//! assumptions; they never prove live provider retrieval equivalence or replace
-//! expert-reviewed search translations.
+//! Benchmarks pair [`DeclaredModelComparisonReport`] semantic classifications
+//! with AST-level evaluation via [`evaluate_witness_independently`] across a
+//! declared document corpus. Results evaluate only the portable query expression
+//! under declared model assumptions; they never prove live provider retrieval
+//! equivalence or replace expert-reviewed search translations.
 
 use std::collections::BTreeSet;
 
-use evidence_search_contracts::{
-    DeclaredSemanticsAssumptions, RealizableDocumentWitness, SearchStrategy, SemanticClassification,
-};
-use evidence_search_core::{QueryCompiler, QueryEquivalenceBudget, evaluate_expr_on_witness};
 use schemars::JsonSchema;
+use searchright_contracts::{
+    DeclaredModelComparisonReport, DeclaredSemanticsAssumptions, RealizableDocumentWitness,
+    SearchStrategy, SemanticClassification, Validate,
+};
 use serde::{Deserialize, Serialize};
 
 use crate::ValidationError;
+use crate::witness_check::evaluate_witness_independently;
 
 const MAX_WITNESS_ITEMS_PER_FIELD: usize = 128;
 const SYNTHETIC_DOCUMENT_CLAIM_BOUNDARY: &str = "Synthetic retention-benchmark document.";
@@ -50,6 +50,8 @@ pub struct RetentionBenchmarkCase {
     pub target: SearchStrategy,
     /// Explicit assumptions governing declared-model evaluation.
     pub assumptions: DeclaredSemanticsAssumptions,
+    /// Pre-computed declared-model comparison report for this translation pair.
+    pub report: DeclaredModelComparisonReport,
     /// Corpus documents against which both strategies are evaluated.
     pub corpus: Vec<RetentionCorpusDocument>,
     /// Identifiers of known-relevant documents in `corpus`.
@@ -106,21 +108,21 @@ pub struct RetentionBenchmarkSummary {
 
 /// Evaluate declared-model classification and corpus retention across benchmark cases.
 ///
-/// Rejects blank or duplicate `case_id` values, empty `known_relevant_ids`,
-/// blank or duplicate `doc_id` values within a case, malformed corpus witness
-/// tokens, and `known_relevant_ids` entries absent from `corpus`.
+/// Validates each case's attached [`DeclaredModelComparisonReport`] and rejects
+/// blank or duplicate `case_id` values, empty `known_relevant_ids`, blank or
+/// duplicate `doc_id` values within a case, malformed corpus witness tokens,
+/// and `known_relevant_ids` entries absent from `corpus`.
 ///
-/// When [`QueryCompiler::analyze_declared_model`] returns
-/// [`SemanticClassification::Unknown`] and [`evaluate_expr_on_witness`] fails
-/// due to an unmapped or unsupported construct, `unknown_classifications` is
-/// incremented and the case records conservative zero counts
-/// (`source_retrieved_relevant = 0`, `target_retrieved_relevant = 0`,
-/// `source_retention_rate = 0.0`, `target_retention_rate = 0.0`, empty
-/// `missed_known_studies`, and `silent_semantic_failure = false`) rather than
-/// failing the entire benchmark batch.
+/// When `case.report.classification` is [`SemanticClassification::Unknown`]
+/// and [`evaluate_witness_independently`] fails due to an unmapped or
+/// unsupported construct, `unknown_classifications` is incremented and the case
+/// records conservative zero counts (`source_retrieved_relevant = 0`,
+/// `target_retrieved_relevant = 0`, `source_retention_rate = 0.0`,
+/// `target_retention_rate = 0.0`, empty `missed_known_studies`, and
+/// `silent_semantic_failure = false`) rather than failing the entire benchmark
+/// batch.
 pub fn evaluate_retention_benchmark(
     cases: &[RetentionBenchmarkCase],
-    budget: QueryEquivalenceBudget,
 ) -> Result<RetentionBenchmarkSummary, ValidationError> {
     let mut seen_case_ids = BTreeSet::new();
     for case in cases {
@@ -132,7 +134,7 @@ pub fn evaluate_retention_benchmark(
     let mut unknown_classifications = 0_usize;
 
     for case in cases {
-        let outcome = evaluate_case(case, budget)?;
+        let outcome = evaluate_case(case)?;
         if outcome.silent_semantic_failure {
             silent_semantic_failures += 1;
         }
@@ -189,6 +191,7 @@ fn validate_case<'a>(
     case: &'a RetentionBenchmarkCase,
     seen_case_ids: &mut BTreeSet<&'a str>,
 ) -> Result<(), ValidationError> {
+    case.report.validate()?;
     if case.case_id.trim().is_empty() {
         return Err(ValidationError::Invariant(
             "retention benchmark case_id must not be blank".to_owned(),
@@ -270,18 +273,9 @@ fn validate_document_tokens(
     Ok(())
 }
 
-fn evaluate_case(
-    case: &RetentionBenchmarkCase,
-    budget: QueryEquivalenceBudget,
-) -> Result<RetentionCaseOutcome, ValidationError> {
-    let report = QueryCompiler::analyze_declared_model(
-        &case.source,
-        &case.target,
-        &case.assumptions,
-        budget,
-    );
+fn evaluate_case(case: &RetentionBenchmarkCase) -> Result<RetentionCaseOutcome, ValidationError> {
     let is_unknown = matches!(
-        report.classification,
+        case.report.classification,
         SemanticClassification::Unknown { .. }
     );
     let known_relevant_total = case.known_relevant_ids.len();
@@ -303,28 +297,28 @@ fn evaluate_case(
         };
 
         let source_match =
-            match evaluate_expr_on_witness(&case.source.query, &case.assumptions, &witness) {
+            match evaluate_witness_independently(&case.source.query, &case.assumptions, &witness) {
                 Ok(matched) => matched,
                 Err(_) if is_unknown => {
                     return Ok(unknown_fallback_outcome(
                         case,
-                        report.classification,
+                        case.report.classification.clone(),
                         known_relevant_total,
                     ));
                 }
-                Err(err) => return Err(ValidationError::Equivalence(err)),
+                Err(err) => return Err(err),
             };
         let target_match =
-            match evaluate_expr_on_witness(&case.target.query, &case.assumptions, &witness) {
+            match evaluate_witness_independently(&case.target.query, &case.assumptions, &witness) {
                 Ok(matched) => matched,
                 Err(_) if is_unknown => {
                     return Ok(unknown_fallback_outcome(
                         case,
-                        report.classification,
+                        case.report.classification.clone(),
                         known_relevant_total,
                     ));
                 }
-                Err(err) => return Err(ValidationError::Equivalence(err)),
+                Err(err) => return Err(err),
             };
 
         if case.known_relevant_ids.contains(&doc.doc_id) {
@@ -341,13 +335,14 @@ fn evaluate_case(
     }
 
     let missed_known_studies: Vec<String> = missed.into_iter().collect();
-    let silent_semantic_failure =
-        matches!(report.classification, SemanticClassification::Equivalent)
-            && !missed_known_studies.is_empty();
+    let silent_semantic_failure = matches!(
+        case.report.classification,
+        SemanticClassification::Equivalent
+    ) && !missed_known_studies.is_empty();
 
     Ok(RetentionCaseOutcome {
         case_id: case.case_id.clone(),
-        classification: report.classification,
+        classification: case.report.classification.clone(),
         source_retrieved_relevant,
         target_retrieved_relevant,
         known_relevant_total,

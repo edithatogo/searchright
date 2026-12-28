@@ -50,8 +50,7 @@
         "crates/searchright-validation/tests/semantic_comparison.rs"
       ],
       "implementation_symbols": [
-        "searchright_validation::semantic_comparison::classify_query_pair",
-        "searchright_validation::semantic_comparison::classify_translation",
+        "searchright_validation::semantic_comparison::assess_translation_comparison",
         "evidence_search_contracts::SemanticClassification"
       ],
       "deterministic_tests": [
@@ -75,8 +74,10 @@
       "implementation_paths": [
         "conductor/tracks/39-smt-query-equivalence-calculus/spec.md",
         "crates/evidence-search-contracts/src/equivalence.rs",
+        "crates/evidence-search-core/tests/dialect_differential.rs",
         "crates/searchright-validation/src/witness_check.rs",
-        "crates/searchright-validation/tests/metamorphic_differential.rs"
+        "crates/searchright-validation/tests/metamorphic_differential.rs",
+        "crates/searchright/tests/track39_validation_integration.rs"
       ],
       "implementation_symbols": [
         "searchright_validation::witness_check::evaluate_witness_independently",
@@ -105,10 +106,11 @@
         "conductor/tracks/39-smt-query-equivalence-calculus/spec.md",
         "crates/searchright-validation/src/engine_benchmark.rs",
         "crates/searchright-validation/tests/engine_measurement.rs",
+        "crates/searchright/tests/track39_validation_integration.rs",
         "docs/research/track-39-oxidd-smt-evaluation.md"
       ],
       "implementation_symbols": [
-        "searchright_validation::engine_benchmark::measure_bdd_engine_baseline",
+        "searchright_validation::engine_benchmark::evaluate_bdd_engine_measurements",
         "searchright_validation::engine_benchmark::AdoptionDecision",
         "searchright_validation::engine_benchmark::EngineMeasurementReport"
       ],

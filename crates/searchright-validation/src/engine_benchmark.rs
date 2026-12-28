@@ -1,18 +1,11 @@
 //! Track 39.4 baseline BDD measurement and external solver reuse evaluation.
 //!
-//! Runs five deterministic query-family workloads through
-//! [`evidence_search_core::analyze_declared_query_model`] and records exact
-//! resource usage (`variables`, `input_nodes`, `bdd_nodes`, `work_units`) and
-//! fail-closed budget enforcement alongside a multi-criterion evaluation of
-//! external `OxiDD` and SMT/SAT solver reuse.
+//! Validates caller-supplied workload measurements (`variables`, `input_nodes`,
+//! `bdd_nodes`, `work_units`) and fail-closed budget outcomes alongside a
+//! multi-criterion evaluation of external `OxiDD` and SMT/SAT solver reuse.
 
-use std::collections::BTreeMap;
+use std::collections::BTreeSet;
 
-use evidence_search_contracts::{
-    DeclaredSemanticsAssumptions, QueryExpr, SearchField, SearchTerm, SemanticClassification,
-    UnknownClassificationReason,
-};
-use evidence_search_core::{QueryEquivalenceBudget, analyze_declared_query_model};
 use schemars::JsonSchema;
 use serde::{Deserialize, Serialize};
 
@@ -75,7 +68,7 @@ pub struct SolverReuseEvaluation {
 pub struct EngineMeasurementReport {
     /// Overall architectural decision across evaluated solver candidates.
     pub decision: AdoptionDecision,
-    /// Measurements collected across the five deterministic query-family workloads.
+    /// Measurements collected across the evaluated query-family workloads.
     pub workloads: Vec<WorkloadMeasurement>,
     /// Multi-criterion evaluations for external solver candidates (`oxidd`, `smt_z3_or_sat`).
     pub evaluations: Vec<SolverReuseEvaluation>,
@@ -85,416 +78,52 @@ pub struct EngineMeasurementReport {
     pub claim_boundary: String,
 }
 
-/// Measure the baseline ROBDD query-equivalence engine across five deterministic
-/// query-family workloads and attach the Track 39.4 `OxiDD`/SMT evaluation.
-pub fn measure_bdd_engine_baseline(
-    budget: QueryEquivalenceBudget,
+/// Validate externally collected ROBDD query-equivalence workload measurements
+/// and attach the Track 39.4 `OxiDD`/SMT solver-reuse evaluation.
+pub fn evaluate_bdd_engine_measurements(
+    workloads: Vec<WorkloadMeasurement>,
 ) -> Result<EngineMeasurementReport, ValidationError> {
-    let default_assumptions = DeclaredSemanticsAssumptions::default();
+    if workloads.is_empty() {
+        return Err(ValidationError::Invariant(
+            "engine measurement workloads must not be empty".to_owned(),
+        ));
+    }
 
-    let (simple_src, simple_tgt) = build_simple_4var_workload();
-    let simple_4var = evaluate_workload(
-        "simple_4var",
-        &simple_src,
-        &simple_tgt,
-        &default_assumptions,
-        budget,
-        false,
-    )?;
-
-    let (pico_src, pico_tgt) = build_pico_16var_workload();
-    let pico_16var = evaluate_workload(
-        "pico_16var",
-        &pico_src,
-        &pico_tgt,
-        &default_assumptions,
-        budget,
-        false,
-    )?;
-
-    let (vocab_src, vocab_tgt, vocab_assumptions) = build_vocab_trunc_24var_workload();
-    let vocab_trunc_24var = evaluate_workload(
-        "vocab_trunc_24var",
-        &vocab_src,
-        &vocab_tgt,
-        &vocab_assumptions,
-        budget,
-        false,
-    )?;
-
-    let (prox_src, prox_tgt, prox_assumptions) = build_proximity_32var_workload();
-    let proximity_32var = evaluate_workload(
-        "proximity_32var",
-        &prox_src,
-        &prox_tgt,
-        &prox_assumptions,
-        budget,
-        false,
-    )?;
-
-    let (stress_src, stress_tgt) = build_budget_stress_probe_workload();
-    let stress_budget = QueryEquivalenceBudget {
-        max_variables: budget.max_variables.min(4),
-        max_bdd_nodes: budget.max_bdd_nodes.min(4),
-        ..budget
-    };
-    let budget_stress_probe = evaluate_workload(
-        "budget_stress_probe",
-        &stress_src,
-        &stress_tgt,
-        &default_assumptions,
-        stress_budget,
-        true,
-    )?;
+    let mut seen_ids = BTreeSet::new();
+    for workload in &workloads {
+        if workload.workload_id.trim().is_empty() {
+            return Err(ValidationError::Invariant(
+                "engine measurement workload_id must not be blank".to_owned(),
+            ));
+        }
+        if !seen_ids.insert(workload.workload_id.as_str()) {
+            return Err(ValidationError::Invariant(format!(
+                "duplicate engine measurement workload_id `{}`",
+                workload.workload_id
+            )));
+        }
+        if workload.within_budget {
+            if workload.bdd_nodes < 2 || workload.work_units == 0 {
+                return Err(ValidationError::Invariant(format!(
+                    "in-budget workload `{}` must record bdd_nodes >= 2 and work_units > 0",
+                    workload.workload_id
+                )));
+            }
+        } else if workload.classification_tag.trim().is_empty() {
+            return Err(ValidationError::Invariant(format!(
+                "out-of-budget workload `{}` must record a non-blank classification_tag",
+                workload.workload_id
+            )));
+        }
+    }
 
     Ok(EngineMeasurementReport {
         decision: AdoptionDecision::RetainBaseline,
-        workloads: vec![
-            simple_4var,
-            pico_16var,
-            vocab_trunc_24var,
-            proximity_32var,
-            budget_stress_probe,
-        ],
+        workloads,
         evaluations: solver_evaluations(),
         revisit_triggers: revisit_triggers(),
         claim_boundary: REPORT_CLAIM_BOUNDARY.to_owned(),
     })
-}
-
-fn evaluate_workload(
-    workload_id: &str,
-    source: &QueryExpr,
-    target: &QueryExpr,
-    assumptions: &DeclaredSemanticsAssumptions,
-    budget: QueryEquivalenceBudget,
-    expect_budget_exceeded: bool,
-) -> Result<WorkloadMeasurement, ValidationError> {
-    let report = analyze_declared_query_model(source, target, assumptions, budget);
-    let classification_tag = classification_tag(&report.classification).to_owned();
-
-    if let SemanticClassification::Unknown { reason, detail } = &report.classification {
-        match reason {
-            UnknownClassificationReason::BudgetExceeded => {
-                return Ok(WorkloadMeasurement {
-                    workload_id: workload_id.to_owned(),
-                    variables: 0,
-                    input_nodes: 0,
-                    bdd_nodes: 0,
-                    work_units: 0,
-                    classification_tag,
-                    within_budget: false,
-                });
-            }
-            UnknownClassificationReason::InvalidInput => {
-                return Err(ValidationError::Invariant(format!(
-                    "workload `{workload_id}` rejected invalid input or budget: {detail}"
-                )));
-            }
-            _ => {
-                return Err(ValidationError::Invariant(format!(
-                    "workload `{workload_id}` failed with unexpected classification `{classification_tag}`: {detail}"
-                )));
-            }
-        }
-    }
-
-    if expect_budget_exceeded {
-        return Err(ValidationError::Invariant(format!(
-            "stress workload `{workload_id}` unexpectedly succeeded inside tight budget"
-        )));
-    }
-
-    let Some(usage) = report.usage else {
-        return Err(ValidationError::Invariant(format!(
-            "workload `{workload_id}` returned `{classification_tag}` without resource usage"
-        )));
-    };
-
-    Ok(WorkloadMeasurement {
-        workload_id: workload_id.to_owned(),
-        variables: usage.variables,
-        input_nodes: usage.input_nodes,
-        bdd_nodes: usage.bdd_nodes,
-        work_units: usage.work_units,
-        classification_tag,
-        within_budget: true,
-    })
-}
-
-const fn classification_tag(classification: &SemanticClassification) -> &'static str {
-    match classification {
-        SemanticClassification::Equivalent => "equivalent",
-        SemanticClassification::BroadenedSuperset => "broadened_superset",
-        SemanticClassification::NarrowedSubset => "narrowed_subset",
-        SemanticClassification::Incomparable => "incomparable",
-        SemanticClassification::Unknown { reason, .. } => match reason {
-            UnknownClassificationReason::UnsupportedConstruct => "unknown:unsupported_construct",
-            UnknownClassificationReason::UnmappedVocabularyExpansion => {
-                "unknown:unmapped_vocabulary_expansion"
-            }
-            UnknownClassificationReason::UnmappedTruncationExpansion => {
-                "unknown:unmapped_truncation_expansion"
-            }
-            UnknownClassificationReason::UnmodelledRestriction => "unknown:unmodelled_restriction",
-            UnknownClassificationReason::BudgetExceeded => "unknown:budget_exceeded",
-            UnknownClassificationReason::InvalidInput => "unknown:invalid_input",
-            UnknownClassificationReason::UnmappedFieldScope => "unknown:unmapped_field_scope",
-        },
-    }
-}
-
-fn literal_term(text: &str, field: SearchField) -> QueryExpr {
-    QueryExpr::Term {
-        term: SearchTerm {
-            text: text.to_owned(),
-            fields: vec![field],
-            vocabulary: None,
-            explode: false,
-            phrase: false,
-            truncation: false,
-        },
-    }
-}
-
-fn truncated_term(text: &str, field: SearchField) -> QueryExpr {
-    QueryExpr::Term {
-        term: SearchTerm {
-            text: text.to_owned(),
-            fields: vec![field],
-            vocabulary: None,
-            explode: false,
-            phrase: false,
-            truncation: true,
-        },
-    }
-}
-
-fn mesh_term(text: &str, explode: bool) -> QueryExpr {
-    QueryExpr::Term {
-        term: SearchTerm {
-            text: text.to_owned(),
-            fields: vec![SearchField::SubjectHeading],
-            vocabulary: Some("MeSH".to_owned()),
-            explode,
-            phrase: false,
-            truncation: false,
-        },
-    }
-}
-
-fn prox_expr(
-    left_text: &str,
-    right_text: &str,
-    field: SearchField,
-    distance: u16,
-    ordered: bool,
-) -> QueryExpr {
-    QueryExpr::Proximity {
-        left: Box::new(literal_term(left_text, field.clone())),
-        right: Box::new(literal_term(right_text, field)),
-        distance,
-        ordered,
-    }
-}
-
-const fn and_group(children: Vec<QueryExpr>) -> QueryExpr {
-    QueryExpr::And { children }
-}
-
-const fn or_group(children: Vec<QueryExpr>) -> QueryExpr {
-    QueryExpr::Or { children }
-}
-
-fn build_simple_4var_workload() -> (QueryExpr, QueryExpr) {
-    let source = and_group(vec![
-        literal_term("asthma", SearchField::TitleAbstract),
-        literal_term("inhaler", SearchField::Title),
-        literal_term("trial", SearchField::Abstract),
-    ]);
-    let target = and_group(vec![
-        or_group(vec![
-            literal_term("asthma", SearchField::Title),
-            literal_term("asthma", SearchField::Abstract),
-        ]),
-        literal_term("inhaler", SearchField::Title),
-        literal_term("trial", SearchField::Abstract),
-    ]);
-    (source, target)
-}
-
-fn build_pico_16var_workload() -> (QueryExpr, QueryExpr) {
-    let p_block = or_group(vec![
-        literal_term("pico_p1", SearchField::Title),
-        literal_term("pico_p2", SearchField::Title),
-        literal_term("pico_p3", SearchField::Title),
-        literal_term("pico_p4", SearchField::Title),
-    ]);
-    let i_block = or_group(vec![
-        literal_term("pico_i1", SearchField::Title),
-        literal_term("pico_i2", SearchField::Title),
-        literal_term("pico_i3", SearchField::Title),
-        literal_term("pico_i4", SearchField::Title),
-    ]);
-    let c_block = or_group(vec![
-        literal_term("pico_c1", SearchField::Title),
-        literal_term("pico_c2", SearchField::Title),
-        literal_term("pico_c3", SearchField::Title),
-        literal_term("pico_c4", SearchField::Title),
-    ]);
-    let o_block = or_group(vec![
-        literal_term("pico_o1", SearchField::Title),
-        literal_term("pico_o2", SearchField::Title),
-        literal_term("pico_o3", SearchField::Title),
-        literal_term("pico_o4", SearchField::Title),
-    ]);
-
-    let source = and_group(vec![
-        p_block.clone(),
-        i_block.clone(),
-        c_block,
-        o_block.clone(),
-    ]);
-    let target = and_group(vec![p_block, i_block, o_block]);
-    (source, target)
-}
-
-fn build_vocab_trunc_24var_workload() -> (QueryExpr, QueryExpr, DeclaredSemanticsAssumptions) {
-    let mut vocabulary_expansions = BTreeMap::new();
-    vocabulary_expansions.insert(
-        "MeSH:Cardiovascular Diseases".to_owned(),
-        vec![
-            "MeSH:Arrhythmias, Cardiac".to_owned(),
-            "MeSH:Cardiomyopathies".to_owned(),
-            "MeSH:Coronary Artery Disease".to_owned(),
-            "MeSH:Endocarditis".to_owned(),
-            "MeSH:Heart Failure".to_owned(),
-            "MeSH:Heart Valve Diseases".to_owned(),
-            "MeSH:Hypertension".to_owned(),
-            "MeSH:Myocardial Infarction".to_owned(),
-            "MeSH:Myocarditis".to_owned(),
-            "MeSH:Pericarditis".to_owned(),
-            "MeSH:Vascular Diseases".to_owned(),
-        ],
-    );
-
-    let mut truncation_expansions = BTreeMap::new();
-    truncation_expansions.insert(
-        "cardi*".to_owned(),
-        vec![
-            "cardiac".to_owned(),
-            "cardiology".to_owned(),
-            "cardiomyopathy".to_owned(),
-            "cardiopulmonary".to_owned(),
-            "cardiotoxicity".to_owned(),
-            "cardiovascular".to_owned(),
-        ],
-    );
-    truncation_expansions.insert(
-        "therap*".to_owned(),
-        vec![
-            "therapeutic".to_owned(),
-            "therapeutics".to_owned(),
-            "therapies".to_owned(),
-            "therapies_adjunctive".to_owned(),
-            "therapist".to_owned(),
-            "therapy".to_owned(),
-        ],
-    );
-
-    let assumptions = DeclaredSemanticsAssumptions {
-        vocabulary_expansions,
-        truncation_expansions,
-        ..DeclaredSemanticsAssumptions::default()
-    };
-
-    let source = and_group(vec![
-        mesh_term("Cardiovascular Diseases", false),
-        truncated_term("cardi*", SearchField::Title),
-        truncated_term("therap*", SearchField::Abstract),
-    ]);
-    let target = and_group(vec![
-        mesh_term("Cardiovascular Diseases", true),
-        truncated_term("cardi*", SearchField::Title),
-        truncated_term("therap*", SearchField::Abstract),
-    ]);
-
-    (source, target, assumptions)
-}
-
-fn build_proximity_32var_workload() -> (QueryExpr, QueryExpr, DeclaredSemanticsAssumptions) {
-    let assumptions = DeclaredSemanticsAssumptions {
-        allow_exact_proximity_predicates: true,
-        ..DeclaredSemanticsAssumptions::default()
-    };
-
-    let title_pairs = [
-        ("prox_t0", "prox_u0"),
-        ("prox_t1", "prox_u1"),
-        ("prox_t2", "prox_u2"),
-    ];
-    let abstract_pairs = [
-        ("prox_a0", "prox_b0"),
-        ("prox_a1", "prox_b1"),
-        ("prox_a2", "prox_b2"),
-    ];
-
-    let source_title = or_group(
-        title_pairs
-            .iter()
-            .map(|(left, right)| prox_expr(left, right, SearchField::Title, 1, true))
-            .collect(),
-    );
-    let source_abstract = or_group(
-        abstract_pairs
-            .iter()
-            .map(|(left, right)| prox_expr(left, right, SearchField::Abstract, 1, true))
-            .collect(),
-    );
-    let kw0 = literal_term("prox_kw0", SearchField::Keyword);
-    let kw1 = literal_term("prox_kw1", SearchField::Keyword);
-
-    let mut target_title_clauses = Vec::with_capacity(6);
-    for (left, right) in title_pairs {
-        target_title_clauses.push(prox_expr(left, right, SearchField::Title, 2, true));
-        target_title_clauses.push(prox_expr(left, right, SearchField::Title, 2, false));
-    }
-    let mut target_abstract_clauses = Vec::with_capacity(6);
-    for (left, right) in abstract_pairs {
-        target_abstract_clauses.push(prox_expr(left, right, SearchField::Abstract, 2, true));
-        target_abstract_clauses.push(prox_expr(left, right, SearchField::Abstract, 2, false));
-    }
-
-    let source = and_group(vec![source_title, source_abstract, kw0.clone()]);
-    let target = and_group(vec![
-        or_group(target_title_clauses),
-        or_group(target_abstract_clauses),
-        or_group(vec![kw0, kw1]),
-    ]);
-
-    (source, target, assumptions)
-}
-
-fn build_budget_stress_probe_workload() -> (QueryExpr, QueryExpr) {
-    let first_half = or_group(vec![
-        literal_term("stress_00", SearchField::Title),
-        literal_term("stress_01", SearchField::Title),
-        literal_term("stress_02", SearchField::Title),
-        literal_term("stress_03", SearchField::Title),
-        literal_term("stress_04", SearchField::Title),
-        literal_term("stress_05", SearchField::Title),
-    ]);
-    let second_half = or_group(vec![
-        literal_term("stress_06", SearchField::Title),
-        literal_term("stress_07", SearchField::Title),
-        literal_term("stress_08", SearchField::Title),
-        literal_term("stress_09", SearchField::Title),
-        literal_term("stress_10", SearchField::Title),
-        literal_term("stress_11", SearchField::Title),
-    ]);
-    let source = and_group(vec![first_half.clone(), second_half]);
-    let target = first_half;
-    (source, target)
 }
 
 fn solver_evaluations() -> Vec<SolverReuseEvaluation> {
