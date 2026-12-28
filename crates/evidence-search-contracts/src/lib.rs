@@ -22,8 +22,10 @@ pub use collection::{
     DatasetCollectionSource, DatasetCollectionStatus,
 };
 pub use equivalence::{
+    DeclaredModelComparisonReport, DeclaredSemanticsAssumptions, FieldSubsumption,
     LiteralFieldModelProof, LiteralFieldPredicate, LiteralMembershipField, QueryEquivalenceModel,
-    QueryEquivalenceUsage, QueryModelCounterassignment, SemanticRelation,
+    QueryEquivalenceUsage, QueryModelCounterassignment, RealizableDocumentWitness,
+    SemanticClassification, SemanticRelation, UnknownClassificationReason,
 };
 pub use provider::{
     ExecutionPolicy, ProviderCapability, ProviderManifest, ProviderPage, ProviderSupportLevel,

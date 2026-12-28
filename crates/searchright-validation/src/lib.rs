@@ -2,6 +2,27 @@
 
 #![forbid(unsafe_code)]
 
+pub mod engine_benchmark;
+pub mod retention_benchmark;
+pub mod semantic_comparison;
+pub mod witness_check;
+
+pub use engine_benchmark::{
+    AdoptionDecision, EngineMeasurementReport, SolverReuseEvaluation, WorkloadMeasurement,
+    measure_bdd_engine_baseline,
+};
+pub use retention_benchmark::{
+    RetentionBenchmarkCase, RetentionBenchmarkSummary, RetentionCaseOutcome,
+    RetentionCorpusDocument, evaluate_retention_benchmark,
+};
+pub use semantic_comparison::{
+    TranslationComparisonAssessment, TranslationComparisonRequest, classify_query_pair,
+    classify_translation,
+};
+pub use witness_check::{
+    WitnessVerificationSummary, evaluate_witness_independently, verify_comparison_report,
+};
+
 use std::collections::BTreeSet;
 
 use schemars::JsonSchema;
@@ -145,6 +166,15 @@ pub enum ValidationError {
     /// Contract validation failed.
     #[error(transparent)]
     Contract(#[from] searchright_contracts::ContractError),
+    /// Strategy compilation failed.
+    #[error(transparent)]
+    Compile(#[from] evidence_search_core::CompileError),
+    /// Declared-model or equivalence evaluation failed.
+    #[error(transparent)]
+    Equivalence(#[from] evidence_search_core::QueryEquivalenceError),
+    /// Validation invariant failed.
+    #[error("validation invariant failed: {0}")]
+    Invariant(String),
 }
 
 #[cfg(test)]

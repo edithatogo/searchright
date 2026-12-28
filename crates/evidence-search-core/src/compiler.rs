@@ -1,11 +1,16 @@
 use evidence_search_contracts::{
-    CompiledStrategy, ContractError, QueryExpr, SearchDialect, SearchField, SearchStrategy,
-    SearchTerm, StrategyWarning, TranslationFidelity, Validate,
+    CompiledStrategy, ContractError, DeclaredModelComparisonReport, DeclaredSemanticsAssumptions,
+    QueryExpr, SearchDialect, SearchField, SearchStrategy, SearchTerm, StrategyWarning,
+    TranslationFidelity, UnknownClassificationReason, Validate,
 };
 use serde_json::json;
 
 use crate::audit::canonical_json;
-use crate::{QueryEquivalenceBudget, QueryEquivalenceError, analyze_query_equivalence};
+use crate::dialect_model::unknown_report;
+use crate::{
+    QueryEquivalenceBudget, QueryEquivalenceError, analyze_declared_query_model,
+    analyze_query_equivalence,
+};
 
 /// Version embedded in compilation receipts and snapshots.
 pub const COMPILER_VERSION: &str = "evidence-search-compiler/0.1.0";
@@ -39,6 +44,37 @@ impl QueryCompiler {
             }
         }
         analyze_query_equivalence(&source.query, &target.query, budget)
+    }
+
+    /// Compare portable strategy expressions under explicit declared assumptions.
+    ///
+    /// Strategy-level restrictions (dates, languages, publication types, or
+    /// named filters) are not modelled here and fail closed with
+    /// [`UnknownClassificationReason::UnmodelledRestriction`]. Even an
+    /// `Equivalent` result never proves live database retrieval equivalence or
+    /// waives compiler review requirements.
+    #[must_use]
+    pub fn analyze_declared_model(
+        source: &SearchStrategy,
+        target: &SearchStrategy,
+        assumptions: &DeclaredSemanticsAssumptions,
+        budget: QueryEquivalenceBudget,
+    ) -> DeclaredModelComparisonReport {
+        for strategy in [source, target] {
+            if strategy.limits.publication_date.is_some()
+                || !strategy.limits.languages.is_empty()
+                || !strategy.limits.publication_types.is_empty()
+                || !strategy.limits.filters.is_empty()
+            {
+                return unknown_report(
+                    assumptions,
+                    UnknownClassificationReason::UnmodelledRestriction,
+                    "strategy restrictions, dates, publication types, or filters are not modelled"
+                        .to_owned(),
+                );
+            }
+        }
+        analyze_declared_query_model(&source.query, &target.query, assumptions, budget)
     }
 
     /// Compile a strategy into the requested dialect.

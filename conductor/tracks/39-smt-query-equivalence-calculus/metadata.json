@@ -3,10 +3,10 @@
   "track_id": "39",
   "slug": "smt-query-equivalence-calculus",
   "title": "Conditional dialect semantics and translation fidelity",
-  "status": "scaffolded",
-  "implementation_state": "scaffolded",
+  "status": "source_implemented",
+  "implementation_state": "source_implemented",
   "created": "2026-08-08",
-  "updated": "2026-12-16",
+  "updated": "2026-12-28",
   "dependencies": [
     "02",
     "21",
