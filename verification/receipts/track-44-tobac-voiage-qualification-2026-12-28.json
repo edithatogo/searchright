@@ -1,0 +1,34 @@
+{
+  "schema_version": "org.searchright.track-44-tobac-voiage-qualification-receipt.v1",
+  "track_id": "44",
+  "evaluated_base_revision": "9545e2613f7972ed3c0eac8e6643a4afc66cab5a",
+  "recorded_on": "2026-12-28",
+  "status": "qualified_neutral_handoff",
+  "qualification": {
+    "status": "passed_neutral_handoff_verified",
+    "companion_revisions": {
+      "tobac": "7244045f1ee9cf0a9e481139fc0da86ed766c48b",
+      "voiage": "6a5d2be0b1b09b9eedbdf74b2019fbda9ab64bcf"
+    },
+    "tobac_profile_version": "tobac-voiage-neutral-handoff-v1",
+    "tobac_record_count": 3,
+    "tobac_canonical_write_permitted": false,
+    "tobac_invented_effect_or_rob": false,
+    "tobac_voi_performed": false,
+    "tobac_forbidden_keys_found": [],
+    "voiage_profile_version": "tobac-voiage-neutral-handoff-v1",
+    "voiage_record_count": 3,
+    "voiage_canonical_write_permitted": false,
+    "voiage_invented_effect_or_rob": false,
+    "voiage_voi_performed": false,
+    "voiage_forbidden_keys_found": [],
+    "generic_handoff_contract_version": "1.0.0",
+    "generic_handoff_record_count": 3,
+    "generic_handoff_manifest_digest": "blake3:e0369f4c0dfddf8134e0d92282fc5dd8754b950dfb1339fdb1e806d87ff91e2d"
+  },
+  "limitations": [
+    "No effect sizes, risk-of-bias scores, or value-of-information calculations are performed by Searchright.",
+    "44.5 (reproducible package and versioned API release) remains open; no publication or registry claim is made.",
+    "Track 44 remains active."
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "schema_version": "org.searchright.track-40-external-consumers-receipt.v1",
+  "track_id": "40",
+  "evaluated_base_revision": "9545e2613f7972ed3c0eac8e6643a4afc66cab5a",
+  "recorded_on": "2026-12-28",
+  "status": "partially_evidenced",
+  "asreview_qualification": {
+    "tool": "asreview",
+    "version": "3.3",
+    "status": "passed",
+    "api_used": "asreview.data.loader.load_records & load_dataset",
+    "csv_input": "asreview.csv",
+    "csv_sha256": "fdb5e431fb2623515012b1bbb6061667128e02d655fc71fd4289b21970e4b28e",
+    "csv_record_count": 3,
+    "csv_titles_present": 3,
+    "csv_abstracts_present": 3,
+    "csv_dois_present": 3,
+    "csv_pool_count": 0,
+    "ris_input": "asreview.ris",
+    "ris_sha256": "51962f05e23bdd79f885f0b934ffa6231c4fac51070e0d0bf1ad9605a9f16a1a",
+    "ris_record_count": 3,
+    "ris_titles_present": 3,
+    "ris_abstracts_present": 3,
+    "ris_dois_present": 3,
+    "ris_pool_count": 0,
+    "csv_ris_titles_match": true,
+    "csv_ris_dois_match": true,
+    "labels_file": "asreview_labels.csv",
+    "labels_sha256": "07b2a32a9d0471c9c7be779b9ce5e4ec58ce834c87e91f49407429bf89ca07b6",
+    "negative_malformed_csv_behavior": "loaded 1 records with title=",
+    "rust_return_event_roundtrip_verified": true
+  },
+  "pybibx_qualification": {
+    "tool": "pybibx",
+    "version": "5.9.5",
+    "status": "passed_neutral_export_verified",
+    "input_file": "pybibx.json",
+    "input_sha256": "74f39e0ca9c14fdc51bc1d033f5f636eede3e19be1f153186420766b18c77c7d",
+    "source_origin": "searchright_neutral_csl",
+    "record_count": 3,
+    "pbx_probe_init_signature": "(self, file_bib=None, db='scopus', del_duplicated=True, data=None, **kwargs)",
+    "impersonation_refused_in_rust_tests": true,
+    "field_loss_note": "pybibx pbx_probe expects proprietary DB exports (scopus/wos/pubmed/openalex); Searchright exports neutral searchright_neutral_csl JSON without impersonating proprietary formats."
+  },
+  "limitations": [
+    "bibliometrix R qualification (40.5) and VOSviewer GUI import remain open.",
+    "Negative round-trip across all consumers (40.6) remains open until 40.5 completes.",
+    "Track 40 remains active."
+  ]
+}
