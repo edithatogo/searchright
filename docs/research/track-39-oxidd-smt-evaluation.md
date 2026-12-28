@@ -55,17 +55,21 @@ and [`DeclaredSemanticsAssumptions`](../../crates/evidence-search-contracts/src/
 
 ## Deterministic Measurement Suite (`engine_benchmark.rs`)
 
-[`measure_bdd_engine_baseline`](../../crates/searchright-validation/src/engine_benchmark.rs)
-exercises five deterministic query-family workloads through
-`evidence_search_core::analyze_declared_query_model` and is verified by
-[`crates/searchright-validation/tests/engine_measurement.rs`](../../crates/searchright-validation/tests/engine_measurement.rs):
+[`evaluate_bdd_engine_measurements`](../../crates/searchright-validation/src/engine_benchmark.rs)
+validates caller-supplied `WorkloadMeasurement` records (tested directly in
+[`crates/searchright-validation/tests/engine_measurement.rs`](../../crates/searchright-validation/tests/engine_measurement.rs)),
+while the five deterministic query-family workloads execute live through
+`evidence_search_core::analyze_declared_query_model` in
+[`crates/evidence-search-core/tests/dialect_differential.rs`](../../crates/evidence-search-core/tests/dialect_differential.rs)
+and end-to-end into `evaluate_bdd_engine_measurements` in
+[`crates/searchright/tests/track39_validation_integration.rs`](../../crates/searchright/tests/track39_validation_integration.rs):
 
 | Workload ID | Query Family | Target Variables | Expected Classification | Live `bdd_nodes` / `work_units` |
 | --- | --- | ---: | --- | --- |
-| `simple_4var` | Literal `Title` / `Abstract` / `TitleAbstract` equivalence | 4 | `equivalent` | Recorded live by `engine_measurement` |
-| `pico_16var` | 4-facet PICO Boolean conjunction vs. omitted-comparator broadening | 16 | `broadened_superset` | Recorded live by `engine_measurement` |
-| `vocab_trunc_24var` | MeSH explosion (12 headings) + `Title`/`Abstract` truncations (6 + 6) | 24 | `broadened_superset` | Recorded live by `engine_measurement` |
-| `proximity_32var` | 6 ordered/unordered proximity pairs (`Title` + `Abstract`) + 2 `Keyword` terms | 32 | `broadened_superset` (or `unknown:budget_exceeded` if `max_variables < 32`) | Recorded live by `engine_measurement` |
+| `simple_4var` | Literal `Title` / `Abstract` / `TitleAbstract` equivalence | 4 | `equivalent` | Recorded live by `track39_validation_integration` |
+| `pico_16var` | 4-facet PICO Boolean conjunction vs. omitted-comparator broadening | 16 | `broadened_superset` | Recorded live by `track39_validation_integration` |
+| `vocab_trunc_24var` | MeSH explosion (12 headings) + `Title`/`Abstract` truncations (6 + 6) | 24 | `broadened_superset` | Recorded live by `track39_validation_integration` |
+| `proximity_32var` | 6 ordered/unordered proximity pairs (`Title` + `Abstract`) + 2 `Keyword` terms | 32 | `broadened_superset` (or `unknown:budget_exceeded` if `max_variables < 32`) | Recorded live by `track39_validation_integration` |
 | `budget_stress_probe` | 12-variable Boolean query under tightened `max_variables <= 4`, `max_bdd_nodes <= 4` | 12 (capped) | `unknown:budget_exceeded` (`within_budget: false`) | `0` / `0` (fail-closed) |
 
 > **Measurement Boundary:** Deterministic `input_nodes`, `bdd_nodes`, and
