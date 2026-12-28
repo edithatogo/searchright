@@ -53,8 +53,8 @@
     },
     {
       "path": "conductor/roadmap-coverage.json",
-      "sha256": "a3d15363790143767128f53eb1c54261d48e83e961ee5578bd8f41279f05493e",
-      "size": 194170
+      "sha256": "ce8a1bb53bbd042109389aae7fa452eded16ec00d1958f02be0dce8f6b2a189c",
+      "size": 194332
     },
     {
       "path": "conductor/traceability-overrides.json",
@@ -68,7 +68,7 @@
     },
     {
       "path": "context/claim-boundaries.json",
-      "sha256": "cfaca932ac9c08853a44842e6c8184afed9c70c18a93563c28fb8e54ab80bcd6",
+      "sha256": "d5e0382d1a3e5b84d213d2f2325e4ca4546b07f45830c000d1ac953a218d5cf2",
       "size": 11281
     },
     {
@@ -88,8 +88,8 @@
     },
     {
       "path": "contracts/compatibility/schema-surface-0.1.0-alpha.1.json",
-      "sha256": "a03e01c34a367ce5ddbb69be6de735494e7a7a7f5615d1faa178d40e63f1d1a6",
-      "size": 28146
+      "sha256": "9916365cb4e14a93c2e68e5229170b63eb62ea8d82f02cd0ef5e258b810ba67d",
+      "size": 28495
     },
     {
       "path": "contracts/migrations/registry.json",
@@ -98,8 +98,8 @@
     },
     {
       "path": "contracts/schema-catalog.json",
-      "sha256": "e69f7ee5bfeb6623af100b98ba16d428fe9774601b892c049b2a06d71cb3a731",
-      "size": 32186
+      "sha256": "051e653bb73d53330e4533e3e3525377ffad016d9511131fe6e7ffe351c1b893",
+      "size": 32600
     },
     {
       "path": "docs/safety/safety-case.md",
@@ -123,7 +123,7 @@
     },
     {
       "path": "integration/ecosystem-lock.json",
-      "sha256": "e86faadb0bbbf357c8e2967a17d20374f187cfd696a020c49ac8e67bea2c3601",
+      "sha256": "d84041952322dee57f1b07176b67cc9fd970991fa174ea6a53bd1427340e3c88",
       "size": 2915
     },
     {
@@ -183,13 +183,13 @@
     },
     {
       "path": "verification/evidence-debt.json",
-      "sha256": "bbd7c331b609e2c04c97e6376b29aa08d1cdcc72557c317085c028d23d2f74d9",
+      "sha256": "cfac968f8654eadc40647fd17c20b6a1b542ae4fe08771e5c4999d28e9f47977",
       "size": 3345
     },
     {
       "path": "verification/gate-catalog.json",
-      "sha256": "0bf01469c9aa3691c261410bd2c0832dddfe610caca276ae5311ef1661b81f45",
-      "size": 55297
+      "sha256": "df251797ae791f637a3c00bd79f7853371d5ef2bb63c7ca570b1a328bac557cd",
+      "size": 55317
     },
     {
       "path": "verification/harness-matrix.json",

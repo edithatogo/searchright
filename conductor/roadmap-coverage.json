@@ -3142,7 +3142,10 @@
         "conductor/tracks/40-martingale-conformal-stopping/spec.md",
         "crates/searchright-interchange/src/lib.rs",
         "crates/searchright-interchange/src/csl_corpus.rs",
-        "crates/searchright-contracts/src/interchange.rs"
+        "crates/searchright-contracts/src/interchange.rs",
+        "contracts/json-schema/csl-corpus-sidecars.v1.schema.json",
+        "contracts/examples/csl-corpus-sidecars.json",
+        "scripts/check_csl_corpus.py"
       ],
       "dependencies": [
         "06",
@@ -3164,7 +3167,7 @@
       "track_id": "40",
       "refinement_ledger": "conductor/refinements/38-44-search-scope-20261110.json",
       "phase_3_task_count": 6,
-      "updated": "2026-12-16",
+      "updated": "2026-12-27",
       "source_verified_on": "2026-11-10"
     },
     {

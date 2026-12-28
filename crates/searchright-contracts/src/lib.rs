@@ -92,7 +92,11 @@ pub use integration::{
     IntegrationContractReference, IntegrationMode, IntegrationPassport,
     IntegrationVerificationGate,
 };
-pub use interchange::{InterchangeFormat, InterchangeReceipt};
+pub use interchange::{
+    AffiliationSidecarEntry, CitationEdgeSidecarEntry, CitationEdgeStatus, CslCorpusSidecars,
+    IdentityReconciliationStatus, IdentitySidecarEntry, InterchangeFormat, InterchangeReceipt,
+    LineageSidecarEntry, RightsRedistributionStatus, RightsSidecarEntry, SourceRecordSidecarEntry,
+};
 pub use licensed::LicensedAdapterProfile;
 pub use living::{
     LivingUpdateRun, RecordChange, RecordChangeKind, UpdateCursor, UpdateRunStatus, UpdateStrategy,
@@ -232,3 +236,5 @@ pub const INTEGRATION_RELEASE_TRAIN_SCHEMA_VERSION: &str =
     "org.searchright.integration-release-train.v1";
 /// Canonical release-rehearsal version.
 pub const RELEASE_REHEARSAL_SCHEMA_VERSION: &str = "org.searchright.release-rehearsal.v1";
+/// Canonical CSL corpus sidecars contract version.
+pub const CSL_CORPUS_SIDECARS_SCHEMA_VERSION: &str = "org.searchright.csl-corpus-sidecars.v1";

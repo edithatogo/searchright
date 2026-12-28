@@ -53,7 +53,14 @@ class SdkDocsAdoptionGovernanceTests(unittest.TestCase):
             self.contract_bindings.get("schema_version"),
             "org.searchright.generated-contract-bindings.v1",
         )
-        self.assertEqual(self.contract_bindings.get("contracts"), 78)
+        schema_catalog = json.loads(
+            (ROOT / "contracts/schema-catalog.json").read_text(encoding="utf-8")
+        )
+        self.assertEqual(
+            self.contract_bindings.get("contracts"),
+            len(schema_catalog["entries"]),
+        )
+        self.assertGreaterEqual(self.contract_bindings.get("contracts"), 79)
         self.assertFalse(self.contract_bindings.get("domain_logic", True))
         self.assertFalse(self.contract_bindings.get("automatic_publication", True))
         self.assertEqual(self.contract_bindings.get("packages", {}).get("python"), "searchright-contracts")

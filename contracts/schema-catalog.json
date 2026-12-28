@@ -132,6 +132,16 @@
       "evidence_level": "static_verified"
     },
     {
+      "id": "csl-corpus-sidecars",
+      "schema": "contracts/json-schema/csl-corpus-sidecars.v1.schema.json",
+      "example": "contracts/examples/csl-corpus-sidecars.json",
+      "schema_id": "https://schemas.searchright.dev/csl-corpus-sidecars.v1.schema.json",
+      "rust_type": "CslCorpusSidecars",
+      "owner_track": "40",
+      "stability": "alpha",
+      "evidence_level": "static_verified"
+    },
+    {
       "id": "data-handling-decision",
       "schema": "contracts/json-schema/data-handling-decision.v1.schema.json",
       "example": "contracts/examples/data-handling-decision.yaml",

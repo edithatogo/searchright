@@ -1,0 +1,415 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.searchright.dev/csl-corpus-sidecars.v1.schema.json",
+  "title": "Searchright CSL Corpus Sidecars v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "corpus_id",
+    "bibliography_revision",
+    "canonical_write_permitted",
+    "rights",
+    "lineage",
+    "source_records",
+    "citation_edges",
+    "affiliations",
+    "identities"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "org.searchright.csl-corpus-sidecars.v1"
+    },
+    "corpus_id": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "\\S"
+    },
+    "bibliography_revision": {
+      "type": "string",
+      "pattern": "^blake3:[a-f0-9]{64}$"
+    },
+    "canonical_write_permitted": {
+      "const": false
+    },
+    "rights": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/rights_entry"
+      }
+    },
+    "lineage": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/lineage_entry"
+      }
+    },
+    "source_records": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/source_record_entry"
+      }
+    },
+    "citation_edges": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/citation_edge_entry"
+      }
+    },
+    "affiliations": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/affiliation_entry"
+      }
+    },
+    "identities": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/identity_entry"
+      }
+    }
+  },
+  "$defs": {
+    "rights_entry": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "csl_id",
+        "source_observation_id",
+        "redistribution_status",
+        "licence_expression",
+        "access_partition",
+        "full_text_retained",
+        "policy_note"
+      ],
+      "properties": {
+        "csl_id": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "source_observation_id": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "redistribution_status": {
+          "type": "string",
+          "enum": [
+            "permitted",
+            "restricted",
+            "reference_only",
+            "review_required",
+            "unknown"
+          ]
+        },
+        "licence_expression": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "access_partition": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "full_text_retained": {
+          "type": "boolean"
+        },
+        "policy_note": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1,
+          "pattern": "\\S"
+        }
+      }
+    },
+    "lineage_entry": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "csl_id",
+        "field_path",
+        "source_observation_id",
+        "run_id",
+        "attempt_id",
+        "provider_id",
+        "captured_at",
+        "transform_note"
+      ],
+      "properties": {
+        "csl_id": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "field_path": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "source_observation_id": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "run_id": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "attempt_id": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "provider_id": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "captured_at": {
+          "type": "string",
+          "minLength": 1,
+          "format": "date-time"
+        },
+        "transform_note": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1,
+          "pattern": "\\S"
+        }
+      }
+    },
+    "source_record_entry": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "csl_id",
+        "source_observation_id",
+        "source_receipt_id",
+        "provider_id",
+        "native_id",
+        "raw_payload_digest",
+        "media_type",
+        "is_live_observation"
+      ],
+      "properties": {
+        "csl_id": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "source_observation_id": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "source_receipt_id": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "provider_id": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "native_id": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "raw_payload_digest": {
+          "type": "string",
+          "pattern": "^(?:blake3|sha256):[a-f0-9]{64}$"
+        },
+        "media_type": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "is_live_observation": {
+          "type": "boolean"
+        }
+      }
+    },
+    "citation_edge_entry": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "citing_csl_id",
+        "cited_csl_id",
+        "cited_external_id",
+        "source_observation_id",
+        "status"
+      ],
+      "properties": {
+        "citing_csl_id": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "cited_csl_id": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "cited_external_id": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "source_observation_id": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "observed",
+            "unresolved",
+            "withdrawn"
+          ]
+        }
+      },
+      "anyOf": [
+        {
+          "properties": {
+            "cited_csl_id": {
+              "type": "string"
+            }
+          }
+        },
+        {
+          "properties": {
+            "cited_external_id": {
+              "type": "string"
+            }
+          }
+        }
+      ]
+    },
+    "affiliation_entry": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "csl_id",
+        "author_index",
+        "author_surface",
+        "institution_name",
+        "ror_id",
+        "orcid",
+        "country_code",
+        "source_observation_id"
+      ],
+      "properties": {
+        "csl_id": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "author_index": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 4294967295
+        },
+        "author_surface": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "institution_name": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "ror_id": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "orcid": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "country_code": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "source_observation_id": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        }
+      }
+    },
+    "identity_entry": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "csl_id",
+        "source_system",
+        "external_id",
+        "reconciliation_owner",
+        "status"
+      ],
+      "properties": {
+        "csl_id": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "source_system": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "external_id": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "reconciliation_owner": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "exact",
+            "ambiguous",
+            "conflicting",
+            "unverified"
+          ]
+        }
+      }
+    }
+  }
+}

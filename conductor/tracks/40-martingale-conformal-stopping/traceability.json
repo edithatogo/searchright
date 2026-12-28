@@ -11,12 +11,15 @@
       "assertion_id": "T40-A001",
       "statement": "Canonical CSL-JSON ID/order/field-preservation and content-revision primitive",
       "state": "source_implemented",
-      "mapping_confidence": "track_level_only",
+      "mapping_confidence": "symbol_and_gate_mapped",
       "implementation_paths": [
         "conductor/tracks/40-martingale-conformal-stopping/spec.md",
         "crates/searchright-interchange/src/lib.rs",
         "crates/searchright-interchange/src/csl_corpus.rs",
-        "crates/searchright-contracts/src/interchange.rs"
+        "crates/searchright-contracts/src/interchange.rs",
+        "crates/searchright-interchange/tests/csl_corpus_known_answers.rs",
+        "scripts/check_csl_corpus.py",
+        "tests/test_csl_corpus_schema.py"
       ],
       "implementation_symbols": [
         "searchright_interchange::csl_corpus::canonical_csl_bibliography"
@@ -29,32 +32,43 @@
         "conductor/tracks/40-martingale-conformal-stopping/evidence.json"
       ],
       "open_gates": [
-        "Current exact-head Rust CI must compile and pass the CSL corpus unit tests."
+        "Hosted exact-head Rust CI and downstream consumer conformance remain separate gates."
       ],
-      "permitted_claim": "Rust source and unit tests authored; exact-head compilation, full CSL-schema validation and consumer conformance not yet evidenced."
+      "permitted_claim": "Canonical CSL bibliography Rust primitive, proptest/known-answer tests and offline schema preflight authored; hosted exact-head Rust CI and downstream consumer conformance remain separate gates."
     },
     {
       "assertion_id": "T40-A002",
       "statement": "Versioned rights, lineage, source-record, citation-edge, affiliation and identity sidecars",
-      "state": "scaffolded",
-      "mapping_confidence": "track_level_only",
+      "state": "source_implemented",
+      "mapping_confidence": "symbol_and_gate_mapped",
       "implementation_paths": [
         "conductor/tracks/40-martingale-conformal-stopping/spec.md",
-        "crates/searchright-interchange/src/lib.rs",
+        "contracts/json-schema/csl-corpus-sidecars.v1.schema.json",
+        "contracts/examples/csl-corpus-sidecars.json",
+        "crates/searchright-contracts/src/interchange.rs",
+        "crates/searchright-contracts/src/lib.rs",
         "crates/searchright-interchange/src/csl_corpus.rs",
-        "crates/searchright-contracts/src/interchange.rs"
+        "crates/searchright-interchange/tests/csl_corpus_known_answers.rs",
+        "scripts/check_csl_corpus.py",
+        "tests/test_csl_corpus_schema.py"
       ],
-      "implementation_symbols": [],
+      "implementation_symbols": [
+        "searchright_contracts::CslCorpusSidecars",
+        "searchright_interchange::csl_corpus::verify_csl_corpus_sidecars"
+      ],
       "deterministic_tests": [
-        "python scripts/check_traceability.py"
+        "python scripts/validate_repository.py",
+        "python scripts/check_traceability.py",
+        "cargo test --locked -p searchright-contracts",
+        "cargo test --locked -p searchright-interchange"
       ],
       "evidence_receipts": [
         "conductor/tracks/40-martingale-conformal-stopping/evidence.json"
       ],
       "open_gates": [
-        "python scripts/validate_repository.py"
+        "Hosted exact-head CI and downstream consumer conformance remain open."
       ],
-      "permitted_claim": "Only source-scoped implementation planning; independent acceptance remains open."
+      "permitted_claim": "Versioned sidecar schema, Rust contracts, cross-artifact verifier and offline preflight authored and locally tested; hosted exact-head CI and downstream consumer conformance remain open."
     },
     {
       "assertion_id": "T40-A003",
