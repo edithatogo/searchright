@@ -1,0 +1,22 @@
+{
+  "schema_version": "org.searchright.release-candidate-clean-room-receipt.v1",
+  "work_package": "LP-015",
+  "owner_track": "36",
+  "evaluated_base_revision": "9545e2613f7972ed3c0eac8e6643a4afc66cab5a",
+  "recorded_on": "2026-12-28",
+  "status": "partially_evidenced",
+  "local_evidence": {
+    "check_release_rehearsal": {
+      "exit_code": 0,
+      "status": "passed"
+    },
+    "check_packaging_reproducibility": {
+      "exit_code": 0,
+      "status": "passed"
+    },
+    "observed_workflow_note": ".github/workflows/release-candidate.yml:60 and .github/workflows/resilience.yml:49 pin toolchain 1.100.1 while rust-toolchain.toml pins 1.97.1."
+  },
+  "limitations": [
+    "Local clean-room contract checks passed; signed/attested release candidate artifacts, institutional pilots, and pilot rollback rehearsals remain open. Automatic publication remains disabled."
+  ]
+}

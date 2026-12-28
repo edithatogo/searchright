@@ -38,8 +38,8 @@
     },
     {
       "path": "conductor/launch-preparation-roadmap.json",
-      "sha256": "b2a7edc3f338ee361981d94497b53cbcf7344d808cbd4ca1fbb2939cd508d649",
-      "size": 18019
+      "sha256": "2e24c9522d75d86cb14b859ef6dc054056eebcc0712e89244211345c1226dfac",
+      "size": 19408
     },
     {
       "path": "conductor/maturity-dossier.json",
@@ -183,8 +183,8 @@
     },
     {
       "path": "verification/evidence-debt.json",
-      "sha256": "fec0a5a9ece18020e0f8cde47906e9a9e3d6abcd081295cafce7153b43d4bbfd",
-      "size": 3231
+      "sha256": "2fc6f3d2b0d06e8f68c7696c7d947da136d1ae9c21b30aad172905e713eacacb",
+      "size": 3232
     },
     {
       "path": "verification/gate-catalog.json",

@@ -1,0 +1,32 @@
+{
+  "schema_version": "org.searchright.citeweft-consumer-canary-receipt.v1",
+  "work_package": "LP-009",
+  "owner_track": "32",
+  "evaluated_base_revision": "9545e2613f7972ed3c0eac8e6643a4afc66cab5a",
+  "recorded_on": "2026-12-28",
+  "status": "partially_evidenced",
+  "pinned_revision": "8c8932976250f9ca91c2bbda28ed68eeb191fa42",
+  "observed_head": "88773e575d3bb7972d49cbe96a0fa79175787693",
+  "revision_drift": true,
+  "contract_checks": {
+    "check_consumer_contracts.py": {
+      "exit_code": 0,
+      "status": "passed"
+    },
+    "check_release_train.py": {
+      "exit_code": 0,
+      "status": "passed"
+    },
+    "check_sourceright_migration.py": {
+      "exit_code": 0,
+      "status": "passed"
+    },
+    "check_citeweft_integration.py": {
+      "exit_code": 0,
+      "status": "passed"
+    }
+  },
+  "limitations": [
+    "Read-only contract parity and revision-drift check only; compiled cross-repo canary against updated CiteWeft HEAD and remote downstream PR remain open."
+  ]
+}

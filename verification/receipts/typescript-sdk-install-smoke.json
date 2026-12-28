@@ -1,0 +1,21 @@
+{
+  "schema_version": "org.searchright.typescript-sdk-install-smoke-receipt.v1",
+  "work_package": "LP-014",
+  "owner_track": "35",
+  "evaluated_base_revision": "9545e2613f7972ed3c0eac8e6643a4afc66cab5a",
+  "recorded_on": "2026-12-28",
+  "status": "partially_evidenced",
+  "smoke": {
+    "status": "checked_syntax",
+    "package": "@searchright/contracts",
+    "version": "0.1.0-alpha.1",
+    "types_entry": null
+  },
+  "contract_bindings_check": {
+    "exit_code": 0,
+    "status": "passed"
+  },
+  "limitations": [
+    "Scratch copy of @searchright/contracts 0.1.0-alpha.1 inspected; no tsconfig.json is shipped in sdk/typescript, and generated HTTP client SDKs and npm publication remain open."
+  ]
+}
