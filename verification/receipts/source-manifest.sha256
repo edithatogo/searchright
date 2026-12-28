@@ -2566,7 +2566,6 @@ edf1711d66e05e65056c232fff7d1e7f79374e78ddb86721df1c470a4311057f  ./supply-chain
 d79a749aea61c0132abc8759e481a1e5a119fd23268a5cedde1c2a4810248558  ./supply-chain/exemption-proposal.schema.json
 7320105924c0ec91caf3923904f962669c339feffcc2e13fee30bab1d132101f  ./supply-chain/exemption-proposals.json
 49dc91ae08cd23f874fb967a5bea9e74d5649dd4d738086622e7bcf16e5a266e  ./supply-chain/imports.lock
-e3080b7a9175ccfce2af4d89eb1682cba28468f9669b376410b9b026f3dd2c24  ./synergy_cache.sqlite
 0488ff964b842bafbcf36b561b8ec46e00651d3bc89797a3464fb07b875ca900  ./taplo.toml
 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  ./tests/__init__.py
 80bd6e90352630e8f02c9f712e77ef35ffe3e03894a9ea963a4bab2fc8f4c239  ./tests/fixtures/bindings/contracts.mts
