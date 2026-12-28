@@ -5,7 +5,10 @@ use std::{
     fs,
     path::{Path, PathBuf},
     process::{Command, Output},
-    sync::Arc,
+    sync::{
+        Arc,
+        atomic::{AtomicU64, Ordering},
+    },
     time::{SystemTime, UNIX_EPOCH},
 };
 
@@ -33,10 +36,13 @@ impl Drop for Directory {
     }
 }
 
+static NEXT_DIR_ID: AtomicU64 = AtomicU64::new(0);
+
 fn directory() -> TestResult<Directory> {
     let unique = SystemTime::now().duration_since(UNIX_EPOCH)?.as_nanos();
+    let seq = NEXT_DIR_ID.fetch_add(1, Ordering::Relaxed);
     let path = std::env::temp_dir().join(format!(
-        "searchright-source-e2e-{}-{unique}",
+        "searchright-source-e2e-{}-{unique}-{seq}",
         std::process::id()
     ));
     fs::create_dir(&path)?;
