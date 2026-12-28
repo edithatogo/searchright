@@ -25,6 +25,8 @@ pub use engine::{
 
 pub use source_evidence::{
     RETAINED_SOURCE_EVIDENCE_VERSION, RetainedSourceEvidence, RetainedSourceExchange,
+    TWO_SOURCE_RETAINED_REPLAY_VERSION, TwoSourceRetainedReplay, verify_retained_source,
+    verify_two_source_retained_replay,
 };
 
 pub use evidence_search_core as core;

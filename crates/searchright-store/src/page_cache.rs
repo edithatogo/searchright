@@ -1,7 +1,7 @@
 //! Immutable, restart-readable page cache for a trusted local review store.
 
 use std::{
-    collections::BTreeMap,
+    collections::{BTreeMap, HashSet},
     fs::{self, File, OpenOptions},
     io::{Read, Write},
     path::{Path, PathBuf},
@@ -18,6 +18,47 @@ use super::{FileReviewStore, TemporaryFile, sync_directory};
 const MAXIMUM_CACHE_BYTES: u64 = 64 * 1024 * 1024;
 const MAXIMUM_RECOVERY_BYTES: u64 = 1024 * 1024;
 const RECOVERY_SCHEMA_VERSION: u32 = 1;
+/// Schema version for persisted provider pagination checkpoints.
+pub const PAGINATION_CHECKPOINT_SCHEMA_VERSION: u32 = 1;
+
+/// Resumable provider pagination state persisted atomically under the local review store.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct PaginationCheckpoint {
+    /// Schema version matching [`PAGINATION_CHECKPOINT_SCHEMA_VERSION`].
+    pub schema_version: u32,
+    /// Stable run identifier owning this pagination sequence.
+    pub run_id: String,
+    /// Provider identifier whose pagination state is recorded.
+    pub provider_id: String,
+    /// Lowercase 64-character hex digest binding the active execution policy.
+    pub policy_digest: String,
+    /// Opaque provider cursor for the next page, or `None` when pagination is complete.
+    pub next_cursor: Option<String>,
+    /// Number of completed pages recorded in this checkpoint.
+    pub completed_pages: u32,
+    /// Unique, non-blank record identifiers already emitted across completed pages.
+    pub emitted_record_ids: Vec<String>,
+    /// Total count of emitted records, matching `emitted_record_ids.len()`.
+    pub cumulative_records: u64,
+    /// Unix timestamp in nanoseconds when this checkpoint was recorded.
+    pub updated_unix_ns: u64,
+}
+
+impl PaginationCheckpoint {
+    /// Return `true` when `record_id` has already been emitted in this checkpoint.
+    #[must_use]
+    pub fn contains_emitted_id(&self, record_id: &str) -> bool {
+        self.emitted_record_ids.iter().any(|id| id == record_id)
+    }
+}
+
+#[derive(Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
+struct StoredPaginationCheckpoint {
+    checkpoint: PaginationCheckpoint,
+    digest: String,
+}
 
 /// A derived, local page cache. It never changes canonical review state.
 ///
@@ -59,6 +100,125 @@ impl FilePageCache {
             .root()
             .join("provider-execution-progress")
             .join(format!("{key}.json")))
+    }
+
+    fn pagination_checkpoint_path(
+        &self,
+        run_id: &str,
+        provider_id: &str,
+    ) -> Result<PathBuf, ProviderError> {
+        validate_nonblank(run_id, "provider pagination checkpoint run_id is blank")?;
+        validate_nonblank(
+            provider_id,
+            "provider pagination checkpoint provider_id is blank",
+        )?;
+        let key = blake3::hash(format!("{run_id}\n{provider_id}").as_bytes()).to_hex();
+        Ok(self
+            .store
+            .root()
+            .join("provider-pagination-checkpoints")
+            .join(format!("{key}.json")))
+    }
+
+    /// Validate and atomically persist a provider pagination checkpoint under the store writer lock.
+    pub fn save_pagination_checkpoint(
+        &self,
+        checkpoint: &PaginationCheckpoint,
+    ) -> Result<(), ProviderError> {
+        validate_pagination_checkpoint(checkpoint)?;
+        let target =
+            self.pagination_checkpoint_path(&checkpoint.run_id, &checkpoint.provider_id)?;
+        let _lock = self
+            .store
+            .acquire_write_lock("pagination-checkpoint")
+            .map_err(|_| {
+                cache_error("cannot acquire provider pagination checkpoint writer lock")
+            })?;
+        let payload = serde_json::to_vec(checkpoint)?;
+        let bytes = serde_json::to_vec(&StoredPaginationCheckpoint {
+            checkpoint: checkpoint.clone(),
+            digest: blake3::hash(&payload).to_hex().to_string(),
+        })?;
+        if u64::try_from(bytes.len()).unwrap_or(u64::MAX) > MAXIMUM_RECOVERY_BYTES {
+            return Err(cache_error(
+                "provider pagination checkpoint exceeds size limit",
+            ));
+        }
+        let directory = target
+            .parent()
+            .ok_or_else(|| cache_error("invalid provider pagination checkpoint directory"))?;
+        fs::create_dir_all(directory)
+            .map_err(|_| cache_error("cannot create provider pagination checkpoint directory"))?;
+        sync_directory(directory.parent())
+            .map_err(|_| cache_error("cannot sync provider pagination checkpoint parent"))?;
+        let mut temporary = TemporaryFile {
+            path: directory.join(format!(".{}.tmp", uuid::Uuid::now_v7())),
+            committed: false,
+        };
+        {
+            let mut file = OpenOptions::new()
+                .write(true)
+                .create_new(true)
+                .open(&temporary.path)
+                .map_err(|_| {
+                    cache_error("cannot create provider pagination checkpoint temporary file")
+                })?;
+            file.write_all(&bytes)
+                .and_then(|()| file.sync_all())
+                .map_err(|_| cache_error("cannot sync provider pagination checkpoint"))?;
+        }
+        fs::rename(&temporary.path, &target)
+            .map_err(|_| cache_error("cannot replace provider pagination checkpoint"))?;
+        sync_directory(Some(directory))
+            .map_err(|_| cache_error("cannot sync provider pagination checkpoint directory"))?;
+        temporary.committed = true;
+        Ok(())
+    }
+
+    /// Load and verify a persisted provider pagination checkpoint, failing closed on tamper or drift.
+    pub fn load_pagination_checkpoint(
+        &self,
+        run_id: &str,
+        provider_id: &str,
+        expected_policy_digest: &str,
+    ) -> Result<Option<PaginationCheckpoint>, ProviderError> {
+        let target = self.pagination_checkpoint_path(run_id, provider_id)?;
+        validate_key(expected_policy_digest)?;
+        let file = match File::open(&target) {
+            Ok(file) => file,
+            Err(error) if error.kind() == std::io::ErrorKind::NotFound => return Ok(None),
+            Err(_) => return Err(cache_error("cannot open provider pagination checkpoint")),
+        };
+        let mut bytes = Vec::new();
+        file.take(MAXIMUM_RECOVERY_BYTES + 1)
+            .read_to_end(&mut bytes)
+            .map_err(|_| cache_error("cannot read provider pagination checkpoint"))?;
+        if u64::try_from(bytes.len()).unwrap_or(u64::MAX) > MAXIMUM_RECOVERY_BYTES {
+            return Err(cache_error(
+                "provider pagination checkpoint exceeds size limit",
+            ));
+        }
+        let stored: StoredPaginationCheckpoint = serde_json::from_slice(&bytes)
+            .map_err(|_| cache_error("invalid provider pagination checkpoint JSON"))?;
+        if blake3::hash(&serde_json::to_vec(&stored.checkpoint)?)
+            .to_hex()
+            .as_str()
+            != stored.digest
+        {
+            return Err(cache_error(
+                "provider pagination checkpoint failed its digest check",
+            ));
+        }
+        validate_pagination_checkpoint(&stored.checkpoint)?;
+        if stored.checkpoint.run_id != run_id
+            || stored.checkpoint.provider_id != provider_id
+            || stored.checkpoint.policy_digest != expected_policy_digest
+        {
+            return Err(cache_error(
+                "provider pagination checkpoint binding is invalid",
+            ));
+        }
+        Ok(Some(stored.checkpoint))
     }
 
     fn update_recovery(
@@ -137,6 +297,51 @@ impl FilePageCache {
         let elapsed = progress.elapsed(policy, unix_nanos()?)?;
         Ok((elapsed, previous))
     }
+}
+
+fn validate_nonblank(value: &str, message: &str) -> Result<(), ProviderError> {
+    if value.trim().is_empty() {
+        return Err(cache_error(message));
+    }
+    Ok(())
+}
+
+fn validate_pagination_checkpoint(checkpoint: &PaginationCheckpoint) -> Result<(), ProviderError> {
+    if checkpoint.schema_version != PAGINATION_CHECKPOINT_SCHEMA_VERSION {
+        return Err(cache_error(
+            "provider pagination checkpoint schema version is invalid",
+        ));
+    }
+    validate_nonblank(
+        &checkpoint.run_id,
+        "provider pagination checkpoint run_id is blank",
+    )?;
+    validate_nonblank(
+        &checkpoint.provider_id,
+        "provider pagination checkpoint provider_id is blank",
+    )?;
+    validate_key(&checkpoint.policy_digest)?;
+    if Some(checkpoint.cumulative_records)
+        != u64::try_from(checkpoint.emitted_record_ids.len()).ok()
+    {
+        return Err(cache_error(
+            "provider pagination checkpoint cumulative_records count is invalid",
+        ));
+    }
+    let mut seen = HashSet::with_capacity(checkpoint.emitted_record_ids.len());
+    for record_id in &checkpoint.emitted_record_ids {
+        if record_id.trim().is_empty() {
+            return Err(cache_error(
+                "provider pagination checkpoint emitted_record_ids contains a blank ID",
+            ));
+        }
+        if !seen.insert(record_id.as_str()) {
+            return Err(cache_error(
+                "provider pagination checkpoint emitted_record_ids contains a duplicate ID",
+            ));
+        }
+    }
+    Ok(())
 }
 
 fn validate_key(key: &str) -> Result<(), ProviderError> {
@@ -724,7 +929,9 @@ mod tests {
         let directory = recovery_directory();
         let store = FileReviewStore::open(&directory.0)?;
         let calls = Arc::new(AtomicUsize::new(0));
-        let request = recovery_request();
+        let mut request = recovery_request();
+        request.policy.total_timeout_seconds = Some(120);
+        request.policy.timeout_seconds = 60;
         let mut fixture = RecoveryFixture::new(&calls);
         fixture.steps = RecoveryReservation::Subrequest.limit(&request.policy);
         fixture.cancel = true;
@@ -882,6 +1089,209 @@ mod tests {
             fs::read_dir(store.root().join("provider-execution-progress"))?.count(),
             1
         );
+        Ok(())
+    }
+
+    fn sample_pagination_checkpoint(policy_digest: String) -> PaginationCheckpoint {
+        PaginationCheckpoint {
+            schema_version: PAGINATION_CHECKPOINT_SCHEMA_VERSION,
+            run_id: "run-pagination-1".to_owned(),
+            provider_id: "fixture-provider".to_owned(),
+            policy_digest,
+            next_cursor: Some("cursor-page-2".to_owned()),
+            completed_pages: 1,
+            emitted_record_ids: vec!["rec-1".to_owned(), "rec-2".to_owned()],
+            cumulative_records: 2,
+            updated_unix_ns: 1_700_000_000_000_000_000,
+        }
+    }
+
+    #[test]
+    fn pagination_checkpoint_survives_restart_and_prevents_duplicate_emission()
+    -> Result<(), Box<dyn std::error::Error>> {
+        let directory = recovery_directory();
+        let store = FileReviewStore::open(&directory.0)?;
+        let cache = FilePageCache::new(&store);
+        let policy_digest = "a".repeat(64);
+        assert!(
+            cache
+                .load_pagination_checkpoint("run-pagination-1", "fixture-provider", &policy_digest)?
+                .is_none()
+        );
+
+        let initial = sample_pagination_checkpoint(policy_digest.clone());
+        cache.save_pagination_checkpoint(&initial)?;
+
+        let reopened = FileReviewStore::open(&directory.0)?;
+        let cache = FilePageCache::new(&reopened);
+        let loaded = cache
+            .load_pagination_checkpoint("run-pagination-1", "fixture-provider", &policy_digest)?
+            .ok_or("missing pagination checkpoint after restart")?;
+        assert_eq!(loaded, initial);
+        assert!(loaded.contains_emitted_id("rec-1"));
+        assert!(loaded.contains_emitted_id("rec-2"));
+        assert!(!loaded.contains_emitted_id("rec-3"));
+
+        let incoming_page_2 = ["rec-2", "rec-3"];
+        let mut updated = loaded;
+        for record_id in incoming_page_2 {
+            if !updated.contains_emitted_id(record_id) {
+                updated.emitted_record_ids.push(record_id.to_owned());
+            }
+        }
+        updated.next_cursor = None;
+        updated.completed_pages = 2;
+        updated.cumulative_records = u64::try_from(updated.emitted_record_ids.len())?;
+        updated.updated_unix_ns = 1_700_000_001_000_000_000;
+        cache.save_pagination_checkpoint(&updated)?;
+
+        let reopened = FileReviewStore::open(&directory.0)?;
+        let cache = FilePageCache::new(&reopened);
+        let reloaded = cache
+            .load_pagination_checkpoint("run-pagination-1", "fixture-provider", &policy_digest)?
+            .ok_or("missing updated pagination checkpoint")?;
+        assert_eq!(reloaded, updated);
+        assert_eq!(reloaded.emitted_record_ids, vec!["rec-1", "rec-2", "rec-3"]);
+        assert_eq!(reloaded.cumulative_records, 3);
+        assert!(reloaded.contains_emitted_id("rec-3"));
+        Ok(())
+    }
+
+    #[test]
+    fn pagination_checkpoint_rejects_tampering_and_policy_drift()
+    -> Result<(), Box<dyn std::error::Error>> {
+        let directory = recovery_directory();
+        let store = FileReviewStore::open(&directory.0)?;
+        let cache = FilePageCache::new(&store);
+        let policy_digest = "b".repeat(64);
+        let checkpoint = sample_pagination_checkpoint(policy_digest.clone());
+        cache.save_pagination_checkpoint(&checkpoint)?;
+
+        let drifted_policy = "c".repeat(64);
+        assert!(matches!(
+            cache.load_pagination_checkpoint(
+                &checkpoint.run_id,
+                &checkpoint.provider_id,
+                &drifted_policy,
+            ),
+            Err(ProviderError::Cache(_))
+        ));
+
+        let path = cache.pagination_checkpoint_path(&checkpoint.run_id, &checkpoint.provider_id)?;
+        let original = fs::read(&path)?;
+
+        let mut digest_tampered: StoredPaginationCheckpoint = serde_json::from_slice(&original)?;
+        digest_tampered.checkpoint.completed_pages = 99;
+        fs::write(&path, serde_json::to_vec(&digest_tampered)?)?;
+        assert!(matches!(
+            cache.load_pagination_checkpoint(
+                &checkpoint.run_id,
+                &checkpoint.provider_id,
+                &policy_digest,
+            ),
+            Err(ProviderError::Cache(_))
+        ));
+
+        let mut swapped_run = checkpoint.clone();
+        swapped_run.run_id = "other-run".to_owned();
+        let swapped_bytes = serde_json::to_vec(&StoredPaginationCheckpoint {
+            digest: blake3::hash(&serde_json::to_vec(&swapped_run)?)
+                .to_hex()
+                .to_string(),
+            checkpoint: swapped_run,
+        })?;
+        fs::write(&path, swapped_bytes)?;
+        assert!(matches!(
+            cache.load_pagination_checkpoint(
+                &checkpoint.run_id,
+                &checkpoint.provider_id,
+                &policy_digest,
+            ),
+            Err(ProviderError::Cache(_))
+        ));
+
+        let mut bad_schema = checkpoint.clone();
+        bad_schema.schema_version = PAGINATION_CHECKPOINT_SCHEMA_VERSION + 1;
+        assert!(matches!(
+            cache.save_pagination_checkpoint(&bad_schema),
+            Err(ProviderError::Cache(_))
+        ));
+
+        let mut bad_count = checkpoint.clone();
+        bad_count.cumulative_records = 99;
+        assert!(matches!(
+            cache.save_pagination_checkpoint(&bad_count),
+            Err(ProviderError::Cache(_))
+        ));
+
+        let mut blank_id = checkpoint;
+        blank_id.emitted_record_ids.push("   ".to_owned());
+        blank_id.cumulative_records = 3;
+        assert!(matches!(
+            cache.save_pagination_checkpoint(&blank_id),
+            Err(ProviderError::Cache(_))
+        ));
+
+        fs::write(&path, b"{corrupt")?;
+        assert!(matches!(
+            cache.load_pagination_checkpoint(
+                "run-pagination-1",
+                "fixture-provider",
+                &policy_digest
+            ),
+            Err(ProviderError::Cache(_))
+        ));
+
+        fs::write(
+            &path,
+            vec![b' '; usize::try_from(MAXIMUM_RECOVERY_BYTES)? + 1],
+        )?;
+        assert!(matches!(
+            cache.load_pagination_checkpoint(
+                "run-pagination-1",
+                "fixture-provider",
+                &policy_digest
+            ),
+            Err(ProviderError::Cache(_))
+        ));
+
+        Ok(())
+    }
+
+    #[test]
+    fn pagination_checkpoint_rejects_duplicate_emitted_record_ids()
+    -> Result<(), Box<dyn std::error::Error>> {
+        let directory = recovery_directory();
+        let store = FileReviewStore::open(&directory.0)?;
+        let cache = FilePageCache::new(&store);
+        let policy_digest = "d".repeat(64);
+        let mut checkpoint = sample_pagination_checkpoint(policy_digest.clone());
+        checkpoint.emitted_record_ids = vec!["rec-1".to_owned(), "rec-1".to_owned()];
+        checkpoint.cumulative_records = 2;
+
+        assert!(matches!(
+            cache.save_pagination_checkpoint(&checkpoint),
+            Err(ProviderError::Cache(_))
+        ));
+
+        let path = cache.pagination_checkpoint_path(&checkpoint.run_id, &checkpoint.provider_id)?;
+        let parent = path.parent().ok_or("missing checkpoint parent")?;
+        fs::create_dir_all(parent)?;
+        let payload = serde_json::to_vec(&checkpoint)?;
+        let tampered_bytes = serde_json::to_vec(&StoredPaginationCheckpoint {
+            checkpoint: checkpoint.clone(),
+            digest: blake3::hash(&payload).to_hex().to_string(),
+        })?;
+        fs::write(&path, tampered_bytes)?;
+
+        assert!(matches!(
+            cache.load_pagination_checkpoint(
+                &checkpoint.run_id,
+                &checkpoint.provider_id,
+                &policy_digest,
+            ),
+            Err(ProviderError::Cache(_))
+        ));
         Ok(())
     }
 }

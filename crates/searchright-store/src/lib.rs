@@ -21,7 +21,7 @@ use serde::{Deserialize, Serialize};
 mod lifecycle;
 mod page_cache;
 pub use lifecycle::{LifecycleStoreReceipt, ManagedObjectReceipt};
-pub use page_cache::FilePageCache;
+pub use page_cache::{FilePageCache, PAGINATION_CHECKPOINT_SCHEMA_VERSION, PaginationCheckpoint};
 
 /// Filesystem-backed review store.
 #[derive(Debug, Clone)]

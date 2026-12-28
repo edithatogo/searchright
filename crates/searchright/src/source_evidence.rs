@@ -1,10 +1,11 @@
-//! Local request-to-record verification for retained Europe PMC pages.
+//! Local request-to-record verification for retained Europe PMC and PubMed pages.
 
 use std::{collections::BTreeMap, sync::Arc};
 
 use schemars::JsonSchema;
 use searchright_connectors::{
-    EuropePmcRequest, FixtureProvider, PROVIDER_PARSER_VERSION, parse_europe_pmc_page,
+    EuropePmcRequest, FixtureProvider, PROVIDER_PARSER_VERSION, PubMedSummaryRequest,
+    parse_europe_pmc_page, parse_pubmed_summary_page,
 };
 use searchright_contracts::{
     BibliographicRecord, ContractError, SearchDialect, SearchRequest, SourceReceipt,
@@ -17,6 +18,10 @@ use crate::{EngineError, core::ProviderRegistry};
 /// Candidate format for a bounded, local source-evidence verification input.
 pub const RETAINED_SOURCE_EVIDENCE_VERSION: &str =
     "org.searchright.retained-source-evidence.candidate.v1";
+
+/// Candidate format for a bounded, local two-source retained replay input.
+pub const TWO_SOURCE_RETAINED_REPLAY_VERSION: &str =
+    "org.searchright.two-source-retained-replay.candidate.v1";
 
 const MAX_RETAINED_PAGES: usize = 64;
 const MAX_RETAINED_BYTES: usize = 16 * 1024 * 1024;
@@ -38,7 +43,7 @@ pub struct RetainedSourceExchange {
 
 /// Candidate input for verifying a retained source's local derivation.
 ///
-/// The profile currently supports Europe PMC successful JSON pages only.
+/// The profile supports Europe PMC and PubMed successful JSON pages only.
 /// It makes no claim about network execution or retry/timing evidence.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize, JsonSchema)]
 #[serde(deny_unknown_fields)]
@@ -55,13 +60,41 @@ pub struct RetainedSourceEvidence {
     pub exchanges: Vec<RetainedSourceExchange>,
 }
 
-fn invalid_evidence() -> EngineError {
+/// Candidate input for verifying a two-source (`PubMed` and `Europe PMC`) retained replay.
+///
+/// Both retained sources must belong to the same review and verify locally.
+/// This makes no claim about network execution, TLS authentication, or notary verification.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize, JsonSchema)]
+#[serde(deny_unknown_fields)]
+pub struct TwoSourceRetainedReplay {
+    /// Must equal the two-source retained replay version constant.
+    pub schema_version: String,
+    /// Retained PubMed source evidence for the review.
+    pub pubmed: RetainedSourceEvidence,
+    /// Retained Europe PMC source evidence for the review.
+    pub europe_pmc: RetainedSourceEvidence,
+}
+
+pub(crate) fn invalid_evidence() -> EngineError {
     ContractError::Invariant("retained source derivation did not verify".to_owned()).into()
 }
 
-pub(crate) async fn verify(evidence: &RetainedSourceEvidence) -> Result<(), EngineError> {
+/// Verify the local derivation of retained Europe PMC or PubMed source evidence.
+///
+/// This read-only operation performs no network I/O and authenticates no
+/// TLS session or notary. The submitted request and parsed pages must
+/// reproduce the receipt's complete ordered record sequence.
+///
+/// # Errors
+/// Returns an error if the evidence envelope, byte commitments, canonical
+/// request strings, parsed pages, or reconstructed records fail verification.
+pub async fn verify_retained_source(evidence: &RetainedSourceEvidence) -> Result<(), EngineError> {
+    let (provider_id, fixture_label) = match evidence.original.strategy.dialect {
+        SearchDialect::EuropePmc => ("europe-pmc", "Retained Europe PMC pages"),
+        SearchDialect::PubMed => ("pubmed", "Retained PubMed pages"),
+        _ => return Err(invalid_evidence()),
+    };
     if evidence.schema_version != RETAINED_SOURCE_EVIDENCE_VERSION
-        || evidence.original.strategy.dialect != SearchDialect::EuropePmc
         || evidence.exchanges.is_empty()
         || evidence.exchanges.len() > MAX_RETAINED_PAGES
         || usize::try_from(evidence.receipt.pages_retrieved).ok() != Some(evidence.exchanges.len())
@@ -100,7 +133,7 @@ pub(crate) async fn verify(evidence: &RetainedSourceEvidence) -> Result<(), Engi
     searchright_provenance::verify_retained_source_evidence(
         &evidence.receipt,
         &evidence.original,
-        "europe-pmc",
+        provider_id,
         PROVIDER_PARSER_VERSION,
         &evidence.records,
         &commitments,
@@ -110,17 +143,45 @@ pub(crate) async fn verify(evidence: &RetainedSourceEvidence) -> Result<(), Engi
     let mut pages = BTreeMap::new();
     let mut cursor = evidence.original.cursor.clone();
     for (index, exchange) in evidence.exchanges.iter().enumerate() {
-        let expected = EuropePmcRequest {
-            query: evidence.original.strategy.query.clone(),
-            page_size: evidence.original.page_size,
-            cursor_mark: cursor.clone(),
-        }
-        .canonical_retained_request()?;
-        if exchange.request != expected {
-            return Err(invalid_evidence());
-        }
-        let payload = serde_json::from_str(&exchange.response).map_err(|_| invalid_evidence())?;
-        let page = parse_europe_pmc_page(&payload).map_err(|_| invalid_evidence())?;
+        let page = match evidence.original.strategy.dialect {
+            SearchDialect::EuropePmc => {
+                let expected = EuropePmcRequest {
+                    query: evidence.original.strategy.query.clone(),
+                    page_size: evidence.original.page_size,
+                    cursor_mark: cursor.clone(),
+                }
+                .canonical_retained_request()?;
+                if exchange.request != expected {
+                    return Err(invalid_evidence());
+                }
+                let payload =
+                    serde_json::from_str(&exchange.response).map_err(|_| invalid_evidence())?;
+                parse_europe_pmc_page(&payload).map_err(|_| invalid_evidence())?
+            }
+            SearchDialect::PubMed => {
+                let payload: serde_json::Value =
+                    serde_json::from_str(&exchange.response).map_err(|_| invalid_evidence())?;
+                let pmids = payload
+                    .get("result")
+                    .and_then(|result| result.get("uids"))
+                    .and_then(serde_json::Value::as_array)
+                    .ok_or_else(invalid_evidence)?
+                    .iter()
+                    .map(|uid| uid.as_str().map(str::to_owned).ok_or_else(invalid_evidence))
+                    .collect::<Result<Vec<String>, _>>()?;
+                let expected = PubMedSummaryRequest {
+                    pmids,
+                    tool: None,
+                    email: None,
+                }
+                .canonical_retained_request()?;
+                if exchange.request != expected {
+                    return Err(invalid_evidence());
+                }
+                parse_pubmed_summary_page(&payload).map_err(|_| invalid_evidence())?
+            }
+            _ => return Err(invalid_evidence()),
+        };
         let next = page.next_cursor.clone();
         if pages.insert(cursor, page).is_some()
             || (next.is_none() && index + 1 != evidence.exchanges.len())
@@ -130,7 +191,7 @@ pub(crate) async fn verify(evidence: &RetainedSourceEvidence) -> Result<(), Engi
         cursor = next;
     }
 
-    let provider = FixtureProvider::new("europe-pmc", "Retained Europe PMC pages", pages)
+    let provider = FixtureProvider::new(provider_id, fixture_label, pages)
         .with_version(PROVIDER_PARSER_VERSION);
     let mut registry = ProviderRegistry::new();
     registry
@@ -148,7 +209,7 @@ pub(crate) async fn verify(evidence: &RetainedSourceEvidence) -> Result<(), Engi
     replay_request.policy.timeout_seconds = 30;
     replay_request.policy.total_timeout_seconds = Some(30);
     let mut reconstructed = registry
-        .execute("europe-pmc", replay_request, &evidence.receipt.source_label)
+        .execute(provider_id, replay_request, &evidence.receipt.source_label)
         .await
         .map_err(|_| invalid_evidence())?;
     // The reconstruction creates a fresh local receipt. Normalize only that
@@ -163,5 +224,28 @@ pub(crate) async fn verify(evidence: &RetainedSourceEvidence) -> Result<(), Engi
     {
         return Err(invalid_evidence());
     }
+    Ok(())
+}
+
+/// Verify the local derivation of a two-source (`PubMed` and `Europe PMC`) retained replay.
+///
+/// Both sources must belong to the same review and verify locally without
+/// network I/O, TLS authentication, or notary verification.
+///
+/// # Errors
+/// Returns an error if the replay envelope version mismatches, dialects are
+/// swapped, review IDs differ, or either retained source fails verification.
+pub async fn verify_two_source_retained_replay(
+    replay: &TwoSourceRetainedReplay,
+) -> Result<(), EngineError> {
+    if replay.schema_version != TWO_SOURCE_RETAINED_REPLAY_VERSION
+        || replay.pubmed.original.strategy.dialect != SearchDialect::PubMed
+        || replay.europe_pmc.original.strategy.dialect != SearchDialect::EuropePmc
+        || replay.pubmed.original.review_id != replay.europe_pmc.original.review_id
+    {
+        return Err(invalid_evidence());
+    }
+    verify_retained_source(&replay.pubmed).await?;
+    verify_retained_source(&replay.europe_pmc).await?;
     Ok(())
 }

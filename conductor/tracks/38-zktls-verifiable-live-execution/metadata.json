@@ -3,10 +3,10 @@
   "track_id": "38",
   "slug": "zktls-verifiable-live-execution",
   "title": "Bounded live search, recovery and source receipts",
-  "status": "scaffolded",
-  "implementation_state": "scaffolded",
+  "status": "source_implemented",
+  "implementation_state": "source_implemented",
   "created": "2026-08-08",
-  "updated": "2026-12-16",
+  "updated": "2026-12-27",
   "dependencies": [
     "03",
     "04",

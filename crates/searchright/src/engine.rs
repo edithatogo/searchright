@@ -588,7 +588,10 @@ impl SearchrightEngine {
     pub async fn verify_retained_europe_pmc_source(
         evidence: &crate::RetainedSourceEvidence,
     ) -> Result<(), EngineError> {
-        crate::source_evidence::verify(evidence).await
+        if evidence.original.strategy.dialect != SearchDialect::EuropePmc {
+            return Err(crate::source_evidence::invalid_evidence());
+        }
+        crate::source_evidence::verify_retained_source(evidence).await
     }
 
     /// Rank records transparently for prioritisation only.

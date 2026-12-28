@@ -5,13 +5,20 @@
 //! Pinned digest inputs are tiny and independently calculated from the
 //! documented domain prefix and canonical ASCII/UTF-8 payload bytes.
 
+use std::collections::BTreeMap;
+
 use searchright_contracts::{
-    AffiliationSidecarEntry, CitationEdgeSidecarEntry, CitationEdgeStatus, ContractError,
-    CslCorpusSidecars, IdentityReconciliationStatus, IdentitySidecarEntry, LineageSidecarEntry,
-    RightsRedistributionStatus, RightsSidecarEntry, SourceRecordSidecarEntry,
+    AffiliationSidecarEntry, BIBLIOGRAPHIC_RECORD_SCHEMA_VERSION, BibliographicRecord,
+    CSL_CORPUS_SIDECARS_SCHEMA_VERSION, CitationEdgeSidecarEntry, CitationEdgeStatus,
+    ContractError, CslCorpusSidecars, ExecutionPolicy, FieldLossDisposition,
+    IdentityReconciliationStatus, IdentitySidecarEntry, LineageSidecarEntry, RecordIdentifiers,
+    RecordKind, RightsRedistributionStatus, RightsSidecarEntry, SOURCE_RECEIPT_SCHEMA_VERSION,
+    SourceReceipt, SourceRecordSidecarEntry, Validate,
 };
+use searchright_interchange::InterchangeError;
 use searchright_interchange::csl_corpus::{
-    CslCorpusError, canonical_csl_bibliography, verify_csl_corpus_sidecars,
+    CslCorpusError, canonical_csl_bibliography, export_search_records_to_csl_corpus,
+    verify_csl_corpus_sidecars,
 };
 
 #[test]
@@ -504,5 +511,303 @@ fn sidecar_verification_rejects_revision_mismatch_and_canonical_writes()
         Err(CslCorpusError::Contract(ContractError::Invariant(_)))
     ));
 
+    Ok(())
+}
+
+fn fixture_source_receipt(receipt_id: &str) -> SourceReceipt {
+    SourceReceipt {
+        schema_version: SOURCE_RECEIPT_SCHEMA_VERSION.to_owned(),
+        receipt_id: receipt_id.to_owned(),
+        review_id: "review-38-5".to_owned(),
+        run_id: "run-38-5".to_owned(),
+        provider_id: "pubmed".to_owned(),
+        source_label: "PubMed".to_owned(),
+        strategy_id: "strategy-38-5".to_owned(),
+        query_hash: "blake3:2222222222222222222222222222222222222222222222222222222222222222"
+            .to_owned(),
+        executed_at: "2026-12-28T00:00:00Z".to_owned(),
+        records_retrieved: 2,
+        pages_retrieved: 1,
+        execution_mode: "fixture".to_owned(),
+        endpoint: Some("https://example.org/synthetic-source/search".to_owned()),
+        policy: ExecutionPolicy {
+            live_enabled: false,
+            max_records: 100,
+            max_pages: 5,
+            timeout_seconds: 10,
+            total_timeout_seconds: Some(30),
+            max_retries: 1,
+            min_interval_ms: 350,
+            retry_base_delay_ms: Some(100),
+            retry_max_delay_ms: Some(1000),
+            max_response_bytes: Some(1_048_576),
+            replay_enabled: true,
+            cache_write_enabled: false,
+        },
+        provider_version: "1.0.0".to_owned(),
+        compiler_version: "1.0.0".to_owned(),
+        result_digest: "blake3:3333333333333333333333333333333333333333333333333333333333333333"
+            .to_owned(),
+        cache_hits: 0,
+        cache_writes: 0,
+        warnings: Vec::new(),
+    }
+}
+
+fn fixture_bibliographic_record(
+    record_id: &str,
+    source_receipt_id: &str,
+    native_id: &str,
+    title: &str,
+) -> BibliographicRecord {
+    BibliographicRecord {
+        schema_version: BIBLIOGRAPHIC_RECORD_SCHEMA_VERSION.to_owned(),
+        record_id: record_id.to_owned(),
+        source_receipt_id: source_receipt_id.to_owned(),
+        native_id: native_id.to_owned(),
+        kind: RecordKind::JournalArticle,
+        identifiers: RecordIdentifiers {
+            doi: Some(format!("10.1000/{native_id}")),
+            pmid: Some("123456".to_owned()),
+            ..RecordIdentifiers::default()
+        },
+        title: title.to_owned(),
+        abstract_text: Some("Synthetic abstract for Track 38.5.".to_owned()),
+        authors: vec!["Doe, Jane".to_owned()],
+        container_title: Some("Journal of Evidence Synthesis".to_owned()),
+        publication_year: Some(2026),
+        publication_date: None,
+        languages: Vec::new(),
+        subjects: Vec::new(),
+        urls: Vec::new(),
+        provider_metadata: serde_json::Value::Null,
+    }
+}
+
+#[test]
+fn export_search_records_to_csl_corpus_preserves_every_record_and_emits_loss_receipts()
+-> Result<(), CslCorpusError> {
+    let receipt = fixture_source_receipt("rcpt-38-5");
+    let clean_record = fixture_bibliographic_record(
+        "rec-100",
+        "rcpt-38-5",
+        "pmid-100",
+        "Minimal preserved record",
+    );
+
+    let mut lossy_record = fixture_bibliographic_record(
+        "rec-200",
+        "rcpt-38-5",
+        "pmid-200",
+        "Rich record with unprojected fields",
+    );
+    lossy_record.subjects = vec!["Systematic Reviews".to_owned()];
+    lossy_record.identifiers.pmcid = Some("PMC200".to_owned());
+    lossy_record.identifiers.openalex = Some("W200".to_owned());
+    lossy_record.identifiers.trial_registration = Some("NCT00000200".to_owned());
+    lossy_record.identifiers.other = BTreeMap::from([("embase".to_owned(), "EMB-200".to_owned())]);
+    lossy_record.urls = vec![
+        "https://example.org/200".to_owned(),
+        "https://example.org/200.pdf".to_owned(),
+    ];
+    lossy_record.languages = vec!["eng".to_owned(), "fra".to_owned()];
+    lossy_record.publication_date = Some("2026-04-15".to_owned());
+    lossy_record.provider_metadata = serde_json::json!({"pmid": 200, "mesh_count": 3});
+
+    let exported = export_search_records_to_csl_corpus(
+        "corpus-38-5",
+        &receipt,
+        &[lossy_record.clone(), clean_record.clone()],
+        "run-38-5",
+        "attempt-1",
+        false,
+    )?;
+    let reordered = export_search_records_to_csl_corpus(
+        "corpus-38-5",
+        &receipt,
+        &[clean_record, lossy_record.clone()],
+        "run-38-5",
+        "attempt-1",
+        false,
+    )?;
+    assert_eq!(exported, reordered);
+
+    assert_eq!(exported.dropped_source_records, 0);
+    assert_eq!(exported.bibliography.references.len(), 2);
+    assert_eq!(
+        exported
+            .bibliography
+            .references
+            .first()
+            .and_then(|item| item.get("id"))
+            .and_then(serde_json::Value::as_str),
+        Some("pmid-100")
+    );
+    assert_eq!(
+        exported
+            .bibliography
+            .references
+            .get(1)
+            .and_then(|item| item.get("id"))
+            .and_then(serde_json::Value::as_str),
+        Some("pmid-200")
+    );
+
+    assert_eq!(
+        exported.sidecars.schema_version,
+        CSL_CORPUS_SIDECARS_SCHEMA_VERSION
+    );
+    assert_eq!(exported.sidecars.corpus_id, "corpus-38-5");
+    assert_eq!(
+        exported.sidecars.bibliography_revision,
+        exported.bibliography.revision
+    );
+    assert!(!exported.sidecars.canonical_write_permitted);
+    assert_eq!(exported.sidecars.source_records.len(), 2);
+    assert_eq!(exported.sidecars.lineage.len(), 2);
+    assert_eq!(exported.sidecars.rights.len(), 2);
+    assert_eq!(exported.sidecars.identities.len(), 2);
+    assert!(exported.sidecars.citation_edges.is_empty());
+    assert!(exported.sidecars.affiliations.is_empty());
+
+    for entry in &exported.sidecars.rights {
+        assert_eq!(
+            entry.redistribution_status,
+            RightsRedistributionStatus::ReviewRequired
+        );
+        assert_eq!(entry.access_partition, "provider:pubmed");
+        assert!(!entry.full_text_retained);
+        assert!(entry.licence_expression.is_none());
+    }
+    for entry in &exported.sidecars.identities {
+        assert_eq!(entry.source_system, "pubmed");
+        assert_eq!(entry.reconciliation_owner, "searchright_local");
+        assert_eq!(entry.status, IdentityReconciliationStatus::Unverified);
+    }
+
+    let mut sorted_lossy = serde_json::to_value(&lossy_record)?;
+    sorted_lossy.sort_all_objects();
+    let expected_digest = format!(
+        "blake3:{}",
+        blake3::hash(&serde_json::to_vec(&sorted_lossy)?).to_hex()
+    );
+    let lossy_source_entry = exported
+        .sidecars
+        .source_records
+        .iter()
+        .find(|entry| entry.csl_id == "pmid-200")
+        .ok_or(CslCorpusError::DroppedSourceRecords)?;
+    assert_eq!(
+        lossy_source_entry.source_observation_id,
+        "rcpt-38-5:rec-200"
+    );
+    assert_eq!(
+        lossy_source_entry.media_type,
+        "application/vnd.searchright.bibliographic-record+json"
+    );
+    assert!(!lossy_source_entry.is_live_observation);
+    assert_eq!(lossy_source_entry.raw_payload_digest, expected_digest);
+
+    assert_eq!(
+        verify_csl_corpus_sidecars(&exported.bibliography, &exported.sidecars)?,
+        exported.bundle_revision
+    );
+
+    assert!(exported.losses.iter().all(|loss| loss.csl_id == "pmid-200"));
+    for loss in &exported.losses {
+        loss.validate()?;
+    }
+    let actual_losses: Vec<(&str, &FieldLossDisposition)> = exported
+        .losses
+        .iter()
+        .map(|loss| (loss.field_path.as_str(), &loss.disposition))
+        .collect();
+    assert_eq!(
+        actual_losses,
+        vec![
+            ("/subjects", &FieldLossDisposition::Omitted),
+            ("/identifiers/pmcid", &FieldLossDisposition::Omitted),
+            ("/identifiers/openalex", &FieldLossDisposition::Omitted),
+            (
+                "/identifiers/trial_registration",
+                &FieldLossDisposition::Omitted
+            ),
+            ("/identifiers/other", &FieldLossDisposition::Omitted),
+            ("/urls", &FieldLossDisposition::Truncated),
+            ("/languages", &FieldLossDisposition::Truncated),
+            ("/publication_date", &FieldLossDisposition::Omitted),
+            ("/provider_metadata", &FieldLossDisposition::Omitted),
+        ]
+    );
+
+    let roundtrip: searchright_interchange::csl_corpus::SourceCslExportResult =
+        serde_json::from_str(&serde_json::to_string(&exported)?)?;
+    assert_eq!(roundtrip, exported);
+
+    Ok(())
+}
+
+#[test]
+fn export_search_records_to_csl_corpus_rejects_mismatched_source_receipt()
+-> Result<(), CslCorpusError> {
+    let secret_receipt_id = "secret-receipt-id-001";
+    let secret_record_receipt_id = "secret-other-receipt-999";
+    let receipt = fixture_source_receipt(secret_receipt_id);
+    let record = fixture_bibliographic_record(
+        "rec-mismatch",
+        secret_record_receipt_id,
+        "pmid-mismatch",
+        "Mismatched receipt record",
+    );
+
+    let err = export_search_records_to_csl_corpus(
+        "corpus-mismatch",
+        &receipt,
+        &[record],
+        "run-38-5",
+        "attempt-1",
+        false,
+    )
+    .err()
+    .ok_or(CslCorpusError::DroppedSourceRecords)?;
+
+    assert!(matches!(err, CslCorpusError::SourceReceiptMismatch));
+    assert!(!err.to_string().contains(secret_receipt_id));
+    assert!(!err.to_string().contains(secret_record_receipt_id));
+    Ok(())
+}
+
+#[test]
+fn export_search_records_to_csl_corpus_rejects_duplicate_native_ids() -> Result<(), CslCorpusError>
+{
+    let receipt = fixture_source_receipt("rcpt-dup");
+    let first = fixture_bibliographic_record(
+        "rec-1",
+        "rcpt-dup",
+        "dup-native-1",
+        "First duplicate native id record",
+    );
+    let second = fixture_bibliographic_record(
+        "rec-2",
+        "rcpt-dup",
+        "dup-native-1",
+        "Second duplicate native id record",
+    );
+
+    let err = export_search_records_to_csl_corpus(
+        "corpus-dup",
+        &receipt,
+        &[first, second],
+        "run-38-5",
+        "attempt-1",
+        false,
+    )
+    .err()
+    .ok_or(CslCorpusError::DroppedSourceRecords)?;
+
+    assert!(matches!(
+        err,
+        CslCorpusError::Interchange(InterchangeError::DuplicateCslId(id)) if id == "dup-native-1"
+    ));
     Ok(())
 }
