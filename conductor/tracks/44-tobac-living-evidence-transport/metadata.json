@@ -3,10 +3,10 @@
   "track_id": "44",
   "slug": "tobac-living-evidence-transport",
   "title": "Generic versioned corpus and downstream-research handoff",
-  "status": "scaffolded",
-  "implementation_state": "scaffolded",
+  "status": "source_implemented",
+  "implementation_state": "source_implemented",
   "created": "2026-08-08",
-  "updated": "2026-12-16",
+  "updated": "2026-12-28",
   "dependencies": [
     "40",
     "41",

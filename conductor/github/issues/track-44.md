@@ -12,8 +12,8 @@ Searchright systematic-search contract: Generic versioned corpus and downstream-
 ## Contract
 
 - Horizon: `mature`
-- Status: `scaffolded`
-- Implementation: `scaffolded`
+- Status: `source_implemented`
+- Implementation: `source_implemented`
 - Evidence: `source_verified`
 - Dependencies: `40, 41, 42`
 - Requirements: `SR-100`
@@ -28,6 +28,6 @@ Searchright systematic-search contract: Generic versioned corpus and downstream-
 
 ## Claim boundary
 
-Planned scope is not working, live, externally reproducible or validated behaviour. Searchright owns systematic search and CSL-JSON corpora; screening, extraction, entailment, bibliometrics and VOI belong downstream. No track archive without verified acceptance.
+Source-level implementation is not compiler, authorised live, real-consumer, independent methodological or publication/registry acceptance evidence. Searchright owns systematic search and CSL-JSON corpora; screening, extraction, entailment, bibliometrics, effect estimation, risk-of-bias scoring and VOI belong downstream. Track closure requires verified acceptance.
 
 > Closing this GitHub issue cannot by itself promote evidence. The Conductor evidence record and applicable runtime or external receipts remain authoritative.

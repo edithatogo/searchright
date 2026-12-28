@@ -2,125 +2,174 @@
   "schema_version": "org.searchright.track-traceability.v1",
   "track_id": "44",
   "title": "Generic versioned corpus and downstream-research handoff",
-  "implementation_state": "scaffolded",
+  "implementation_state": "source_implemented",
   "evidence_level": "source_verified",
   "source_of_assertions": "conductor/tracks/44-tobac-living-evidence-transport/spec.md#scope",
-  "claim_boundary": "Planned scope is not working, live, externally reproducible or validated behaviour. Searchright owns systematic search and CSL-JSON corpora; screening, extraction, entailment, bibliometrics and VOI belong downstream. No track archive without verified acceptance.",
+  "claim_boundary": "Source-level implementation is not compiler, authorised live, real-consumer, independent methodological or publication/registry acceptance evidence. Searchright owns systematic search and CSL-JSON corpora; screening, extraction, entailment, bibliometrics, effect estimation, risk-of-bias scoring and VOI belong downstream. Track closure requires verified acceptance.",
   "assertions": [
     {
       "assertion_id": "T44-A001",
       "statement": "Consumer-neutral versioned CSL+sidecar+rights+identity manifest",
-      "state": "scaffolded",
-      "mapping_confidence": "track_level_only",
+      "state": "source_implemented",
+      "mapping_confidence": "symbol_and_gate_mapped",
       "implementation_paths": [
         "conductor/tracks/44-tobac-living-evidence-transport/spec.md",
-        "crates/searchright-interchange/src/lib.rs",
-        "crates/searchright-provenance/src/lib.rs",
-        "crates/searchright-living/src/lib.rs"
+        "crates/searchright-interchange/src/consumers/mod.rs",
+        "crates/searchright-interchange/src/consumers/generic.rs",
+        "crates/searchright-interchange/tests/generic_corpus_handoff.rs"
       ],
-      "implementation_symbols": [],
+      "implementation_symbols": [
+        "searchright_interchange::consumers::generic::GENERIC_HANDOFF_CONTRACT_VERSION",
+        "searchright_interchange::consumers::generic::GENERIC_HANDOFF_SCHEMA_ID",
+        "searchright_interchange::consumers::generic::GenericHandoffOptions",
+        "searchright_interchange::consumers::generic::GenericCorpusHandoffManifest",
+        "searchright_interchange::consumers::generic::GenericCorpusHandoffBundle",
+        "searchright_interchange::consumers::generic::check_handoff_semver_compatible",
+        "searchright_interchange::consumers::generic::export_generic_csl_handoff",
+        "searchright_interchange::consumers::generic::verify_generic_csl_handoff"
+      ],
       "deterministic_tests": [
-        "python scripts/check_traceability.py"
+        "python scripts/validate_repository.py",
+        "python scripts/check_traceability.py",
+        "cargo test --locked -p searchright-interchange"
       ],
       "evidence_receipts": [
         "conductor/tracks/44-tobac-living-evidence-transport/evidence.json"
       ],
       "open_gates": [
-        "cargo test --locked -p searchright-interchange"
+        "Real external downstream consumer qualification, independent reference-resolution audit and hosted exact-head CI remain open."
       ],
-      "permitted_claim": "Source plan only; downstream consumer and independent acceptance not demonstrated."
+      "permitted_claim": "Consumer-neutral versioned CSL-JSON, sidecar, rights and identity handoff manifest enforces SemVer compatibility, access partitions, exact-identity checks, non-canonical export flags and tamper detection; external consumer qualification remains open."
     },
     {
       "assertion_id": "T44-A002",
       "statement": "Deterministic full and delta corpora with typed change notices",
-      "state": "scaffolded",
-      "mapping_confidence": "track_level_only",
+      "state": "source_implemented",
+      "mapping_confidence": "symbol_and_gate_mapped",
       "implementation_paths": [
         "conductor/tracks/44-tobac-living-evidence-transport/spec.md",
-        "crates/searchright-interchange/src/lib.rs",
-        "crates/searchright-provenance/src/lib.rs",
-        "crates/searchright-living/src/lib.rs"
+        "crates/searchright-living/src/lib.rs",
+        "crates/searchright-living/src/corpus_delta.rs",
+        "crates/searchright-living/tests/corpus_delta_stream.rs"
       ],
-      "implementation_symbols": [],
+      "implementation_symbols": [
+        "searchright_living::CORPUS_STREAM_CONTRACT_VERSION",
+        "searchright_living::CorpusChangeOp",
+        "searchright_living::CorpusItemSnapshot",
+        "searchright_living::CorpusChangeNotice",
+        "searchright_living::VersionedCorpusSnapshot",
+        "searchright_living::VersionedCorpusDelta",
+        "searchright_living::build_full_corpus_snapshot",
+        "searchright_living::emit_corpus_delta",
+        "searchright_living::apply_corpus_delta",
+        "searchright_living::verify_corpus_delta_replay_parity"
+      ],
       "deterministic_tests": [
-        "python scripts/check_traceability.py"
+        "python scripts/validate_repository.py",
+        "python scripts/check_traceability.py",
+        "cargo test --locked -p searchright-living"
       ],
       "evidence_receipts": [
         "conductor/tracks/44-tobac-living-evidence-transport/evidence.json"
       ],
       "open_gates": [
-        "cargo test --locked -p searchright-living"
+        "Live multi-wave corpus streaming, external consumer delta ingestion and hosted exact-head CI remain open."
       ],
-      "permitted_claim": "Source plan only; downstream consumer and independent acceptance not demonstrated."
+      "permitted_claim": "Deterministic full-snapshot and typed delta-corpus contract enforces contiguous sequences, non-destructive retractions, SemVer compatibility, tamper rejection and full-replay parity locally; live consumer streaming remains open."
     },
     {
       "assertion_id": "T44-A003",
       "statement": "Optional tobac/voiage adapter, with no invented effect or risk-of-bias calculation",
-      "state": "scaffolded",
-      "mapping_confidence": "track_level_only",
+      "state": "source_implemented",
+      "mapping_confidence": "symbol_and_gate_mapped",
       "implementation_paths": [
         "conductor/tracks/44-tobac-living-evidence-transport/spec.md",
-        "crates/searchright-interchange/src/lib.rs",
-        "crates/searchright-provenance/src/lib.rs",
-        "crates/searchright-living/src/lib.rs"
+        "crates/searchright-interchange/src/consumers/mod.rs",
+        "crates/searchright-interchange/src/consumers/tobac_voiage.rs",
+        "crates/searchright-interchange/tests/tobac_voiage_adapter.rs"
       ],
-      "implementation_symbols": [],
+      "implementation_symbols": [
+        "searchright_interchange::consumers::tobac_voiage::TOBAC_VOIAGE_PROFILE_VERSION",
+        "searchright_interchange::consumers::tobac_voiage::DownstreamAnalyticsTarget",
+        "searchright_interchange::consumers::tobac_voiage::AnalyticsHandoffOptions",
+        "searchright_interchange::consumers::tobac_voiage::NeutralAnalyticsRecord",
+        "searchright_interchange::consumers::tobac_voiage::TobacVoiageHandoffPayload",
+        "searchright_interchange::consumers::tobac_voiage::export_tobac_voiage_handoff"
+      ],
       "deterministic_tests": [
-        "python scripts/check_traceability.py"
+        "python scripts/validate_repository.py",
+        "python scripts/check_traceability.py",
+        "cargo test --locked -p searchright-interchange"
       ],
       "evidence_receipts": [
         "conductor/tracks/44-tobac-living-evidence-transport/evidence.json"
       ],
       "open_gates": [
-        "./scripts/verify.sh"
+        "Real tobac and voiage downstream parsing/import qualification and hosted exact-head CI remain open."
       ],
-      "permitted_claim": "Source plan only; downstream consumer and independent acceptance not demonstrated."
+      "permitted_claim": "Optional neutral tobac/voiage handoff adapter exports bibliographic metadata with explicit missingness and refuses effect estimation, risk-of-bias scoring and VOI calculation requests; real downstream import qualification remains open."
     },
     {
       "assertion_id": "T44-A004",
       "statement": "Consumer compatibility, SemVer, access and tamper negative tests",
-      "state": "scaffolded",
-      "mapping_confidence": "track_level_only",
+      "state": "source_implemented",
+      "mapping_confidence": "symbol_and_gate_mapped",
       "implementation_paths": [
         "conductor/tracks/44-tobac-living-evidence-transport/spec.md",
-        "crates/searchright-interchange/src/lib.rs",
-        "crates/searchright-provenance/src/lib.rs",
-        "crates/searchright-living/src/lib.rs"
+        "crates/searchright-interchange/src/consumers/mod.rs",
+        "crates/searchright-interchange/src/consumers/generic.rs",
+        "crates/searchright-interchange/src/consumers/tobac_voiage.rs",
+        "crates/searchright-interchange/tests/consumer_handoff_negative.rs"
       ],
-      "implementation_symbols": [],
+      "implementation_symbols": [
+        "searchright_interchange::consumers::generic::verify_generic_csl_handoff",
+        "searchright_interchange::consumers::generic::check_handoff_semver_compatible",
+        "searchright_interchange::consumers::tobac_voiage::export_tobac_voiage_handoff",
+        "searchright_interchange::consumers::verify_consumer_return_event"
+      ],
       "deterministic_tests": [
-        "python scripts/check_traceability.py"
+        "python scripts/validate_repository.py",
+        "python scripts/check_traceability.py",
+        "cargo test --locked -p searchright-interchange"
       ],
       "evidence_receipts": [
         "conductor/tracks/44-tobac-living-evidence-transport/evidence.json"
       ],
       "open_gates": [
-        "./scripts/verify.sh"
+        "Two independently qualified real downstream consumer imports and hosted exact-head CI remain open."
       ],
-      "permitted_claim": "Source plan only; downstream consumer and independent acceptance not demonstrated."
+      "permitted_claim": "Negative integration test matrix verifies cross-consumer revision parity, SemVer rejection, rights/access/identity denials, single-byte tamper detection, analytics boundary refusals and return-event revision isolation locally; external consumer imports remain open."
     },
     {
       "assertion_id": "T44-A005",
       "statement": "Reproducible package and versioned API release once exact-head gates pass",
-      "state": "scaffolded",
-      "mapping_confidence": "track_level_only",
+      "state": "source_implemented",
+      "mapping_confidence": "symbol_and_gate_mapped",
       "implementation_paths": [
         "conductor/tracks/44-tobac-living-evidence-transport/spec.md",
-        "crates/searchright-interchange/src/lib.rs",
         "crates/searchright-provenance/src/lib.rs",
-        "crates/searchright-living/src/lib.rs"
+        "crates/searchright-provenance/src/release_package.rs",
+        "crates/searchright-provenance/tests/reproducible_release_package.rs"
       ],
-      "implementation_symbols": [],
+      "implementation_symbols": [
+        "searchright_provenance::CrateReleaseBoundaryEntry",
+        "searchright_provenance::VersionedApiContractCheck",
+        "searchright_provenance::ReproducibleReleasePackageInput",
+        "searchright_provenance::ReproducibleReleasePackageReport",
+        "searchright_provenance::verify_reproducible_release_package"
+      ],
       "deterministic_tests": [
-        "python scripts/check_traceability.py"
+        "python scripts/validate_repository.py",
+        "python scripts/check_traceability.py",
+        "cargo test --locked -p searchright-provenance"
       ],
       "evidence_receipts": [
         "conductor/tracks/44-tobac-living-evidence-transport/evidence.json"
       ],
       "open_gates": [
-        "./scripts/verify.sh"
+        "Exact-head hosted CI, signed reproducible release artefacts, publication/registry promotion in release/public-packages.json and external acceptance remain open."
       ],
-      "permitted_claim": "Source plan only; downstream consumer and independent acceptance not demonstrated."
+      "permitted_claim": "Reproducible release-package verifier enforces order-invariant BLAKE3 binding, non-publishable crate flags, SemVer breaking-change rules and explicit rejection of registry/publication acceptance claims; publication remains blocked."
     }
   ]
 }
