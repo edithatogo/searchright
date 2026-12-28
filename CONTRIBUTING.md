@@ -7,14 +7,17 @@ track and evidence level.
 ## Local gates
 
 ```bash
-./scripts/bootstrap.sh
-./scripts/verify.sh
+bash scripts/bootstrap.sh
+bash scripts/verify.sh
 ```
 
 The intended Rust gates are formatting, strict Clippy, unit/integration/doc tests,
 contract snapshots, property tests, coverage, dependency/licence policy, API
 compatibility and security workflow linting. Live provider tests are opt-in and
 must never be part of default CI.
+
+For agent proposals, follow the [local maintenance procedure](conductor/tracks/16-quality-security-harness/local-maintenance-20261228.md)
+and run `make maintenance-check` before the full gate.
 
 ## Change discipline
 

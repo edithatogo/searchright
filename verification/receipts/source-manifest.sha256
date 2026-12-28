@@ -45,7 +45,7 @@ ed5f8c3a259fbdfb99d06d519b5dd72f7838bcc0fb0e810545683725d6b6b0b7  ./.gitleaks.to
 8a5376570af4908c830d7aadfd5a4466d3630712377cd1a9a28249af754a254c  ./.vale/config/vocabularies/Searchright/accept.txt
 0570eb005db4741c0e6718e037367b31c28f750aad05d0998c3c2f7f8d0f54da  ./.vale/styles/Searchright/NoOverclaim.yml
 0352279419f4785c1defa89a7b1ca391d49ebc056eb31c45b527703882f0df21  ./.vale/styles/Searchright/Terminology.yml
-325ee22e36ee05504e9dcadc0af9090b7e0702a8d7e4c63fde43b667a4512d2a  ./AGENTS.md
+9f4d3e0842a699943c2fe3999ea21414008d843574c52f4b56b5b2c65cde7a58  ./AGENTS.md
 2c61930db05cf482437faabf14bd63be11a2b0756efb03419010fd56081d847d  ./CHANGELOG.md
 be878b406a807360b0af23759b0173c54bca310e44837fa1d6b02876024b63d2  ./CITATION.cff
 cfc13e6fbe6a5d7efccaac17fe8607dfd75b8a8058fcb223d6a451ab39319045  ./CLAUDE.md
@@ -53,7 +53,7 @@ cfc13e6fbe6a5d7efccaac17fe8607dfd75b8a8058fcb223d6a451ab39319045  ./CLAUDE.md
 f899d720ed6467bafb457cff0eb078383dbc7d3ef74b054ad4c11e0b19ccc4fc  ./CODEX_HANDOFF.md
 351060d7767cbc42843c916eb98d1e72a2cc5917a11141012d5fd6305fb850cb  ./CODE_OF_CONDUCT.md
 a4c85be1e44f9b9ce9e3c9d0dec7fb8b80910779adddcd63df504d576f183867  ./CONTEXT.md
-9b5b27869e89bb695a1d0d236df8f7f006ee31840a690e643ab08a6536e868f9  ./CONTRIBUTING.md
+a0f21489843df1fcefb88ad0a4ccaa3b254c5fc5efe514e6ca72f49180f2d95b  ./CONTRIBUTING.md
 d02351e420838e46d3f819be30fea5e863661d70ad6093b96bc27c6f1b59e618  ./Cargo.lock
 7556f743952e7b9943f72d34bc0150c036d17bb6e0981cdd32f087898ecc6de1  ./Cargo.toml
 2c2da4bc780379b95e012ccdb92c43d2d72bd3baece2ea7797d917815e271302  ./Dockerfile
@@ -61,7 +61,7 @@ d02351e420838e46d3f819be30fea5e863661d70ad6093b96bc27c6f1b59e618  ./Cargo.lock
 e80ed3e27f0f4e6c140a76d8e77192856f0d9906a1af13e53f0fe01c63d3277b  ./GOVERNANCE.md
 658a2b36de8774d8b38dcd5069c1524011c099dd8a16e1ee407462b17fcfffba  ./LICENSE-APACHE
 a8f8c4375309bf176fa00b18fbf168087642093dd700aabd06cf24ac94446b78  ./LICENSE-MIT
-2ac3f0c109bffbfe454d077de022773f1d17cd43b5dbf70ae8a57c6321bca382  ./Makefile
+060d59ee25b7c59abf20ab40bc92904a1dfa7ea19767c686c4def9c220ec4d9b  ./Makefile
 fa905580a112a6135d75323f5d8cf8b3d2d6b7f18a5c0e938cc2c5ec253a5809  ./NOTICE
 8e43af2fda5b2acaaee745a3b5d75df2a86381ae5ccdb2b0e98b187fba2b56f9  ./PROJECT_STATUS.md
 6b736bbaea572a157d07c5a9359a5bc94b4b7223a2bdb4dc0c34fa7a25d37ea1  ./README.md
@@ -1566,6 +1566,7 @@ fe9be537cf9c30f813a5ec937416d41c3e94fec19882df955ba4407877d8e1d8  ./conductor/tr
 6ea63eaed7fe1b823120696cc8768c62d32f95cb347cbd96e61af14e47a6c8be  ./conductor/tracks/16-quality-security-harness/document-confidence-regression-20261220.md
 fb1d37194fd6d897718e228e5a6e1b952629d99b7e1797d54fabacd0180238db  ./conductor/tracks/16-quality-security-harness/evidence.json
 24bce292128dd61f3bc3c9c0f3ebee942e28a369798fb0acac3dd6e2c4c749a0  ./conductor/tracks/16-quality-security-harness/grype-maintenance-20261120.md
+76acdad16eec8b554376d76185a90b988e0e7303f1586ba53b5b5bdd3d9eef83  ./conductor/tracks/16-quality-security-harness/local-maintenance-20261228.md
 0ffd70788543f2238d0b4aa0b87d06284bd8e374102c956127f147a4cecc2ff4  ./conductor/tracks/16-quality-security-harness/metadata.json
 b169439598c97baf697f3a71d144eb4843ec65fe510e1fd516fa8f682f6a327d  ./conductor/tracks/16-quality-security-harness/nightly-execution-repair-20261217.md
 ff5942b758810cce28753d2b3d76758af4f49e1863c1bbe21e79194d4fa913ac  ./conductor/tracks/16-quality-security-harness/nightly-layout-repair-20261220.md
@@ -1729,7 +1730,7 @@ a8287fa71f024346d84553da0e4be5d4e4e136f94c289b9d5a8f86f484199d73  ./conductor/up
 7db218edaaec22e82a9f366c2bf0b3d5d451880c653bf50826fa2abd6a00caa0  ./conductor/workstreams/scientometrics-handoff.md
 944dd756c58e5a02da9667700204cde5ee5550c3ca83a87013ec9e9e640089c2  ./context/capability-matrix.json
 a7164669e64ea5568bb972db4e26fb3e311f3bebb6ce2a5c3027f55c477941be  ./context/claim-boundaries.json
-1507b51fdc84d866ec5114c691efa492cd3982859d6f749ba4e7f496b6180198  ./context/context-lock.json
+053a96b2d0e180318387a6bdab6e2fdee246f712cb307a9424089adb62e4ea34  ./context/context-lock.json
 757cd7da71133e74c6158659408f819ac3307cb3afe00bce426b1ff68d08b553  ./context/decision-ledger.json
 7ad38b9e343def2d6ff168e4426233608a12564415b3416c94b9745327468459  ./context/evidence-ledger.json
 1b79c0b190a85cdf9157f3a254f12a4fe339566319fa348110388f72284ff48b  ./context/hazard-log.json
