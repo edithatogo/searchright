@@ -20,6 +20,8 @@ pub mod bibliometrics;
 pub mod generic;
 /// `PyBibX` bibliometric analysis projection.
 pub mod pybibx;
+/// Bounded streaming producer for the `org.scholarly.stream` (`1.0.0-design.2`) contract.
+pub mod scholarly_stream;
 /// Optional neutral `tobac` and `voiage` downstream analytics handoff adapter.
 pub mod tobac_voiage;
 

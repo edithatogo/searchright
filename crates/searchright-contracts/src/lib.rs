@@ -12,6 +12,7 @@ mod diagnostic;
 mod discovery;
 mod document;
 mod governance;
+pub use governance::sha256_hex;
 mod incremental;
 mod integration;
 mod interchange;

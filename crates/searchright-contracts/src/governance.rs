@@ -503,7 +503,9 @@ fn require_sha256(value: &str, field: &'static str) -> Result<(), ContractError>
     }
 }
 
-fn sha256_hex(input: &[u8]) -> String {
+/// Return the lowercase hexadecimal SHA-256 digest of `input`.
+#[must_use]
+pub fn sha256_hex(input: &[u8]) -> String {
     Sha256::digest(input)
         .iter()
         .map(|byte| format!("{byte:02x}"))

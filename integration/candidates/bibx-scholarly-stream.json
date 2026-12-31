@@ -29,7 +29,7 @@
   "default_external_writes": false,
   "automatic_promotion": false,
   "gate": "python -m unittest discover -s tests -p test_scholarly_stream_proposal.py -v",
-  "compatibility_evidence": "structural design fixture only; no producer-consumer execution",
+  "compatibility_evidence": "bounded streaming producer implemented in crates/searchright-interchange/src/consumers/scholarly_stream.rs and exposed via `searchright export-scholarly-stream`; live producer-consumer E06 slice tested in CiteLattice",
   "promotion_requires": [
     "exact consumer artifact or commit identity",
     "Rust/Serde wire parity and semantic validation",

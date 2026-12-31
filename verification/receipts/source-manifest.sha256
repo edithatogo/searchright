@@ -1727,7 +1727,7 @@ acda41a854d7b815580d2c700754ea566a625b8b13e9a29891f7961697dd3b7b  ./conductor/tr
 a8287fa71f024346d84553da0e4be5d4e4e136f94c289b9d5a8f86f484199d73  ./conductor/upstream-capabilities.md
 4eb51e1e68cc56b52db4338886a44d7a563edb37f6500c54c1c321fe2fb18c7f  ./conductor/upstream.lock.json
 76bcfdfcd4a403b859e2f4a6ded0e60f568ab05fa90f398b98f959214a1acd1d  ./conductor/workflow.md
-7db218edaaec22e82a9f366c2bf0b3d5d451880c653bf50826fa2abd6a00caa0  ./conductor/workstreams/scientometrics-handoff.md
+59e7785b8fa41117b91e6168434e51d073098256a9235643c04f3eea42d36300  ./conductor/workstreams/scientometrics-handoff.md
 944dd756c58e5a02da9667700204cde5ee5550c3ca83a87013ec9e9e640089c2  ./context/capability-matrix.json
 a7164669e64ea5568bb972db4e26fb3e311f3bebb6ce2a5c3027f55c477941be  ./context/claim-boundaries.json
 053a96b2d0e180318387a6bdab6e2fdee246f712cb307a9424089adb62e4ea34  ./context/context-lock.json
@@ -2007,11 +2007,11 @@ d837d10c583d00700047552ff4eb13be58a0c8e287db085068c72a3182264500  ./crates/searc
 ba8d10541b25dbf09e2b6b1a6d49b9bcb811bfd7baebac6844fa594581309160  ./crates/searchright-cli/assets/completions/searchright.fish
 4b4033cafd56e0525417a33fed9a97c4955d5f9b68c429b1153d65394a49d99b  ./crates/searchright-cli/assets/completions/searchright.powershell
 5ee9f2b8180e5491362fe946057e5dbadc11105362458e769b9f9a92fc2a658d  ./crates/searchright-cli/assets/completions/searchright.zsh
-99a76fcc57d7ad18def80c4b5875a6c763bcae45e869645653876b6082e5ae6c  ./crates/searchright-cli/src/main.rs
+400fe76eb79e8d190f880e53e6283e350174feb2e855f11bbde5fee12fcb6d80  ./crates/searchright-cli/src/main.rs
 614ecc6623d86037d8173870ed1e3cac8839adbc1da787b8c68074e90ca2f3bc  ./crates/searchright-cli/tests/cli_coverage.rs
 6f16bb08b6140e6f177263bd3d84f443c97c29e600ffd4db5336e987688c6b6e  ./crates/searchright-cli/tests/cli_e2e.rs
 e848f987e2e97a1669c537f1433c64d2d04c8e3b9809dbb9a69cee59cc8d6ad9  ./crates/searchright-cli/tests/dataset_collection_cli.rs
-6cbac7dc7b31fa7e069567c5be0fd4fb5e966536785fd18f8c3b11348983204b  ./crates/searchright-cli/tests/snapshots/help.txt
+b1f203f621ff0b1ae810a32b978e82cfece23251fe29cf2b800041193b0d25e0  ./crates/searchright-cli/tests/snapshots/help.txt
 ce23fcb1de921c16a75e7c7dae232d41435e847a81a416cf317b3358f1ab86cb  ./crates/searchright-cli/tests/snapshots/init.json
 d4fce610b9b698c766ab0060c778b208f03759a2d466cf321360e03a05e18825  ./crates/searchright-cli/tests/snapshots/usage-error.json
 aee7d6d89182fbfa2d10d79a6e90ba26cb40a81385babab2b4040fe9c238dccf  ./crates/searchright-cli/tests/source_evidence_e2e.rs
@@ -2053,11 +2053,11 @@ fd53b639903d9ef2b433029d0c454fcd41c0962ff5efafa00751704fa3a4cfaa  ./crates/searc
 2f164d5054ed2131d611d73b475adf19d5ffcc979f9f6711db251cec1c0c0c39  ./crates/searchright-contracts/src/diagnostic.rs
 5541445845923a64d5184c8589d1590aa069c7eba623f60962a9ee25a9423b2d  ./crates/searchright-contracts/src/discovery.rs
 db0fe96e385dd4d299ea551c5e4954c59ffcd63cce0bd646dc17138bdb20a322  ./crates/searchright-contracts/src/document.rs
-9489e9e55af241f95b82761cce80e0f5d35dfe419af7dfe9c78a10ed1e96e0ed  ./crates/searchright-contracts/src/governance.rs
+5c615060f2f713c49945f08a68aaf6294f3016f99c6057ca3604d5dd8f22a03c  ./crates/searchright-contracts/src/governance.rs
 98ff7d82643cb827afeaee94f1be82c03d4f56d709ed8570268aaee86b1eb15b  ./crates/searchright-contracts/src/incremental.rs
 756aad71d10ba2b78f9f5e23b8a2b384d0bfd5b6649f3cddeb6cf28f3b32e85a  ./crates/searchright-contracts/src/integration.rs
 b9d2dd9edee0f971d27f2f22c7c6db4705f74054a1be638f23c2b75677970c79  ./crates/searchright-contracts/src/interchange.rs
-bc17a3b175c8ee5eaff7725d173a26fccafc5dceec3a7996c64794ea5bd4c28c  ./crates/searchright-contracts/src/lib.rs
+a147baa4488f5b6619ff8f7b69415f47336f6d890fca372708ee5cdbbaacb600  ./crates/searchright-contracts/src/lib.rs
 1338523d9605c688ea430b014e499be1fd292e7bad488f26b2436828d0be19d5  ./crates/searchright-contracts/src/licensed.rs
 8e9058e0355f2c3d8981f543cab40a772a5787b96e338b9bea8548662eb12f90  ./crates/searchright-contracts/src/living.rs
 f105e936ce571ed4edba596944d95d203d054c0f1d364cd5929fc12b618e4280  ./crates/searchright-contracts/src/migration.rs
@@ -2092,8 +2092,9 @@ dc08697cbba5a225793267093734068fe2e4a247c3b94e85c61669aa8104c026  ./crates/searc
 a82763a8317925a65b86b34c225a7e9850d3cd9a8f26a85a34de163a3260f4c5  ./crates/searchright-interchange/src/consumers/asreview.rs
 c3cf14440b56e57c6a1c4ed0b6f629f17a4e8bed3ee2ffede04a55a74ad2ab19  ./crates/searchright-interchange/src/consumers/bibliometrics.rs
 af99cd3ad0a3ee615f36e4d9d88200fd54a1d68cef84940a738313fd0f58066d  ./crates/searchright-interchange/src/consumers/generic.rs
-4f51bde79804f6178c4b583af956d9cccd7c08e074a7289229cf479ab173e234  ./crates/searchright-interchange/src/consumers/mod.rs
+6b55e3d6d3cf44fce1a36140a7352978d4de74234d304fc3a9e678302fe05bb4  ./crates/searchright-interchange/src/consumers/mod.rs
 4787281331bec39ac55889e8ba890ab55a8f111e50e366119c0cbbaae999fe2f  ./crates/searchright-interchange/src/consumers/pybibx.rs
+9a8d6f0cb0debf4c7871aa07fdd0d41d5e2ddeda1ef5fb390f3f160c507d2ee7  ./crates/searchright-interchange/src/consumers/scholarly_stream.rs
 d2bd513414d797e7c07c4d510abb4f09f8740531a8a3ca50e0b2d7c96c48db68  ./crates/searchright-interchange/src/consumers/tobac_voiage.rs
 e9883dfc257ebdd0babeeff49937996a88f25bd5b00c0d9524c140446a0c62f9  ./crates/searchright-interchange/src/csl_corpus.rs
 8b107be32e3bf00d5c6257ef4413ce1a69d14ddc7eb62abdb139a6587bcb5726  ./crates/searchright-interchange/src/lib.rs
@@ -2353,7 +2354,7 @@ bb7d280f9f726eb21516080a80fca7b84735b8d4e5b003a10c3f47ad76bd2e2e  ./examples/rev
 45e5fe42cf4f52c4227b89bcc246fc201de2b7b1c0f9681fafd3a6710df63344  ./fuzz/fuzz_targets/document_evidence.rs
 b94072bbef10f275807d605ca8e3cfbcddf5a88f57fb578c1499e0ab748418d9  ./fuzz/fuzz_targets/query_contract.rs
 0d94df3f1d68e191367f594be2e5634412766df470584ceaa5b73cbdabe36958  ./glama.json
-a1f5966b05459b9d737c8f3571a9e56d7096aaad923611ac9ae988b9a43fec1f  ./integration/candidates/bibx-scholarly-stream.json
+d39a5109b6fdb5c1bade40bd08f2488a89b371ccb43007a270045f0d71185102  ./integration/candidates/bibx-scholarly-stream.json
 a1b6f24d3f790df2d2ec0eb28172e723268b97e6a3a14c3ca450fe2b44784cd9  ./integration/candidates/equator-directory-20261123.json
 9d84ebd000d5698c3fbbe9149019981d7005a19a3de44422fbfa3e550b1322ad  ./integration/citeweft-compatibility.json
 d775114382b93897fa28c23dcc64d3ef623c791dc58391c8cdf60bf8f8afc903  ./integration/consumer-contract-suite.json
