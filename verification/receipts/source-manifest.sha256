@@ -2094,6 +2094,7 @@ c3cf14440b56e57c6a1c4ed0b6f629f17a4e8bed3ee2ffede04a55a74ad2ab19  ./crates/searc
 af99cd3ad0a3ee615f36e4d9d88200fd54a1d68cef84940a738313fd0f58066d  ./crates/searchright-interchange/src/consumers/generic.rs
 6b55e3d6d3cf44fce1a36140a7352978d4de74234d304fc3a9e678302fe05bb4  ./crates/searchright-interchange/src/consumers/mod.rs
 4787281331bec39ac55889e8ba890ab55a8f111e50e366119c0cbbaae999fe2f  ./crates/searchright-interchange/src/consumers/pybibx.rs
+0091e672ffdeb5ae02881c79d88981cea6d96f84fb8bd0856ccb97df7b100cc0  ./crates/searchright-interchange/src/consumers/scholarly_stream.rs
 d2bd513414d797e7c07c4d510abb4f09f8740531a8a3ca50e0b2d7c96c48db68  ./crates/searchright-interchange/src/consumers/tobac_voiage.rs
 e9883dfc257ebdd0babeeff49937996a88f25bd5b00c0d9524c140446a0c62f9  ./crates/searchright-interchange/src/csl_corpus.rs
 8b107be32e3bf00d5c6257ef4413ce1a69d14ddc7eb62abdb139a6587bcb5726  ./crates/searchright-interchange/src/lib.rs

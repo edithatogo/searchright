@@ -409,6 +409,7 @@ pub fn write_scholarly_stream<W: Write>(
     }
 
     let mut sequence = options.start_sequence;
+    let mut current_prior = options.prior_revision.clone();
     let mut event_count: u64 = 0;
     let mut last_sequence: u64 = 0;
     let mut last_payload_digest_hex: Option<String> = None;
@@ -456,10 +457,11 @@ pub fn write_scholarly_stream<W: Write>(
             writer,
             options,
             sequence,
-            options.prior_revision.as_ref(),
+            current_prior.as_ref(),
             &rights,
             &change,
         )?;
+        current_prior = Some(options.source_revision.clone());
         last_payload_digest_hex = Some(digest_hex);
         last_sequence = sequence;
         event_count =
@@ -533,11 +535,15 @@ pub fn write_scholarly_stream<W: Write>(
             "reason": reason,
             "replacement": replacement_value,
         });
-        let prior = options
-            .prior_revision
-            .as_ref()
-            .or(Some(&options.source_revision));
-        let digest_hex = emit_envelope(writer, options, sequence, prior, &rights, &change)?;
+        let digest_hex = emit_envelope(
+            writer,
+            options,
+            sequence,
+            current_prior.as_ref(),
+            &rights,
+            &change,
+        )?;
+        current_prior = Some(options.source_revision.clone());
         last_payload_digest_hex = Some(digest_hex);
         last_sequence = sequence;
         event_count =
