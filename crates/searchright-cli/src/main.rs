@@ -209,6 +209,11 @@ enum Command {
         #[arg(long, value_enum)]
         output_format: InterchangeArg,
     },
+    /// Stream a verified CSL corpus and lifecycle actions as `org.scholarly.stream` NDJSON.
+    ExportScholarlyStream {
+        /// Path to a `ScholarlyStreamExportInput` JSON file.
+        input: PathBuf,
+    },
     /// Validate and summarise a record-report-study graph.
     StudyGraph { input: PathBuf },
     /// Evaluate PRESS, seed-set recall and translation-loss gates.
@@ -697,6 +702,7 @@ const fn command_stage(command: &Command) -> &'static str {
         Command::VerifyAudit { .. } => "verify-audit",
         Command::ImportRecords { .. } => "import-records",
         Command::ExportRecords { .. } => "export-records",
+        Command::ExportScholarlyStream { .. } => "export-scholarly-stream",
         Command::StudyGraph { .. } => "study-graph",
         Command::ValidateSearch { .. } => "validate-search",
         Command::LivingDiff { .. } => "living-diff",
@@ -1142,6 +1148,34 @@ fn execute(command: Command) -> Result<()> {
                 input_format.into(),
                 output_format.into(),
             )?)?;
+        }
+        Command::ExportScholarlyStream { input } => {
+            let bundle: searchright::interchange::consumers::scholarly_stream::ScholarlyStreamExportInput =
+                read_document(&input)?;
+            let policy = searchright::interchange::consumers::ConsumerExportPolicy {
+                allow_restricted: bundle.allow_restricted,
+                allow_unclassified_rights: bundle.allow_unclassified_rights,
+            };
+            let stdout = io::stdout();
+            let mut handle = io::BufWriter::new(stdout.lock());
+            let receipt =
+                searchright::interchange::consumers::scholarly_stream::write_scholarly_stream(
+                    &mut handle,
+                    &bundle.options,
+                    &bundle.bibliography,
+                    &bundle.sidecars,
+                    &bundle.lifecycle_actions,
+                    policy,
+                )?;
+            handle.flush()?;
+            eprintln!(
+                "emitted {} {} events on stream {} (epoch {}, last_sequence {})",
+                receipt.event_count,
+                receipt.contract_id,
+                receipt.stream_id,
+                receipt.epoch,
+                receipt.last_sequence,
+            );
         }
         Command::StudyGraph { input } => {
             let graph: StudyGraph = read_document(&input)?;

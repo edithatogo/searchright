@@ -74,9 +74,7 @@ spooled. Durable sink acknowledgements and checkpoint state share one boundary.
 - [ ] `crates/evidence-search-contracts/src/`: promote the shared envelope only
   after Rust/Serde and JSON-schema round trips match both consumers, numeric
   bounds/semantic invariants pass and published-surface evolution is approved.
-- [ ] `crates/searchright-interchange/src/`: add bounded streaming writer API;
-  do not assemble the whole export into a String. Keep current JSONL/CSL exports
-  backward compatible. Stdout carries data; diagnostics go to stderr.
+- [x] `crates/searchright-interchange/src/consumers/scholarly_stream.rs`: bounded streaming NDJSON writer API (`write_scholarly_stream`) exposed via `searchright export-scholarly-stream`, emitting `org.scholarly.stream` / `1.0.0-design.2` envelopes with RFC 8785 SHA-256 `payload_digest`, fail-closed `ConsumerExportPolicy` checks, and `upsert`/`correct`/`retract`/`delete` lifecycle support without buffering the full export into a `String`. Existing JSONL/CSL exports remain unchanged. Stdout carries data; diagnostics go to stderr.
 - [ ] `crates/searchright-living/`: bind events and semantic revisions to Track
   41 DAG/checkpoints, preserving source history, review authority and rights.
   Test duplicate same/different payload, out-of-order and missing sequences,
