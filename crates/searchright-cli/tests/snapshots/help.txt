@@ -31,6 +31,8 @@ Commands:
   verify-audit                  Verify a JSONL hash-chained audit ledger
   import-records                Import bibliographic records and preserve source provenance
   export-records                Export canonical records with a conversion receipt
+  export-scholarly-stream       Stream a verified CSL corpus and lifecycle actions as
+                                `org.scholarly.stream` NDJSON
   study-graph                   Validate and summarise a record-report-study graph
   validate-search               Evaluate PRESS, seed-set recall and translation-loss gates
   living-diff                   Compare parent and current result sets for a living review

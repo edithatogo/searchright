@@ -10,10 +10,9 @@ use std::collections::BTreeMap;
 use std::fmt::Write as _;
 use std::io::Write;
 
-use searchright_contracts::{CslCorpusSidecars, RightsRedistributionStatus};
+use searchright_contracts::{CslCorpusSidecars, RightsRedistributionStatus, sha256_hex};
 use serde::{Deserialize, Serialize};
 use serde_json::{Map, Value, json};
-use sha2::{Digest as _, Sha256};
 
 use crate::csl_corpus::CslBibliography;
 
@@ -42,13 +41,9 @@ impl StreamDigest {
     /// Construct a SHA-256 digest from raw bytes.
     #[must_use]
     pub fn sha256_bytes(bytes: &[u8]) -> Self {
-        let mut hex = String::with_capacity(64);
-        for byte in Sha256::digest(bytes) {
-            let _ = write!(&mut hex, "{byte:02x}");
-        }
         Self {
             algorithm: "sha256".to_owned(),
-            hex,
+            hex: sha256_hex(bytes),
         }
     }
 

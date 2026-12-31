@@ -54,7 +54,7 @@ f899d720ed6467bafb457cff0eb078383dbc7d3ef74b054ad4c11e0b19ccc4fc  ./CODEX_HANDOF
 351060d7767cbc42843c916eb98d1e72a2cc5917a11141012d5fd6305fb850cb  ./CODE_OF_CONDUCT.md
 a4c85be1e44f9b9ce9e3c9d0dec7fb8b80910779adddcd63df504d576f183867  ./CONTEXT.md
 a0f21489843df1fcefb88ad0a4ccaa3b254c5fc5efe514e6ca72f49180f2d95b  ./CONTRIBUTING.md
-a4556df50f9ecd48cd1d145cf8593bd7f7eed828f3bbf4938925bc1f172ad18d  ./Cargo.lock
+d02351e420838e46d3f819be30fea5e863661d70ad6093b96bc27c6f1b59e618  ./Cargo.lock
 7556f743952e7b9943f72d34bc0150c036d17bb6e0981cdd32f087898ecc6de1  ./Cargo.toml
 2c2da4bc780379b95e012ccdb92c43d2d72bd3baece2ea7797d917815e271302  ./Dockerfile
 578a4b18c4f2cb587a64af04b36d81ca8fdb30eb63de45233728adf4cd2c7bdf  ./GEMINI.md
@@ -2011,7 +2011,7 @@ ba8d10541b25dbf09e2b6b1a6d49b9bcb811bfd7baebac6844fa594581309160  ./crates/searc
 614ecc6623d86037d8173870ed1e3cac8839adbc1da787b8c68074e90ca2f3bc  ./crates/searchright-cli/tests/cli_coverage.rs
 6f16bb08b6140e6f177263bd3d84f443c97c29e600ffd4db5336e987688c6b6e  ./crates/searchright-cli/tests/cli_e2e.rs
 e848f987e2e97a1669c537f1433c64d2d04c8e3b9809dbb9a69cee59cc8d6ad9  ./crates/searchright-cli/tests/dataset_collection_cli.rs
-6cbac7dc7b31fa7e069567c5be0fd4fb5e966536785fd18f8c3b11348983204b  ./crates/searchright-cli/tests/snapshots/help.txt
+b1f203f621ff0b1ae810a32b978e82cfece23251fe29cf2b800041193b0d25e0  ./crates/searchright-cli/tests/snapshots/help.txt
 ce23fcb1de921c16a75e7c7dae232d41435e847a81a416cf317b3358f1ab86cb  ./crates/searchright-cli/tests/snapshots/init.json
 d4fce610b9b698c766ab0060c778b208f03759a2d466cf321360e03a05e18825  ./crates/searchright-cli/tests/snapshots/usage-error.json
 aee7d6d89182fbfa2d10d79a6e90ba26cb40a81385babab2b4040fe9c238dccf  ./crates/searchright-cli/tests/source_evidence_e2e.rs
@@ -2053,11 +2053,11 @@ fd53b639903d9ef2b433029d0c454fcd41c0962ff5efafa00751704fa3a4cfaa  ./crates/searc
 2f164d5054ed2131d611d73b475adf19d5ffcc979f9f6711db251cec1c0c0c39  ./crates/searchright-contracts/src/diagnostic.rs
 5541445845923a64d5184c8589d1590aa069c7eba623f60962a9ee25a9423b2d  ./crates/searchright-contracts/src/discovery.rs
 db0fe96e385dd4d299ea551c5e4954c59ffcd63cce0bd646dc17138bdb20a322  ./crates/searchright-contracts/src/document.rs
-9489e9e55af241f95b82761cce80e0f5d35dfe419af7dfe9c78a10ed1e96e0ed  ./crates/searchright-contracts/src/governance.rs
+5c615060f2f713c49945f08a68aaf6294f3016f99c6057ca3604d5dd8f22a03c  ./crates/searchright-contracts/src/governance.rs
 98ff7d82643cb827afeaee94f1be82c03d4f56d709ed8570268aaee86b1eb15b  ./crates/searchright-contracts/src/incremental.rs
 756aad71d10ba2b78f9f5e23b8a2b384d0bfd5b6649f3cddeb6cf28f3b32e85a  ./crates/searchright-contracts/src/integration.rs
 b9d2dd9edee0f971d27f2f22c7c6db4705f74054a1be638f23c2b75677970c79  ./crates/searchright-contracts/src/interchange.rs
-bc17a3b175c8ee5eaff7725d173a26fccafc5dceec3a7996c64794ea5bd4c28c  ./crates/searchright-contracts/src/lib.rs
+a147baa4488f5b6619ff8f7b69415f47336f6d890fca372708ee5cdbbaacb600  ./crates/searchright-contracts/src/lib.rs
 1338523d9605c688ea430b014e499be1fd292e7bad488f26b2436828d0be19d5  ./crates/searchright-contracts/src/licensed.rs
 8e9058e0355f2c3d8981f543cab40a772a5787b96e338b9bea8548662eb12f90  ./crates/searchright-contracts/src/living.rs
 f105e936ce571ed4edba596944d95d203d054c0f1d364cd5929fc12b618e4280  ./crates/searchright-contracts/src/migration.rs
@@ -2088,13 +2088,13 @@ f6db78be86ae1b301d9160a919e186e1c2e11cbf9b5290c3b35bbd70d1dc9c0f  ./crates/searc
 0a5b9926feccdd8fec2add8246f35931eca10d61f3caee58ff45fdac43008fa1  ./crates/searchright-governance/src/approval.rs
 ddd77a85d1af83aaf060b8f0f479d03dcd0cdc684887be3bdefdb6659e2594f3  ./crates/searchright-governance/src/lib.rs
 edc0da914fc2d1fc362902ed6295751cd63dd50b76de75fa8d56e79ecf025f37  ./crates/searchright-governance/tests/governance_scenarios.rs
-f631a6788496f35acdb8e14379f2de6b7f66d45fb66d92c877675f4891aa590f  ./crates/searchright-interchange/Cargo.toml
+dc08697cbba5a225793267093734068fe2e4a247c3b94e85c61669aa8104c026  ./crates/searchright-interchange/Cargo.toml
 a82763a8317925a65b86b34c225a7e9850d3cd9a8f26a85a34de163a3260f4c5  ./crates/searchright-interchange/src/consumers/asreview.rs
 c3cf14440b56e57c6a1c4ed0b6f629f17a4e8bed3ee2ffede04a55a74ad2ab19  ./crates/searchright-interchange/src/consumers/bibliometrics.rs
 af99cd3ad0a3ee615f36e4d9d88200fd54a1d68cef84940a738313fd0f58066d  ./crates/searchright-interchange/src/consumers/generic.rs
 6b55e3d6d3cf44fce1a36140a7352978d4de74234d304fc3a9e678302fe05bb4  ./crates/searchright-interchange/src/consumers/mod.rs
 4787281331bec39ac55889e8ba890ab55a8f111e50e366119c0cbbaae999fe2f  ./crates/searchright-interchange/src/consumers/pybibx.rs
-0091e672ffdeb5ae02881c79d88981cea6d96f84fb8bd0856ccb97df7b100cc0  ./crates/searchright-interchange/src/consumers/scholarly_stream.rs
+9a8d6f0cb0debf4c7871aa07fdd0d41d5e2ddeda1ef5fb390f3f160c507d2ee7  ./crates/searchright-interchange/src/consumers/scholarly_stream.rs
 d2bd513414d797e7c07c4d510abb4f09f8740531a8a3ca50e0b2d7c96c48db68  ./crates/searchright-interchange/src/consumers/tobac_voiage.rs
 e9883dfc257ebdd0babeeff49937996a88f25bd5b00c0d9524c140446a0c62f9  ./crates/searchright-interchange/src/csl_corpus.rs
 8b107be32e3bf00d5c6257ef4413ce1a69d14ddc7eb62abdb139a6587bcb5726  ./crates/searchright-interchange/src/lib.rs
