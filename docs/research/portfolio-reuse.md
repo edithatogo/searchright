@@ -25,6 +25,22 @@ All named GitHub repositories and HF datasets below are in the `edithatogo` name
 | [synergy-dataset fork](https://github.com/edithatogo/synergy-dataset/blob/dc2dadfdbb98eb1b4259604789abd640aa3b693e/README.md), [canonical upstream](https://github.com/asreview/synergy-dataset) | Existing fork of ASReview's systematic-review study-selection benchmark; local revision `dc2dadf`. | Pin an upstream release/DOI for screening/ranking evaluation; use review-level held-out splits, leakage checks and external sealed labels. Keep the local fork as a mirror/patch carrier. | CC0 dataset. This is a study-selection benchmark, not evidence that retrieval is comprehensive or final exclusion may be automated. |
 | [standards_check / StandardFlow foundation](https://github.com/edithatogo/standards_check/pull/59), [Searchright PR #688](https://github.com/edithatogo/searchright/pull/688) | PR #688 was open and unmerged at inspection. It prepares contracts against `standards_check@f248d7c4dd40dd34cb45b5b6150b4750a5b28864`. | Reuse Canonical Standard Pack/artefact recipes and neutral evidence envelopes; test consumer parity before cutover. Searchright retains review state and PRISMA counts; native rendering remains fallback. | Source-prepared integration only; standards-content rights and cross-repository runtime parity are unresolved. Neither PR status nor contract presence establishes operational integration. |
 
+## Superseded `scimapping` (`scisourcer` / `sciwrangler`) and `Searchright -> CiteLattice` (`PyBibX`) consolidation
+
+[`edithatogo/scimapping`](https://github.com/edithatogo/scimapping) (inspected at `d7cabd6e416f49af24ba3652eb75c35f47f868ce`) is superseded and archived. Its sub-packages (`scisourcer`, `sciwrangler`, and `sciprocessor`) were not separate repositories. **All planned capabilities below remain tracked under existing Searchright tracks — no second phase/task hierarchy is created and no planned item is claimed as implemented.** See the companion consolidation crosswalk in [`CiteLattice/docs/scimapping-and-pybibx-consolidation.md`](https://github.com/edithatogo/CiteLattice/blob/docs/consolidate-scimapping-pybibx-roadmap/docs/scimapping-and-pybibx-consolidation.md).
+
+- **`scisourcer` capabilities mapped to existing acquisition/connector tracks (`03`, `04`, `38`, `40`, `41`):**
+  - Provider adapters: PubMed (E-utilities), Web of Science (file + API), Scopus (API), Dimensions (DSL API), OpenAlex (API), CrossRef, Unpaywall (OA/full-text links), and planned Semantic Scholar, patent databases, and policy-gated Google Scholar.
+  - File/format adapters: BibTeX, RIS, and EndNote import/export.
+  - Operational hardening: structured API-key configuration management, bounded retry/error handling, and DOI-first `cited_references` extraction with source-specific ID fallbacks (PMID, EID, OpenAlex ID, Dimensions PID, WoS UT).
+- **`sciwrangler` capabilities mapped to existing deduplication/normalization/interchange tracks (`03`, `04`, `40`):**
+  - Author name parsing, affiliation extraction, CrossRef funding enrichment and funder-name normalization into `funding_entries`.
+  - Exact and fuzzy deduplication (Levenshtein / Jaro-Winkler with blocking), metadata cleaning, and explicit-null missingness (no silent imputation).
+  - Strict boundary preservation: citation-string parsing routes to [`sourceright`](https://github.com/edithatogo/sourceright); abstract/full-text extraction routes to [`citeweft`](https://github.com/edithatogo/citeweft); analysis (`sciprocessor`) routes to [`CiteLattice`](https://github.com/edithatogo/CiteLattice).
+- **End-to-end `PyBibX` workflow handoff (`Track 40` + `CiteLattice Track 01`):**
+  - Connects Searchright's existing neutral consumers (`crates/searchright-interchange/src/consumers/pybibx.rs`, `crates/searchright-interchange/src/consumers/bibliometrics.rs`) and the planned `org.scholarly.stream` event producer to canonical `CiteLattice`.
+  - Searchright owns acquisition, filtering, deduplication, CSL-JSON normalization, and event receipts; `CiteLattice` owns citation/network/temporal analytics, visualization, and reproducible exports.
+
 ## Scoped RCA consumer — 8 November 2026
 
 The [rcagent cognitive-autopsy programme](https://github.com/edithatogo/rcagent/pull/117)
