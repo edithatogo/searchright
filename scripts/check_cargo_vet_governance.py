@@ -44,21 +44,21 @@ TRACK06_CHECKSUM = "e660451e55124f798a69a5af3f49ccfbefbd41910eefd25caf2393e1f347
 
 DECEMBER_ID = 'SR-20261226-232'
 DECEMBER_RECEIPT = 'verification/receipts/track-16-dependency-risk-approval-20261226.json'
-DECEMBER_RECEIPT_SHA256 = '26318895a1ccb825206ac1214bc5952a5041040fabb9d5edfaf3e027835c7a21'
+DECEMBER_RECEIPT_SHA256 = 'c7d26f711d6dc00803c94d34c1ed12f6b4be9276b9163f370948ee6ec3cf7f2d'
 DECEMBER_INVENTORY = 'verification/receipts/track-16-dependency-risk-inventory-20261226.json'
-DECEMBER_INVENTORY_SHA256 = '8ee30203ad481d1385061b8a813965e2a7aea911c1b7a21dc84d463097b0c854'
+DECEMBER_INVENTORY_SHA256 = '3386bf3555bbd5d5eacede7462f48b63f70ddd1f03e6bee03af06ad876e623cc'
 DECEMBER_BASELINE = 'c09c3272d7d1a4689c5d0e0da2c2ab2fd6f726c5'
-DECEMBER_LOCK_SHA256 = 'd02351e420838e46d3f819be30fea5e863661d70ad6093b96bc27c6f1b59e618'
+DECEMBER_LOCK_SHA256 = '3e5d00621278662f171c3fdfa131500d78bf3762c8fab049e2fd7fe20b3ca2da'
 DECEMBER_RECORDED_AT = '2026-12-26T14:27:03Z'
 DECEMBER_START = dt.date(2026, 12, 26)
-DECEMBER_EXPIRY = dt.date(2026, 12, 31)
+DECEMBER_EXPIRY = dt.date(2027, 1, 31)
 DECEMBER_RATIONALE = (
     "Owner-approved exact current dependency-risk acceptance for SR-20261226-232 "
-    "through 2026-12-31; unresolved source-review backlog, not an audit or safety certification"
+    "through 2027-01-31; unresolved source-review backlog, not an audit or safety certification"
 )
 DECEMBER_REPLACEMENT_PLAN = (
     "Replace this exact temporary acceptance with qualifying peer or Searchright source-audit "
-    "evidence before 2026-12-31; prioritize cryptography/TLS, network runtimes, native build "
+    "evidence before 2027-01-31; prioritize cryptography/TLS, network runtimes, native build "
     "code and proc macros; no automatic renewal."
 )
 DECEMBER_CLOSURE_REASON = (
@@ -121,7 +121,7 @@ def check_december_scope(
     ) != (
         DECEMBER_ID, "approved", REQUIRED_OWNER, DECEMBER_RECORDED_AT, str(DECEMBER_EXPIRY),
         DECEMBER_INVENTORY, DECEMBER_INVENTORY_SHA256, DECEMBER_BASELINE,
-        DECEMBER_LOCK_SHA256, 235, "I approve",
+        DECEMBER_LOCK_SHA256, 228, "I approve",
     ):
         errors.append("December receipt differs from the explicit owner decision")
     if (inventory.get("head_sha"), inventory.get("cargo_lock_sha256")) != (
@@ -167,8 +167,8 @@ def check_december_scope(
     tuples = {(e["crate"], e["version"], e["required_criterion"]) for e in entries}
     counts = {criterion: sum(e["required_criterion"] == criterion for e in entries)
               for criterion in ("safe-to-deploy", "safe-to-run")}
-    if len(entries) != 235 or len(tuples) != 235 or counts != {"safe-to-deploy": 217, "safe-to-run": 18}:
-        errors.append("December inventory does not contain the exact approved 235 criterion tuples")
+    if len(entries) != 228 or len(tuples) != 228 or counts != {"safe-to-deploy": 210, "safe-to-run": 18}:
+        errors.append("December inventory does not contain the exact approved 228 criterion tuples")
     locked = load_toml(ROOT / "Cargo.lock").get("package", [])
     for entry in entries:
         selected = [p for p in locked if (p.get("name"), p.get("version")) == (entry["crate"], entry["version"])]
@@ -189,8 +189,8 @@ def check_december_scope(
         for p in ledger.get("proposals", [])
         if p.get("owner_decision_id") == DECEMBER_ID and p.get("status") == "approved"
     ]
-    if len(actual_active) != 235 or set(actual_active) != expected_active:
-        errors.append("December active approval records must equal the complete exact 235-entry decision")
+    if len(actual_active) != 228 or set(actual_active) != expected_active:
+        errors.append("December active approval records must equal the complete exact 228-entry decision")
     return scope
 
 

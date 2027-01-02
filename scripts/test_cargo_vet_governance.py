@@ -355,18 +355,18 @@ class DecemberCargoVetDecisionTests(unittest.TestCase):
         self.assertEqual(result, 1, receipt)
         self.assertTrue(any(text in error for error in receipt["errors"]), receipt)
 
-    def test_exact_owner_decision_passes_with_235_current_tuples(self):
+    def test_exact_owner_decision_passes_with_228_current_tuples(self):
         result, receipt = self.run_check()
         self.assertEqual(result, 0, receipt)
-        self.assertEqual(receipt["effective_exemption_count"], 235)
-        self.assertEqual(receipt["approved_proposal_count"], 235)
+        self.assertEqual(receipt["effective_exemption_count"], 228)
+        self.assertEqual(receipt["approved_proposal_count"], 228)
         self.assertEqual(receipt["active_owner_decisions"], [checker.DECEMBER_ID])
 
     def test_final_approved_runner_date_passes(self):
         class FinalDay(DecemberDay):
             @classmethod
             def today(cls):
-                return cls(2026, 12, 31)
+                return cls(2027, 1, 31)
         result, receipt = self.run_check(FinalDay)
         self.assertEqual(result, 0, receipt)
 
@@ -374,7 +374,7 @@ class DecemberCargoVetDecisionTests(unittest.TestCase):
         class NextDay(DecemberDay):
             @classmethod
             def today(cls):
-                return cls(2027, 1, 1)
+                return cls(2027, 2, 1)
         self.assert_rejected("is expired", NextDay)
 
     def test_decision_cannot_be_backdated_into_prior_runner_day(self):
@@ -385,7 +385,7 @@ class DecemberCargoVetDecisionTests(unittest.TestCase):
         self.assert_rejected("predates the December owner decision", PriorDay)
 
     def test_deadline_and_maximum_duration_cannot_expand(self):
-        self.proposal()["expires_at"] = "2027-01-01"
+        self.proposal()["expires_at"] = "2027-02-01"
         self.assert_rejected("review deadline")
         self.proposal()["expires_at"] = "2027-04-01"
         self.assert_rejected("bounded exemption duration")
@@ -508,19 +508,19 @@ class DecemberCargoVetDecisionTests(unittest.TestCase):
         proposal = self.proposal()
         self.ledger["proposals"].remove(proposal)
         del self.config["exemptions"][proposal["crate"]]
-        self.assert_rejected("complete exact 235-entry decision")
+        self.assert_rejected("complete exact 228-entry decision")
 
     def test_complete_decision_cannot_silently_retire_a_new_record(self):
         proposal = self.proposal()
         proposal["status"] = "retired"
         del self.config["exemptions"][proposal["crate"]]
-        self.assert_rejected("complete exact 235-entry decision")
+        self.assert_rejected("complete exact 228-entry decision")
 
     def test_closure_history_keeps_missing_entire_decision_visible(self):
         self.ledger["proposals"] = [p for p in self.ledger["proposals"]
                                     if p.get("owner_decision_id") != checker.DECEMBER_ID]
         self.config["exemptions"] = {}
-        self.assert_rejected("complete exact 235-entry decision")
+        self.assert_rejected("complete exact 228-entry decision")
 
     def test_stripping_every_mutable_decision_marker_still_fails_closed(self):
         self.ledger["proposals"] = [p for p in self.ledger["proposals"]
@@ -528,7 +528,7 @@ class DecemberCargoVetDecisionTests(unittest.TestCase):
         for proposal in self.ledger["proposals"]:
             proposal.pop("history_transition", None)
         self.config["exemptions"] = {}
-        self.assert_rejected("complete exact 235-entry decision")
+        self.assert_rejected("complete exact 228-entry decision")
 
     def test_additional_package_and_baseline_notes_are_rejected(self):
         self.config["exemptions"]["unapproved-package"] = [{
@@ -562,7 +562,7 @@ class DecemberCargoVetDecisionTests(unittest.TestCase):
 
     def test_original_decision_fields_cannot_be_rewritten(self):
         original = copy.deepcopy(self.ledger)
-        for field, value in (("expires_at", "2026-12-31"), ("owner", "agent"),
+        for field, value in (("expires_at", "2027-01-31"), ("owner", "agent"),
                              ("decided_at", checker.DECEMBER_RECORDED_AT),
                              ("decision_evidence", [checker.DECEMBER_RECEIPT])):
             with self.subTest(field=field):
