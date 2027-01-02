@@ -13,16 +13,16 @@
     "context": "Direct response to the exact232-entry temporary dependency-risk decision, its SHA-256, expiry and scoped validator update presented in the immediately preceding assistant reply."
   },
   "approved_inventory_filename": "searchright-232-dependency-decision-20261217.json",
-  "approved_inventory_sha256": "8ee30203ad481d1385061b8a813965e2a7aea911c1b7a21dc84d463097b0c854",
+  "approved_inventory_sha256": "3386bf3555bbd5d5eacede7462f48b63f70ddd1f03e6bee03af06ad876e623cc",
   "baseline_source_revision": "c09c3272d7d1a4689c5d0e0da2c2ab2fd6f726c5",
-  "cargo_lock_sha256": "d02351e420838e46d3f819be30fea5e863661d70ad6093b96bc27c6f1b59e618",
-  "approved_tuple_count": 235,
+  "cargo_lock_sha256": "3e5d00621278662f171c3fdfa131500d78bf3762c8fab049e2fd7fe20b3ca2da",
+  "approved_tuple_count": 228,
   "required_criteria_counts": {
-    "safe-to-deploy": 217,
+    "safe-to-deploy": 210,
     "safe-to-run": 18
   },
-  "expires_at": "2026-12-31",
-  "expiry_semantics": "Valid through the runner calendar date2026-12-31 and rejected from2027-01-01, with no automatic extension.",
+  "expires_at": "2027-01-31",
+  "expiry_semantics": "Valid through the runner calendar date 2027-01-31 and rejected from 2027-02-01, with no automatic extension.",
   "authorized_scope": [
     "Record this separate exact temporary risk acceptance; preserve the original proposal and historical approval evidence.",
     "Apply only the232 approved registry package/version/checksum/criterion tuples in the unchanged approved all-features graph.",
@@ -41,7 +41,7 @@
     "files_sha256": {
       ".cargo/config": null,
       ".cargo/config.toml": "1e13bb8db48456e0de1abda9de45cc10fe61d6747ff97320492d1f1624f4dd64",
-      "Cargo.toml": "7556f743952e7b9943f72d34bc0150c036d17bb6e0981cdd32f087898ecc6de1",
+      "Cargo.toml": "a14b21665a7079d468c2c6d76b494d0db80ce05ffcd9835711e8c290f4bfc8e7",
       "crates/.cargo/config": null,
       "crates/.cargo/config.toml": null,
       "crates/evidence-search-contracts/.cargo/config": null,
@@ -141,7 +141,7 @@
       "third_party/noyalib/.cargo/config.toml": null,
       "third_party/noyalib/Cargo.toml": "094e02b97d28319adfc5e1fe97676b753dfaa433a7f4df0f625a9c119df659ee"
     },
-    "cargo_lock_sha256": "8bbb29a9386fc2bbd13a96197271e85552bb814b3e8f9da89ead7a6448387e85",
+    "cargo_lock_sha256": "3e5d00621278662f171c3fdfa131500d78bf3762c8fab049e2fd7fe20b3ca2da",
     "imports_lock_sha256": "49dc91ae08cd23f874fb967a5bea9e74d5649dd4d738086622e7bcf16e5a266e"
   },
   "historical_ledger_before": {

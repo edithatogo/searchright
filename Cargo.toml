@@ -54,7 +54,7 @@ keywords = ["systematic-review", "literature-search", "prisma", "mcp", "evidence
 categories = ["command-line-utilities", "science", "text-processing"]
 
 [workspace.dependencies]
-citeweft = { version = "0.1.0", git = "https://github.com/edithatogo/citeweft.git", rev = "8c8932976250f9ca91c2bbda28ed68eeb191fa42" }
+citeweft = { version = "0.1.0", git = "https://github.com/edithatogo/citeweft.git", rev = "66ec9afd9e330c97a0dadb0081d29fff3a911718" }
 anyhow = "1.0.105"
 async-trait = "0.1.92"
 aws-lc-rs = "1.18.0"

@@ -5,6 +5,8 @@
 
 #![forbid(unsafe_code)]
 
+pub use citeweft::tabular;
+
 use citeweft::{
     citeweft::{DiagnosticSeverity, ScholarlyDocument},
     reference_model::{ExtractionStatus, ReferenceModelReport, SourceSpan},
@@ -15,6 +17,18 @@ use searchright_contracts::{
     ExtractionDiagnostic,
 };
 use sha2::{Digest, Sha256};
+
+/// Ground Markdown tables via `citeweft::tabular` and emit a W3C Web Annotation Data Model page.
+pub fn ground_markdown_to_w3c_annotations(
+    raw_markdown: &str,
+    target_source_iri: &str,
+) -> Result<tabular::W3cAnnotationPage, tabular::TabularError> {
+    let grounded = tabular::ground_markdown_tables(raw_markdown)?;
+    Ok(tabular::to_w3c_web_annotations(
+        &grounded,
+        target_source_iri,
+    ))
+}
 
 /// Convert `CiteWeft`'s full scholarly-document output into neutral Searchright evidence.
 #[must_use]
@@ -527,5 +541,24 @@ mod tests {
             panic!("the extracted span offsets must fall within the source document");
         };
         assert_eq!(surface, span.surface.as_bytes());
+    }
+
+    #[test]
+    fn grounds_markdown_tables_to_w3c_web_annotations() {
+        let md = "| Area | Rate |\n| --- | --- |\n| North | 12.4% (95% CI 10.0–15.0) * |\n\n* Caution.\n";
+        let Ok(page) = ground_markdown_to_w3c_annotations(md, "urn:sha256:test") else {
+            panic!("grounded annotations");
+        };
+        assert_eq!(page.context, "http://www.w3.org/ns/anno.jsonld");
+        assert_eq!(page.kind, "AnnotationPage");
+        assert!(!page.items.is_empty());
+        for item in &page.items {
+            let sel = &item.target.selector;
+            assert_eq!(sel.kind, "TextPositionSelector");
+            let Some(slice) = md.get(sel.start..sel.end) else {
+                panic!("annotation byte span must be valid UTF-8 slice");
+            };
+            assert_eq!(slice, sel.exact);
+        }
     }
 }
