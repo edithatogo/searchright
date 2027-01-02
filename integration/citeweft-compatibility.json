@@ -1,10 +1,11 @@
 {
   "schema_version": "org.searchright.citeweft-compatibility.v1",
   "upstream_repository": "edithatogo/citeweft",
-  "upstream_commit": "8c8932976250f9ca91c2bbda28ed68eeb191fa42",
+  "upstream_commit": "66ec9afd9e330c97a0dadb0081d29fff3a911718",
   "upstream_contracts": [
     "citeweft.scholarly-document.v1",
-    "citeweft.reference-model.v1"
+    "citeweft.reference-model.v1",
+    "citeweft.tabular-grounding.v1"
   ],
   "downstream_contract": "org.searchright.document-evidence.v1",
   "adapter_crate": "searchright-citeweft",
