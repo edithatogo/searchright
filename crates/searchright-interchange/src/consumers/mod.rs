@@ -22,6 +22,8 @@ pub mod generic;
 pub mod pybibx;
 /// Bounded streaming producer for the `org.scholarly.stream` (`1.0.0-design.2`) contract.
 pub mod scholarly_stream;
+/// Non-canonical `Covidence` and `Rayyan` screening-decision `CSV` importers.
+pub mod screening_tools;
 /// Optional neutral `tobac` and `voiage` downstream analytics handoff adapter.
 pub mod tobac_voiage;
 
